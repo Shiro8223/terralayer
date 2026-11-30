@@ -91,7 +91,7 @@ namespace Terralayer.UI
 		// ---- Upgrades page layout
 		private const int NodeSize = 58;
 		private const int ColSpacing = 176;
-		private const int RowSpacing = 150;
+		private const int RowSpacing = 136; // four rows fit (Agility gained Grappling in 1.3)
 
 		// ---- Classes page layout
 		private const int ClassNode = 46;
@@ -182,7 +182,8 @@ namespace Terralayer.UI
 			lp.UnlockedKits.Add(k.Key);
 			SoundEngine.PlaySound(SoundID.Item37);
 			SoundEngine.PlaySound(SoundID.Coins);
-			Main.NewText($"The {k.Name} class is unlocked! Future heirs may be {k.Name}s.", ClassDefs.Get(k.Path).Color);
+			string retired = k.Parent != null ? $" The {ClassKits.Get(k.Parent).Name} retires from the heir pool." : "";
+			Main.NewText($"The {k.Name} class is unlocked! Future heirs may be {k.Name}s.{retired}", ClassDefs.Get(k.Path).Color);
 		}
 
 		private static void TryBuy(LegacyPlayer lp, UpgradeType t, UpgradeInfo info)
@@ -208,7 +209,7 @@ namespace Terralayer.UI
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 			string hover = Classes ? DrawClasses(sb, lp) : DrawUpgrades(sb, lp);
 			if (hover != null)
-				Main.hoverItemName = hover;
+				Main.hoverItemName = UIFactory.Wrap(hover, 460);
 		}
 
 		private static void Icon(SpriteBatch sb, int item, Vector2 at, float size, bool lit)
@@ -303,7 +304,9 @@ namespace Terralayer.UI
 				if (rect.Contains(Main.MouseScreen.ToPoint())) {
 					string armor = string.Join(", ", k.Armor.Where(a => a > 0).Select(a => Lang.GetItemNameValue(a)));
 					string accs = k.Accessories.Length > 0 ? "\nAccessories: " + string.Join(", ", k.Accessories.Select(a => Lang.GetItemNameValue(a))) : "";
-					string status = owned ? "Unlocked" : available ? $"Unlock: {Coins.FormatPlain(k.Cost)} (click)" : blocker;
+					ClassKit successor = ClassKits.All.Find(c => c.Parent == k.Key && lp.UnlockedKits.Contains(c.Key));
+					string status = owned && successor != null ? $"Unlocked; retired from the heir pool (upgraded to {successor.Name})"
+						: owned ? "Unlocked" : available ? $"Unlock: {Coins.FormatPlain(k.Cost)} (click)" : blocker;
 					ClassInfo path = ClassDefs.Get(k.Path);
 					string weapons = string.Join(" / ", ClassKits.VariantsOf(k).Select(v => v.Name == k.Name ? Lang.GetItemNameValue(v.Weapon) : $"{Lang.GetItemNameValue(v.Weapon)} ({v.Name})"));
 					hover = $"{k.Name} ({path.Name} path, tier {k.Tier})\nArmor (no set bonus in Terralayer): {armor}{accs}\nStarts with: {weapons}\nPassive: {path.Passive}\nAbility: {path.AbilityName} - {path.AbilityDescription}\n{status}";

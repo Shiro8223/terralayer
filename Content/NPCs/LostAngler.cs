@@ -10,7 +10,8 @@ namespace Terralayer.Content.NPCs
 {
 	/// <summary>
 	/// The Angler, waiting at the hidden sea for anyone who makes it past the pirates. Gives the Golden Bug Net, takes
-	/// five golden creatures for a Golden Fishing Rod and a Truffle Worm, and baits the sea for Duke Fishron.
+	/// five golden creatures for a Golden Fishing Rod and a Truffle Worm, and trades another worm for each golden
+	/// creature after that. Fishing the hidden sea with the worm brings up Duke Fishron (see SecretPlayer.CatchFish).
 	/// </summary>
 	public class LostAngler : ModNPC
 	{
@@ -56,10 +57,12 @@ namespace Terralayer.Content.NPCs
 				int have = SecretPlayer.CountGoldenCreatures(Main.LocalPlayer);
 				return $"Five golden creatures. Caught with that net, down in those holes you crawl through. You've got {have}.";
 			}
-			return sp.FishronBaited
-				? "Back for another go at the big one? It'll cost you a golden creature to bait him now."
-				: "That Truffle Worm is the only bait he bites. Say the word and I'll chum the water.";
+			return HasWorm(Main.LocalPlayer)
+				? "Put that Truffle Worm on your line and cast it out over the water. He can't resist it."
+				: "Out of Truffle Worms? I'll trade you one for a golden creature.";
 		}
+
+		private static bool HasWorm(Player p) => System.Array.Exists(p.inventory, i => i.type == ItemID.TruffleWorm && i.stack > 0);
 
 		public override void SetChatButtons(ref string button, ref string button2)
 		{
@@ -69,7 +72,7 @@ namespace Terralayer.Content.NPCs
 			if (!sp.AnglerRewarded)
 				button = $"Hand over {SecretPlayer.GoldenCreaturesNeeded} golden creatures";
 			else
-				button = sp.FishronBaited ? "Bait the sea (1 golden creature)" : "Bait the sea (Truffle Worm)";
+				button = "Trade for a Truffle Worm (1 golden creature)";
 		}
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
@@ -87,30 +90,20 @@ namespace Terralayer.Content.NPCs
 				p.QuickSpawnItem(p.GetSource_GiftOrReward(), EternalItem.Make(ItemID.GoldenFishingRod));
 				p.QuickSpawnItem(p.GetSource_GiftOrReward(), ItemID.TruffleWorm);
 				SoundEngine.PlaySound(SoundID.ResearchComplete);
-				Main.npcChatText = "Huh. Not a fluke. Here: a golden rod, and the one bait the Duke can't resist. When you're ready, I'll chum the water.";
+				Main.npcChatText = "Huh. Not a fluke. Here: a golden rod, and the one bait the Duke can't resist. Put the Truffle Worm on your line and cast it out over the sea.";
 				return;
 			}
-			if (NPC.AnyNPCs(NPCID.DukeFishron)) {
-				Main.npcChatText = "He's already out there! Go!";
+			if (HasWorm(p)) {
+				Main.npcChatText = "You've already got one. Go cast it!";
 				return;
 			}
-			if (!sp.FishronBaited) {
-				int worm = System.Array.FindIndex(p.inventory, i => i.type == ItemID.TruffleWorm);
-				if (worm < 0) {
-					Main.npcChatText = "You need the Truffle Worm I gave you.";
-					return;
-				}
-				if (--p.inventory[worm].stack <= 0)
-					p.inventory[worm].TurnToAir();
-				sp.FishronBaited = true;
-			}
-			else if (!SecretPlayer.TakeGoldenCreatures(p, 1)) {
+			if (!SecretPlayer.TakeGoldenCreatures(p, 1)) {
 				Main.npcChatText = "No golden creature, no bait. Go catch one.";
 				return;
 			}
-			Main.npcChatText = "";
-			p.SetTalkNPC(-1);
-			SecretEvents.Instance.SummonDuke(p);
+			p.QuickSpawnItem(p.GetSource_GiftOrReward(), ItemID.TruffleWorm);
+			SoundEngine.PlaySound(SoundID.Grab);
+			Main.npcChatText = "One Truffle Worm. Cast it out over the water and hold on tight.";
 		}
 	}
 }

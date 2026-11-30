@@ -46,9 +46,7 @@ namespace Terralayer.Common.Players
 		public string FloorName = "";
 		public int RoomsCleared;
 		public int Guardians;
-		public long CoinsLost;
 		public long CoinsKept;
-		public int LossPercent;
 		public uint Time;
 	}
 
@@ -132,6 +130,12 @@ namespace Terralayer.Common.Players
 		public const float MaxCharge = 100f;
 		public const int InteractRange = 10 * 16;
 
+		/// <summary>1.3: every heir starts with 60 max mana (vanilla's 20 + 40), so 16-mana spells like the Grey Zapinator work.</summary>
+		public const int BaselineManaBonus = 40;
+
+		/// <summary>No trait can push max mana below this.</summary>
+		public const int MinimumMana = 40;
+
 		public HeirClass AbilityClass => AbilityOverride ?? Class;
 		public ClassInfo ClassInfo => ClassDefs.Get(Class);
 		public ClassInfo AbilityInfo => ClassDefs.Get(AbilityClass);
@@ -139,10 +143,14 @@ namespace Terralayer.Common.Players
 		public string ClassName => Kit?.Name ?? ClassInfo.Name;
 
 		/// <summary>
-		/// The stronger the family has grown, the tougher the Depths fight back: +3.5% enemy life per skill-tree level
-		/// and +5% per guardian trophy, up to 3.5x. Locked in when a descent starts.
+		/// 1.3 rework. The Depths grow tougher only as the family earns guardian trophies: +8% enemy life per trophy, so
+		/// at most +40% with all five. Skill-tree upgrades no longer feed it, so every upgrade you buy is a real gain
+		/// rather than being taxed back by tougher enemies (that compounding was what made reruns feel exponential).
+		/// Each floor also caps the multiplier (see <see cref="DepthsSystem.FloorLifeCap"/>). Locked in when a descent starts.
 		/// </summary>
-		public float EnemyLifeScaling => Math.Min(3.5f, 1f + 0.035f * Upgrades.Sum() + 0.05f * Trophies.Count);
+		public float EnemyLifeScaling => 1f + TrophyLifeStep * Math.Min(Trophies.Count, FloorDefs.Count);
+
+		public const float TrophyLifeStep = 0.08f;
 
 		public int TollPercent
 		{
@@ -300,17 +308,17 @@ namespace Terralayer.Common.Players
 					continue;
 				if (keepBankCoins && Secrets.EternalItem.Is(it))
 					continue; // secret-quest rewards stay with the family
-				if (keepRunes && (it.ModItem is RuneItem || it.ModItem is ArmorRuneItem))
+				if (keepRunes && IsRune(it))
 					continue;
 				it.TurnToAir();
 			}
 			foreach (Item[] set in new[] { Player.armor, Player.dye, Player.miscEquips, Player.miscDyes })
 				foreach (Item i in set)
 					i.TurnToAir();
-			// The safe is the family vault: coins stashed there survive every heir. Anything else in it doesn't.
+			// The safe is the family vault: coins and runes stashed there survive every heir. Anything else in it doesn't.
 			foreach (Item[] bank in Coins.Banks(Player))
 				foreach (Item i in bank)
-					if (!keepBankCoins || Coins.ValueOf(i) == 0)
+					if (!keepBankCoins || Coins.ValueOf(i) == 0 && !IsRune(i))
 						i.TurnToAir();
 			foreach (EquipmentLoadout loadout in Player.Loadouts) {
 				foreach (Item i in loadout.Armor)
@@ -331,6 +339,9 @@ namespace Terralayer.Common.Players
 				if (Player.buffType[b] > 0)
 					Player.DelBuff(b);
 		}
+
+		/// <summary>Weapon runes, armour runes and sealed Rune Pouches: what the safe keeps for the family besides coins.</summary>
+		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch);
 
 		/// <summary>Extra accessory slots added by other mods live outside the vanilla arrays.</summary>
 		private void ClearModdedAccessorySlots()
@@ -391,7 +402,7 @@ namespace Terralayer.Common.Players
 				return;
 
 			health.Base += 15 * Upgrades[(int)UpgradeType.Vitality] + 10 * Trophies.Count + 15 * RunBoons[(int)BoonStat.Life];
-			mana.Base += 20 * Upgrades[(int)UpgradeType.Arcana] + 20 * RunBoons[(int)BoonStat.Mana];
+			mana.Base += BaselineManaBonus + 20 * Upgrades[(int)UpgradeType.Arcana] + 20 * RunBoons[(int)BoonStat.Mana];
 
 			float lifeMult = 1f + 0.05f * Upgrades[(int)UpgradeType.LegacyOfKings] + ClassDefs.LifeDelta(Class) - BloodDebt;
 			float manaMult = 1f;
@@ -431,6 +442,11 @@ namespace Terralayer.Common.Players
 			Player.statDefense += 2 * Upgrades[(int)UpgradeType.Bulwark];
 			Player.moveSpeed += 0.04f * Upgrades[(int)UpgradeType.Fleetfoot];
 
+			// Every heir can cast their starting spell a few times, whatever their traits (a Frail Mind used to leave a
+			// Zapper unable to fire its Grey Zapinator at all).
+			if (Player.statManaMax2 < MinimumMana)
+				Player.statManaMax2 = MinimumMana;
+
 			// Wings are a luxury down here: about a third of their usual flight time.
 			if (Player.wingTimeMax > 0)
 				Player.wingTimeMax = Math.Max(20, (int)(Player.wingTimeMax * 0.35f));
@@ -465,8 +481,39 @@ namespace Terralayer.Common.Players
 
 		public override void ModifyHurt(ref Player.HurtModifiers modifiers)
 		{
-			if (TerralayerWorld.Active && Traits.Contains(HeirTrait.Brittle))
+			if (!TerralayerWorld.Active)
+				return;
+			if (Traits.Contains(HeirTrait.Brittle))
 				modifiers.FinalDamage *= 1.25f;
+			float cap = HitCap(modifiers.DamageSource);
+			if (cap > 0f)
+				modifiers.SetMaxDamage(Math.Max(1, (int)(Player.statLifeMax2 * cap)));
+		}
+
+		/// <summary>
+		/// 1.3: during a descent nothing but a champion can one-shot you. A regular room enemy (or its projectile) takes
+		/// at most the floor's hit share of your max life (30% on floor 1 up to 55% on floor 5); guardians, their
+		/// minions, traps and lava at most the floor's boss share (50-65%). Champions are exempt. Returns 0 for no cap.
+		/// </summary>
+		private float HitCap(PlayerDeathReason source)
+		{
+			if (!InRun)
+				return 0f;
+			FloorBand band = FloorBalance.For(DepthsSystem.Instance.Floor);
+			if (source.SourceNPCIndex >= 0 && source.SourceNPCIndex < Main.maxNPCs) {
+				NPC npc = Main.npc[source.SourceNPCIndex];
+				var g = npc.GetGlobalNPC<DepthsNPC>();
+				if (g.Champion)
+					return 0f;
+				return g.FromDepths && !g.Guardian && !g.Mimic ? band.HitCap : band.BossHitCap;
+			}
+			if (source.SourceProjectileLocalIndex >= 0 && source.SourceProjectileLocalIndex < Main.maxProjectiles) {
+				var g = Main.projectile[source.SourceProjectileLocalIndex].GetGlobalProjectile<DepthsProjectile>();
+				if (g.FromChampion)
+					return 0f;
+				return g.FromRoomEnemy ? band.HitCap : band.BossHitCap;
+			}
+			return band.BossHitCap;
 		}
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -519,6 +566,7 @@ namespace Terralayer.Common.Players
 			}
 
 			UpdateAbilities();
+			UpdateHooks();
 			if (Main.GameUpdateCount % 15 == 0)
 				MergeInventory();
 			if (Main.GameUpdateCount % 60 == 0)
@@ -764,7 +812,6 @@ namespace Terralayer.Common.Players
 					FloorName = wasInRun ? FloorDefs.Get(RunFloor).Name : "",
 					RoomsCleared = RunRoomsCleared,
 					Guardians = RunGuardians,
-					LossPercent = TerralayerConfig.Instance.DeathCoinLossPercent,
 					Time = Main.GameUpdateCount,
 				};
 				Player.GetModPlayer<Quests.QuestPlayer>().OnDeath();
@@ -781,15 +828,10 @@ namespace Terralayer.Common.Players
 				Mod.Logger.Error("Error while handling an heir's death", e);
 			}
 			finally {
-				// Death costs a share of the coins you were carrying; the rest comes home with your heir.
-				long lost = stashedCoins * TerralayerConfig.Instance.DeathCoinLossPercent / 100;
-				Coins.PutInInventory(Player, stashedCoins - lost);
-				if (LastDeath != null) {
-					LastDeath.CoinsLost = lost;
-					LastDeath.CoinsKept = stashedCoins - lost;
-				}
-				if (lost > 0)
-					Main.NewText($"In the confusion of death, {Coins.Format(lost)} slips away ({TerralayerConfig.Instance.DeathCoinLossPercent}%).", new Color(220, 150, 120));
+				// 1.3: no more death tax. Every coin the fallen heir carried comes home to the next one.
+				Coins.PutInInventory(Player, stashedCoins);
+				if (LastDeath != null)
+					LastDeath.CoinsKept = stashedCoins;
 				stashedCoins = 0;
 				BloodDebt = 0f;
 				RunRoomsCleared = 0;
@@ -810,8 +852,16 @@ namespace Terralayer.Common.Players
 		{
 			int startLevel = 1 + Upgrades[(int)UpgradeType.ForgeMastery];
 			float affinity = 0.25f * Upgrades[(int)UpgradeType.RuneAffinity];
-			return HeirGenerator.Roll(UnlockedKits, 3, startLevel, affinity);
+			return HeirGenerator.Roll(HeirPool(), 3, startLevel, affinity);
 		}
+
+		/// <summary>
+		/// The classes heirs can roll: every unlocked class except those the family has already upgraded past (once a
+		/// Knight is unlocked, no more Squires). Top-tier classes and side classes like the Tidecaller always stay.
+		/// </summary>
+		public List<string> HeirPool() => UnlockedKits
+			.Where(key => !ClassKits.All.Any(k => k.Parent == key && UnlockedKits.Contains(k.Key)))
+			.ToList();
 
 		public void EnsureHeirOptions()
 		{
@@ -1004,6 +1054,9 @@ namespace Terralayer.Common.Players
 				ClearRunRewards();
 				RunRoomsCleared = 0;
 				RunGuardians = 0;
+				// A pinned layout reuses the same seed, which used to carry last descent's "explored" rifts over.
+				VisitedRooms.Clear();
+				UsedShrines.Clear();
 				// Nothing regenerates down there, so every descent starts fresh.
 				refill = true;
 				Charge = MaxCharge;
@@ -1182,17 +1235,6 @@ namespace Terralayer.Common.Players
 					}
 					return true;
 				}
-				if (world.AllGuardiansSlain && Hover(Homestead.PortalArea(Homestead.MoonPortalPos(world)), ItemID.CelestialSigil)) {
-					HoverMoonPortal = true;
-					if (rightPressed && InteractInRange) {
-						if (Main.netMode == NetmodeID.MultiplayerClient)
-							TerralayerNet.RequestMoonFight();
-						else
-							Teleport(world.StartMoonFight(Player), TeleportationStyleID.TeleporterTile);
-						return false;
-					}
-					return true;
-				}
 				if (world.Moon != TerralayerWorld.MoonState.Idle && Hover(Homestead.PortalArea(Homestead.MoonReturnPos(world)), ItemID.MagicMirror)) {
 					HoverMoonReturn = true;
 					if (rightPressed && InteractInRange) {
@@ -1211,12 +1253,25 @@ namespace Terralayer.Common.Players
 			if (room == null)
 				return true;
 
+			// The Moon Lord's portal opens in floor 1's Trophy Room once every guardian has fallen.
+			if (room.Arch == Archetype.TrophyRoom && world.AllGuardiansSlain
+				&& Hover(Homestead.PortalArea(Depths.Rooms.TrophyRoom.MoonPortalSpot(room)), ItemID.CelestialSigil)) {
+				HoverMoonPortal = true;
+				if (rightPressed && InteractInRange && riftCooldown <= 0) {
+					EnterMoonFight();
+					return false;
+				}
+				return true;
+			}
+
 			foreach (RiftPlan rift in depths.Plan.Rifts) {
 				if (rift.Room != room.Id)
 					continue;
 				bool shown = rift.Kind is RiftKind.Link or RiftKind.Retreat || depths.RiftActive(rift);
 				Rectangle area = rift.Hitbox;
 				area.Inflate(8, 8);
+				if (rift.Kind == RiftKind.ReturnHome && depths.Plan.IsFinalFloor)
+					area.Inflate(16, 24); // the big rift home on the last floor
 				if (shown && Hover(area, ItemID.MagicMirror)) {
 					HoverRift = rift;
 					break;
@@ -1238,6 +1293,29 @@ namespace Terralayer.Common.Players
 			else
 				return true;
 			return false;
+		}
+
+		/// <summary>
+		/// Through the Trophy Room's tear to the Moon Lord. The descent ends quietly (you keep everything, as when you
+		/// retreat), and the Moon arena's own portal brings you home afterwards.
+		/// </summary>
+		private void EnterMoonFight()
+		{
+			riftCooldown = 30;
+			if (InRun) {
+				pendingEnd = null;
+				InRun = false;
+				AbilityOn = false;
+				ResetAbilityState();
+				BloodDebt = 0f;
+				PendingEvolutionSlot = -1;
+				ClearRunRewards();
+				RefreshRuneStock(quiet: true);
+			}
+			if (Main.netMode == NetmodeID.MultiplayerClient)
+				TerralayerNet.RequestMoonFight();
+			else
+				Teleport(TerralayerWorld.Instance.StartMoonFight(Player), TeleportationStyleID.TeleporterTile);
 		}
 
 		private void UseRift(RiftPlan rift)

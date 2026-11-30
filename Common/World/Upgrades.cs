@@ -21,6 +21,7 @@ namespace Terralayer.Common.World
 		AncestralBlessing,
 		ChargeMastery,
 		LegacyOfKings,
+		GrappleMastery, // 1.3: hook hold time and cooldown
 		Count
 	}
 
@@ -42,14 +43,15 @@ namespace Terralayer.Common.World
 			new("Fleetfoot", "+4% movement speed per level", 5, 4 * Coins.Gold, 1.6, "Yard", -1, 2, 0, ItemID.HermesBoots),
 			new("Rune Affinity", "+25% chance per level that an heir starts with a rune", 4, 10 * Coins.Gold, 1.8, "Sanctum", (int)UpgradeType.Arcana, 3, 1, ItemID.SpellTome),
 			new("Arcana", "+20 max mana per level", 8, 4 * Coins.Gold, 1.5, "Sanctum", -1, 3, 0, ItemID.ManaCrystal),
-			new("Field Kit", "+2 healing potions at the start of every descent per level", 3, 12 * Coins.Gold, 2.0, "Infirmary", (int)UpgradeType.Fleetfoot, 2, 1, ItemID.HealingPotion),
+			new("Field Kit", "+2 healing potions at the start of every descent per level", 3, 12 * Coins.Gold, 2.0, "Infirmary", (int)UpgradeType.GrappleMastery, 2, 2, ItemID.HealingPotion),
 			new("Second Wind", "Once per descent, survive a killing blow with 30% life", 1, 60 * Coins.Gold, 1.0, "Infirmary", (int)UpgradeType.Bulwark, 1, 2, ItemID.AnkhCharm),
 			new("Scouting", "The map shows what kind of room lies behind every rift", 1, 40 * Coins.Gold, 1.0, "Tower", (int)UpgradeType.TollRelief, 4, 2, ItemID.Compass),
 			new("Toll Relief", "The Gatekeeper takes 8% less per level", 5, 20 * Coins.Gold, 1.6, "Treasury", (int)UpgradeType.Fortune, 4, 1, ItemID.PiggyBank),
 			new("Fortune", "+8% gold found per level", 10, 10 * Coins.Gold, 1.45, "Treasury", -1, 4, 0, ItemID.GoldCoin),
 			new("Ancestral Blessing", "Every descent starts with a random Boon", 1, 90 * Coins.Gold, 1.0, "Reliquary", (int)UpgradeType.RuneAffinity, 3, 2, ItemID.StarinaBottle),
-			new("Charge Mastery", "+15% ability charge rate per level", 5, 25 * Coins.Gold, 1.6, "Keep", (int)UpgradeType.FieldKit, 2, 2, ItemID.FallenStar),
+			new("Charge Mastery", "+15% ability charge rate per level", 5, 25 * Coins.Gold, 1.6, "Keep", (int)UpgradeType.FieldKit, 2, 3, ItemID.FallenStar),
 			new("Legacy of Kings", "+5% damage and +5% max life per level", 3, 120 * Coins.Gold, 1.8, "Keep", (int)UpgradeType.ForgeMastery, 0, 2, ItemID.GoldCrown),
+			new("Grappling", "Hooks hold 1s longer and cool down 0.35s faster per level (base: 3s hold, 2s cooldown in the Depths)", 4, 5 * Coins.Gold, 1.6, "Yard", (int)UpgradeType.Fleetfoot, 2, 1, ItemID.GrapplingHook),
 		};
 
 		public static UpgradeInfo Get(UpgradeType t) => Infos[(int)t];

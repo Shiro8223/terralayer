@@ -72,6 +72,8 @@ namespace Terralayer.Common.Depths
 		public const int Shell = 10;
 		private const int GapX = 56;
 		private const int GapY = 36;
+		/// <summary>How far (in tiles) the hellbridge may stray up or down from the middle of the underworld band.</summary>
+		public const int HellBridgeJitter = 4;
 
 		public int Seed;
 		public int Floor;
@@ -84,6 +86,9 @@ namespace Terralayer.Common.Depths
 		public Dictionary<Point, int> Grid = new();
 
 		public FloorInfo Info => FloorDefs.Get(Floor);
+
+		/// <summary>The deepest floor: beating its guardian ends the descent in glory.</summary>
+		public bool IsFinalFloor => Floor >= FloorDefs.Count;
 
 		public static Dir Opposite(Dir d) => d switch { Dir.Left => Dir.Right, Dir.Right => Dir.Left, Dir.Up => Dir.Down, _ => Dir.Up };
 
@@ -244,7 +249,8 @@ namespace Terralayer.Common.Depths
 					options = info.Archetypes.Select(a => (a.type, a.weight)).ToList();
 				assigned.Add(r.Id);
 				r.Arch = r.Kind switch {
-					RoomKind.Start => Archetype.Start,
+					// 1.3: the first floor's portal room (where every descent begins) is the family's Trophy Room.
+					RoomKind.Start => floor == 1 ? Archetype.TrophyRoom : Archetype.Start,
 					RoomKind.Boss => info.BossArch,
 					RoomKind.Forge => Archetype.Forge,
 					RoomKind.Treasure => Archetype.Vault,
@@ -291,7 +297,16 @@ namespace Terralayer.Common.Depths
 
 						for (int attempt = 0; attempt < 300; attempt++) {
 							int x = rng.Next(60, Main.maxTilesX - 60 - bw);
-							int y = rng.Next(top, bottom - bh);
+							int yMin = top, yMax = bottom - bh;
+							// 1.3: the Wall of Flesh's hellbridge sits at (nearly) the same depth every time, in the
+							// middle of the underworld band, instead of anywhere in a ~70-tile range. Falls back to the
+							// full range only if the narrow window can't fit.
+							if (r.Arch == Archetype.HellBridge && band == Band.Underworld && attempt < 200) {
+								int mid = (yMin + yMax) / 2;
+								yMin = Math.Max(yMin, mid - HellBridgeJitter);
+								yMax = Math.Min(yMax, mid + HellBridgeJitter + 1);
+							}
+							int y = rng.Next(yMin, Math.Max(yMin + 1, yMax));
 							var bounds = new Rectangle(x, y, bw, bh);
 							var padded = new Rectangle(x - GapX, y - GapY, bw + GapX * 2, bh + GapY * 2);
 							if (padded.Intersects(lobby) || padded.Intersects(Secrets.OceanArena.Exclusion) || placed.Any(p => p.Intersects(padded)))
@@ -338,12 +353,16 @@ namespace Terralayer.Common.Depths
 			RoomPlan start = Rooms[StartRoom];
 			Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = start.Id, Pos = start.Home, Kind = RiftKind.Retreat });
 
+			// The last floor has nowhere deeper to go: one big gold rift home instead of a gold and a purple pair.
 			RoomPlan boss = Rooms[BossRoom];
+			bool last = IsFinalFloor;
 			Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = boss.Id, Pos = boss.ExitA, Kind = RiftKind.ReturnHome });
-			Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = boss.Id, Pos = boss.ExitB, Kind = RiftKind.Descend });
+			if (!last)
+				Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = boss.Id, Pos = boss.ExitB, Kind = RiftKind.Descend });
 			foreach (Point p in boss.ExtraExits) {
 				Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = boss.Id, Pos = p, Kind = RiftKind.ReturnHome });
-				Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = boss.Id, Pos = new Point(p.X + 8, p.Y), Kind = RiftKind.Descend });
+				if (!last)
+					Rifts.Add(new RiftPlan { Id = Rifts.Count, Room = boss.Id, Pos = new Point(p.X + 8, p.Y), Kind = RiftKind.Descend });
 			}
 		}
 

@@ -36,10 +36,16 @@ namespace Terralayer.Common.Depths
 			lootRng = new Random(plan.Seed ^ 0x77);
 
 			Gen.Run(() => {
-				// Fill in the previous floor's rooms so nothing stale is left lying around.
+				// Fill in the previous floor's rooms so nothing stale is left lying around: back to open sky up in the
+				// sky band (no floating stone boxes), ash in the underworld, solid stone underground.
 				foreach (Rectangle old in previous) {
 					Gen.ClearEntities(old, includeFriendly: true);
-					Gen.Reset(old, TileID.Stone, WallID.Stone);
+					if (old.Bottom <= Main.worldSurface)
+						Gen.Clear(old);
+					else if (old.Y >= Main.UnderworldLayer)
+						Gen.Reset(old, TileID.Ash, WallID.None);
+					else
+						Gen.Reset(old, TileID.Stone, WallID.Stone);
 					Gen.Resync(old);
 				}
 

@@ -96,6 +96,15 @@ namespace Terralayer.Common.World
 			}
 		}
 
+		/// <summary>Wipes everything (tiles, walls, liquid, wires) in a rectangle, leaving open air.</summary>
+		public static void Clear(Rectangle r)
+		{
+			for (int x = r.Left; x < r.Right; x++)
+				for (int y = r.Top; y < r.Bottom; y++)
+					if (InWorld(x, y))
+						Main.tile[x, y].ClearEverything();
+		}
+
 		public static bool IsAir(int x, int y) => InWorld(x, y) && !Main.tile[x, y].HasTile;
 
 		public static bool IsSolid(int x, int y)

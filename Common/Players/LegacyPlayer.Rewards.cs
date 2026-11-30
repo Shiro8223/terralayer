@@ -14,8 +14,9 @@ using Terraria.ID;
 namespace Terralayer.Common.Players
 {
 	/// <summary>
-	/// Room-clear rewards: three cards, each with a rarity. The first card is always a Common restoration card (life
-	/// and ability charge don't come back on their own in the Depths); the other two roll any rarity.
+	/// Room-clear rewards: three cards, each with a rarity. 1.3: the first card is a Common restoration card only when
+	/// you need one (life under 70% or ability charge under half); otherwise all three roll, mostly Uncommon and up.
+	/// Life-restoring cards only turn up when you're actually missing life.
 	/// </summary>
 	public partial class LegacyPlayer
 	{
@@ -44,8 +45,13 @@ namespace Terralayer.Common.Players
 		{
 			Item w = CarriedClassWeapon();
 			var r = RefinedWeapon.Of(w);
+			float lifeFrac = Player.statLife / (float)Math.Max(1, Player.statLifeMax2);
+			if (RewardCards.IsHealing(t) && t != CardType.CatchBreath && lifeFrac > 0.85f)
+				return false;
 			return t switch {
-				CardType.Recharge or CardType.CatchBreath => Charge < MaxCharge - 15,
+				CardType.CatchBreath => Charge < MaxCharge - 15 || lifeFrac <= 0.85f,
+				CardType.Recharge => Charge < MaxCharge - 15,
+				CardType.FullRestore => lifeFrac < 0.7f || Charge < MaxCharge / 2 || Player.statMana < Player.statManaMax2 / 2,
 				CardType.Clarity => Charge < MaxCharge - 15 || Player.statMana < Player.statManaMax2,
 				CardType.Refine or CardType.DoubleRefine or CardType.Masterwork => r != null && r.Level < RefinedWeapon.MaxLevel,
 				CardType.Reforge => ReforgeTarget() != null,
@@ -58,8 +64,9 @@ namespace Terralayer.Common.Players
 		{
 			var rng = new Random(Main.rand.Next());
 			var used = new HashSet<CardType>();
+			bool needsRestoring = Player.statLife < Player.statLifeMax2 * 0.7f || Charge < MaxCharge / 2;
 			for (int slot = 0; slot < 3; slot++) {
-				Rarity rarity = slot == 0 ? Rarity.Common : RewardCards.RollRarity(rng);
+				Rarity rarity = slot == 0 && needsRestoring ? Rarity.Common : RewardCards.RollRarity(rng);
 				OfferedCards[slot] = RollCard(rarity, rng, used);
 				used.Add(OfferedCards[slot].Type);
 			}

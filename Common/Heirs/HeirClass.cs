@@ -160,61 +160,61 @@ namespace Terralayer.Common.Heirs
 		public static readonly List<ClassKit> All = new() {
 			// Guardian path
 			new("Squire", "Squire", HeirClass.Knight, 0, null, new int[] { ItemID.CopperHelmet, ItemID.CopperChainmail, ItemID.CopperGreaves }, new int[0], ItemID.CopperBroadsword, 0, 0),
-			new("Knight", "Knight", HeirClass.Knight, 1, "Squire", new int[] { ItemID.IronHelmet, ItemID.IronChainmail, ItemID.IronGreaves }, new int[0], ItemID.IronBroadsword, 15 * G, 0),
-			new("Templar", "Templar", HeirClass.Knight, 2, "Knight", new int[] { ItemID.GoldHelmet, ItemID.GoldChainmail, ItemID.GoldGreaves }, new int[0], ItemID.BladeofGrass, 45 * G, 0),
-			new("MoltenChampion", "Molten Champion", HeirClass.Knight, 3, "Templar", new int[] { ItemID.MoltenHelmet, ItemID.MoltenBreastplate, ItemID.MoltenGreaves }, new int[] { ItemID.ObsidianShield }, ItemID.FieryGreatsword, 120 * G, 0),
-			new("Paladin", "Paladin", HeirClass.Knight, 4, "MoltenChampion", new int[] { ItemID.HallowedHelmet, ItemID.HallowedPlateMail, ItemID.HallowedGreaves }, new int[] { ItemID.PaladinsShield }, ItemID.BreakerBlade, 300 * G, 0),
-			new("Juggernaut", "Juggernaut", HeirClass.Knight, 5, "Paladin", new int[] { ItemID.BeetleHelmet, ItemID.BeetleScaleMail, ItemID.BeetleLeggings }, new int[] { ItemID.WormScarf, ItemID.FrozenTurtleShell }, ItemID.ChlorophyteSaber, 750 * G, 0),
+			new("Knight", "Knight", HeirClass.Knight, 1, "Squire", new int[] { ItemID.IronHelmet, ItemID.IronChainmail, ItemID.IronGreaves }, new int[0], ItemID.IronBroadsword, 10 * G, 0),
+			new("Templar", "Templar", HeirClass.Knight, 2, "Knight", new int[] { ItemID.GoldHelmet, ItemID.GoldChainmail, ItemID.GoldGreaves }, new int[0], ItemID.BladeofGrass, 30 * G, 0),
+			new("MoltenChampion", "Molten Champion", HeirClass.Knight, 3, "Templar", new int[] { ItemID.MoltenHelmet, ItemID.MoltenBreastplate, ItemID.MoltenGreaves }, new int[] { ItemID.ObsidianShield }, ItemID.FieryGreatsword, 75 * G, 0),
+			new("Paladin", "Paladin", HeirClass.Knight, 4, "MoltenChampion", new int[] { ItemID.HallowedHelmet, ItemID.HallowedPlateMail, ItemID.HallowedGreaves }, new int[] { ItemID.PaladinsShield }, ItemID.BreakerBlade, 150 * G, 0),
+			new("Juggernaut", "Juggernaut", HeirClass.Knight, 5, "Paladin", new int[] { ItemID.BeetleHelmet, ItemID.BeetleScaleMail, ItemID.BeetleLeggings }, new int[] { ItemID.WormScarf, ItemID.FrozenTurtleShell }, ItemID.ChlorophyteSaber, 300 * G, 0),
 
 			// Marksman path
 			new("Hunter", "Hunter", HeirClass.Ranger, 0, null, new int[] { ItemID.WoodHelmet, ItemID.WoodBreastplate, ItemID.WoodGreaves }, new int[0], ItemID.WoodenBow, 0, 1),
-			new("Marksman", "Marksman", HeirClass.Ranger, 1, "Hunter", new int[] { ItemID.PlatinumHelmet, ItemID.PlatinumChainmail, ItemID.PlatinumGreaves }, new int[0], ItemID.FlintlockPistol, 15 * G, 1),
-			new("FossilRanger", "Fossil Ranger", HeirClass.Ranger, 2, "Marksman", new int[] { ItemID.FossilHelm, ItemID.FossilShirt, ItemID.FossilPants }, new int[0], ItemID.GoldBow, 45 * G, 1),
-			new("NecroGunner", "Necro Gunner", HeirClass.Ranger, 3, "FossilRanger", new int[] { ItemID.NecroHelmet, ItemID.NecroBreastplate, ItemID.NecroGreaves }, new int[0], ItemID.Minishark, 120 * G, 1),
-			new("FrostRanger", "Frost Ranger", HeirClass.Ranger, 4, "NecroGunner", new int[] { ItemID.FrostHelmet, ItemID.FrostBreastplate, ItemID.FrostLeggings }, new int[] { ItemID.MagicQuiver }, ItemID.MoltenFury, 300 * G, 1),
-			new("ShroomiteSniper", "Shroomite Sniper", HeirClass.Ranger, 5, "FrostRanger", new int[] { ItemID.ShroomiteHelmet, ItemID.ShroomiteBreastplate, ItemID.ShroomiteLeggings }, new int[] { ItemID.ReconScope }, ItemID.HallowedRepeater, 750 * G, 1),
+			new("Marksman", "Marksman", HeirClass.Ranger, 1, "Hunter", new int[] { ItemID.PlatinumHelmet, ItemID.PlatinumChainmail, ItemID.PlatinumGreaves }, new int[0], ItemID.FlintlockPistol, 10 * G, 1),
+			new("FossilRanger", "Fossil Ranger", HeirClass.Ranger, 2, "Marksman", new int[] { ItemID.FossilHelm, ItemID.FossilShirt, ItemID.FossilPants }, new int[0], ItemID.GoldBow, 30 * G, 1),
+			new("NecroGunner", "Necro Gunner", HeirClass.Ranger, 3, "FossilRanger", new int[] { ItemID.NecroHelmet, ItemID.NecroBreastplate, ItemID.NecroGreaves }, new int[0], ItemID.Minishark, 75 * G, 1),
+			new("FrostRanger", "Frost Ranger", HeirClass.Ranger, 4, "NecroGunner", new int[] { ItemID.FrostHelmet, ItemID.FrostBreastplate, ItemID.FrostLeggings }, new int[] { ItemID.MagicQuiver }, ItemID.MoltenFury, 150 * G, 1),
+			new("ShroomiteSniper", "Shroomite Sniper", HeirClass.Ranger, 5, "FrostRanger", new int[] { ItemID.ShroomiteHelmet, ItemID.ShroomiteBreastplate, ItemID.ShroomiteLeggings }, new int[] { ItemID.ReconScope }, ItemID.HallowedRepeater, 300 * G, 1),
 
 			// Arcane path
 			new("Apprentice", "Apprentice", HeirClass.Arcanist, 0, null, new int[] { ItemID.WizardHat, ItemID.AmethystRobe, 0 }, new int[0], ItemID.AmethystStaff, 0, 2),
-			new("Magus", "Magus", HeirClass.Arcanist, 1, "Apprentice", new int[] { ItemID.JungleHat, ItemID.JungleShirt, ItemID.JunglePants }, new int[0], ItemID.WandofSparking, 15 * G, 2),
-			new("MeteorMage", "Meteor Mage", HeirClass.Arcanist, 2, "Magus", new int[] { ItemID.MeteorHelmet, ItemID.MeteorSuit, ItemID.MeteorLeggings }, new int[0], ItemID.SpaceGun, 45 * G, 2),
-			new("CrystalSorcerer", "Crystal Sorcerer", HeirClass.Arcanist, 3, "MeteorMage", new int[] { ItemID.MythrilHood, ItemID.MythrilChainmail, ItemID.MythrilGreaves }, new int[] { ItemID.ManaFlower }, ItemID.CrystalStorm, 120 * G, 2),
-			new("HallowedMage", "Hallowed Mage", HeirClass.Arcanist, 4, "CrystalSorcerer", new int[] { ItemID.HallowedHeadgear, ItemID.HallowedPlateMail, ItemID.HallowedGreaves }, new int[] { ItemID.CelestialCuffs }, ItemID.CursedFlames, 300 * G, 2),
-			new("SpectreArchmage", "Spectre Archmage", HeirClass.Arcanist, 5, "HallowedMage", new int[] { ItemID.SpectreHood, ItemID.SpectreRobe, ItemID.SpectrePants }, new int[] { ItemID.ManaCloak }, ItemID.RainbowRod, 750 * G, 2),
+			new("Magus", "Magus", HeirClass.Arcanist, 1, "Apprentice", new int[] { ItemID.JungleHat, ItemID.JungleShirt, ItemID.JunglePants }, new int[0], ItemID.WandofSparking, 10 * G, 2),
+			new("MeteorMage", "Meteor Mage", HeirClass.Arcanist, 2, "Magus", new int[] { ItemID.MeteorHelmet, ItemID.MeteorSuit, ItemID.MeteorLeggings }, new int[0], ItemID.SpaceGun, 30 * G, 2),
+			new("CrystalSorcerer", "Crystal Sorcerer", HeirClass.Arcanist, 3, "MeteorMage", new int[] { ItemID.MythrilHood, ItemID.MythrilChainmail, ItemID.MythrilGreaves }, new int[] { ItemID.ManaFlower }, ItemID.CrystalStorm, 75 * G, 2),
+			new("HallowedMage", "Hallowed Mage", HeirClass.Arcanist, 4, "CrystalSorcerer", new int[] { ItemID.HallowedHeadgear, ItemID.HallowedPlateMail, ItemID.HallowedGreaves }, new int[] { ItemID.CelestialCuffs }, ItemID.CursedFlames, 150 * G, 2),
+			new("SpectreArchmage", "Spectre Archmage", HeirClass.Arcanist, 5, "HallowedMage", new int[] { ItemID.SpectreHood, ItemID.SpectreRobe, ItemID.SpectrePants }, new int[] { ItemID.ManaCloak }, ItemID.RainbowRod, 300 * G, 2),
 
 			// Shadow path
 			new("Footpad", "Footpad", HeirClass.Shadowblade, 0, null, new int[] { ItemID.LeadHelmet, ItemID.LeadChainmail, ItemID.LeadGreaves }, new int[0], ItemID.WoodYoyo, 0, 3),
-			new("Shade", "Shade", HeirClass.Shadowblade, 1, "Footpad", new int[] { ItemID.ShadowHelmet, ItemID.ShadowScalemail, ItemID.ShadowGreaves }, new int[0], ItemID.Katana, 15 * G, 3),
-			new("Duelist", "Duelist", HeirClass.Shadowblade, 2, "Shade", new int[] { ItemID.CrimsonHelmet, ItemID.CrimsonScalemail, ItemID.CrimsonGreaves }, new int[0], ItemID.Rally, 45 * G, 3),
-			new("CrystalAssassin", "Crystal Assassin", HeirClass.Shadowblade, 3, "Duelist", new int[] { ItemID.CrystalNinjaHelmet, ItemID.CrystalNinjaChestplate, ItemID.CrystalNinjaLeggings }, new int[] { ItemID.Tabi }, ItemID.Starfury, 120 * G, 3),
-			new("NinjaMaster", "Ninja Master", HeirClass.Shadowblade, 5, "CrystalAssassin", new int[] { ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants }, new int[] { ItemID.MasterNinjaGear }, ItemID.Katana, 750 * G, 3),
+			new("Shade", "Shade", HeirClass.Shadowblade, 1, "Footpad", new int[] { ItemID.ShadowHelmet, ItemID.ShadowScalemail, ItemID.ShadowGreaves }, new int[0], ItemID.Katana, 10 * G, 3),
+			new("Duelist", "Duelist", HeirClass.Shadowblade, 2, "Shade", new int[] { ItemID.CrimsonHelmet, ItemID.CrimsonScalemail, ItemID.CrimsonGreaves }, new int[0], ItemID.Rally, 30 * G, 3),
+			new("CrystalAssassin", "Crystal Assassin", HeirClass.Shadowblade, 3, "Duelist", new int[] { ItemID.CrystalNinjaHelmet, ItemID.CrystalNinjaChestplate, ItemID.CrystalNinjaLeggings }, new int[] { ItemID.Tabi }, ItemID.Starfury, 75 * G, 3),
+			new("NinjaMaster", "Ninja Master", HeirClass.Shadowblade, 5, "CrystalAssassin", new int[] { ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants }, new int[] { ItemID.MasterNinjaGear }, ItemID.Katana, 300 * G, 3),
 
 			// Warrior path
 			new("Brawler", "Brawler", HeirClass.Berserker, 0, null, new int[] { ItemID.CactusHelmet, ItemID.CactusBreastplate, ItemID.CactusLeggings }, new int[0], ItemID.Spear, 0, 4),
-			new("Gladiator", "Gladiator", HeirClass.Berserker, 1, "Brawler", new int[] { ItemID.GladiatorHelmet, ItemID.GladiatorBreastplate, ItemID.GladiatorLeggings }, new int[0], ItemID.BallOHurt, 15 * G, 4),
-			new("Berserker", "Berserker", HeirClass.Berserker, 3, "Gladiator", new int[] { ItemID.AdamantiteHelmet, ItemID.AdamantiteBreastplate, ItemID.AdamantiteLeggings }, new int[] { ItemID.FeralClaws }, ItemID.Trident, 120 * G, 4),
-			new("Warlord", "Warlord", HeirClass.Berserker, 5, "Berserker", new int[] { ItemID.TurtleHelmet, ItemID.TurtleScaleMail, ItemID.TurtleLeggings }, new int[] { ItemID.FireGauntlet }, ItemID.Gungnir, 750 * G, 4),
+			new("Gladiator", "Gladiator", HeirClass.Berserker, 1, "Brawler", new int[] { ItemID.GladiatorHelmet, ItemID.GladiatorBreastplate, ItemID.GladiatorLeggings }, new int[0], ItemID.BallOHurt, 10 * G, 4),
+			new("Berserker", "Berserker", HeirClass.Berserker, 3, "Gladiator", new int[] { ItemID.AdamantiteHelmet, ItemID.AdamantiteBreastplate, ItemID.AdamantiteLeggings }, new int[] { ItemID.FeralClaws }, ItemID.Trident, 75 * G, 4),
+			new("Warlord", "Warlord", HeirClass.Berserker, 5, "Berserker", new int[] { ItemID.TurtleHelmet, ItemID.TurtleScaleMail, ItemID.TurtleLeggings }, new int[] { ItemID.FireGauntlet }, ItemID.Gungnir, 300 * G, 4),
 
 			// Beastmaster path
 			new("Acolyte", "Acolyte", HeirClass.Beastcaller, 0, null, new int[] { 0, ItemID.FlinxFurCoat, 0 }, new int[0], ItemID.BabyBirdStaff, 0, 5),
-			new("Beekeeper", "Beekeeper", HeirClass.Beastcaller, 1, "Acolyte", new int[] { ItemID.BeeHeadgear, ItemID.BeeBreastplate, ItemID.BeeGreaves }, new int[0], ItemID.SlimeStaff, 15 * G, 5),
-			new("Whipmaster", "Whipmaster", HeirClass.Beastcaller, 2, "Beekeeper", new int[] { ItemID.ObsidianHelm, ItemID.ObsidianShirt, ItemID.ObsidianPants }, new int[0], ItemID.ThornWhip, 45 * G, 5),
-			new("SpiderQueen", "Spider Queen", HeirClass.Beastcaller, 3, "Whipmaster", new int[] { ItemID.SpiderMask, ItemID.SpiderBreastplate, ItemID.SpiderGreaves }, new int[0], ItemID.HornetStaff, 120 * G, 5),
-			new("TikiShaman", "Tiki Shaman", HeirClass.Beastcaller, 5, "SpiderQueen", new int[] { ItemID.TikiMask, ItemID.TikiShirt, ItemID.TikiPants }, new int[] { ItemID.PygmyNecklace, ItemID.PapyrusScarab }, ItemID.SpiderStaff, 750 * G, 5),
+			new("Beekeeper", "Beekeeper", HeirClass.Beastcaller, 1, "Acolyte", new int[] { ItemID.BeeHeadgear, ItemID.BeeBreastplate, ItemID.BeeGreaves }, new int[0], ItemID.SlimeStaff, 10 * G, 5),
+			new("Whipmaster", "Whipmaster", HeirClass.Beastcaller, 2, "Beekeeper", new int[] { ItemID.ObsidianHelm, ItemID.ObsidianShirt, ItemID.ObsidianPants }, new int[0], ItemID.ThornWhip, 30 * G, 5),
+			new("SpiderQueen", "Spider Queen", HeirClass.Beastcaller, 3, "Whipmaster", new int[] { ItemID.SpiderMask, ItemID.SpiderBreastplate, ItemID.SpiderGreaves }, new int[0], ItemID.HornetStaff, 75 * G, 5),
+			new("TikiShaman", "Tiki Shaman", HeirClass.Beastcaller, 5, "SpiderQueen", new int[] { ItemID.TikiMask, ItemID.TikiShirt, ItemID.TikiPants }, new int[] { ItemID.PygmyNecklace, ItemID.PapyrusScarab }, ItemID.SpiderStaff, 300 * G, 5),
 
 			// Riftwalker path
 			new("Initiate", "Rift Initiate", HeirClass.Riftwalker, 0, null, new int[] { ItemID.MagicHat, ItemID.GypsyRobe, 0 }, new int[0], ItemID.MagicMissile, 0, 6),
-			new("Waystrider", "Waystrider", HeirClass.Riftwalker, 1, "Initiate", new int[] { ItemID.AncientCobaltHelmet, ItemID.AncientCobaltBreastplate, ItemID.AncientCobaltLeggings }, new int[0], ItemID.ZapinatorGray, 15 * G, 6),
-			new("Voidwalker", "Voidwalker", HeirClass.Riftwalker, 3, "Waystrider", new int[] { ItemID.OrichalcumHeadgear, ItemID.OrichalcumBreastplate, ItemID.OrichalcumLeggings }, new int[] { ItemID.CelestialMagnet }, ItemID.MagicDagger, 120 * G, 6),
-			new("RiftLord", "Rift Lord", HeirClass.Riftwalker, 5, "Voidwalker", new int[] { ItemID.ApprenticeAltHead, ItemID.ApprenticeAltShirt, ItemID.ApprenticeAltPants }, new int[] { ItemID.CelestialEmblem }, ItemID.HeatRay, 750 * G, 6),
+			new("Waystrider", "Waystrider", HeirClass.Riftwalker, 1, "Initiate", new int[] { ItemID.AncientCobaltHelmet, ItemID.AncientCobaltBreastplate, ItemID.AncientCobaltLeggings }, new int[0], ItemID.ZapinatorGray, 10 * G, 6),
+			new("Voidwalker", "Voidwalker", HeirClass.Riftwalker, 3, "Waystrider", new int[] { ItemID.OrichalcumHeadgear, ItemID.OrichalcumBreastplate, ItemID.OrichalcumLeggings }, new int[] { ItemID.CelestialMagnet }, ItemID.MagicDagger, 75 * G, 6),
+			new("RiftLord", "Rift Lord", HeirClass.Riftwalker, 5, "Voidwalker", new int[] { ItemID.ApprenticeAltHead, ItemID.ApprenticeAltShirt, ItemID.ApprenticeAltPants }, new int[] { ItemID.CelestialEmblem }, ItemID.HeatRay, 300 * G, 6),
 
 			// Chronomancer path
 			new("Timekeeper", "Timekeeper", HeirClass.Chronomancer, 0, null, new int[] { ItemID.TungstenHelmet, ItemID.TungstenChainmail, ItemID.TungstenGreaves }, new int[0], ItemID.SapphireStaff, 0, 7),
-			new("Hourwarden", "Hourwarden", HeirClass.Chronomancer, 1, "Timekeeper", new int[] { ItemID.PumpkinHelmet, ItemID.PumpkinBreastplate, ItemID.PumpkinLeggings }, new int[0], ItemID.TheUndertaker, 15 * G, 7),
-			new("Chronarch", "Chronarch", HeirClass.Chronomancer, 3, "Hourwarden", new int[] { ItemID.TitaniumHeadgear, ItemID.TitaniumBreastplate, ItemID.TitaniumLeggings }, new int[] { ItemID.CrossNecklace }, ItemID.FlowerofFrost, 120 * G, 7),
+			new("Hourwarden", "Hourwarden", HeirClass.Chronomancer, 1, "Timekeeper", new int[] { ItemID.PumpkinHelmet, ItemID.PumpkinBreastplate, ItemID.PumpkinLeggings }, new int[0], ItemID.TheUndertaker, 10 * G, 7),
+			new("Chronarch", "Chronarch", HeirClass.Chronomancer, 3, "Hourwarden", new int[] { ItemID.TitaniumHeadgear, ItemID.TitaniumBreastplate, ItemID.TitaniumLeggings }, new int[] { ItemID.CrossNecklace }, ItemID.FlowerofFrost, 75 * G, 7),
 			// Tidecaller: secret. Not a starter; unlocked after Duke Fishron falls at the hidden sea.
-			new("Tidecaller", "Tidecaller", HeirClass.Fishron, 0, null, new int[] { ItemID.AnglerHat, ItemID.AnglerVest, ItemID.AnglerPants }, new int[] { ItemID.FishronWings }, ItemID.Swordfish, 250 * G, 8),
-			new("Timeless", "the Timeless", HeirClass.Chronomancer, 5, "Chronarch", new int[] { ItemID.SpectreMask, ItemID.SpectreRobe, ItemID.SpectrePants }, new int[] { ItemID.CharmofMyths }, ItemID.Keybrand, 750 * G, 7),
+			new("Tidecaller", "Tidecaller", HeirClass.Fishron, 0, null, new int[] { ItemID.AnglerHat, ItemID.AnglerVest, ItemID.AnglerPants }, new int[] { ItemID.FishronWings }, ItemID.Swordfish, 150 * G, 8),
+			new("Timeless", "the Timeless", HeirClass.Chronomancer, 5, "Chronarch", new int[] { ItemID.SpectreMask, ItemID.SpectreRobe, ItemID.SpectrePants }, new int[] { ItemID.CharmofMyths }, ItemID.Keybrand, 300 * G, 7),
 		};
 
 		/// <summary>

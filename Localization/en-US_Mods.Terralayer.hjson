@@ -26,11 +26,6 @@ Configs: {
 			Tooltip: Added to the toll while the Cartographer keeps the dungeon layout fixed.
 		}
 
-		DeathCoinLossPercent: {
-			Label: Coins lost on death (%)
-			Tooltip: Share of the coins you carry that is lost when an heir dies. The rest is kept for upgrades.
-		}
-
 		EnemyStrength: {
 			Label: Depths enemy strength
 			Tooltip: Multiplies the life and damage of enemies in the Depths.

@@ -45,12 +45,36 @@ namespace Terralayer.Common.Depths
 			}
 			if (room.Kind == RoomKind.Boss)
 				return (true, new Color(255, 60, 60), "Guardian's arena");
-			bool visited = lp.VisitedRooms.Contains(room.Id);
-			string label = DepthsMap.KindRevealed(lp, room) ? DepthsMap.KindName(DepthsMap.ShownKind(lp, room)) : "Unexplored";
-			if (depths.RoomSealed(depths.Plan.Rooms[rift.Room]))
-				label = "Fall back: " + label;
-			return (true, visited ? new Color(140, 255, 170) : new Color(90, 200, 255), label);
+			// 1.3: treasure rooms, merchants, shrines and Runeforges each have a colour of their own, explored or not.
+			if (SpecialColor(room.Kind) is Color special) {
+				string name = DepthsMap.KindName(room.Kind);
+				bool been = lp.VisitedRooms.Contains(room.Id) || depths.TargetExplored(rift);
+				return (true, special, been ? (depths.RoomSealed(depths.Plan.Rooms[rift.Room]) ? "Fall back: " : "Back to: ") + name : name);
+			}
+			// 1.3: a rift changes colour once the room behind it has been explored, so back-travel reads at a glance:
+			// blue leads somewhere new, green leads back to a room you've already been through.
+			bool explored = lp.VisitedRooms.Contains(room.Id) || depths.TargetExplored(rift);
+			string label = room.Arch == Archetype.TrophyRoom ? "Trophy Room"
+				: DepthsMap.KindRevealed(lp, room) ? DepthsMap.KindName(DepthsMap.ShownKind(lp, room)) : "Unexplored";
+			if (explored)
+				label = (depths.RoomSealed(depths.Plan.Rooms[rift.Room]) ? "Fall back: " : "Back to: ") + label;
+			return (true, explored ? ExploredColor : NewRoomColor, label);
 		}
+
+		/// <summary>The unique rift tint of a special room (null for ordinary rooms).</summary>
+		public static Color? SpecialColor(RoomKind kind) => kind switch {
+			RoomKind.Treasure => new Color(255, 140, 30),  // orange
+			RoomKind.Merchant => new Color(255, 90, 200),  // magenta
+			RoomKind.Shrine => new Color(240, 240, 255),   // white
+			RoomKind.Forge => new Color(40, 235, 200),     // teal
+			_ => null
+		};
+
+		/// <summary>Rift tint for a room not yet explored this descent.</summary>
+		public static readonly Color NewRoomColor = new(70, 150, 255);
+
+		/// <summary>Rift tint for back-travel into an explored room.</summary>
+		public static readonly Color ExploredColor = new(110, 255, 110);
 
 		public override void PostUpdateEverything()
 		{
@@ -102,15 +126,6 @@ namespace Terralayer.Common.Depths
 
 			// Homestead: the Runeforge, and (once earned) the secret portal and the Moon arena's way home.
 			DrawForge(sb, world.RuneforgePos, view, lp.HoverForge && !lp.InRun, prompt, lp.InteractInRange, "Runeforge (inscribe runes)");
-			if (world.AllGuardiansSlain) {
-				Point mp = Homestead.MoonPortalPos(world);
-				if (view.Contains(mp)) {
-					Vector2 at = new Vector2(mp.X * 16 + 8, (mp.Y - 2) * 16) - Main.screenPosition;
-					sb.Draw(tex, at, new Rectangle(0, frame * 64, 48, 64), new Color(90, 255, 200) * 0.95f, 0f, new Vector2(24, 32), pulse * 1.6f, SpriteEffects.None, 0f);
-					if (lp.HoverMoonPortal)
-						Utils.DrawBorderString(sb, $"{prompt}: ???", at - new Vector2(0, 64), lp.InteractInRange ? new Color(90, 255, 200) : Color.Gray, 0.9f, 0.5f, 1f);
-				}
-			}
 			if (world.Moon != TerralayerWorld.MoonState.Idle) {
 				Point rp = Homestead.MoonReturnPos(world);
 				if (view.Contains(rp)) {
@@ -145,14 +160,29 @@ namespace Terralayer.Common.Depths
 				Lighting.AddLight(new Vector2(room.Feature.X * 16 + 8, (room.Feature.Y - 4) * 16), info.Color.ToVector3() * 0.6f);
 			}
 
+			// The Moon Lord's portal, in floor 1's Trophy Room once every guardian has fallen.
+			RoomPlan start = depths.Plan.Rooms[depths.Plan.StartRoom];
+			if (start.Arch == Archetype.TrophyRoom && world.AllGuardiansSlain) {
+				Point mp = Rooms.TrophyRoom.MoonPortalSpot(start);
+				if (view.Contains(mp)) {
+					Vector2 at = new Vector2(mp.X * 16 + 8, (mp.Y - 2) * 16) - Main.screenPosition;
+					sb.Draw(tex, at, new Rectangle(0, frame * 64, 48, 64), new Color(90, 255, 200) * 0.95f, 0f, new Vector2(24, 32), pulse * 1.6f, SpriteEffects.None, 0f);
+					Lighting.AddLight(new Vector2(mp.X * 16 + 8, (mp.Y - 3) * 16), 0.35f, 1f, 0.8f);
+					if (lp.HoverMoonPortal)
+						Utils.DrawBorderString(sb, $"{prompt}: ???", at - new Vector2(0, 64), lp.InteractInRange ? new Color(90, 255, 200) : Color.Gray, 0.9f, 0.5f, 1f);
+				}
+			}
+
 			foreach (RiftPlan rift in depths.Plan.Rifts) {
 				if (!view.Contains(rift.Pos))
 					continue;
 				var (visible, color, _) = Look(lp, depths, rift);
 				if (!visible)
 					continue;
-				Vector2 pos = new Vector2(rift.Pos.X * 16 + 8, (rift.Pos.Y - 2) * 16) - Main.screenPosition;
-				sb.Draw(tex, pos, new Rectangle(0, frame * 64, 48, 64), color * 0.9f, 0f, new Vector2(24, 32), pulse, SpriteEffects.None, 0f);
+				// The last floor's single rift home is drawn big.
+				float size = rift.Kind == RiftKind.ReturnHome && depths.Plan.IsFinalFloor ? 2f : 1f;
+				Vector2 pos = new Vector2(rift.Pos.X * 16 + 8, (rift.Pos.Y - 2) * 16 - (size - 1f) * 32) - Main.screenPosition;
+				sb.Draw(tex, pos, new Rectangle(0, frame * 64, 48, 64), color * 0.9f, 0f, new Vector2(24, 32), pulse * size, SpriteEffects.None, 0f);
 			}
 
 			if (lp.HoverRift != null) {

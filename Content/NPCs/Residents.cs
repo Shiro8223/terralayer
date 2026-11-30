@@ -312,37 +312,80 @@ namespace Terralayer.Content.NPCs
 				shopName = "Shop";
 		}
 
-		private static Condition OnFloor(int f) => new($"Mods.Terralayer.Conditions.Floor{f}", () => DepthsSystem.Instance.Floor >= f);
+		private static Item Priced(int type, int gold, int stack = 1) => new(type, stack) { shopCustomPrice = Item.buyPrice(gold: gold) };
 
-		private static Item Priced(int type, int gold) => new(type) { shopCustomPrice = Item.buyPrice(gold: gold) };
+		/// <summary>The shop must exist for vanilla to open it; its contents are replaced every visit (see ModifyActiveShop).</summary>
+		public override void AddShops() => new NPCShop(Type, "Shop").Add(ItemID.LesserHealingPotion).Register();
 
-		public override void AddShops()
+		/// <summary>Everything a Peddler might carry: (minimum floor, weight, how to make it).</summary>
+		private static readonly (int floor, int weight, Func<int, Random, Item> make)[] Pool = {
+			// Potions
+			(1, 6, (f, r) => { Item i = Loot.Healing(f, 2); i.shopCustomPrice = Item.buyPrice(gold: 1 + f); return i; }),
+			(1, 3, (f, r) => Priced(ItemID.ManaPotion, 1, 2)),
+			(1, 3, (f, r) => Priced(ItemID.IronskinPotion, 2)),
+			(1, 3, (f, r) => Priced(ItemID.RegenerationPotion, 2)),
+			(1, 3, (f, r) => Priced(ItemID.SwiftnessPotion, 2)),
+			(2, 2, (f, r) => Priced(ItemID.ArcheryPotion, 2)),
+			(2, 2, (f, r) => Priced(ItemID.MagicPowerPotion, 2)),
+			(2, 2, (f, r) => Priced(ItemID.SummoningPotion, 2)),
+			(3, 2, (f, r) => Priced(ItemID.EndurancePotion, 3)),
+			(3, 2, (f, r) => Priced(ItemID.WrathPotion, 3)),
+			(3, 2, (f, r) => Priced(ItemID.RagePotion, 3)),
+			(4, 2, (f, r) => Priced(ItemID.LifeforcePotion, 4)),
+			// Mobility and utility accessories
+			(1, 3, (f, r) => Priced(ItemID.CloudinaBottle, 8)),
+			(1, 3, (f, r) => Priced(ItemID.HermesBoots, 8)),
+			(1, 2, (f, r) => Priced(ItemID.Aglet, 4)),
+			(1, 2, (f, r) => Priced(ItemID.Shackle, 4)),
+			(1, 2, (f, r) => Priced(ItemID.BandofRegeneration, 10)),
+			(2, 2, (f, r) => Priced(ItemID.AnkletoftheWind, 8)),
+			(2, 2, (f, r) => Priced(ItemID.RocketBoots, 14)),
+			(2, 2, (f, r) => Priced(ItemID.LuckyHorseshoe, 10)),
+			(2, 2, (f, r) => Priced(ItemID.FrogLeg, 10)),
+			(2, 2, (f, r) => Priced(ItemID.FeralClaws, 12)),
+			(3, 2, (f, r) => Priced(ItemID.ObsidianSkull, 10)),
+			(3, 1, (f, r) => Priced(ItemID.DualHook, 25)),
+			(4, 1, (f, r) => Priced(ItemID.FairyWings, 60)),
+			// Ammo
+			(1, 2, (f, r) => Priced(ItemID.EndlessQuiver, 10)),
+			(1, 2, (f, r) => Priced(ItemID.EndlessMusketPouch, 10)),
+			// Runes and refinement
+			(1, 3, (f, r) => { Item i = RuneItem.Create((RuneType)r.Next((int)RuneType.Count), r.NextDouble() < 0.25 ? Rarity.Rare : Rarity.Uncommon, r, shop: true); i.shopCustomPrice = Item.buyPrice(gold: 10); return i; }),
+			(1, 3, (f, r) => { Item i = ArmorRuneItem.Create((ArmorRuneType)r.Next((int)ArmorRuneType.Count), r.NextDouble() < 0.25 ? Rarity.Rare : Rarity.Uncommon, r, shop: true); i.shopCustomPrice = Item.buyPrice(gold: 10); return i; }),
+			(1, 2, (f, r) => new Item(ModContent.ItemType<RunePouch>()) { shopCustomPrice = (int)RunePouch.Price }),
+			(1, 2, (f, r) => { var i = new Item(ModContent.ItemType<RefinementShard>(), 2); i.shopCustomPrice = Item.buyPrice(gold: 3); return i; }),
+		};
+
+		public const int StockSize = 10;
+
+		/// <summary>
+		/// 1.3: a random stock instead of a fixed list. Ten picks from <see cref="Pool"/> (what this floor allows),
+		/// always including healing potions. The same for the whole floor (seeded by the layout), new on every floor
+		/// and every descent.
+		/// </summary>
+		public override void ModifyActiveShop(string shopName, Item[] items)
 		{
-			var shop = new NPCShop(Type, "Shop")
-				.Add(Priced(ItemID.HealingPotion, 2))
-				.Add(Priced(ItemID.GreaterHealingPotion, 5), OnFloor(3))
-				.Add(Priced(ItemID.ManaPotion, 1))
-				.Add(Priced(ItemID.EndlessQuiver, 10))
-				.Add(Priced(ItemID.EndlessMusketPouch, 10))
-				.Add(Priced(ItemID.CloudinaBottle, 8))
-				.Add(Priced(ItemID.HermesBoots, 8))
-				.Add(Priced(ItemID.RocketBoots, 14), OnFloor(2))
-				.Add(Priced(ItemID.DualHook, 25), OnFloor(3))
-				.Add(Priced(ItemID.FairyWings, 60), OnFloor(4));
-			foreach (RuneType r in new[] { RuneType.Vampiric, RuneType.Reaping, RuneType.Storm, RuneType.Ember }) {
-				Item rune = RuneItem.Create(r, Rarity.Uncommon);
-				rune.shopCustomPrice = Item.buyPrice(gold: 10);
-				shop.Add(rune);
+			for (int i = 0; i < items.Length; i++)
+				items[i] = new Item();
+			var depths = DepthsSystem.Instance;
+			int floor = Math.Max(1, depths.Floor);
+			var rng = new Random((depths.Plan?.Seed ?? 1) * 7 + floor * 131);
+			var options = Pool.Where(p => p.floor <= floor).ToList();
+			int slot = 0;
+			items[slot++] = options[0].make(floor, rng); // healing potions, always
+			options.RemoveAt(0);
+			while (slot < StockSize && slot < items.Length && options.Count > 0) {
+				int total = options.Sum(o => o.weight);
+				int roll = rng.Next(total);
+				int pick = 0;
+				for (; pick < options.Count - 1; pick++) {
+					roll -= options[pick].weight;
+					if (roll < 0)
+						break;
+				}
+				items[slot++] = options[pick].make(floor, rng);
+				options.RemoveAt(pick);
 			}
-			foreach (ArmorRuneType r in new[] { ArmorRuneType.Vigor, ArmorRuneType.Fortitude, ArmorRuneType.Warding, ArmorRuneType.Swiftness }) {
-				Item rune = ArmorRuneItem.Create(r, Rarity.Uncommon);
-				rune.shopCustomPrice = Item.buyPrice(gold: 10);
-				shop.Add(rune);
-			}
-			shop.Register();
 		}
-
-		/// <summary>Every visit, the rune stock shows fresh inscription odds (shop runes are unproven: lower odds).</summary>
-		public override void ModifyActiveShop(string shopName, Item[] items) => Runeweaver.RerollOdds(items);
 	}
 }

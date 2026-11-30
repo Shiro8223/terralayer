@@ -20,6 +20,7 @@ namespace Terralayer.Common.Depths.Rooms
 			new HopliteBarracksRoom(), new GraniteCaveRoom(), new OssuaryRoom(), new LibraryRoom(), new HiveRoom(), new SpiderNestRoom(),
 			new ImpDenRoom(), new UnicornMeadowRoom(), new LihzahrdSanctumRoom(), new SlimePitRoom(),
 			new MushroomCaveRoom(), new IceCaveRoom(), new DesertCaveRoom(), new CrystalCaveRoom(), new MarbleCaveRoom(), new GraniteGrottoRoom(),
+			new TrophyRoom(),
 		};
 
 		public static RoomArchetype For(Archetype a) => All[(int)a];

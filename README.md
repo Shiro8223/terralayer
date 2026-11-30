@@ -13,22 +13,27 @@ This folder is linked into tModLoader as `Documents\My Games\Terraria\tModLoader
 
 ## The loop
 
-1. **The homestead.** You start in a valley with the **Steward** (Estate and Skill Tree), the **Gatekeeper** (the Depths), the **Herald** (quest board) on the plaza, the **Runeforge**, two **training dummies** east of spawn, and the **Shrine of Guardians** floating over the spawn point (two tiers of relics, 15 and 25 tiles up, reached by a platform ladder). A sign on the plaza credits Reshiro YT. You have no tools, and the terrain can't be edited.
-2. **Pick an heir.** Each card shows a **class** (an armour set, a weapon, sometimes accessories), its **variant** (e.g. an Acolyte who tames a slime instead of a finch), 1–3 traits (burdens pay bonus gold) and any runes. Every heir also gets a grappling hook.
-3. **Grow the estate.** Raise buildings in order, each unlocking upgrade nodes on the **Skill Tree**. The tree has two pages: *Upgrades* (Might, Survival, Agility, Arcane and Fortune branches) and *Classes*.
+1. **The homestead.** You start in a valley with the **Steward** (Estate and Skill Tree), the **Gatekeeper** (the Depths), the **Herald** (quest board) on the plaza, the **Runeforge** and two **training dummies** east of spawn. (The old Shrine of Guardians over spawn is gone: trophies now hang in floor 1's Trophy Room, and older worlds have it taken down automatically.) A sign on the plaza credits Reshiro YT. You have no tools, and the terrain can't be edited.
+2. **Pick an heir.** Each card shows a **class** (an armour set, a weapon, sometimes accessories), its **variant** (e.g. an Acolyte who tames a slime instead of a finch), 1–3 traits (burdens pay bonus gold) and any runes. Every heir also gets a grappling hook. Heirs come only from your best class on each path: once you unlock a class's successor (say, Knight), the older one (Squire) retires from the heir pool.
+3. **Grow the estate.** Raise buildings in order, each unlocking upgrade nodes on the **Skill Tree**. The tree has two pages: *Upgrades* (Might, Survival, Agility, Arcane and Fortune branches) and *Classes*. Hovering a node shows a word-wrapped description.
 4. **Quests.** The Herald posts five notices; accept up to three. Each has a **1–5 star rating** (green, blue, purple, orange, crimson) and an array of rewards that grows with the stars: gold, a rune of matching rarity, healing potions, tempering (refinement on your heir's weapon) and boons for your next descent. Quests stay accepted across heirs until you claim or abandon them; reposting the board costs 2g. Types: slay a floor's guardian (plain, with only your starting weapon and no evolving, taking 3 hits or fewer, within a time limit, without Boons, without potions, or with a burdened heir), bring home gold earned in one descent, slay champions, enter every room of a floor, use shrines, and dive from floor 1 to a deeper floor in one go.
-5. **The toll.** The Gatekeeper takes 50% of the coins in your purse and **half that rate (25%) of the coins in the Gatehouse safe**. Coins in the safe survive death and every descent.
-6. **The Depths.** Every descent starts on **floor 1**. A combat room **seals its rifts to new rooms until it's cleared**, but you can always **fall back** through rifts to rooms already explored; room enemies never despawn, so the fight waits for you. The guardian's arena is just another room: no need to clear the whole floor first. Only **ambush** rooms send a second wave (with a champion); they look like ordinary chambers until it arrives. A room with no kills for 75 seconds (while you're in it) releases you. Rifts, shrines and forges are used by **right-clicking**.
-   - **Map:** Terralayer's map replaces vanilla's. **M** (or N) opens it full screen with a sidebar showing your heir, traits, ability, the descent's progress, boons and quests; during a descent a minimap sits under the life bars.
+5. **The toll.** The Gatekeeper takes 50% of the coins in your purse and **half that rate (25%) of the coins in the Gatehouse safe**. Coins **and runes** (weapon runes, armour runes, sealed pouches) in the safe survive death and every descent.
+6. **The Depths.** Every descent starts on **floor 1**, in the family's **Trophy Room**: every guardian you've felled hangs as a trophy on its back wall (empty frames show what's left). Duke Fishron and the Moon Lord are secret: their frames only appear once slain. Once every guardian has fallen, the **Moon Lord's portal** opens here (stepping through ends the descent as a retreat would, keeping everything). The retreat rift home stands in the middle. A combat room **seals its rifts to new rooms until it's cleared**, but you can always **fall back** through rifts to rooms already explored; room enemies never despawn, so the fight waits for you. The guardian's arena is just another room: no need to clear the whole floor first. Only **ambush** rooms send a second wave (with a champion); they look like ordinary chambers until it arrives. A room with no kills for 75 seconds (while you're in it) releases you. Rifts, shrines and forges are used by **right-clicking**. A rift glows **blue** if it leads somewhere new and turns **green** once the room behind it has been explored (back-travel), grey while sealed. Special rooms have colours of their own: **orange** treasure, **magenta** merchant, **white** shrine, **teal** Runeforge. On the last floor the guardian leaves a single big gold rift home.
+   - **Grappling hooks** hold for 3 seconds in the Depths, then slip, and need up to 2 seconds to recharge (less if you let go early). Thin bars under your heir show the hold time and the cooldown. The **Grappling** node (Agility branch) adds 1s of hold and takes 0.35s off the cooldown per level. Hooks are unrestricted at the homestead.
+   - **Buffs** show under the hotbar as in vanilla; right-click one to cancel it or dismiss a summon.
+   - **Safe spawns:** enemies never spawn within 22 tiles of a player in the room (when it has the space), and every new enemy materialises over 1.25 seconds, fading in, unable to hurt you until it has. A guardian appears on the far side of its arena if you're standing on its spawn point.
+   - **Rooms are sealed worlds:** everything beyond a room's outer walls is veiled in darkness while you're inside, and the previous floor's rooms are always filled back in (open sky in the sky band) before a new floor is carved, even across save-and-quit.
+   - **Map:** Terralayer's map replaces vanilla's. **M** (or N) opens it full screen with a sidebar showing your heir, traits and ability, your **stats** (life, mana, defence, damage, crit, attack and move speed, regeneration, gold find), each with the share this descent's boons add as **(+X%)**, the descent's progress, and your **quests in full** (objective, progress and rewards); during a descent a minimap sits under the life bars.
    - **No natural regeneration:** life and ability charge don't come back on their own. Charge builds by hitting enemies; both refill fully when a descent starts and when you get home, and otherwise come from **restoration** rewards, potions and regeneration effects.
-   - **Room rewards:** clearing a room offers three cards, each with a rarity colour. The first is always a **Common restoration** card (Mend, Recharge, Catch Your Breath, Bandage, Clarity, Field Rations, Spare Potion, Ironskin Tonic). The others roll: **Uncommon** (Refine, Reforge, Boon, Coin Purse, Potion Satchel, Full Restore, Charm), **Rare** (Arsenal: a new weapon, Twin Boon, Rune Stone, Armory, Trinket, Double Refine), **Epic** (Mystery Cache, Ascendant Rune, Triumph, Masterwork, Gilded Arsenal), **Legendary** (Ascension, Blessing of the Line, Legendary Rune).
+   - **Room rewards:** clearing a room offers three cards, each with a rarity colour. The first is a **Common restoration** card (Mend, Recharge, Catch Your Breath, Bandage, Clarity, Field Rations, Spare Potion, Ironskin Tonic) only when you need one (life under 70% or charge under half), and life-restoring cards only appear while you're missing life. Otherwise every card rolls (Common 12%, Uncommon 43%, Rare 30%, Epic 12%, Legendary 3%): **Uncommon** (Refine, Reforge, Boon, Coin Purse, Potion Satchel, Full Restore, Charm), **Rare** (Arsenal: a new weapon, Twin Boon, Rune Stone, Armory, Trinket, Double Refine), **Epic** (Mystery Cache, Ascendant Rune, Triumph, Masterwork, Gilded Arsenal), **Legendary** (Ascension, Blessing of the Line, Legendary Rune).
    - **Ambushes** (one per floor, sometimes two from floor 3) are the champion rooms; they hold no chest, the champion's drop is the prize.
    - **Champions** have 7x life (8x from a Shrine of Trials or a trapped cache), +50% damage, heavy armour, no knockback, a bigger body, and an affix shown as a coloured aura: Brutal (red), Armored (blue), Vampiric (magenta), Regenerating (green: 25% less life, slow regeneration).
-   - **Guardians** you've beaten sit out of their floor's pool until you've beaten every guardian on that floor. They are fixed per layout and each gets a themed arena (slime pit, crimson hollow, royal hive, frozen den, bone cathedral, iron foundry, crystal court, overgrowth, sun altar, prism sanctum); from floor 3 down they have +7000 life (+2000 on floor 2).
+   - **Guardians** you've beaten sit out of their floor's pool until you've beaten every guardian on that floor. They are fixed per layout and each gets a themed arena (slime pit, crimson hollow, royal hive, frozen den, bone cathedral, iron foundry, crystal court, overgrowth, sun altar, prism sanctum). Their life comes from a band per floor (normal-mode life clamped into it, pairs sharing it): floor 1 1,800–3,000, floor 2 4,500–7,500, floor 3 12,000–15,000, floor 4 24,000–36,000, floor 5 40,000–60,000, plus half the trophy scaling.
+   - **Floor balance:** every room enemy is rescaled from its normal-mode stats into its floor's band, so pre-Hardmode and Hardmode monsters fit where they appear. Floor 1: at most 100 life and 18 contact damage; floor 2: 220 / 32; floor 3: 380 / 48; floor 4: 800 / 75; floor 5: 1,300 / 100 (defence capped too, projectiles follow their shooter). Red Devils, Lava Bats and Hoplites are toned down further. **Nothing but a champion can one-shot you**: a regular enemy's hit takes at most 30% of your max life on floor 1 (35/40/50/55% deeper), anything else (guardians, traps, lava) at most 50–65%. Champions are exempt from all of it.
    - Enemies can't pick up coins in Terralayer worlds, and gold-find bonus coins per kill are capped at double.
    **Room rewards:** clearing a room offers three cards; pick one. *Refine* gives a found copy of your class weapon in its current form (+1 fusion); 40% of the time this card is *Arsenal* instead, a different weapon from your path at a better rarity. *Boon* gives a random minor stat for this descent (stacks; shown on the HUD). *Mystery Cache* is a rune, deeper accessory, gold, a double blessing, or a trap champion that drops a strong weapon.
-7. **The guardian.** A boss is picked at random from the floor's list, except floor 3, which is always the **Wall of Flesh** on an ~860-tile hellbridge over lava. Midnight is forced during the fight. The first kill of each guardian raises its Master Mode relic in the Shrine of Guardians.
-8. **Death.** A custom death screen shows the fallen heir's epitaph (cause, floor, rooms cleared, coins lost and kept) and the next three heirs; the one you pick rises at once. You lose 23% of the coins you carry (configurable); the safe is untouched. Everything else the heir carried is lost. **Coming home alive keeps your whole inventory** and the heir.
+7. **The guardian.** A boss is picked at random from the floor's list, except floor 3, which is always the **Wall of Flesh** on an ~860-tile hellbridge over lava, always at nearly the same depth (within 4 tiles of the middle of the underworld band). The Wall's mouth and eyes are pinned to the arena's fightable height (mouth centred between the ash ceiling and the bridge, eyes evenly above and below it). Midnight is forced during the fight. The first kill of each guardian puts its trophy on the Trophy Room wall.
+8. **Death.** A custom death screen shows the fallen heir's epitaph (cause, floor, rooms cleared, coins carried home) and the next three heirs; the one you pick rises at once. **Death costs no coins** (the death tax was removed in 1.3): every coin you carried comes home, and the safe is untouched. Everything else the heir carried is lost, except what's in the safe. **Coming home alive keeps your whole inventory** and the heir.
 
 ## Gear
 
@@ -46,11 +51,14 @@ This folder is linked into tModLoader as `Documents\My Games\Terraria\tModLoader
 - **Chests** are rare (15% of combat rooms). Each holds one main item (a weapon, accessory or armour piece) plus a potion and coins. Your path's weapons show up 85% of the time. Ranged weapons come with ammo. **Looted armour always comes with a random armour rune** already inscribed. The basic Grappling Hook is never loot (every heir starts with one).
 - **Wings** don't drop before floor 4 and get only 35% of their normal flight time.
 - Monsters drop only hearts, mana stars and coins.
-- **Enemies scale with your family:** +3.5% enemy life per skill-tree level and +5% per guardian trophy (max 3.5×), locked in when a descent starts. Guardians take half of it. The HUD shows the current multiplier.
+- The **Wooden Yoyo** deals double damage in Terralayer worlds.
+- The **Peddler** in merchant rooms carries a random stock of ten (potions, mobility accessories, ammo pouches, runes, rune pouches, refinement shards; better goods deeper down), always with healing potions. It's fixed for the floor and changes with every floor and descent.
+- **Enemies scale with your trophies, not your upgrades (1.3):** +8% enemy life per floor trophy (at most +40% with all five), locked in when a descent starts. Skill-tree upgrades no longer make enemies tougher. Each floor caps it: ×1.10 on floor 1, ×1.20 on floor 2, ×1.30 on floor 3 and ×1.40 below. Guardians take half of it. The map sidebar shows the multiplier in effect.
+- **Mana:** every heir starts with 60 max mana (vanilla's 20 + 40), and no trait can push it below 40, so 16-mana spells like the Grey Zapinator always fire.
 
 ## Classes (Skill Tree → Classes)
 
-Classes are armour sets plus a weapon; higher tiers add accessories. A path's identity is its passive and its ability (armour set bonuses are off). Each tier needs its parent class, the trophy from that floor's guardian, and gold: 15g, 45g, 120g, 300g, then 750g. Tier-0 and tier-1 classes have **variants** with different starting weapons.
+Classes are armour sets plus a weapon; higher tiers add accessories. A path's identity is its passive and its ability (armour set bonuses are off). Each tier needs its parent class, the trophy from that floor's guardian, and gold: 10g, 30g, 75g, 150g, then 300g (3 platinum at most; 1.3 cut them from up to 7.5 platinum). The Tidecaller costs 150g. Tier-0 and tier-1 classes have **variants** with different starting weapons.
 
 | Path | Ability | Tier 0 → … → top |
 |---|---|---|
@@ -77,7 +85,7 @@ Hidden quests whose rewards are **eternal**: the family keeps them through every
 
 - **The Key of Light.** On floors 4 and 5 a treasure room may hide a **Hallowed Mimic**; it drops a Key of Light. When the Empress of Light falls, a hallowed chest appears in her arena: put the key in it and it becomes the **Rod of Discord**.
 - **The hidden sea.** A crimson chest waits at the far right end of the Wall of Flesh's hellbridge, holding a **Pirate Map**. Use it on the bridge once the Wall is dead and a pirate army boards; defeat 50 and the wind carries you to a hidden sea at the world's edge. The **Angler** waits there ("I never thought someone would make it here. Prove it wasn't a fluke.") and gives you a **Golden Bug Net**: from then on golden creatures turn up in Depths rooms, and a rift on the plaza (past the Gatehouse) leads back to the sea.
-- **Duke Fishron.** Bring the Angler five golden creatures for a **Golden Fishing Rod** and a **Truffle Worm**; ask him to bait the sea and Duke Fishron rises (each later attempt costs one golden creature). Defeat him and his relic takes a pedestal beside the Shrine of Guardians, and the **Tidecaller** class can be bought on the Skill Tree: built-in Fishron Wings, the Typhoon ability (six seeking razor typhoons) and three weapon lines of its own (Swordfish to Anchor, Harpoon to Tactical Shotgun, Aqua Scepter to Tempest Staff).
+- **Duke Fishron.** Bring the Angler five golden creatures for a **Golden Fishing Rod** and a **Truffle Worm**; fish the hidden sea with the worm and Duke Fishron rises, as in vanilla (the worm is used up; the Angler trades another for each golden creature). Defeat him and his secret frame appears in the Trophy Room, and the **Tidecaller** class can be bought on the Skill Tree: built-in Fishron Wings, the Typhoon ability (six seeking razor typhoons) and three weapon lines of its own (Swordfish to Anchor, Harpoon to Tactical Shotgun, Aqua Scepter to Tempest Staff).
 
 ## Rooms
 
@@ -100,22 +108,22 @@ General rooms: halls, caverns, shafts, lava forges, sky gardens, trap gauntlets 
 
 ## Floors
 
-| # | Floor | Guardians |
-|---|---|---|
-| 1 | Forgotten Halls | King Slime, Eye of Cthulhu |
-| 2 | Verdant Depths | Queen Bee, Deerclops, Skeletron |
-| 3 | Cinder Keep | **Wall of Flesh** (fixed, hellbridge arena) |
-| 4 | Prism Spire | The Destroyer, Skeletron Prime, The Twins, Queen Slime |
-| 5 | Sunken Temple | Plantera, Golem, Empress of Light |
+| # | Floor | Rooms | Guardians |
+|---|---|---|---|
+| 1 | Forgotten Halls | 15–17 | King Slime, Eye of Cthulhu |
+| 2 | Verdant Depths | 17–19 | Queen Bee, Deerclops, Skeletron |
+| 3 | Cinder Keep | 18–20 | **Wall of Flesh** (fixed, hellbridge arena) |
+| 4 | Prism Spire | 19–21 | The Destroyer, Skeletron Prime, The Twins, Queen Slime |
+| 5 | Sunken Temple | 20–23 | Plantera, Golem, Empress of Light |
 
 ## Testing commands (chat)
 
-`/tl enter [floor]` (skips the toll; the only way to start below floor 1) · `/tl home` · `/tl heir` · `/tl unlock <1-5>` · `/tl coins <gold>` · `/tl build` (raise every building) · `/tl boss` (warp to the arena) · `/tl chart` (reveal the map) · `/tl boss all` (toggle every guardian slain: relics and the Moon Lord portal) · `/tl max` (Zenith, Rod of Harmony, solar armor and endgame accessories)
+`/tl enter [floor]` (skips the toll; the only way to start below floor 1) · `/tl home` · `/tl heir` · `/tl unlock <1-5>` · `/tl coins <gold>` · `/tl build` (raise every building) · `/tl boss` (warp to the arena) · `/tl chart` (reveal the map) · `/tl boss all` (toggle every guardian slain: trophies and the Moon Lord portal, from the next descent) · `/tl max` (Zenith, Rod of Harmony, solar armor and endgame accessories)
 
 ## Status and known gaps
 
 - Verified on a headless server (small and medium worlds):
-  - World generation, including the shrine, training dummies and relics.
+  - World generation, including the training dummies.
   - All five floors, with every rift reachable using a conservative 5-tile jump.
   - Room sealing and the guardian-rift gate.
   - A real Wall of Flesh spawning and advancing, with no hardmode conversion on its death.
@@ -130,7 +138,9 @@ General rooms: halls, caverns, shafts, lava forges, sky gardens, trap gauntlets 
 - `Common/World`: world gen, homestead structures, upgrades, tile protection, `Gen` editing helpers
 - `Common/Depths`: floor definitions, `FloorPlan` (room graph and world placement), `Rooms/` (room types; `ThemedRooms.cs` for the monster halls), `DungeonBuilder`, `DepthsSystem` (run state, spawns, champions, guardian), `RewardCards` (room-clear card pool), `RiftRenderer`
 - `Common/Items`: rarity, `RefinedWeapon` (refinement, merging, runes on weapons), rune effects, loot tables
-- `Common/Heirs`, `Common/Players/LegacyPlayer.cs`: heirs, classes and variants, traits, charge, death, run start and end; `LegacyPlayer.Abilities.cs`: the eight class abilities; `LegacyPlayer.Rewards.cs`: rolling and applying room-clear cards
+- `Common/Heirs`, `Common/Players/LegacyPlayer.cs`: heirs, classes and variants, traits, charge, death, run start and end; `LegacyPlayer.Abilities.cs`: the eight class abilities; `LegacyPlayer.Rewards.cs`: rolling and applying room-clear cards; `LegacyPlayer.Hooks.cs`: hook hold timer and cooldown
 - `Common/Quests`: quest definitions, generation and rewards (`Quests.cs`), tracking and the board (`QuestPlayer.cs`)
+- `Common/Depths/Rooms/TrophyRoom.cs`: floor 1's Trophy Room; `Common/Depths/FloorBalance.cs`: per-floor enemy and guardian bands, and the hit cap; `Common/Depths/WallOfFleshArena.cs`: pins the Wall of Flesh to the hellbridge; `Common/Depths/RoomVeil.cs`: darkness beyond the current room's walls
+- Release notes: `devlog/`
 - `UI`: heir select and death screen, quest board, Estate, wipe warning, floor map (and Rift Jump picker); HUD in `Common/Systems/UISystem.cs`; `GenTextures` draws the star, glow and vignette textures in code
 - `Content`: NPCs (including the Herald), rune items, ability projectiles; `Assets` and `tools/make_art.py` for art

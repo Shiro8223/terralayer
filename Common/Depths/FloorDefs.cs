@@ -16,7 +16,9 @@ namespace Terralayer.Common.Depths
 		// Themed combat halls with their own monsters
 		HopliteBarracks, GraniteCave, Ossuary, Library, Hive, SpiderNest, ImpDen, UnicornMeadow, LihzahrdSanctum, SlimePit,
 		// Natural caves in other materials
-		MushroomCave, IceCave, DesertCave, CrystalCave, MarbleCave, GraniteGrotto
+		MushroomCave, IceCave, DesertCave, CrystalCave, MarbleCave, GraniteGrotto,
+		// 1.3: floor 1's start room
+		TrophyRoom
 	}
 
 	public record FloorInfo(
@@ -48,7 +50,7 @@ namespace Terralayer.Common.Depths
 					(Archetype.MarbleCave, 2), (Archetype.GraniteGrotto, 1), (Archetype.IceCave, 2), (Archetype.DesertCave, 2), (Archetype.MushroomCave, 1) },
 				new int[] { NPCID.Skeleton, NPCID.AngryBones, NPCID.CaveBat, NPCID.BlueSlime, NPCID.UndeadMiner, NPCID.CursedSkull, NPCID.GreekSkeleton },
 				new[] { new int[] { NPCID.KingSlime }, new int[] { NPCID.EyeofCthulhu } },
-				1.0f, 1.0f, 300, 10, 12,
+				1.0f, 1.0f, 300, 15, 17,
 				TileID.GrayBrick, WallID.GrayBrick),
 
 			new("Verdant Depths", "Overgrown caverns, hidden pools and gardens open to the sky.",
@@ -60,7 +62,7 @@ namespace Terralayer.Common.Depths
 					(Archetype.MushroomCave, 3), (Archetype.GraniteGrotto, 1), (Archetype.DesertCave, 1), (Archetype.IceCave, 1) },
 				new int[] { NPCID.Hornet, NPCID.JungleBat, NPCID.SpikedJungleSlime, NPCID.JungleCreeper, NPCID.Salamander, NPCID.DoctorBones },
 				new[] { new int[] { NPCID.QueenBee }, new int[] { NPCID.Deerclops }, new int[] { NPCID.SkeletronHead } },
-				1.2f, 1.15f, 800, 12, 14,
+				1.2f, 1.15f, 800, 17, 19,
 				TileID.Mud, WallID.JungleUnsafe),
 
 			new("Cinder Keep", "A fortress above the underworld, all lava channels and forges.",
@@ -71,7 +73,7 @@ namespace Terralayer.Common.Depths
 					(Archetype.ImpDen, 3) },
 				new int[] { NPCID.FireImp, NPCID.Hellbat, NPCID.Demon, NPCID.BoneSerpentHead, NPCID.Lavabat, NPCID.RedDevil },
 				new[] { new int[] { NPCID.WallofFlesh } },
-				0.8f, 0.9f, 2000, 13, 15,
+				0.8f, 0.9f, 2000, 18, 20,
 				TileID.ObsidianBrick, WallID.ObsidianBrick, Archetype.HellBridge),
 
 			new("Prism Spire", "Crystal towers and cloud gardens, up where the air runs thin.",
@@ -82,7 +84,7 @@ namespace Terralayer.Common.Depths
 					(Archetype.UnicornMeadow, 3), (Archetype.SlimePit, 1), (Archetype.CrystalCave, 3) },
 				new int[] { NPCID.IlluminantBat, NPCID.ChaosElemental, NPCID.Pixie, NPCID.Gastropod, NPCID.Unicorn, NPCID.EnchantedSword },
 				new[] { new int[] { NPCID.TheDestroyer }, new int[] { NPCID.SkeletronPrime }, new int[] { NPCID.Retinazer, NPCID.Spazmatism }, new int[] { NPCID.QueenSlimeBoss } },
-				1.0f, 1.0f, 4000, 14, 16,
+				1.0f, 1.0f, 4000, 19, 21,
 				TileID.PearlstoneBrick, WallID.PearlstoneBrick),
 
 			new("Sunken Temple", "The deepest ruins: spear traps, drowned halls and the jungle's heart.",
@@ -93,7 +95,7 @@ namespace Terralayer.Common.Depths
 					(Archetype.LihzahrdSanctum, 3), (Archetype.Hive, 1), (Archetype.SpiderNest, 1), (Archetype.MushroomCave, 2) },
 				new int[] { NPCID.Lihzahrd, NPCID.FlyingSnake, NPCID.GiantTortoise, NPCID.Derpling, NPCID.JungleCreeper, NPCID.GiantFlyingFox },
 				new[] { new int[] { NPCID.Plantera }, new int[] { NPCID.Golem }, new int[] { NPCID.HallowBoss } },
-				1.0f, 1.0f, 7000, 15, 18,
+				1.0f, 1.0f, 7000, 20, 23,
 				TileID.Mud, WallID.LihzahrdBrickUnsafe),
 		};
 

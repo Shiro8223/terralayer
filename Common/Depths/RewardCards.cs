@@ -82,18 +82,24 @@ namespace Terralayer.Common.Depths
 		public static IEnumerable<CardType> OfRarity(Rarity r) =>
 			Enumerable.Range(0, (int)CardType.Count).Select(i => (CardType)i).Where(t => Get(t).Rarity == r);
 
-		/// <summary>Rarity for a free card slot: Common 35%, Uncommon 33%, Rare 21%, Epic 9%, Legendary 2%.</summary>
+		/// <summary>
+		/// Rarity for a free card slot. 1.3: Common 12%, Uncommon 43%, Rare 30%, Epic 12%, Legendary 3% (was 35/33/21/9/2,
+		/// which, with a guaranteed restoration card on top, made most offers grey).
+		/// </summary>
 		public static Rarity RollRarity(Random rng)
 		{
 			double r = rng.NextDouble();
 			return r switch {
-				< 0.35 => Rarity.Common,
-				< 0.68 => Rarity.Uncommon,
-				< 0.89 => Rarity.Rare,
-				< 0.98 => Rarity.Epic,
+				< 0.12 => Rarity.Common,
+				< 0.55 => Rarity.Uncommon,
+				< 0.85 => Rarity.Rare,
+				< 0.97 => Rarity.Epic,
 				_ => Rarity.Legendary
 			};
 		}
+
+		/// <summary>Cards whose main effect is restoring life.</summary>
+		public static bool IsHealing(CardType t) => t is CardType.Mend or CardType.CatchBreath or CardType.Bandage or CardType.SparePotion;
 
 		public static bool IsRestoration(CardType t) => Get(t).Rarity == Rarity.Common || t == CardType.FullRestore;
 	}

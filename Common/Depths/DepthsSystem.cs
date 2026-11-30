@@ -14,6 +14,7 @@ using Terralayer.Content.NPCs;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace Terralayer.Common.Depths
 {
@@ -71,13 +72,18 @@ namespace Terralayer.Common.Depths
 		private HeirClass runClass;
 		private float runGoldMult = 1f;
 
-		/// <summary>Enemy life multiplier from the run starter's permanent upgrades (see LegacyPlayer.EnemyLifeScaling).</summary>
+		/// <summary>Enemy life multiplier from the run starter's guardian trophies (see LegacyPlayer.EnemyLifeScaling).</summary>
 		public float RunLifeMult = 1f;
 
-		/// <summary>Base life overrides for enemies that hit too hard for where they appear.</summary>
-		private static readonly Dictionary<int, int> BaseLife = new() {
-			[NPCID.GreekSkeleton] = 20, // Hoplite: brutal on floor 1 at its usual 70
-		};
+		/// <summary>
+		/// 1.3: the most that family scaling can add to enemy life on each floor (floor 1 x1.10 up to x1.40 from floor 4),
+		/// so the early floors stay quick to clear however far the family has come.
+		/// </summary>
+		public static float FloorLifeCap(int floor) => floor switch { <= 1 => 1.10f, 2 => 1.20f, 3 => 1.30f, _ => 1.40f };
+
+		/// <summary>The family scaling actually applied on the current floor.</summary>
+		public float FloorLifeMult => Math.Min(RunLifeMult, FloorLifeCap(Floor));
+
 		private readonly List<Rectangle> builtBounds = new();
 		private int guardianTimer;
 		private int lastGuardian;
@@ -98,6 +104,30 @@ namespace Terralayer.Common.Depths
 			Guardian = GuardianState.Dormant;
 			builtBounds.Clear();
 			forcingNight = false;
+		}
+
+		// ------------------------------------------------------------------ save
+
+		/// <summary>
+		/// 1.3: the last floor's room rectangles are saved with the world. They used to live only in memory, so every
+		/// save-and-quit left that floor's rooms carved into the world (torches and lava still lit), and the next floor
+		/// was built over them, half-rooms showing through the walls. Now they're always filled in before a new floor.
+		/// </summary>
+		public override void SaveWorldData(TagCompound tag)
+		{
+			if (builtBounds.Count == 0)
+				return;
+			tag["builtRooms"] = builtBounds.SelectMany(b => new[] { b.X, b.Y, b.Width, b.Height }).ToArray();
+		}
+
+		public override void LoadWorldData(TagCompound tag)
+		{
+			builtBounds.Clear();
+			if (!tag.ContainsKey("builtRooms"))
+				return;
+			int[] flat = tag.GetIntArray("builtRooms");
+			for (int i = 0; i + 3 < flat.Length; i += 4)
+				builtBounds.Add(new Rectangle(flat[i], flat[i + 1], flat[i + 2], flat[i + 3]));
 		}
 
 		// ------------------------------------------------------------------ sync
@@ -250,6 +280,7 @@ namespace Terralayer.Common.Depths
 			Sync();
 		}
 
+
 		/// <summary>After the guardian falls: build the next floor and bring everyone in the Depths along.</summary>
 		public void Descend()
 		{
@@ -293,7 +324,9 @@ namespace Terralayer.Common.Depths
 					rs.Occupied = false;
 			foreach (var (_, room) in inside)
 				Rooms[room.Id].Occupied = true;
-			if (++tick % 20 == 0)
+			// The last floor's plan outlives the run, so with nobody down there its room failsafes would keep acting on
+			// stale NPC slots, which the homestead's secret bosses (the Moon Lord, Duke Fishron) can end up reusing.
+			if (++tick % 20 == 0 && PlayersInDepths().Count > 0)
 				UpdateClears(inside);
 
 			UpdateGuardian(inside.Where(x => x.room.Id == Plan.BossRoom).Select(x => x.p).ToList());
@@ -367,23 +400,54 @@ namespace Terralayer.Common.Depths
 
 		private void SpawnWave(RoomPlan room, Player trigger, int count, bool withChampion)
 		{
-			FloorInfo f = Plan.Info;
 			var rng = new Random(Main.rand.Next());
-			Point ptile = trigger.Center.ToTileCoordinates();
+			List<Vector2> players = PlayerTilesIn(room, trigger);
 			for (int i = 0; i < count + (withChampion ? 1 : 0); i++) {
-				Point spot = Point.Zero;
-				bool found = false;
-				for (int tries = 0; tries < 6 && !found; tries++) {
-					if (Rooms_FindSpot(room, rng, out spot) && Math.Abs(spot.X - ptile.X) + Math.Abs(spot.Y - ptile.Y) > 14)
-						found = true;
-				}
-				if (!found && !Rooms_FindSpot(room, rng, out spot))
+				if (!SafeSpawnSpot(room, rng, players, out Point spot))
 					continue;
 
 				int[] pool = EnemiesFor(room);
 				int type = pool[rng.Next(pool.Length)];
 				Spawn(room, type, spot.X * 16 + 8, spot.Y * 16, champion: withChampion && i == count);
 			}
+		}
+
+		/// <summary>1.3: no enemy spawns closer than this (in tiles) to a player in the room, if the room has the space.</summary>
+		public const float SafeSpawnDistance = 22f;
+
+		/// <summary>Where every living player in the room stands (tile coordinates), always including the trigger.</summary>
+		private List<Vector2> PlayerTilesIn(RoomPlan room, Player trigger)
+		{
+			var list = new List<Vector2> { trigger.Center / 16f };
+			foreach (Player p in Main.ActivePlayers)
+				if (p.whoAmI != trigger.whoAmI && !p.dead && room.Bounds.Contains(p.Center.ToTileCoordinates()))
+					list.Add(p.Center / 16f);
+			return list;
+		}
+
+		/// <summary>
+		/// A floor spot at least <see cref="SafeSpawnDistance"/> tiles from every player; failing that (a cramped room),
+		/// the farthest spot found. It used to settle for any spot after six misses, sometimes right on top of you.
+		/// </summary>
+		private static bool SafeSpawnSpot(RoomPlan room, Random rng, List<Vector2> players, out Point spot)
+		{
+			spot = Point.Zero;
+			float best = -1f;
+			for (int tries = 0; tries < 30; tries++) {
+				if (!Rooms_FindSpot(room, rng, out Point candidate))
+					continue;
+				var at = new Vector2(candidate.X, candidate.Y - 1);
+				float nearest = players.Min(p => Vector2.Distance(p, at));
+				if (nearest >= SafeSpawnDistance) {
+					spot = candidate;
+					return true;
+				}
+				if (nearest > best) {
+					best = nearest;
+					spot = candidate;
+				}
+			}
+			return best >= 0f;
 		}
 
 		/// <summary>The monsters a room spawns: a themed room's own, else the floor's.</summary>
@@ -410,11 +474,16 @@ namespace Terralayer.Common.Depths
 			g.Champion = champion;
 			g.Mimic = mimic;
 
-			float life = f.EnemyLife * strength * RunLifeMult * (mimic ? 0.8f : 1f);
-			int baseLife = BaseLife.TryGetValue(type, out int b) ? b : npc.lifeMax;
-			npc.lifeMax = Math.Max(1, (int)(baseLife * life));
-			npc.life = npc.lifeMax;
-			npc.damage = (int)(npc.damage * f.EnemyDamage * strength);
+			if (mimic) {
+				// Mimics are treasure-room ambushes and keep their own (older) rules.
+				npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * f.EnemyLife * strength * FloorLifeMult * 0.8f));
+				npc.life = npc.lifeMax;
+				npc.damage = (int)(npc.damage * f.EnemyDamage * strength);
+			}
+			else {
+				// 1.3: every room enemy is rescaled into its floor's band (see FloorBalance).
+				g.DamageRatio = FloorBalance.Apply(npc, Floor, FloorLifeMult, strength);
+			}
 			npc.value = f.EnemyValue * (0.8f + Main.rand.NextFloat() * 0.4f);
 			if (champion)
 				MakeChampion(npc, trial: false);
@@ -436,7 +505,7 @@ namespace Terralayer.Common.Depths
 			int[] pool = EnemiesFor(room);
 			int type = pool[Main.rand.Next(pool.Length)];
 			Spawning = true;
-			int index = NPC.NewNPC(Entity.GetSource_NaturalSpawn(), (int)p.Center.X + 16 * 12 * (Main.rand.NextBool() ? 1 : -1), (int)p.Bottom.Y - 4, type);
+			int index = NPC.NewNPC(Entity.GetSource_NaturalSpawn(), (int)p.Center.X + 16 * 18 * (Main.rand.NextBool() ? 1 : -1), (int)p.Bottom.Y - 4, type);
 			Spawning = false;
 			if (index >= Main.maxNPCs)
 				return;
@@ -445,10 +514,7 @@ namespace Terralayer.Common.Depths
 			g.FromDepths = true;
 			g.Trial = true;
 			g.Floor = Floor;
-			int trialBase = BaseLife.TryGetValue(type, out int tb) ? tb : npc.lifeMax;
-			npc.lifeMax = Math.Max(1, (int)(trialBase * f.EnemyLife * RunLifeMult));
-			npc.life = npc.lifeMax;
-			npc.damage = (int)(npc.damage * f.EnemyDamage);
+			g.DamageRatio = FloorBalance.Apply(npc, Floor, FloorLifeMult, 1f);
 			npc.value = f.EnemyValue;
 			MakeChampion(npc, trial: true);
 			g.SpawnValue = npc.value;
@@ -493,7 +559,8 @@ namespace Terralayer.Common.Depths
 					continue;
 
 				RoomPlan room = Plan.Rooms[i];
-				s.Alive.RemoveAll(n => !Main.npc[n].active);
+				// A slot that now holds a boss isn't one of this room's enemies any more: never teleport or remove it.
+				s.Alive.RemoveAll(n => !Main.npc[n].active || Main.npc[n].boss || DepthsNPC.IsSecretBoss(Main.npc[n]));
 				// Some enemies transform (creepers climbing onto walls, for one), which resets their tags: re-tag them so
 				// they still count for this room and still don't despawn.
 				foreach (int n in s.Alive) {
@@ -629,12 +696,17 @@ namespace Terralayer.Common.Depths
 		{
 			int[][] options = Plan.Info.Guardians;
 			int[] pick = options[Math.Clamp(Plan.GuardianPick, 0, options.Length - 1)];
-			int flatLife = GuardianFlatLife(Floor) / pick.Length;
 			lastGuardian = pick[0];
 			Rectangle I = arena.Interior;
 			bool bridge = arena.Arch == Archetype.HellBridge;
+			// 1.3: the guardian appears at the arena's centre, unless someone is standing there: then on the far side.
+			int centerX = I.Center.X;
+			Player near = Main.player.Where(p => p.active && !p.dead && arena.Bounds.Contains(p.Center.ToTileCoordinates()))
+				.OrderBy(p => Math.Abs(p.Center.X / 16f - centerX)).FirstOrDefault();
+			if (!bridge && near != null && Math.Abs(near.Center.X / 16f - centerX) < 20)
+				centerX = Math.Clamp((int)(near.Center.X / 16f) + (near.Center.X / 16f < centerX ? 36 : -36), I.X + 12, I.Right - 12);
 			for (int i = 0; i < pick.Length; i++) {
-				int x = bridge ? arena.Feature.X * 16 : I.Center.X * 16 + (i - (pick.Length - 1) / 2) * 20 * 16;
+				int x = bridge ? arena.Feature.X * 16 : centerX * 16 + (i - (pick.Length - 1) / 2) * 20 * 16;
 				int y = bridge ? (global::Terralayer.Common.Depths.Rooms.HellBridgeRoom.BridgeY(arena) - 14) * 16 : (I.Center.Y - 6) * 16;
 				Spawning = true;
 				int index = NPC.NewNPC(NPC.GetBossSpawnSource(target.whoAmI), x, y, pick[i], Target: target.whoAmI);
@@ -647,8 +719,8 @@ namespace Terralayer.Common.Depths
 				g.FromDepths = true;
 				g.Floor = Floor;
 				g.Room = arena.Id;
-				// Guardians take half the upgrade scaling, so fights stay tense without becoming slogs.
-				npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * (1f + (RunLifeMult - 1f) * 0.5f)) + flatLife);
+				// 1.3: life comes from the floor's guardian band (see FloorBalance), plus half the family scaling.
+				npc.lifeMax = FloorBalance.GuardianLife(pick[i], pick, Floor, FloorLifeMult, npc);
 				npc.life = npc.lifeMax;
 				npc.netUpdate = true;
 				Chat.AnnounceKey("Announcement.HasAwoken", new Color(175, 75, 255), npc.TypeName);
@@ -659,12 +731,6 @@ namespace Terralayer.Common.Depths
 		}
 
 		public void OnGuardianKilled() => guardianKilled = true;
-
-		/// <summary>
-		/// Extra life for deeper guardians, which were melting to the gear you have by then: +7000 from floor 3 down
-		/// (+2000 on floor 2). Split between bosses that come as a pair.
-		/// </summary>
-		public static int GuardianFlatLife(int floor) => floor >= 3 ? 7000 : floor == 2 ? 2000 : 0;
 
 		private void DefeatGuardian(RoomPlan arena, List<Player> inArena)
 		{

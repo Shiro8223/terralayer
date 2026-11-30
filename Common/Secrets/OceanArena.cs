@@ -28,6 +28,14 @@ namespace Terralayer.Common.Secrets
 
 		public static bool Contains(Vector2 worldPos) => Area.Contains(worldPos.ToTileCoordinates());
 
+		/// <summary>
+		/// The Duke fight's reach: the carved space plus all the sky above it and a margin inland. Wings carry a fight
+		/// well over the top of the carved area, and it must still count (kill credit, Duke allowed to stay).
+		/// </summary>
+		public static Rectangle Reach => new(Left - 60, 0, Main.maxTilesX - (Left - 60), Area.Bottom);
+
+		public static bool InReach(Vector2 worldPos) => Reach.Contains(worldPos.ToTileCoordinates());
+
 		public static Point AnglerSpot => new(Left + 46, FloorY);
 
 		/// <summary>The way home (bottom-center tile).</summary>

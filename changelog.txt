@@ -1,0 +1,32 @@
+Terralayer 1.3
+
+Fixes
+- Wall of Flesh: mouth and eyes now span the hellbridge arena; the bridge generates at a consistent depth.
+- Enemies no longer spawn on top of you: minimum 22 tiles from every player, and new enemies fade in over 1.25s before they can deal damage.
+- Old rooms no longer show through the walls; everything outside your current room is dark.
+- Buff icons are visible again (right-click to cancel buffs and summons).
+- Class select and tooltip text no longer runs off screen.
+- Base max mana raised to 60 (minimum 40); the Grey Zapinator works for every heir.
+- Runes and rune pouches stored in the safe survive death.
+
+Balance
+- Every floor rebalanced: enemy life, damage and defence capped per floor (floor 1 enemies max 100 life). Floors 4 and 5 are very hard.
+- Nothing except champions can one-shot you.
+- Red Devils, Lava Bats and Hoplites nerfed.
+- Guardian life now uses a fixed range per floor.
+- Enemy scaling now comes from floor trophies only, not skill-tree upgrades.
+- Class costs reduced: top tier is 3 platinum (was 7.5).
+- Room rewards: fewer grey cards; healing cards only appear when you're hurt.
+- Wooden Yoyo deals double damage.
+- No coins are lost on death.
+
+New
+- Trophy Room: floor 1's start room displays a trophy for each guardian slain. Duke Fishron and Moon Lord frames appear once slain. The Moon Lord portal now opens here.
+- The Shrine of Guardians has been removed from the homestead (removed automatically from existing worlds).
+- Every floor has 5 more rooms.
+- Grappling hooks have a hold timer and cooldown in the Depths, upgradeable with the new Grappling skill-tree node.
+- Older classes leave the heir pool once their upgrade is unlocked.
+- Rift colours: blue for new rooms, green once explored, plus unique colours for treasure, merchant, shrine and Runeforge rooms.
+- Floor 5 ends with a single gold portal home.
+- The Peddler sells a random stock each floor.
+- The full-screen map shows your stats with boon bonuses (+X%) and full quest details.

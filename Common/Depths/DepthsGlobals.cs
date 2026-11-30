@@ -48,7 +48,44 @@ namespace Terralayer.Common.Depths
 		public float SpawnValue;
 		public int Room = -1;
 		public int Floor;
+		/// <summary>How much the floor balance scaled this enemy's contact damage; its projectiles follow suit.</summary>
+		public float DamageRatio = 1f;
 		private bool grown;
+
+		/// <summary>
+		/// 1.3: a freshly spawned enemy in the Depths materialises over 1.25 seconds (fading in, glittering) and can't
+		/// hurt you, by touch or shot, until it's done. With safe spawn distances, nothing spawns into an unreactable hit.
+		/// Counted per machine from the moment this NPC exists there, so it works the same in multiplayer.
+		/// </summary>
+		public const int SpawnGrace = 75;
+		public int Age;
+		private bool graceChecked, graceEligible;
+
+		/// <summary>Also true before the NPC's first AI tick: players update first, and could otherwise be hit on frame one.</summary>
+		public bool InGrace => (graceEligible || !graceChecked) && Age < SpawnGrace;
+
+		/// <summary>Climbing spiders swap forms (which resets these fields) every time they reach or leave a wall.</summary>
+		private static readonly HashSet<int> Climbers = new() {
+			NPCID.WallCreeper, NPCID.WallCreeperWall, NPCID.JungleCreeper, NPCID.JungleCreeperWall, NPCID.BlackRecluse,
+			NPCID.BlackRecluseWall, NPCID.BloodCrawler, NPCID.BloodCrawlerWall, NPCID.DesertScorpionWalk, NPCID.DesertScorpionWall,
+		};
+
+		private void UpdateGrace(NPC npc)
+		{
+			if (!graceChecked) {
+				graceChecked = true;
+				graceEligible = TerralayerWorld.Active && !npc.friendly && !npc.townNPC && !Climbers.Contains(npc.type)
+					&& DepthsSystem.Instance.Plan?.RoomAt(npc.Center.ToTileCoordinates()) != null;
+			}
+			if (Age < SpawnGrace)
+				Age++;
+		}
+
+		public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot) => !InGrace;
+
+		/// <summary>Materialising: fades in from a third of its opacity.</summary>
+		public override Color? GetAlpha(NPC npc, Color drawColor) =>
+			InGrace ? drawColor * (0.3f + 0.7f * Age / SpawnGrace) : null;
 
 		public const float ChampionScale = 1.3f;
 
@@ -73,8 +110,27 @@ namespace Terralayer.Common.Depths
 			npc.Bottom = bottom;
 		}
 
-		/// <summary>Room enemies never despawn: you can fall back and come back to finish the fight.</summary>
-		public override bool CheckActive(NPC npc) => !(FromDepths && !Guardian && TerralayerWorld.Active);
+		/// <summary>The secret bosses Terralayer summons outside the Depths: the Moon Lord (every part) and Duke Fishron.</summary>
+		public static bool IsSecretBoss(NPC npc) => npc.type is NPCID.MoonLordCore or NPCID.MoonLordHead or NPCID.MoonLordHand
+			or NPCID.MoonLordFreeEye or NPCID.DukeFishron;
+
+		/// <summary>
+		/// Room enemies never despawn: you can fall back and come back to finish the fight. Nor do the secret bosses while
+		/// their fight is on (vanilla's despawn timer was pulling them mid-fight); Terralayer removes them itself when
+		/// everyone leaves or dies (the Moon Lord withdraws), and Duke Fishron goes back to vanilla rules once nobody is at sea.
+		/// </summary>
+		public override bool CheckActive(NPC npc)
+		{
+			if (!TerralayerWorld.Active)
+				return true;
+			if (FromDepths && !Guardian)
+				return false;
+			if (npc.type == NPCID.DukeFishron)
+				return !Secrets.SecretEvents.SomeoneAtSea();
+			if (IsSecretBoss(npc))
+				return TerralayerWorld.Instance.Moon is not (TerralayerWorld.MoonState.Countdown or TerralayerWorld.MoonState.Fighting);
+			return true;
+		}
 
 		public override void OnSpawn(NPC npc, IEntitySource source)
 		{
@@ -113,6 +169,11 @@ namespace Terralayer.Common.Depths
 		/// <summary>Wisps of the affix colour rising off a champion.</summary>
 		public override void DrawEffects(NPC npc, ref Color drawColor)
 		{
+			if (InGrace && Main.rand.NextBool(2)) {
+				Dust m = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.MagicMirror, 0f, -1f, 120, default, 1.1f);
+				m.noGravity = true;
+				m.velocity *= 0.5f;
+			}
 			if (!Champion || !Main.rand.NextBool(2))
 				return;
 			Vector2 at = npc.Center + Main.rand.NextVector2CircularEdge(npc.width * 0.7f, npc.height * 0.6f);
@@ -154,6 +215,7 @@ namespace Terralayer.Common.Depths
 
 		public override void PostAI(NPC npc)
 		{
+			UpdateGrace(npc);
 			if (!Champion || Affix != ChampionAffix.Regenerating || Main.netMode == NetmodeID.MultiplayerClient)
 				return;
 			if (npc.life < npc.lifeMax && (Main.GameUpdateCount + npc.whoAmI) % 60 == 0) {
@@ -195,7 +257,7 @@ namespace Terralayer.Common.Depths
 				depths.OnEnemyKilled(FromDepths ? Room : -1, npc.whoAmI);
 			if (Pirate)
 				Secrets.SecretEvents.Instance.OnPirateKilled();
-			if (npc.type == NPCID.DukeFishron && Secrets.OceanArena.Contains(npc.Center))
+			if (npc.type == NPCID.DukeFishron && Secrets.OceanArena.InReach(npc.Center))
 				Secrets.SecretEvents.Instance.OnDukeSlain();
 			if (HallowedMimic) {
 				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, ItemID.LightKey);

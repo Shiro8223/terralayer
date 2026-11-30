@@ -68,6 +68,37 @@ namespace Terralayer.UI
 			return p;
 		}
 
+		/// <summary>
+		/// Word-wraps plain multi-line text (hover tooltips) so no line is wider than <paramref name="maxWidth"/> pixels
+		/// in the mouse-text font. Vanilla's hover text never wraps, so long class descriptions ran off the screen.
+		/// </summary>
+		public static string Wrap(string text, int maxWidth)
+		{
+			if (string.IsNullOrEmpty(text))
+				return text;
+			DynamicSpriteFont font = FontAssets.MouseText.Value;
+			var lines = new System.Collections.Generic.List<string>();
+			foreach (string line in text.Split('\n')) {
+				if (font.MeasureString(line).X <= maxWidth) {
+					lines.Add(line);
+					continue;
+				}
+				string current = "";
+				foreach (string word in line.Split(' ')) {
+					string next = current.Length == 0 ? word : current + " " + word;
+					if (current.Length > 0 && font.MeasureString(next).X > maxWidth) {
+						lines.Add(current);
+						current = word;
+					}
+					else
+						current = next;
+				}
+				if (current.Length > 0)
+					lines.Add(current);
+			}
+			return string.Join("\n", lines);
+		}
+
 		/// <summary>Blocks clicks from reaching the world while the mouse is over <paramref name="panel"/>.</summary>
 		public static void CaptureMouse(UIElement panel)
 		{

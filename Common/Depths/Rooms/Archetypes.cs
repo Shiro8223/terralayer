@@ -867,6 +867,13 @@ namespace Terralayer.Common.Depths.Rooms
 
 		public static int BridgeY(RoomPlan r) => r.Interior.Bottom - 16;
 
+		/// <summary>
+		/// The height you can actually fight in, in world pixels: from just under the ash ceiling down to the bridge.
+		/// The Wall of Flesh is pinned to it (see WallOfFleshArena), so its mouth sits in the middle and its eyes a quarter
+		/// of the way in from each end, whatever depth the bridge generated at.
+		/// </summary>
+		public static (int top, int bottom) FightBand(RoomPlan r) => ((r.Interior.Y + 4) * 16, BridgeY(r) * 16);
+
 		public override void Layout(RoomPlan r, Random rng)
 		{
 			Rectangle I = r.Interior;

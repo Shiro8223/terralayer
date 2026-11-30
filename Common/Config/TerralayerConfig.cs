@@ -19,11 +19,6 @@ namespace Terralayer.Common.Config
 		[DefaultValue(20)]
 		public int PinnedLayoutExtraToll;
 
-		[Range(0, 100)]
-		[DefaultValue(23)]
-		[Slider]
-		public int DeathCoinLossPercent;
-
 		[Range(0.25f, 4f)]
 		[Increment(0.25f)]
 		[DefaultValue(1f)]

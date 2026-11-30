@@ -27,7 +27,6 @@ namespace Terralayer.Common.Secrets
 		public bool MetAngler;
 		public bool RodOfDiscord;
 		public bool AnglerRewarded;
-		public bool FishronBaited;
 		public bool DukeSlain;
 
 		public const int GoldenCreaturesNeeded = 5;
@@ -37,7 +36,6 @@ namespace Terralayer.Common.Secrets
 			tag["metAngler"] = MetAngler;
 			tag["rodOfDiscord"] = RodOfDiscord;
 			tag["anglerRewarded"] = AnglerRewarded;
-			tag["fishronBaited"] = FishronBaited;
 			tag["dukeSlain"] = DukeSlain;
 		}
 
@@ -46,7 +44,6 @@ namespace Terralayer.Common.Secrets
 			MetAngler = tag.GetBool("metAngler");
 			RodOfDiscord = tag.GetBool("rodOfDiscord");
 			AnglerRewarded = tag.GetBool("anglerRewarded");
-			FishronBaited = tag.GetBool("fishronBaited");
 			DukeSlain = tag.GetBool("dukeSlain");
 		}
 
@@ -91,6 +88,24 @@ namespace Terralayer.Common.Secrets
 					SoundEngine.PlaySound(SoundID.Unlock, Player.Center);
 					Main.NewText("The Key of Light melts into the chest... and leaves behind the Rod of Discord. It is yours for good.", new Color(255, 180, 255));
 				}
+			}
+		}
+
+		/// <summary>
+		/// Duke Fishron is fished up, as in vanilla: the Truffle Worm cast into the hidden sea brings him up (and the
+		/// worm is used up). Only for someone the Angler has rewarded; nowhere else, and never while he's already out.
+		/// </summary>
+		public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+		{
+			if (!TerralayerWorld.Active || attempt.playerFishingConditions.BaitItemType != ItemID.TruffleWorm)
+				return;
+			bool atSea = OceanArena.InReach(new Vector2(attempt.X * 16 + 8, attempt.Y * 16 + 8));
+			if (AnglerRewarded && atSea && !attempt.inLava && !attempt.inHoney && !NPC.AnyNPCs(NPCID.DukeFishron)) {
+				npcSpawn = NPCID.DukeFishron;
+				itemDrop = -1;
+			}
+			else if (npcSpawn == NPCID.DukeFishron) {
+				npcSpawn = -1; // he'd only be turned away (and the worm wasted)
 			}
 		}
 
@@ -228,7 +243,7 @@ namespace Terralayer.Common.Secrets
 			g.FromDepths = true;
 			g.Pirate = true;
 			g.Floor = DepthsSystem.Instance.Floor;
-			npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * 0.6f * DepthsSystem.Instance.RunLifeMult));
+			npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * 0.6f * DepthsSystem.Instance.FloorLifeMult));
 			npc.life = npc.lifeMax;
 			npc.damage = (int)(npc.damage * 0.75f);
 			npc.netUpdate = true;
@@ -273,28 +288,18 @@ namespace Terralayer.Common.Secrets
 		}
 
 		/// <summary>Is anyone at the hidden sea? (Duke Fishron may only appear while someone is.)</summary>
-		public static bool SomeoneAtSea() => Main.player.Any(p => p.active && !p.dead && OceanArena.Contains(p.Center));
-
-		public void SummonDuke(Player p)
-		{
-			if (NPC.AnyNPCs(NPCID.DukeFishron))
-				return;
-			Vector2 at = OceanArena.DukeSpawn;
-			DepthsSystem.SpawnGate(() => NPC.NewNPC(NPC.GetBossSpawnSource(p.whoAmI), (int)at.X, (int)at.Y, NPCID.DukeFishron, Target: p.whoAmI));
-			Chat.AnnounceKey("Announcement.HasAwoken", new Color(175, 75, 255), Lang.GetNPCNameValue(NPCID.DukeFishron));
-		}
+		public static bool SomeoneAtSea() => Main.player.Any(p => p.active && !p.dead && OceanArena.InReach(p.Center));
 
 		public void OnDukeSlain()
 		{
 			var w = TerralayerWorld.Instance;
-			foreach (Player p in Main.player.Where(pl => pl.active && OceanArena.Contains(pl.Center)))
+			foreach (Player p in Main.player.Where(pl => pl.active && OceanArena.InReach(pl.Center)))
 				p.GetModPlayer<SecretPlayer>().DukeSlain = true;
 			if (!w.DukeRelic) {
-				w.DukeRelic = true;
-				Homestead.PlaceDukeRelic(w);
+				w.DukeRelic = true; // his trophy now hangs in floor 1's Trophy Room
 				TerralayerWorld.Sync();
 			}
-			Chat.Announce("Duke Fishron sinks beneath the waves! His relic rises beside the Shrine of Guardians, and a new class answers the tide: the Tidecaller (Skill Tree, Classes).", new Color(90, 220, 255));
+			Chat.Announce("Duke Fishron sinks beneath the waves! A secret frame in the Trophy Room fills, and a new class answers the tide: the Tidecaller (Skill Tree, Classes).", new Color(90, 220, 255));
 		}
 	}
 

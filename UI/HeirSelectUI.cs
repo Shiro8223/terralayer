@@ -72,14 +72,20 @@ namespace Terralayer.UI
 				string sub = lp.Generation == 0
 					? $"The house of {lp.Player.name} begins. Pick who carries the name into the Depths."
 					: $"Generation {lp.Generation + 1} of the house of {lp.Player.name}.";
-				if (lp.Ancestors.Count > 0)
-					sub += $"  Last heir: {lp.Ancestors[0].Fate}";
-				var subText = UIFactory.Text(sub, 0.82f, new Color(200, 200, 220));
-				subText.Top.Set(44, 0);
+				var subText = UIFactory.Text(sub, 0.82f, new Color(200, 200, 220), wrapped: false);
+				subText.Top.Set(42, 0);
+				subText.HAlign = 0.5f;
 				root.Append(subText);
+				// The last heir's fate gets a line of its own, so a long one can't spill over the cards.
+				if (lp.Ancestors.Count > 0) {
+					var fate = UIFactory.Text("Last heir: " + lp.Ancestors[0].Fate, 0.74f, new Color(170, 170, 190), wrapped: false);
+					fate.Top.Set(64, 0);
+					fate.HAlign = 0.5f;
+					root.Append(fate);
+				}
 
 				for (int i = 0; i < lp.HeirOptions.Count; i++)
-					root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 90, false));
+					root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 92, false));
 			}
 			Recalculate();
 		}
@@ -114,7 +120,8 @@ namespace Terralayer.UI
 			list.SetScrollbar(scrollbar);
 
 			ClassKit kit = heir.Kit;
-			list.Add(UIFactory.Text(heir.FullName, 1.1f, info.Color, wrapped: false));
+			// Everything on a card wraps to the card's width (the name used not to, and long names ran past the edge).
+			list.Add(UIFactory.Text(heir.FullName, 1.05f, info.Color));
 			list.Add(UIFactory.Text($"{heir.ClassLabel} ({info.Name} path): {info.Passive}", 0.78f, new Color(215, 215, 215)));
 			string armor = string.Join(", ", kit.Armor.Where(a => a > 0).Select(a => Lang.GetItemNameValue(a)));
 			list.Add(UIFactory.Text($"Armor: {armor}" + (kit.Accessories.Length > 0 ? "  +  " + string.Join(", ", kit.Accessories.Select(a => Lang.GetItemNameValue(a))) : ""), 0.75f, new Color(190, 200, 230)));
@@ -215,8 +222,7 @@ namespace Terralayer.UI
 			Centered(sb, $"{where}   |   Rooms cleared: {Record.RoomsCleared}   |   Guardians slain: {Record.Guardians}", cx, y, Bone * 0.9f, 0.8f, textFade);
 			y += 24;
 			long safe = Coins.InBanks(Main.LocalPlayer);
-			string coins = (Record.CoinsLost > 0 ? $"[c/FF6E6E:Lost {Coins.FormatPlain(Record.CoinsLost)} ({Record.LossPercent}%)]   |   " : "")
-				+ $"[c/FFD75A:Kept {Coins.FormatPlain(Record.CoinsKept)}]"
+			string coins = $"[c/FFD75A:Every coin comes home: {Coins.FormatPlain(Record.CoinsKept)}]"
 				+ (safe > 0 ? $"   |   Safe untouched: {Coins.FormatPlain(safe)}" : "");
 			Centered(sb, coins, cx, y, Bone, 0.8f, textFade);
 			y += 24;
@@ -281,6 +287,12 @@ namespace Terralayer.UI
 			foreach (TextSnippet s in snippets)
 				s.Color *= alpha;
 			Vector2 size = ChatManager.GetStringSize(FontAssets.MouseText.Value, snippets, new Vector2(scale));
+			// Long epitaphs shrink to fit the screen instead of running off both edges.
+			float maxWidth = Common.Systems.UISystem.UIWidth - 80;
+			if (size.X > maxWidth) {
+				scale *= maxWidth / size.X;
+				size = ChatManager.GetStringSize(FontAssets.MouseText.Value, snippets, new Vector2(scale));
+			}
 			ChatManager.DrawColorCodedStringWithShadow(sb, FontAssets.MouseText.Value, snippets, new Vector2(cx - size.X / 2f, y), 0f, Vector2.Zero, new Vector2(scale), out _);
 		}
 	}

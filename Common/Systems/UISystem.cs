@@ -40,6 +40,24 @@ namespace Terralayer.Common.Systems
 		public static string KeyName(ModKeybind bind) => bind?.GetAssignedKeys().FirstOrDefault() ?? "unbound";
 	}
 
+	/// <summary>
+	/// Hides vanilla's hearts and mana stars (whatever display style is chosen) in Terralayer worlds, where Terralayer
+	/// draws its own bars. Unlike switching off vanilla's whole resource layer, this leaves the buff icons working.
+	/// </summary>
+	[Autoload(Side = ModSide.Client)]
+	public class HideVanillaResources : ModResourceOverlay
+	{
+		public override bool PreDrawResourceDisplay(Terraria.GameContent.UI.ResourceSets.PlayerStatsSnapshot snapshot,
+			Terraria.GameContent.UI.ResourceSets.IPlayerResourcesDisplaySet displaySet, bool drawingLife, ref Color textColor, out bool drawText)
+		{
+			drawText = !TerralayerWorld.Active;
+			return !TerralayerWorld.Active;
+		}
+
+		public override bool DisplayHoverText(Terraria.GameContent.UI.ResourceSets.PlayerStatsSnapshot snapshot,
+			Terraria.GameContent.UI.ResourceSets.IPlayerResourcesDisplaySet displaySet, bool drawingLife) => !TerralayerWorld.Active;
+	}
+
 	/// <summary>Terralayer's screens and HUD. Replaces vanilla's life/mana display with its own bars in Terralayer worlds.</summary>
 	[Autoload(Side = ModSide.Client)]
 	public class UISystem : ModSystem
@@ -248,9 +266,10 @@ namespace Terralayer.Common.Systems
 					if (layer.Name is "Vanilla: Death Text" or "Vanilla: Map / Minimap" or "Vanilla: Info Accessories Bar" or "Vanilla: Builder Accessories Bar" or "Vanilla: Hotbar")
 						layer.Active = false;
 
+			// Vanilla's resource layer stays on: it also draws the buff icons (right-click one to cancel it, or to
+			// dismiss a summon) and the breath meter. Only vanilla's hearts and stars are hidden, by HideVanillaResources.
 			int bars = layers.FindIndex(l => l.Name == "Vanilla: Resource Bars");
 			if (bars >= 0) {
-				layers[bars].Active = false;
 				layers.Insert(bars, new LegacyGameInterfaceLayer("Terralayer: Resource Bars", () => {
 					DrawResources();
 					return true;
@@ -328,7 +347,7 @@ namespace Terralayer.Common.Systems
 			Draw.Bar(sb, lifeBar, shownLife, new Color(200, 40, 50), new Color(50, 10, 15) * 0.9f, $"Life {life} / {lifeMax}");
 			Draw.Bar(sb, manaBar, shownMana, new Color(50, 90, 220), new Color(10, 15, 50) * 0.9f, $"Mana {mana} / {manaMax}");
 			if (lifeBar.Contains(mouse))
-				Main.hoverItemName = "Life doesn't regenerate on its own here.\nRestore it with restoration rewards from cleared rooms, potions and regeneration effects.";
+				Main.hoverItemName = UIFactory.Wrap("Life doesn't regenerate on its own here.\nRestore it with restoration rewards from cleared rooms, potions and regeneration effects.", 420);
 
 			if (lp.Heir != null) {
 				ClassInfo info = lp.AbilityInfo;
@@ -342,7 +361,7 @@ namespace Terralayer.Common.Systems
 					string cost = info.Kind == AbilityKind.Sustained
 						? $"Toggle: drains {info.Cost:0} charge a second while on (needs {ClassDefs.SustainMinimum:0} to start)"
 						: $"Costs {info.Cost:0} charge";
-					Main.hoverItemName = $"{info.AbilityName} ({info.Name} path)\n{info.AbilityDescription}\n{cost}. Charge builds as you hit enemies; restoration rewards refill it.";
+					Main.hoverItemName = UIFactory.Wrap($"{info.AbilityName} ({info.Name} path)\n{info.AbilityDescription}\n{cost}. Charge builds as you hit enemies; restoration rewards refill it.", 420);
 				}
 			}
 		}
@@ -383,18 +402,33 @@ namespace Terralayer.Common.Systems
 			}
 		}
 
-		/// <summary>A thin charge bar under the player while it isn't full, so you can watch it drain.</summary>
+		/// <summary>
+		/// Thin bars under the player: ability charge while it isn't full, and (1.3) the hook's hold time while latched
+		/// or its cooldown while it recharges.
+		/// </summary>
 		private static void DrawChargeUnderPlayer()
 		{
 			Player p = Main.LocalPlayer;
 			var lp = p.GetModPlayer<LegacyPlayer>();
-			if (p.dead || lp.Heir == null || (lp.Charge >= LegacyPlayer.MaxCharge && !lp.AbilityOn))
+			if (p.dead || lp.Heir == null)
 				return;
 			Vector2 pos = p.Bottom - Main.screenPosition + new Vector2(0, 8);
+			if (lp.Charge < LegacyPlayer.MaxCharge || lp.AbilityOn) {
+				Color fill = lp.AbilityOn ? new Color(255, 150, 40) : new Color(230, 190, 60);
+				ThinBar(pos, lp.Charge / LegacyPlayer.MaxCharge, fill);
+				pos.Y += 7;
+			}
+			if (lp.HookHeld > 0)
+				ThinBar(pos, 1f - lp.HookHeld / (float)lp.HookHoldMax, new Color(110, 200, 255));
+			else if (lp.HookCooldown > 0)
+				ThinBar(pos, 1f - lp.HookCooldown / (float)Math.Max(1, lp.HookCooldownMax), new Color(120, 120, 140));
+		}
+
+		private static void ThinBar(Vector2 pos, float fraction, Color fill)
+		{
 			var r = new Rectangle((int)pos.X - 22, (int)pos.Y, 44, 5);
 			Draw.Rect(Main.spriteBatch, r, Color.Black * 0.7f);
-			Color fill = lp.AbilityOn ? new Color(255, 150, 40) : new Color(230, 190, 60);
-			Draw.Rect(Main.spriteBatch, new Rectangle(r.X + 1, r.Y + 1, (int)(42 * lp.Charge / LegacyPlayer.MaxCharge), 3), fill);
+			Draw.Rect(Main.spriteBatch, new Rectangle(r.X + 1, r.Y + 1, (int)(42 * MathHelper.Clamp(fraction, 0f, 1f)), 3), fill);
 		}
 	}
 }

@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terralayer.Common.Depths;
 using Terralayer.Common.Heirs;
+using Terralayer.Common.Items;
 using Terralayer.Common.Players;
 using Terralayer.Common.Quests;
 using Terralayer.Common.Systems;
@@ -12,6 +13,7 @@ using Terralayer.Common.Utilities;
 using Terralayer.Common.World;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
 namespace Terralayer.UI
@@ -320,6 +322,17 @@ namespace Terralayer.UI
 					Line($"Gold found +{lp.Heir.GoldBonus * 100:0}%", new Color(255, 210, 74), 0.72f);
 				ClassInfo ab = lp.AbilityInfo;
 				Line($"[{KeybindSystem.KeyName(KeybindSystem.Ability)}] {ab.AbilityName}: {(int)lp.Charge}% charge", ab.Color, 0.76f);
+
+				// 1.3: base stats, each with the share this descent's boons add (+X%).
+				Heading("Stats  [c/8C8C9B:(boons)]");
+				var cells = StatCells(lp);
+				float colW = box.Width / 2f;
+				for (int i = 0; i < cells.Count; i++) {
+					DrawTagged(sb, cells[i], new Vector2(box.X + (i % 2) * colW, y), new Color(220, 220, 230), 0.7f);
+					if (i % 2 == 1 || i == cells.Count - 1)
+						y += 19;
+				}
+				y += 2;
 			}
 
 			var depths = DepthsSystem.Instance;
@@ -327,7 +340,7 @@ namespace Terralayer.UI
 				Heading("This descent");
 				int total = depths.Plan.Rooms.Count(r => r.Kind is RoomKind.Combat or RoomKind.Ambush);
 				Line($"Chambers cleared: {total - depths.ChambersRemaining()}/{total}", new Color(220, 220, 230), 0.76f, 1f);
-				Line($"Gold x{lp.GoldFind * depths.StreakMultiplier:0.00}" + (depths.RunLifeMult > 1.001f ? $"   Foes x{depths.RunLifeMult:0.00} life" : ""), new Color(255, 210, 120), 0.76f, 1f);
+				Line($"Gold x{lp.GoldFind * depths.StreakMultiplier:0.00}" + (depths.FloorLifeMult > 1.001f ? $"   Foes x{depths.FloorLifeMult:0.00} life" : ""), new Color(255, 210, 120), 0.76f, 1f);
 				string boons = Boons.Summary(lp.RunBoons);
 				Line("Boons: " + (boons.Length > 0 ? boons : "none yet"), new Color(255, 215, 140), 0.74f);
 			}
@@ -336,13 +349,61 @@ namespace Terralayer.UI
 			Heading($"Quests ({qp.Active.Count}/{QuestDefs.MaxActive})");
 			if (qp.Active.Count == 0)
 				Line("None accepted. Visit the Herald on the plaza.", new Color(170, 170, 185), 0.74f);
+			// 1.3: full details: what to do, progress and the rewards.
+			string weapon = qp.StartingWeaponName();
 			foreach (Quest q in qp.Active) {
 				string mark = q.Complete ? "  [c/78FF8C:done - claim it]" : QuestDefs.Target(q) > 1 ? $"  {q.Progress}/{QuestDefs.Target(q)}" : "";
-				Line($"{new string('*', q.Stars)} {QuestDefs.Title(q)}{mark}", QuestDefs.StarColor(q.Stars), 0.74f, 1f);
+				Line($"{new string('*', q.Stars)} {QuestDefs.Title(q)}{mark}", QuestDefs.StarColor(q.Stars), 0.74f, 0f);
+				Line(QuestDefs.Describe(q, weapon), new Color(185, 185, 200), 0.66f, 0f);
+				Line("Rewards: " + string.Join(", ", q.Rewards.Select(RewardLabel)), new Color(255, 215, 140), 0.66f, 4f);
 			}
 
 			y = Math.Max(y + 6, box.Bottom - 24);
 			DrawTagged(sb, Coins.PurseAndSafe(lp.Player), new Vector2(box.X, y), Color.White, 0.76f);
+		}
+
+		/// <summary>A quest reward in a few words.</summary>
+		private static string RewardLabel(QuestReward r) => r.Kind switch {
+			RewardKind.Gold => $"{r.Amount}g",
+			RewardKind.WeaponRune => $"{RarityDefs.Name(r.Rarity)} weapon rune",
+			RewardKind.ArmorRune => $"{RarityDefs.Name(r.Rarity)} armour rune",
+			RewardKind.Potions => $"{r.Amount} potions",
+			RewardKind.Tempering => $"+{r.Amount} tempering",
+			RewardKind.Blessing => $"{r.Amount} boon" + (r.Amount == 1 ? "" : "s"),
+			_ => QuestDefs.RewardText(r)
+		};
+
+		/// <summary>"(+9%)" in green for a boon bonus, "(-4%)" in red for a penalty, a grey "(+0%)" for none.</summary>
+		private static string BoonTag(double pct) => pct > 0.5 ? $"[c/78FF8C:(+{pct:0}%)]" : pct < -0.5 ? $"[c/FF6E6E:({pct:0}%)]" : "[c/8C8C9B:(+0%)]";
+
+		/// <summary>How much a flat boon bonus adds, as a share of the stat without it.</summary>
+		private static double Share(double boon, double total) => boon == 0 ? 0 : boon / Math.Max(1, total - boon) * 100;
+
+		/// <summary>The current heir's stats, each followed by what this descent's boons add.</summary>
+		private static List<string> StatCells(LegacyPlayer lp)
+		{
+			Player p = lp.Player;
+			int[] b = lp.RunBoons;
+			int life = p.statLifeMax2, mana = p.statManaMax2, def = p.statDefense;
+			double dmg = (p.GetTotalDamage(DamageClass.Generic).Additive - 1f) * 100;
+			double crit = p.GetTotalCritChance(DamageClass.Generic);
+			double atk = (p.GetTotalAttackSpeed(DamageClass.Generic) - 1f) * 100;
+			double move = (p.moveSpeed - 1f) * 100;
+			double regen = p.lifeRegen / 2.0;
+			double gold = (lp.GoldFind - 1f) * 100;
+			string Signed(double v) => v >= 0 ? $"+{v:0}" : $"{v:0}";
+			int regenBoon = b[(int)BoonStat.Regen];
+			return new List<string> {
+				$"Life {life} {BoonTag(Share(15 * b[(int)BoonStat.Life], life))}",
+				$"Mana {mana} {BoonTag(Share(20 * b[(int)BoonStat.Mana], mana))}",
+				$"Defense {def} {BoonTag(Share(2 * b[(int)BoonStat.Defense], def))}",
+				$"Damage {Signed(dmg)}% {BoonTag(4 * b[(int)BoonStat.Damage])}",
+				$"Crit {crit:0}% {BoonTag(3 * b[(int)BoonStat.Crit])}",
+				$"Atk speed {Signed(atk)}% {BoonTag(4 * b[(int)BoonStat.AttackSpeed])}",
+				$"Move {Signed(move)}% {BoonTag(5 * b[(int)BoonStat.Speed])}",
+				$"Regen {regen:0.#}/s " + (regenBoon > 0 ? $"[c/78FF8C:(+{regenBoon}/s)]" : "[c/8C8C9B:(+0/s)]"),
+				$"Gold {Signed(gold)}% {BoonTag(6 * b[(int)BoonStat.GoldFind])}",
+			};
 		}
 
 		// ------------------------------------------------------------------ text helpers

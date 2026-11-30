@@ -8,12 +8,12 @@ using Terraria.ID;
 namespace Terralayer.Common.World
 {
 	/// <summary>
-	/// Fixtures on the homestead beyond the buildings: the Shrine of Guardians with its relics, training dummies at
-	/// spawn, and the hidden Moon Lord arena high above the valley.
+	/// Fixtures on the homestead beyond the buildings: training dummies at spawn, the credit sign and the hidden Moon
+	/// Lord arena high above the valley. (1.3: the Shrine of Guardians is gone; trophies hang in floor 1's Trophy Room.)
 	/// </summary>
 	public static class Homestead
 	{
-		/// <summary>Guardians in shrine order, with the Master Mode relic each one raises.</summary>
+		/// <summary>Every guardian (and the Moon Lord), with the Master Mode relic of the old Shrine of Guardians.</summary>
 		public static readonly (int boss, int relic, string name)[] Relics = {
 			(NPCID.KingSlime, ItemID.KingSlimeMasterTrophy, "King Slime"),
 			(NPCID.EyeofCthulhu, ItemID.EyeofCthulhuMasterTrophy, "Eye of Cthulhu"),
@@ -54,65 +54,39 @@ namespace Terralayer.Common.World
 		/// <summary>The floor row a relic stands on: the first seven on the lower tier, the rest on the upper.</summary>
 		public static int RelicFloor(TerralayerWorld w, int index) => w.LobbyGroundY - (index < 7 ? TierA : TierB);
 
-		/// <summary>The secret portal floats just above the upper tier (bottom-center tile), in reach from it.</summary>
-		public static Point MoonPortalPos(TerralayerWorld w) => new(w.LobbyCenterX, w.LobbyGroundY - TierB - 6);
-
 		public static Rectangle PortalArea(Point p) => new((p.X - 1) * 16, (p.Y - 4) * 16, 48, 64);
 
 		public static bool IsRelicItem(int type) => Array.Exists(Relics, r => r.relic == type) || type == ItemID.DukeFishronMasterTrophy;
 
-		public static void BuildShrine(TerralayerWorld w)
+		/// <summary>
+		/// 1.3: takes the floating Shrine of Guardians down (its two marble tiers, back walls, ladder, torches, banners,
+		/// relics and Duke Fishron's pedestal). Its trophies now hang in floor 1's Trophy Room. Nothing drops.
+		/// </summary>
+		public static void RemoveShrine(TerralayerWorld w)
 		{
 			Gen.Run(() => {
 				int g = w.LobbyGroundY;
-				int cx = w.LobbyCenterX;
-				int left = ShrineLeft(w), right = ShrineRight(w);
-				Rectangle area = ShrineArea(w);
-
-				// Clear the air (and any trees growing up into it) above the plaza's furniture.
+				int left = ShrineLeft(w), right = ShrineRight(w), lx = left - 6;
+				// From the ladder on the left to Duke Fishron's pedestal on the right, top tier to the plaza.
+				var area = new Rectangle(lx - 1, g - TierB - 12, w.LobbyCenterX + 24 - (lx - 1), TierB + 12);
 				for (int x = area.Left; x < area.Right; x++)
-					for (int y = area.Top; y < g; y++) {
+					for (int y = area.Top; y < area.Bottom; y++) {
 						Tile t = Main.tile[x, y];
-						if (t.HasTile && (t.TileType == TileID.Trees || y < g - 10))
-							WorldGen.KillTile(x, y, noItem: true);
-						if (y < g - 10)
+						if (t.HasTile) {
+							ushort type = t.TileType;
+							bool piece = type is TileID.MarbleBlock or TileID.Marble or TileID.MasterTrophyBase
+								|| type == TileID.Platforms && x >= lx && x < lx + 6 && y >= g - TierB
+								|| type == TileID.Torches && (x == left + 1 || x == right - 1) && (y == g - TierA - 6 || y == g - TierB - 6)
+								|| type == TileID.Banners && (x == left + 1 || x == right - 1) && y >= g - TierA + 4 && y <= g - TierA + 6;
+							if (piece)
+								Gen.Air(x, y); // straight to air: breaking a relic would drop it
+						}
+						if (t.WallType is WallID.Marble or WallID.MarbleBlock)
 							Gen.WallAt(x, y, 0);
 					}
-
-				foreach (int tier in new[] { TierA, TierB }) {
-					int fy = g - tier;
-					// A two-tile marble slab with a tapering underside.
-					Gen.Solid(new Rectangle(left, fy, right - left + 1, 2), TileID.MarbleBlock);
-					Gen.Solid(new Rectangle(left + 3, fy + 2, right - left - 5, 1), TileID.Marble);
-					Gen.Solid(new Rectangle(left + 7, fy + 3, right - left - 13, 1), TileID.Marble);
-					// Back wall with columns.
-					for (int x = left; x <= right; x++)
-						for (int y = fy - 9; y < fy; y++)
-							Gen.WallAt(x, y, (x - left) % 5 == 0 ? WallID.MarbleBlock : WallID.Marble);
-				}
-
-				// The ladder: rungs from the plaza to each tier, with a landing at both tier heights.
-				int lx = left - 6;
-				Gen.Platform(lx, g - TierA, 6, 0);
-				Gen.Platform(lx, g - TierB, 6, 0);
-				Gen.PlatformLadder(lx, g - TierA, g, 6, 0);
-				Gen.PlatformLadder(lx, g - TierB, g - TierA, 6, 0);
-
-				Gen.FrameArea(area);
-				foreach (int tier in new[] { TierA, TierB }) {
-					Gen.Torch(left + 1, g - tier - 6, 0);
-					Gen.Torch(right - 1, g - tier - 6, 0);
-				}
-				Gen.Place(left + 1, g - TierA + 4, TileID.Banners, 2);
-				Gen.Place(right - 1, g - TierA + 4, TileID.Banners, 2);
 				Gen.FrameArea(area);
 				Gen.Resync(area);
 			});
-			for (int i = 0; i < Relics.Length; i++)
-				if (w.BossesSlain.Contains(Relics[i].boss))
-					PlaceRelic(w, i);
-			if (w.DukeRelic)
-				PlaceDukeRelic(w);
 		}
 
 		/// <summary>Older worlds had the shrine 300 tiles east, on the ground: take it down (no items left behind).</summary>
@@ -135,85 +109,8 @@ namespace Terralayer.Common.World
 			});
 		}
 
-		/// <summary>Raises a relic in its spot. Idempotent: a relic already standing there is left alone.</summary>
-		public static void PlaceRelic(TerralayerWorld w, int index)
-		{
-			int x = RelicX(w, index);
-			int floor = RelicFloor(w, index);
-			Gen.Run(() => {
-				if (RelicStandsAt(x, floor))
-					return;
-				int style = ContentSamples.ItemsByType[Relics[index].relic].placeStyle;
-				for (int dx = -1; dx <= 1; dx++)
-					for (int y = floor - 4; y < floor; y++) {
-						if (Main.tile[x + dx, y].HasTile)
-							WorldGen.KillTile(x + dx, y, noItem: true);
-						Gen.Air(x + dx, y);
-					}
-				WorldGen.PlaceObject(x, floor - 1, TileID.MasterTrophyBase, mute: true, style: style);
-				// Never leave half a relic standing (it would break and drop as an item).
-				if (!RelicStandsAt(x, floor))
-					for (int dx = -1; dx <= 1; dx++)
-						for (int y = floor - 4; y < floor; y++)
-							if (Main.tile[x + dx, y].TileType == TileID.MasterTrophyBase)
-								Gen.Air(x + dx, y);
-				Gen.FrameArea(new Rectangle(x - 2, floor - 5, 5, 6));
-				Gen.Resync(new Rectangle(x - 2, floor - 5, 5, 6));
-			});
-			if (Main.netMode == NetmodeID.Server)
-				NetMessage.SendTileSquare(-1, x - 1, floor - 4, 3, 4);
-		}
-
-		/// <summary>Duke Fishron's relic: its own floating pedestal right of the shrine (secret quest).</summary>
-		public static void PlaceDukeRelic(TerralayerWorld w)
-		{
-			int x = w.LobbyCenterX + 20, floor = w.LobbyGroundY - TierA;
-			Gen.Run(() => {
-				Gen.Solid(new Rectangle(x - 2, floor, 5, 2), TileID.MarbleBlock);
-				Gen.Solid(new Rectangle(x - 1, floor + 2, 3, 1), TileID.Marble);
-				for (int dx = -1; dx <= 1; dx++)
-					for (int y = floor - 4; y < floor; y++) {
-						if (Main.tile[x + dx, y].HasTile)
-							WorldGen.KillTile(x + dx, y, noItem: true);
-						Gen.Air(x + dx, y);
-					}
-				Gen.FrameArea(new Rectangle(x - 3, floor - 5, 7, 9));
-				WorldGen.PlaceObject(x, floor - 1, TileID.MasterTrophyBase, mute: true, style: ContentSamples.ItemsByType[ItemID.DukeFishronMasterTrophy].placeStyle);
-				Gen.FrameArea(new Rectangle(x - 3, floor - 5, 7, 9));
-				Gen.Resync(new Rectangle(x - 3, floor - 5, 7, 9));
-			});
-		}
-
 		/// <summary>The rift to the hidden sea, on the plaza past the Gatehouse (bottom-center tile).</summary>
 		public static Point SeaPortalPos(TerralayerWorld w) => new(w.LobbyCenterX + 60, w.LobbyGroundY);
-
-		/// <summary>Takes down every relic that isn't earned (test command).</summary>
-		public static void ClearRelics(TerralayerWorld w)
-		{
-			Gen.Run(() => {
-				for (int i = 0; i < Relics.Length; i++) {
-					if (w.BossesSlain.Contains(Relics[i].boss))
-						continue;
-					int x = RelicX(w, i), floor = RelicFloor(w, i);
-					for (int dx = -1; dx <= 1; dx++)
-						for (int y = floor - 4; y < floor; y++)
-							if (Main.tile[x + dx, y].TileType == TileID.MasterTrophyBase)
-								Gen.Air(x + dx, y);
-					Gen.FrameArea(new Rectangle(x - 2, floor - 5, 5, 6));
-					Gen.Resync(new Rectangle(x - 2, floor - 5, 5, 6));
-				}
-			});
-		}
-
-		private static bool RelicStandsAt(int x, int floor)
-		{
-			int n = 0;
-			for (int dx = -1; dx <= 1; dx++)
-				for (int y = floor - 4; y < floor; y++)
-					if (Main.tile[x + dx, y].HasTile && Main.tile[x + dx, y].TileType == TileID.MasterTrophyBase)
-						n++;
-			return n == 12;
-		}
 
 		/// <summary>Two target dummies just east of spawn, for trying out gear.</summary>
 		public static void PlaceDummies(TerralayerWorld w)
