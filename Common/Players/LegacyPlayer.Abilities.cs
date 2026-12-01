@@ -48,9 +48,23 @@ namespace Terralayer.Common.Players
 		public int PackTicks;
 
 		// Riftwalker
-		/// <summary>The floor map is open waiting for a Rift Jump destination.</summary>
-		public bool RiftSelecting;
+		/// <summary>What the room picker on the map is choosing for: a Rift Jump, or a Wayshard's channel (1.3.2).</summary>
+		public enum RiftPickMode { None, Ability, Wayshard }
+		private RiftPickMode riftPick;
+		public RiftPickMode PickMode => riftPick;
+
+		/// <summary>The floor map is open waiting for a destination (Rift Jump or Wayshard). Setting it false closes it.</summary>
+		public bool RiftSelecting
+		{
+			get => riftPick != RiftPickMode.None;
+			set => riftPick = value ? (riftPick == RiftPickMode.None ? RiftPickMode.Ability : riftPick) : RiftPickMode.None;
+		}
+
 		private int surgeTicks;
+
+		// Wayshard (1.3.2)
+		private int wayshardChannel;
+		private int wayshardTarget = -1;
 
 		// Chronomancer: a ring of snapshots, one every 6 ticks, covering the last 3 seconds.
 		private const int TrailLength = 30;
@@ -74,6 +88,8 @@ namespace Terralayer.Common.Players
 			chargeTicks = stormTicks = slamTicks = 0;
 			BulwarkTicks = AmbushTicks = RageTicks = PackTicks = surgeTicks = 0;
 			RiftSelecting = false;
+			wayshardChannel = 0;
+			wayshardTarget = -1;
 			quakes.Clear();
 			trailCount = 0;
 			Player.immuneNoBlink = false;
@@ -405,8 +421,158 @@ namespace Terralayer.Common.Players
 		{
 			if (!RiftSelecting)
 				return;
-			if (Player.dead || !InRun || Main.playerInventory || Main.mapFullscreen || AbilityClass != HeirClass.Riftwalker)
+			if (Player.dead || !InRun || Main.playerInventory || Main.mapFullscreen
+				|| riftPick == RiftPickMode.Ability && AbilityClass != HeirClass.Riftwalker)
 				RiftSelecting = false;
+		}
+
+		/// <summary>Is <paramref name="id"/> a valid destination for whatever the picker is open for?</summary>
+		public bool CanPickRoom(int id) => riftPick == RiftPickMode.Wayshard ? CanWayshardTo(id) : CanRiftTo(id);
+
+		/// <summary>The player clicked a room on the picker.</summary>
+		public void CompletePick(int id)
+		{
+			if (riftPick == RiftPickMode.Wayshard)
+				ChooseWayshardRoom(id);
+			else
+				CompleteRiftJump(id);
+		}
+
+		// ------------------------------------------------------------------ Wayshard (1.3.2)
+		// A slow, fragile, single-use Rift Jump for everyone else, so Riftwalkers keep what makes them special: instant,
+		// reusable jumps that work even from a sealed room, reach any explored room, and give the speed surge.
+
+		/// <summary>Rooms a Wayshard can reach: explored and cleared, not this one, not a guardian's live arena.</summary>
+		public bool CanWayshardTo(int id) => CanRiftTo(id) && DepthsSystem.Instance.Rooms[id].Cleared;
+
+		public bool WayshardChanneling => wayshardChannel > 0;
+
+		/// <summary>Called when a Wayshard is used. Returns true only when the shard was spent right away (attunement).</summary>
+		public bool TryUseWayshard()
+		{
+			if (Player.dead || PendingHeirChoice || Heir == null)
+				return false;
+			// Anyone with Rift Jump is attuned: the shard becomes a free jump's worth of charge.
+			if (AbilityClass == HeirClass.Riftwalker) {
+				if (Charge >= MaxCharge - 0.5f) {
+					CombatText.NewText(Player.Hitbox, Color.Gray, "Your charge is already full");
+					return false;
+				}
+				if (!ConsumeWayshard())
+					return false;
+				Charge = Math.Min(MaxCharge, Charge + Content.Items.Wayshard.AttunedCharge);
+				CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, $"+{(int)Content.Items.Wayshard.AttunedCharge} charge");
+				SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+				return true;
+			}
+			var depths = DepthsSystem.Instance;
+			RoomPlan room = depths.Plan != null ? depths.RoomOf(Player) : null;
+			if (!InRun || room == null) {
+				CombatText.NewText(Player.Hitbox, Color.Gray, "Wayshards only work in the Depths");
+				return false;
+			}
+			if (wayshardChannel > 0 || RiftSelecting)
+				return false;
+			if (depths.Rooms[room.Id].Locked) {
+				CombatText.NewText(Player.Hitbox, Color.Gray, "The rift won't open while this room is sealed");
+				return false;
+			}
+			if (room.Id == depths.Plan.BossRoom && depths.Guardian is GuardianState.Awakening or GuardianState.Fighting) {
+				CombatText.NewText(Player.Hitbox, Color.Gray, "The arena holds you fast");
+				return false;
+			}
+			if (!depths.Plan.Rooms.Any(r => CanWayshardTo(r.Id))) {
+				CombatText.NewText(Player.Hitbox, Color.Gray, "No other cleared rooms yet");
+				return false;
+			}
+			riftPick = RiftPickMode.Wayshard;
+			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, "Choose a cleared room on the map");
+			return false; // spent only when the channel completes
+		}
+
+		private void ChooseWayshardRoom(int id)
+		{
+			riftPick = RiftPickMode.None;
+			if (!CanWayshardTo(id) || Player.dead)
+				return;
+			wayshardTarget = id;
+			wayshardChannel = Content.Items.Wayshard.ChannelTicks;
+			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, "The rift opens...");
+			SoundEngine.PlaySound(SoundID.Item46, Player.Center);
+		}
+
+		private void CancelWayshard(string why)
+		{
+			if (wayshardChannel <= 0)
+				return;
+			wayshardChannel = 0;
+			wayshardTarget = -1;
+			CombatText.NewText(Player.Hitbox, Color.OrangeRed, why);
+			SoundEngine.PlaySound(SoundID.Item10, Player.Center);
+		}
+
+		private void TickWayshard()
+		{
+			if (wayshardChannel <= 0)
+				return;
+			var depths = DepthsSystem.Instance;
+			RoomPlan here = depths.Plan != null ? depths.RoomOf(Player) : null;
+			if (Player.dead || !InRun || here == null) {
+				CancelWayshard("The rift collapses");
+				return;
+			}
+			if (depths.Rooms[here.Id].Locked) {
+				CancelWayshard("The room seals: the rift collapses");
+				return;
+			}
+			// A shrinking ring of rift light while it opens.
+			float progress = 1f - wayshardChannel / (float)Content.Items.Wayshard.ChannelTicks;
+			for (int i = 0; i < 2; i++) {
+				Vector2 off = Main.rand.NextVector2CircularEdge(1f, 1f) * (48f - 30f * progress);
+				Dust d = Dust.NewDustPerfect(Player.Center + off, DustID.Electric, -off * 0.04f, 0, ClassDefs.Get(HeirClass.Riftwalker).Color, 0.9f);
+				d.noGravity = true;
+			}
+			if (--wayshardChannel > 0)
+				return;
+			int target = wayshardTarget;
+			wayshardTarget = -1;
+			if (!CanWayshardTo(target)) {
+				CombatText.NewText(Player.Hitbox, Color.OrangeRed, "That room can't be reached any more");
+				return;
+			}
+			if (!ConsumeWayshard()) {
+				CombatText.NewText(Player.Hitbox, Color.OrangeRed, "You no longer carry a Wayshard");
+				return;
+			}
+			RiftPlan landing = depths.Plan.Rifts.FirstOrDefault(r => r.Room == target && r.Kind == RiftKind.Link)
+				?? depths.Plan.Rifts.FirstOrDefault(r => r.Room == target);
+			Point at = landing?.Pos ?? depths.Plan.Rooms[target].Feature;
+			Teleport(FloorPlan.StandPosition(at, Player), TeleportationStyleID.TeleporterTile);
+			Player.immune = true;
+			Player.immuneTime = Math.Max(Player.immuneTime, 60);
+			riftCooldown = 30;
+			// No Rift Surge: that stays the Riftwalker's.
+		}
+
+		private bool ConsumeWayshard()
+		{
+			int type = ModContent.ItemType<Content.Items.Wayshard>();
+			for (int i = 0; i < Player.inventory.Length; i++) {
+				Item it = Player.inventory[i];
+				if (it.type != type || it.stack <= 0)
+					continue;
+				if (--it.stack <= 0)
+					it.TurnToAir();
+				return true;
+			}
+			return false;
+		}
+
+		/// <summary>A hit breaks a Wayshard's channel (the shard isn't spent).</summary>
+		public override void OnHurt(Player.HurtInfo info)
+		{
+			if (Player.whoAmI == Main.myPlayer && wayshardChannel > 0)
+				CancelWayshard("Hit! The rift collapses");
 		}
 
 		// ------------------------------------------------------------------ Chronomancer: Rewind
@@ -496,6 +662,7 @@ namespace Terralayer.Common.Players
 			TickStorm();
 			TickSlam();
 			TickRiftSelect();
+			TickWayshard();
 			RecordTrail();
 			if (BulwarkTicks > 0) BulwarkTicks--;
 			if (AmbushTicks > 0) AmbushTicks--;

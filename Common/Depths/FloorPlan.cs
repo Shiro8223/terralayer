@@ -8,16 +8,6 @@ using Terraria;
 
 namespace Terralayer.Common.Depths
 {
-	public enum RoomKind
-	{
-		Start, Combat, Ambush, Treasure, Shrine, Merchant, Boss, Forge
-	}
-
-	public enum Dir
-	{
-		Left, Right, Up, Down
-	}
-
 	public enum RiftKind
 	{
 		Link,       // to another room on this floor
@@ -108,14 +98,15 @@ namespace Terralayer.Common.Depths
 			var rng = new Random(seed * 31 + floor);
 			FloorInfo info = FloorDefs.Get(floor);
 
-			plan.BuildGraph(rng, info);
-			plan.AssignKinds(rng, floor);
+			// The maze itself (rooms, links, kinds, layouts, room seeds) lives in LayoutGraph so it can be tested and
+			// checked by the wiki's server; this keeps using the same rng, so world placement continues where it left off.
+			plan.Adopt(LayoutGraph.Build(rng, floor, info.RoomsMin, info.RoomsMax, info.Archetypes, info.BossArch));
 			// A guardian you've already beaten sits out until you've beaten every guardian of this floor.
+			// Speedrun challenges skip that rule so every player meets the same guardian.
 			var slain = World.TerralayerWorld.Instance.BossesSlain;
-			var pool = Enumerable.Range(0, info.Guardians.Length).Where(i => !slain.Contains(info.Guardians[i][0])).ToList();
-			if (pool.Count == 0)
-				pool = Enumerable.Range(0, info.Guardians.Length).ToList();
-			plan.GuardianPick = pool[new Random(seed * 13 + floor * 101).Next(pool.Count)];
+			bool challenge = Speedrun.ChallengeWorld.Active;
+			plan.GuardianPick = LayoutGraph.PickGuardian(seed, floor, info.Guardians.Length, challenge ? null : i => !slain.Contains(info.Guardians[i][0]));
+			plan.Fingerprint = LayoutGraph.Fnv1a(plan.Graph.Canonical(Speedrun.ChallengeGen.Version, floor, seed, plan.GuardianPick));
 			plan.Rooms[plan.BossRoom].Guardian = info.Guardians[plan.GuardianPick][0];
 			plan.PlaceInWorld(rng, info);
 			foreach (RoomPlan r in plan.Rooms)
@@ -124,140 +115,23 @@ namespace Terralayer.Common.Depths
 			return plan;
 		}
 
-		// ------------------------------------------------------------------ graph
+		/// <summary>The maze this plan was built from (kept for the layout fingerprint).</summary>
+		public LayoutGraph Graph { get; private set; }
 
-		private RoomPlan AddRoom(Point grid)
+		/// <summary>FNV-1a of the maze's canonical text: identical for every player on the same seed and generation version.</summary>
+		public string Fingerprint { get; private set; } = "";
+
+		private void Adopt(LayoutGraph g)
 		{
-			var r = new RoomPlan { Id = Rooms.Count, Grid = grid };
-			Rooms.Add(r);
-			Grid[grid] = r.Id;
-			return r;
-		}
-
-		private void Link(RoomPlan a, RoomPlan b)
-		{
-			Point d = new(b.Grid.X - a.Grid.X, b.Grid.Y - a.Grid.Y);
-			Dir dir = d.X == 1 ? Dir.Right : d.X == -1 ? Dir.Left : d.Y == 1 ? Dir.Down : Dir.Up;
-			a.Links[(int)dir] = b.Id;
-			b.Links[(int)Opposite(dir)] = a.Id;
-		}
-
-		private void BuildGraph(Random rng, FloorInfo info)
-		{
-			int target = rng.Next(info.RoomsMin, info.RoomsMax + 1);
-			int mainLength = Math.Clamp(target / 2 + 1, 5, 9);
-
-			RoomPlan start = AddRoom(Point.Zero);
-			StartRoom = start.Id;
-			var path = new List<RoomPlan> { start };
-
-			// Main path: a wandering walk that mostly heads east, ending at the guardian.
-			RoomPlan cur = start;
-			for (int i = 1; i < mainLength; i++) {
-				var options = new List<(Dir dir, int weight)>();
-				foreach (Dir d in new[] { Dir.Right, Dir.Up, Dir.Down }) {
-					Point g = cur.Grid + Step(d);
-					if (!Grid.ContainsKey(g))
-						options.Add((d, d == Dir.Right ? 3 : 1));
-				}
-				if (options.Count == 0)
-					break;
-				Dir pick = Weighted(options, rng);
-				RoomPlan next = AddRoom(cur.Grid + Step(pick));
-				Link(cur, next);
-				path.Add(next);
-				cur = next;
-			}
-			BossRoom = cur.Id;
-			Point bossGrid = cur.Grid;
-
-			// Side branches hanging off the main path and each other (never touching the guardian).
-			int attempts = 0;
-			while (Rooms.Count < target && attempts++ < 600) {
-				RoomPlan from = Rooms[rng.Next(Rooms.Count)];
-				if (from.Id == BossRoom)
-					continue;
-				Dir d = (Dir)rng.Next(4);
-				Point g = from.Grid + Step(d);
-				if (Grid.ContainsKey(g) || Adjacent(g, bossGrid))
-					continue;
-				Link(from, AddRoom(g));
-			}
-
-			// A few loops so the maze isn't a pure tree.
-			foreach (RoomPlan a in Rooms) {
-				if (a.Id == BossRoom)
-					continue;
-				foreach (Dir d in new[] { Dir.Right, Dir.Down }) {
-					if (a.Links[(int)d] >= 0)
-						continue;
-					if (Grid.TryGetValue(a.Grid + Step(d), out int bId) && bId != BossRoom && rng.NextDouble() < 0.12)
-						Link(a, Rooms[bId]);
-				}
-			}
-		}
-
-		private static bool Adjacent(Point a, Point b) => Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y) == 1;
-
-		private static T Weighted<T>(List<(T item, int weight)> options, Random rng)
-		{
-			int total = options.Sum(o => o.weight);
-			int roll = rng.Next(total);
-			foreach (var o in options) {
-				roll -= o.weight;
-				if (roll < 0)
-					return o.item;
-			}
-			return options[0].item;
-		}
-
-		private void AssignKinds(Random rng, int floor)
-		{
-			foreach (RoomPlan r in Rooms)
-				r.Kind = RoomKind.Combat;
-			Rooms[StartRoom].Kind = RoomKind.Start;
-			Rooms[BossRoom].Kind = RoomKind.Boss;
-
-			// Dead ends become special rooms, furthest from the start first.
-			var leaves = Rooms.Where(r => r.Kind == RoomKind.Combat && r.LinkCount == 1)
-				.OrderByDescending(r => Math.Abs(r.Grid.X) + Math.Abs(r.Grid.Y)).ToList();
-			var specials = new List<RoomKind> { RoomKind.Treasure };
-			if (rng.NextDouble() < 0.6) specials.Add(RoomKind.Forge);
-			if (rng.NextDouble() < 0.7) specials.Add(RoomKind.Shrine);
-			if (floor >= 2 && rng.NextDouble() < 0.75) specials.Add(RoomKind.Merchant);
-			if (rng.NextDouble() < 0.5) specials.Add(RoomKind.Treasure);
-			for (int i = 0; i < specials.Count && i < leaves.Count; i++)
-				leaves[i].Kind = specials[i];
-
-			var combat = Rooms.Where(r => r.Kind == RoomKind.Combat && !Adjacent(r.Grid, Rooms[StartRoom].Grid)).ToList();
-			// One ambush (and so one champion) a floor; from floor 3 sometimes a second.
-			int ambushes = Math.Min(combat.Count, 1 + (floor >= 3 && rng.NextDouble() < 0.35 ? 1 : 0));
-			for (int i = 0; i < ambushes; i++) {
-				RoomPlan pick = combat[rng.Next(combat.Count)];
-				pick.Kind = RoomKind.Ambush;
-				combat.Remove(pick);
-			}
-
-			FloorInfo info = FloorDefs.Get(floor);
-			var assigned = new HashSet<int>();
-			foreach (RoomPlan r in Rooms) {
-				r.Seed = rng.Next();
-				// No two connected rooms share a layout.
-				var neighbours = r.Links.Where(l => l >= 0 && assigned.Contains(l)).Select(l => Rooms[l].Arch).ToHashSet();
-				var options = info.Archetypes.Where(a => !neighbours.Contains(a.type)).Select(a => (a.type, a.weight)).ToList();
-				if (options.Count == 0)
-					options = info.Archetypes.Select(a => (a.type, a.weight)).ToList();
-				assigned.Add(r.Id);
-				r.Arch = r.Kind switch {
-					// 1.3: the first floor's portal room (where every descent begins) is the family's Trophy Room.
-					RoomKind.Start => floor == 1 ? Archetype.TrophyRoom : Archetype.Start,
-					RoomKind.Boss => info.BossArch,
-					RoomKind.Forge => Archetype.Forge,
-					RoomKind.Treasure => Archetype.Vault,
-					RoomKind.Shrine => Archetype.Shrine,
-					RoomKind.Merchant => Archetype.Merchant,
-					_ => Weighted(options, rng)
-				};
+			Graph = g;
+			StartRoom = g.StartRoom;
+			BossRoom = g.BossRoom;
+			foreach (LayoutRoom lr in g.Rooms) {
+				var r = new RoomPlan { Id = lr.Id, Grid = new Point(lr.X, lr.Y), Kind = lr.Kind, Arch = lr.Arch, Seed = lr.Seed };
+				for (int d = 0; d < 4; d++)
+					r.Links[d] = lr.Links[d];
+				Rooms.Add(r);
+				Grid[r.Grid] = r.Id;
 			}
 		}
 

@@ -1,3 +1,11 @@
+Terralayer 1.3.2 (in development)
+
+New
+- Wayshard: a rare splinter of a rift. Use it in the Depths to pick an explored, cleared room on the map, then channel for 1.5s to step through. A hit breaks the channel (the shard isn't spent), it won't open from a sealed room, and it's single use (carry up to 3).
+- Riftwalkers are attuned to Wayshards: for anyone with Rift Jump, a Wayshard restores 50 ability charge instead (a free jump). Rift Jump stays instant, reusable, usable from sealed rooms, able to reach any explored room, and the only rift travel with the speed surge.
+- Where to find them: wooden chests 5%, treasure (gold) chests 12%, champion caches 20%, and the Peddler from floor 2 (6g + 2g per floor).
+- Speedrun challenges: seeded challenges from the wiki, recorded in game, submitted only if you choose to. Talk to the Gatekeeper or type /speedrun.
+
 Terralayer 1.3
 
 Fixes

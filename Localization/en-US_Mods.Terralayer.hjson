@@ -150,6 +150,11 @@ Items: {
 		Tooltip: ""
 	}
 
+	Wayshard: {
+		DisplayName: Wayshard
+		Tooltip: ""
+	}
+
 	FortitudeRune: {
 		DisplayName: Fortitude Rune
 		Tooltip: ""
