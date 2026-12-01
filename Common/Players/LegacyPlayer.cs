@@ -802,6 +802,7 @@ namespace Terralayer.Common.Players
 
 			try {
 				string fate = damageSource.GetDeathText(HeirTitle).ToString();
+				Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnHeirDeath(fate, wasInRun ? RunFloor : 0);
 				LastDeath = new DeathRecord {
 					Name = HeirTitle,
 					ClassName = Heir?.ClassLabel ?? ClassName,
@@ -1089,6 +1090,7 @@ namespace Terralayer.Common.Players
 				ChartActive = true;
 				Main.NewText("The Cartographer's chart reveals this floor.", new Color(200, 230, 160));
 			}
+			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnArrive(floor, newRun);
 		}
 
 		/// <summary>Ends the descent (on the next update). The heir comes home with everything they carry.</summary>
@@ -1102,6 +1104,7 @@ namespace Terralayer.Common.Players
 		{
 			if (!InRun)
 				return;
+			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnRunEnd(how);
 			long purse = Coins.InPurse(Player);
 			long bonus = how switch {
 				RunEnd.Victory => purse * 15 / 100,
@@ -1155,7 +1158,8 @@ namespace Terralayer.Common.Players
 			}
 			RoomPlan room = depths.RoomOf(Player);
 			if (room != null && !Player.dead) {
-				VisitedRooms.Add(room.Id);
+				if (VisitedRooms.Add(room.Id))
+					Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnRoomEntered(depths.Floor, room);
 				if (!InRun && !pendingEnd.HasValue) {
 					InRun = true;
 					RunFloor = depths.Floor;

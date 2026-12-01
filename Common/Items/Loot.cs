@@ -249,6 +249,7 @@ namespace Terralayer.Common.Items
 					items.Add(RollMain(floor, favored, 0, rng));
 					items.Add(Shards(1 + rng.Next(2) + floor / 2));
 					items.Add(RollPotion(floor, rng));
+					MaybeWayshard(items, 0.05, rng);
 					AddGold(items, (long)(goldBase * (0.6 + rng.NextDouble()) * goldMult));
 					break;
 				case ChestKind.Gold:
@@ -257,12 +258,14 @@ namespace Terralayer.Common.Items
 					items.Add(RollPotion(floor, rng));
 					if (rng.NextDouble() < 0.25)
 						items.Add(RollRune(0, rng));
+					MaybeWayshard(items, 0.12, rng);
 					AddGold(items, (long)(goldBase * (1.5 + rng.NextDouble()) * goldMult));
 					break;
 				case ChestKind.Champion:
 					items.Add(RollMain(floor, favored, 1, rng, 0.55, 0.3));
 					items.Add(Shards(3 + rng.Next(3) + floor));
 					items.Add(Healing(floor, 2));
+					MaybeWayshard(items, 0.20, rng);
 					AddGold(items, (long)(goldBase * (2 + rng.NextDouble()) * goldMult));
 					break;
 				case ChestKind.Guardian:
@@ -275,6 +278,15 @@ namespace Terralayer.Common.Items
 			}
 			AddAmmo(items, endless: kind is ChestKind.Champion or ChestKind.Guardian);
 			return items;
+		}
+
+		/// <summary>1.3.2: chests sometimes hold a Wayshard (wooden 5%, gold 12%, champion 20%).</summary>
+		public const double WayshardWooden = 0.05, WayshardGold = 0.12, WayshardChampion = 0.20;
+
+		private static void MaybeWayshard(List<Item> items, double chance, Random rng)
+		{
+			if (rng.NextDouble() < chance)
+				items.Add(new Item(Terraria.ModLoader.ModContent.ItemType<Wayshard>()));
 		}
 
 		/// <summary>Refinement shards for the Smith.</summary>

@@ -303,6 +303,7 @@ namespace Terralayer.Common.Players
 		{
 			RunBoons[(int)stat] += stacks;
 			Player.GetModPlayer<Quests.QuestPlayer>().OnBoonTaken();
+			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnBoonTaken(stat, stacks);
 			BoonInfo b = Boons.Get(stat);
 			Main.NewText($"{b.Name}: {b.PerStack}" + (stacks > 1 ? $" x{stacks}" : "") + " for this descent.", b.Color);
 		}
@@ -313,6 +314,7 @@ namespace Terralayer.Common.Players
 			for (int i = 0; i < count; i++) {
 				BoonStat s = Boons.Random(rng);
 				RunBoons[(int)s]++;
+				Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnBoonTaken(s, 1);
 				names.Add($"{Boons.Get(s).Name} ({Boons.Get(s).PerStack})");
 			}
 			Player.GetModPlayer<Quests.QuestPlayer>().OnBoonTaken();
