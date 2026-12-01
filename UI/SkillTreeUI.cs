@@ -123,6 +123,8 @@ namespace Terralayer.UI
 				return null;
 			if (k.Path == HeirClass.Fishron && !lp.Player.GetModPlayer<Common.Secrets.SecretPlayer>().DukeSlain)
 				return "A secret class. ???";
+			if (k.Path == HeirClass.Spelunker)
+				return "Unlocked with a Spelunker's Charter, sold now and then by the Peddler in the Depths";
 			if (k.Parent != null && !lp.UnlockedKits.Contains(k.Parent))
 				return $"Requires the {ClassKits.Get(k.Parent).Name} class";
 			int floor = ClassKits.RequiredFloor(k);

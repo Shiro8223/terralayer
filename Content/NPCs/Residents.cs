@@ -366,6 +366,10 @@ namespace Terralayer.Content.NPCs
 
 		public const int StockSize = 10;
 
+		/// <summary>Weight 1 against a pool of about 60: in roughly one merchant room in seven.</summary>
+		private static readonly (int floor, int weight, Func<int, Random, Item> make) CharterOption =
+			(2, 1, (f, r) => new Item(ModContent.ItemType<SpelunkersCharter>()) { shopCustomPrice = Item.buyPrice(gold: SpelunkersCharter.PriceGold(f)) });
+
 		/// <summary>
 		/// 1.3: a random stock instead of a fixed list. Ten picks from <see cref="Pool"/> (what this floor allows),
 		/// always including healing potions. The same for the whole floor (seeded by the layout), new on every floor
@@ -379,6 +383,9 @@ namespace Terralayer.Content.NPCs
 			int floor = Math.Max(1, depths.Floor);
 			var rng = new Random((depths.Plan?.Seed ?? 1) * 7 + floor * 131);
 			var options = Pool.Where(p => p.floor <= floor).ToList();
+			// 1.3.3: now and then a Spelunker's Charter, until the family has the class.
+			if (!Main.LocalPlayer.GetModPlayer<LegacyPlayer>().UnlockedKits.Contains(SpelunkersCharter.KitKey))
+				options.Add(CharterOption);
 			int slot = 0;
 			items[slot++] = options[0].make(floor, rng); // healing potions, always
 			options.RemoveAt(0);

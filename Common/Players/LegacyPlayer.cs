@@ -453,7 +453,8 @@ namespace Terralayer.Common.Players
 
 			float boonGold = 0f;
 			Boons.Apply(Player, RunBoons, ref boonGold);
-			GoldFind = 1f + (Heir?.GoldBonus ?? 0f) + 0.08f * Upgrades[(int)UpgradeType.Fortune] + ArmorGoldBonus + boonGold;
+			GoldFind = 1f + (Heir?.GoldBonus ?? 0f) + 0.08f * Upgrades[(int)UpgradeType.Fortune] + ArmorGoldBonus + boonGold
+				+ (Class == HeirClass.Spelunker ? SpelunkerGold : 0f) + (GoldRushTicks > 0 ? GoldRushGold : 0f);
 		}
 
 		public override void UpdateLifeRegen()

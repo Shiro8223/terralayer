@@ -45,7 +45,7 @@ namespace Terralayer.Common.Items
 
 		public static bool IsWeapon(Item item) =>
 			item.damage > 0 && item.maxStack == 1 && !item.accessory && item.useStyle != ItemUseStyleID.None &&
-			item.ammo == AmmoID.None && !item.consumable && item.pick == 0 && item.axe == 0 && item.hammer == 0 &&
+			item.ammo == AmmoID.None && !item.consumable && (item.pick == 0 && item.axe == 0 && item.hammer == 0 || Loot.IsLineWeapon(item.type)) &&
 			item.createTile < 0 && item.headSlot < 0 && item.bodySlot < 0 && item.legSlot < 0;
 
 		public override bool AppliesToEntity(Item entity, bool lateInstantiation) => lateInstantiation && IsWeapon(entity);

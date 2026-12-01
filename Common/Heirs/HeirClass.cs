@@ -21,6 +21,7 @@ namespace Terralayer.Common.Heirs
 		Riftwalker,   // rift magic; travels between explored rooms
 		Chronomancer, // frost, clockwork guns and old blades; rewinds time
 		Fishron,      // Tidecaller: secret class, unlocked by defeating Duke Fishron
+		Spelunker,    // 1.3.3: mining side class; its charter is sold, rarely, by the Peddler
 		Count
 	}
 
@@ -74,6 +75,9 @@ namespace Terralayer.Common.Heirs
 			new("Tidecaller", "Tidelord", "+8% damage, swims like a fish; Fishron Wings are part of the heir",
 				"Typhoon", "Loose six razor typhoons that seek out enemies near the cursor.",
 				AbilityKind.Burst, 40f, new Color(90, 200, 225)),
+			new("Spelunker", "Prospector", "+25% gold found, +25% tool damage; coins fly to you and treasure glows",
+				"Gold Rush", "Fling a spray of gold coins at the cursor and gild every enemy nearby (they drop more coins). For 8 seconds you find 50% more gold.",
+				AbilityKind.Burst, 40f, new Color(255, 200, 70)),
 		};
 
 		public static ClassInfo Get(HeirClass c) => Infos[(int)c];
@@ -114,6 +118,11 @@ namespace Terralayer.Common.Heirs
 				case HeirClass.Fishron:
 					p.GetDamage(DamageClass.Generic) += 0.08f;
 					p.accFlipper = true;
+					break;
+				case HeirClass.Spelunker:
+					// +25% gold found is added in LegacyPlayer.PostUpdateEquips; tool damage in ToolWeapons.
+					p.goldRing = true;     // coins fly to you
+					p.findTreasure = true; // Spelunker sight: treasure glows
 					break;
 				case HeirClass.Chronomancer:
 					p.GetAttackSpeed(DamageClass.Generic) += 0.06f;
@@ -214,6 +223,8 @@ namespace Terralayer.Common.Heirs
 			new("Chronarch", "Chronarch", HeirClass.Chronomancer, 3, "Hourwarden", new int[] { ItemID.TitaniumHeadgear, ItemID.TitaniumBreastplate, ItemID.TitaniumLeggings }, new int[] { ItemID.CrossNecklace }, ItemID.FlowerofFrost, 75 * G, 7),
 			// Tidecaller: secret. Not a starter; unlocked after Duke Fishron falls at the hidden sea.
 			new("Tidecaller", "Tidecaller", HeirClass.Fishron, 0, null, new int[] { ItemID.AnglerHat, ItemID.AnglerVest, ItemID.AnglerPants }, new int[] { ItemID.FishronWings }, ItemID.Swordfish, 150 * G, 8),
+			// Spelunker (1.3.3): a side class like the Tidecaller. Unlocked by a Spelunker's Charter, sold rarely by the Peddler.
+			new("Spelunker", "Spelunker", HeirClass.Spelunker, 0, null, new int[] { ItemID.MiningHelmet, ItemID.MiningShirt, ItemID.MiningPants }, new int[0], ItemID.CopperPickaxe, 0, 9),
 			new("Timeless", "the Timeless", HeirClass.Chronomancer, 5, "Chronarch", new int[] { ItemID.SpectreMask, ItemID.SpectreRobe, ItemID.SpectrePants }, new int[] { ItemID.CharmofMyths }, ItemID.Keybrand, 300 * G, 7),
 		};
 
@@ -239,6 +250,7 @@ namespace Terralayer.Common.Heirs
 			["Timekeeper"] = new ClassVariant[] { new("Clockhand", ItemID.TheUndertaker), new("Hourblade", ItemID.LeadBroadsword) },
 			["Hourwarden"] = new ClassVariant[] { new("Frostbinder", ItemID.SapphireStaff) },
 			["Tidecaller"] = new ClassVariant[] { new("Harpooner", ItemID.Harpoon), new("Tidecaster", ItemID.AquaScepter) },
+			["Spelunker"] = new ClassVariant[] { new("Tunneler", ItemID.DeathbringerPickaxe), new("Rockbreaker", ItemID.LeadHammer) },
 		};
 
 		/// <summary>Every way this class can start: its own weapon first, then any variants.</summary>
@@ -255,8 +267,11 @@ namespace Terralayer.Common.Heirs
 		/// <summary>The tier-0 class of a path (used for old saves and as a fallback).</summary>
 		public static ClassKit Starter(HeirClass path) => All.Find(k => k.Path == path && k.Tier == 0);
 
-		/// <summary>Tier-0 classes come unlocked, except the secret Tidecaller.</summary>
-		public static bool IsStarter(ClassKit k) => k.Tier == 0 && k.Path != HeirClass.Fishron;
+		/// <summary>Tier-0 classes come unlocked, except the side classes (Tidecaller, Spelunker).</summary>
+		public static bool IsStarter(ClassKit k) => k.Tier == 0 && !IsSideClass(k);
+
+		/// <summary>Side classes: unlocked by a secret (Tidecaller) or a rare find (Spelunker), never by the tree's tiers.</summary>
+		public static bool IsSideClass(ClassKit k) => k.Path is HeirClass.Fishron or HeirClass.Spelunker;
 
 		/// <summary>Guardian trophy (floor number) required before this tier can be unlocked.</summary>
 		public static int RequiredFloor(ClassKit k) => k.Tier;

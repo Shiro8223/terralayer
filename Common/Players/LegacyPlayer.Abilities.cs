@@ -62,6 +62,11 @@ namespace Terralayer.Common.Players
 
 		private int surgeTicks;
 
+		// Spelunker (1.3.3)
+		public const float SpelunkerGold = 0.25f;
+		public const float GoldRushGold = 0.5f;
+		public int GoldRushTicks;
+
 		// Wayshard (1.3.2)
 		private int wayshardChannel;
 		private int wayshardTarget = -1;
@@ -86,7 +91,7 @@ namespace Terralayer.Common.Players
 		public void ResetAbilityState()
 		{
 			chargeTicks = stormTicks = slamTicks = 0;
-			BulwarkTicks = AmbushTicks = RageTicks = PackTicks = surgeTicks = 0;
+			BulwarkTicks = AmbushTicks = RageTicks = PackTicks = surgeTicks = GoldRushTicks = 0;
 			RiftSelecting = false;
 			wayshardChannel = 0;
 			wayshardTarget = -1;
@@ -133,6 +138,7 @@ namespace Terralayer.Common.Players
 					HeirClass.Riftwalker => RiftJump(),
 					HeirClass.Chronomancer => Rewind(),
 					HeirClass.Fishron => Typhoon(),
+					HeirClass.Spelunker => GoldRush(),
 					_ => false
 				};
 				if (!used)
@@ -653,6 +659,30 @@ namespace Terralayer.Common.Players
 			return true;
 		}
 
+		// ------------------------------------------------------------------ Spelunker: Gold Rush (1.3.3)
+
+		private bool GoldRush()
+		{
+			Vector2 aim = Player.DirectionTo(Main.MouseWorld);
+			int damage = (int)(AbilityDamage(DamageClass.Melee) * 0.8f);
+			for (int i = 0; i < 7; i++) {
+				Vector2 v = aim.RotatedBy(MathHelper.ToRadians(-24 + 8 * i)) * Main.rand.NextFloat(10f, 13f);
+				Projectile.NewProjectile(AbilitySource, Player.Center, v, ProjectileID.GoldCoin, damage, 3f, Player.whoAmI);
+			}
+			// Gild everything close by: Midas makes them drop more coins.
+			foreach (NPC n in Main.ActiveNPCs)
+				if (!n.friendly && !n.townNPC && n.lifeMax > 5 && Vector2.Distance(n.Center, Player.Center) < 25 * 16)
+					n.AddBuff(BuffID.Midas, 600);
+			GoldRushTicks = 8 * 60;
+			for (int i = 0; i < 30; i++) {
+				Dust d = Dust.NewDustPerfect(Player.Center, DustID.GoldCoin, Main.rand.NextVector2Circular(6f, 6f), 0, default, 1.2f);
+				d.noGravity = true;
+			}
+			SoundEngine.PlaySound(SoundID.Coins, Player.Center);
+			SoundEngine.PlaySound(SoundID.Item37, Player.Center);
+			return true;
+		}
+
 		// ------------------------------------------------------------------ per tick
 
 		/// <summary>Local player, every tick (from PostUpdate).</summary>
@@ -668,6 +698,7 @@ namespace Terralayer.Common.Players
 			if (AmbushTicks > 0) AmbushTicks--;
 			if (RageTicks > 0) RageTicks--;
 			if (PackTicks > 0) PackTicks--;
+			if (GoldRushTicks > 0) GoldRushTicks--;
 			if (surgeTicks > 0) surgeTicks--;
 			if (rageHealCooldown > 0) rageHealCooldown--;
 

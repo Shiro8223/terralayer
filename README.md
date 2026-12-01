@@ -71,6 +71,7 @@ Classes are armour sets plus a weapon; higher tiers add accessories. A path's id
 | Beastmaster | **Spirit Pack**: three spectral wolves hunt for 10s; minions and whips +25% meanwhile | Acolyte → Beekeeper → Whipmaster → Spider Queen → Tiki Shaman |
 | Riftwalker | **Rift Jump**: open the map and step into any explored room (a short blink at home); rift travel gives a burst of speed | Rift Initiate → Waystrider → Voidwalker → Rift Lord |
 | Chronomancer | **Rewind**: snap back to where you were 3s ago, with that moment's life if higher, shedding debuffs | Timekeeper → Hourwarden → Chronarch → the Timeless |
+| Spelunker (1.3.3, side class) | **Gold Rush**: a spray of gold coins at the cursor, every nearby enemy gilded (Midas), then 8s of +50% gold found. Passive: +25% gold found, +25% tool damage, coin magnet, treasure sight | Spelunker (one class; unlocked with a **Spelunker's Charter**, sold rarely by the Peddler from floor 2) |
 
 ## Shrines
 

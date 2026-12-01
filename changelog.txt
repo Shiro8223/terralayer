@@ -1,3 +1,12 @@
+Terralayer 1.3.3 (in development)
+
+New
+- Spelunker: a new side class. Fights with mining tools: three evolution lines of picks (Copper Pickaxe to Shroomite Digging Claw), drills (Deathbringer Pickaxe to Laser Drill) and hammers (Lead Hammer to The Axe). The terrain stays protected, so they only ever hit monsters.
+- Spelunker passive: +25% gold found, +25% tool damage, coins fly to you (Gold Ring) and treasure glows (Spelunker sight). Wears Mining armor; variants Tunneler (drills) and Rockbreaker (hammers).
+- Spelunker ability, Gold Rush (40 charge): fling a spray of gold coins at the cursor and gild every enemy nearby (Midas: they drop more coins); for 8 seconds you find 50% more gold.
+- Spelunker's Charter: the only way to unlock the class. The Peddler sells it now and then from floor 2 (roughly one merchant room in seven) for 20g + 5g per floor, until your family has the class.
+- Tools in the Spelunker's lines hit 75% harder in Terralayer worlds (vanilla tools deal about half a sword's damage).
+
 Terralayer 1.3.2 (in development)
 
 New

@@ -155,6 +155,11 @@ Items: {
 		Tooltip: ""
 	}
 
+	SpelunkersCharter: {
+		DisplayName: Spelunker's Charter
+		Tooltip: ""
+	}
+
 	FortitudeRune: {
 		DisplayName: Fortitude Rune
 		Tooltip: ""

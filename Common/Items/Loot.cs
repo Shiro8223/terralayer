@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Terralayer.Common.Heirs;
 using Terralayer.Common.Utilities;
 using Terralayer.Content.Items;
@@ -73,7 +74,22 @@ namespace Terralayer.Common.Items
 				new int[] { ItemID.Harpoon, ItemID.Musket, ItemID.Toxikarp, ItemID.Gatligator, ItemID.TacticalShotgun },
 				new int[] { ItemID.AquaScepter, ItemID.GoldenShower, ItemID.CrystalVileShard, ItemID.VenomStaff, ItemID.TempestStaff },
 			},
+			// Spelunker (1.3.3): mining tools as weapons. The terrain stays protected, so they only ever hit monsters.
+			[HeirClass.Spelunker] = new[] {
+				new int[] { ItemID.CopperPickaxe, ItemID.GoldPickaxe, ItemID.ReaverShark, ItemID.Picksaw, ItemID.ShroomiteDiggingClaw },
+				new int[] { ItemID.DeathbringerPickaxe, ItemID.MoltenPickaxe, ItemID.AdamantiteDrill, ItemID.ChlorophyteDrill, ItemID.LaserDrill },
+				new int[] { ItemID.LeadHammer, ItemID.MeteorHamaxe, ItemID.MoltenHamaxe, ItemID.Pwnhammer, ItemID.TheAxe },
+			},
 		};
+
+		private static HashSet<int> lineWeapons;
+
+		/// <summary>Is this item a stage of any evolution line? (Mining tools only count as weapons when they are.)</summary>
+		public static bool IsLineWeapon(int type)
+		{
+			lineWeapons ??= Lines.Values.SelectMany(l => l).SelectMany(l => l).ToHashSet();
+			return lineWeapons.Contains(type);
+		}
 
 		// Thin pools, mobility early. No wings before tier 4. No basic Grappling Hook: every heir already starts with one.
 		private static readonly int[][] Accessories = {
