@@ -255,8 +255,14 @@ namespace Terralayer.Common.Depths
 				runGoldMult = goldMult;
 				RunLifeMult = Math.Max(1f, lifeMult);
 				var world = TerralayerWorld.Instance;
-				int seed = world.LayoutPinned && world.PinnedSeed != 0 ? world.PinnedSeed : Main.rand.Next(1, int.MaxValue);
-				world.PinnedSeed = seed;
+				int seed;
+				if (Speedrun.ChallengeWorld.Active)
+					// Speedrun challenge: every floor comes from the challenge seed, the same for every player.
+					seed = Speedrun.ChallengeWorld.Instance.FloorSeed(floor);
+				else {
+					seed = world.LayoutPinned && world.PinnedSeed != 0 ? world.PinnedSeed : Main.rand.Next(1, int.MaxValue);
+					world.PinnedSeed = seed;
+				}
 				BuildFloor(floor, seed);
 			}
 			return FloorPlan.StandPosition(Plan.Rooms[Plan.StartRoom].Feature, player);
@@ -288,7 +294,7 @@ namespace Terralayer.Common.Depths
 				return;
 			var travellers = PlayersInDepths();
 			Streak++;
-			BuildFloor(Floor + 1, Main.rand.Next(1, int.MaxValue));
+			BuildFloor(Floor + 1, Speedrun.ChallengeWorld.Active ? Speedrun.ChallengeWorld.Instance.FloorSeed(Floor + 1) : Main.rand.Next(1, int.MaxValue));
 			Chat.Announce($"Floor {Floor}: {Plan.Info.Name}. Gold streak x{StreakMultiplier:0.00}!", new Color(120, 220, 255));
 			foreach (Player p in travellers)
 				TerralayerNet.SendArrive(p, FloorPlan.StandPosition(Plan.Rooms[Plan.StartRoom].Feature, p), Floor);
@@ -728,6 +734,7 @@ namespace Terralayer.Common.Depths
 			Guardian = GuardianState.Fighting;
 			guardianKilled = false;
 			Sync();
+			Speedrun.SpeedrunPlayer.NotifyGuardianSpawned(Floor, pick[0]);
 		}
 
 		public void OnGuardianKilled() => guardianKilled = true;
@@ -751,6 +758,7 @@ namespace Terralayer.Common.Depths
 					Chat.Announce("A hallowed chest shimmers into being. It looks like it's waiting for a key.", new Color(255, 180, 255));
 			}
 
+			Speedrun.SpeedrunPlayer.NotifyGuardianDefeated(Floor, lastGuardian);
 			var world = TerralayerWorld.Instance;
 			world.RecordBossKill(lastGuardian);
 			if (Floor == world.MaxFloorUnlocked && Floor < FloorDefs.Count) {

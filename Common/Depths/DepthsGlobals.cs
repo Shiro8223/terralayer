@@ -253,6 +253,8 @@ namespace Terralayer.Common.Depths
 				depths.OnGuardianKilled();
 			if (npc.type == NPCID.MoonLordCore)
 				TerralayerWorld.Instance.OnMoonLordSlain();
+			if (FromDepths && !Guardian && npc.lastInteraction is >= 0 and < Main.maxPlayers && Main.player[npc.lastInteraction].active)
+				Main.player[npc.lastInteraction].GetModPlayer<Speedrun.SpeedrunPlayer>().OnKill();
 			if (!Guardian)
 				depths.OnEnemyKilled(FromDepths ? Room : -1, npc.whoAmI);
 			if (Pirate)

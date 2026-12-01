@@ -24,6 +24,10 @@ namespace Terralayer.Common.Commands
 				caller.Reply("This isn't a Terralayer world. Create a new world with the mod enabled.");
 				return;
 			}
+			if (Speedrun.ChallengeWorld.Active) {
+				caller.Reply("Testing commands are disabled in speedrun challenge worlds. (/speedrun status shows your run.)");
+				return;
+			}
 			Player player = caller.Player;
 			var lp = player.GetModPlayer<LegacyPlayer>();
 			string sub = args.Length > 0 ? args[0].ToLowerInvariant() : "";

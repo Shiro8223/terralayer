@@ -49,6 +49,7 @@ This folder is linked into tModLoader as `Documents\My Games\Terraria\tModLoader
   - Both the homestead forge and **Field Runeforge** rooms work on your hotbar weapons and worn armour (field forges at 1.5× the fee).
   - Three identical runes fuse into the next rarity, keeping the **best odds of the three +6%**.
 - **Chests** are rare (15% of combat rooms). Each holds one main item (a weapon, accessory or armour piece) plus a potion and coins. Your path's weapons show up 85% of the time. Ranged weapons come with ammo. **Looted armour always comes with a random armour rune** already inscribed. The basic Grappling Hook is never loot (every heir starts with one).
+- **Wayshards** (1.3.2) are rare rift splinters: in the Depths, pick an explored, cleared room on the map and channel for 1.5 s to step through. A hit breaks the channel (the shard is kept), they won't open from a sealed room, and each is single use (carry 3). Anyone with Rift Jump is attuned instead: a Wayshard restores 50 ability charge. Found in wooden (5%), treasure (12%) and champion (20%) chests, and at the Peddler from floor 2.
 - **Wings** don't drop before floor 4 and get only 35% of their normal flight time.
 - Monsters drop only hearts, mana stars and coins.
 - The **Wooden Yoyo** deals double damage in Terralayer worlds.
@@ -115,6 +116,19 @@ General rooms: halls, caverns, shafts, lava forges, sky gardens, trap gauntlets 
 | 3 | Cinder Keep | 18–20 | **Wall of Flesh** (fixed, hellbridge arena) |
 | 4 | Prism Spire | 19–21 | The Destroyer, Skeletron Prime, The Twins, Queen Slime |
 | 5 | Sunken Temple | 20–23 | Plantera, Golem, Empress of Light |
+
+## Speedrun challenges
+
+Seeded challenges published on the wiki (terralayer-wiki.vercel.app/community/speedruns). Talk to the Gatekeeper and choose **Speedrun challenges**, or type `/speedrun`.
+
+- **Binding:** a challenge is bound to a fresh world before the first descent, singleplayer only. From then on every floor of that world comes from the challenge seed (`ChallengeGen.FloorSeed`), with a fixed guardian pick. Ordinary worlds are untouched.
+- **Recording:** `SpeedrunPlayer` records the attempt as an event log with a real-time clock and a game-tick counter. A death, a restored save backup, leaving the world mid-run or going home early ends qualification. Testing commands are off in challenge worlds.
+- **Nothing is uploaded unless the player asks:**
+  - linking the game to a wiki account (device code);
+  - optionally registering the attempt and sending live checkpoints (chosen at the start);
+  - submitting at the end (the result screen asks first).
+- **Layout code:** the floor maze lives in `Common/Depths/LayoutGraph.cs` (pure C#), mirrored by the wiki's server. **Bump `ChallengeGen.Version` whenever maze generation changes.**
+- Commands: `/speedrun` (board), `/speedrun result` (submit later), `/speedrun status`, `/speedrun fingerprint <seed>`.
 
 ## Testing commands (chat)
 

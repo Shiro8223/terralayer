@@ -147,7 +147,7 @@ namespace Terralayer.UI
 				RoomKind kind = ShownKind(lp, r);
 				(string icon, Color color) = Style(kind);
 				RoomState state = r.Id < depths.Rooms.Length ? depths.Rooms[r.Id] : null;
-				bool target = select && lp.CanRiftTo(r.Id);
+				bool target = select && lp.CanPickRoom(r.Id);
 
 				Color fill = visited ? Color.Lerp(new Color(60, 56, 90), color, 0.35f) : new Color(30, 28, 45);
 				if (state != null && state.Locked)
@@ -236,12 +236,13 @@ namespace Terralayer.UI
 			// Header bar
 			var header = new Rectangle(frame.X + 2, frame.Y + 2, frame.Width - 4, 44);
 			Draw.Rect(sb, header, new Color(32, 27, 54));
-			string title = select ? "Rift Jump: choose an explored room"
+			bool shard = lp.PickMode == LegacyPlayer.RiftPickMode.Wayshard;
+			string title = select ? (shard ? "Wayshard: choose a cleared room" : "Rift Jump: choose an explored room")
 				: plan != null ? $"Floor {depths.Floor}: {plan.Info.Name}"
 				: "The Homestead";
 			Utils.DrawBorderString(sb, title, new Vector2(header.X + 16, header.Center.Y + 2), select ? new Color(140, 235, 255) : Color.White, 1.05f, 0f, 0.5f);
 			string hint = select
-				? $"Click a glowing room   |   [{KeybindSystem.KeyName(KeybindSystem.Ability)}] or [M] to cancel"
+				? (shard ? "Click a glowing room, then hold still: a hit breaks the channel   |   [M] to cancel" : $"Click a glowing room   |   [{KeybindSystem.KeyName(KeybindSystem.Ability)}] or [M] to cancel")
 				: "[M] or Esc to close";
 			Utils.DrawBorderString(sb, hint, new Vector2(header.Right - 16, header.Center.Y + 2), new Color(180, 180, 200), 0.75f, 1f, 0.5f);
 
@@ -273,18 +274,18 @@ namespace Terralayer.UI
 			if (hovered >= 0) {
 				RoomPlan h = plan.Rooms[hovered];
 				if (select)
-					Main.hoverItemName = lp.CanRiftTo(hovered)
-						? $"Rift Jump to: {(KindRevealed(lp, h) ? KindName(ShownKind(lp, h)) : "explored room")}"
-						: depths.RoomOf(player)?.Id == hovered ? "You are here" : "Not explored yet";
+					Main.hoverItemName = lp.CanPickRoom(hovered)
+						? $"{(shard ? "Wayshard" : "Rift Jump")} to: {(KindRevealed(lp, h) ? KindName(ShownKind(lp, h)) : "explored room")}"
+						: depths.RoomOf(player)?.Id == hovered ? "You are here" : shard && depths.Rooms[hovered].Entered ? "Not cleared yet" : "Not explored yet";
 				else
 					Main.hoverItemName = KindRevealed(lp, h) ? KindName(ShownKind(lp, h)) : "Unexplored";
 
 				// Either mouse button picks the room (everything else in Terralayer is right-click).
 				bool click = Main.mouseLeft && Main.mouseLeftRelease || Main.mouseRight && Main.mouseRightRelease;
-				if (select && click && lp.CanRiftTo(hovered)) {
+				if (select && click && lp.CanPickRoom(hovered)) {
 					Main.mouseLeftRelease = false;
 					Main.mouseRightRelease = false;
-					lp.CompleteRiftJump(hovered);
+					lp.CompletePick(hovered);
 				}
 			}
 		}

@@ -10,16 +10,6 @@ namespace Terralayer.Common.Depths
 		Underworld   // hell's background glow and music
 	}
 
-	public enum Archetype
-	{
-		Start, Hall, Cavern, Shaft, Flooded, LavaForge, SkyGarden, Trap, Workshop, Vault, Shrine, Merchant, Arena, HellBridge, Forge,
-		// Themed combat halls with their own monsters
-		HopliteBarracks, GraniteCave, Ossuary, Library, Hive, SpiderNest, ImpDen, UnicornMeadow, LihzahrdSanctum, SlimePit,
-		// Natural caves in other materials
-		MushroomCave, IceCave, DesertCave, CrystalCave, MarbleCave, GraniteGrotto,
-		// 1.3: floor 1's start room
-		TrophyRoom
-	}
 
 	public record FloorInfo(
 		string Name,
