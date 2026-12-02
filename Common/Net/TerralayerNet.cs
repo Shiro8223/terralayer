@@ -24,6 +24,11 @@ namespace Terralayer.Common.Net
 		RequestMoon,    // client -> server: the secret portal was used
 		MoonArrive,     // server -> client: x, y
 		RoomReward,     // server -> client: you cleared a room, pick a reward
+		RequestCourt,   // client -> server: the prismatic rift was used (1.3.3)
+		CourtWon,       // server -> client: the daytime Empress fell with you in her Court (1.3.3)
+		SecretFlag,     // server -> client: a secret milestone for your save (1.3.3)
+		RequestSiege,   // client -> server: the Pirate Map was used (1.3.3)
+		SiegeReply,     // server -> client: did the siege start? (1.3.3)
 	}
 
 	public enum WorldAction : byte
@@ -48,10 +53,11 @@ namespace Terralayer.Common.Net
 					var cls = (HeirClass)reader.ReadByte();
 					float gold = reader.ReadSingle();
 					float life = reader.ReadSingle();
+					var difficulty = (DungeonDifficulty)reader.ReadByte();
 					if (Main.netMode != NetmodeID.Server)
 						return;
 					Player p = Main.player[whoAmI];
-					Vector2 pos = DepthsSystem.Instance.StartRun(floor, p, cls, gold, life);
+					Vector2 pos = DepthsSystem.Instance.StartRun(floor, p, cls, gold, life, difficulty);
 					SendArrive(p, pos, DepthsSystem.Instance.Floor);
 					break;
 				}
@@ -105,6 +111,53 @@ namespace Terralayer.Common.Net
 					Main.LocalPlayer.GetModPlayer<LegacyPlayer>().OnRoomCleared();
 					break;
 
+				case PacketType.RequestCourt:
+					if (Main.netMode == NetmodeID.Server) {
+						Vector2 pos = Secrets.EmpressCourt.Instance.Start(Main.player[whoAmI]);
+						ModPacket reply = Mod.GetPacket();
+						reply.Write((byte)PacketType.MoonArrive); // just a teleport
+						reply.Write(pos.X);
+						reply.Write(pos.Y);
+						reply.Send(whoAmI);
+					}
+					break;
+
+				case PacketType.CourtWon:
+					Main.LocalPlayer.GetModPlayer<Secrets.SecretPlayer>().OnCourtVictory();
+					break;
+
+				case PacketType.SecretFlag:
+					Main.LocalPlayer.GetModPlayer<Secrets.SecretPlayer>().Set((Secrets.SecretFlag)reader.ReadByte(), grant: true);
+					break;
+
+				case PacketType.RequestSiege:
+					if (Main.netMode == NetmodeID.Server) {
+						bool ok = Secrets.SecretEvents.Instance.TryStartSiege(Main.player[whoAmI], out string why);
+						ModPacket reply = Mod.GetPacket();
+						reply.Write((byte)PacketType.SiegeReply);
+						reply.Write(ok);
+						reply.Write(why ?? "");
+						reply.Send(whoAmI);
+					}
+					break;
+
+				case PacketType.SiegeReply: {
+					bool ok = reader.ReadBoolean();
+					string why = reader.ReadString();
+					Player me = Main.LocalPlayer;
+					if (!ok) {
+						Main.NewText(why, new Color(230, 200, 150));
+						break;
+					}
+					for (int i = 0; i < me.inventory.Length; i++)
+						if (me.inventory[i].type == ItemID.PirateMap) {
+							if (--me.inventory[i].stack <= 0)
+								me.inventory[i].TurnToAir();
+							break;
+						}
+					break;
+				}
+
 				case PacketType.SyncPlayer: {
 					int player = reader.ReadByte();
 					var lp = Main.player[player].GetModPlayer<LegacyPlayer>();
@@ -116,7 +169,7 @@ namespace Terralayer.Common.Net
 			}
 		}
 
-		public static void RequestRun(int floor, HeirClass cls, float goldMult, float lifeMult)
+		public static void RequestRun(int floor, HeirClass cls, float goldMult, float lifeMult, DungeonDifficulty difficulty)
 		{
 			ModPacket p = Mod.GetPacket();
 			p.Write((byte)PacketType.RequestRun);
@@ -124,6 +177,7 @@ namespace Terralayer.Common.Net
 			p.Write((byte)cls);
 			p.Write(goldMult);
 			p.Write(lifeMult);
+			p.Write((byte)difficulty);
 			p.Send();
 		}
 
@@ -132,6 +186,35 @@ namespace Terralayer.Common.Net
 			ModPacket p = Mod.GetPacket();
 			p.Write((byte)PacketType.RequestTrial);
 			p.Send();
+		}
+
+		public static void SendSecretFlag(Player player, Secrets.SecretFlag flag)
+		{
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.SecretFlag);
+			p.Write((byte)flag);
+			p.Send(player.whoAmI);
+		}
+
+		public static void RequestSiege()
+		{
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.RequestSiege);
+			p.Send();
+		}
+
+		public static void RequestCourt()
+		{
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.RequestCourt);
+			p.Send();
+		}
+
+		public static void SendCourtWon(Player player)
+		{
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.CourtWon);
+			p.Send(player.whoAmI);
 		}
 
 		public static void RequestMoonFight()

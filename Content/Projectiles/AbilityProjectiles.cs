@@ -5,12 +5,34 @@ using Terralayer.Common.Heirs;
 using Terralayer.Common.Players;
 using Terralayer.UI;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Terralayer.Content.Projectiles
 {
+	/// <summary>
+	/// 1.3.3: marks every projectile a class ability spawned (and anything those spawn in turn, like the orbs' bolts), so
+	/// their hits don't build ability charge.
+	/// </summary>
+	public class AbilityProjectile : GlobalProjectile
+	{
+		public override bool InstancePerEntity => true;
+
+		public bool FromAbility;
+
+		public static bool Is(Projectile p) => p.TryGetGlobalProjectile(out AbilityProjectile a) && a.FromAbility;
+
+		public override void OnSpawn(Projectile projectile, IEntitySource source)
+		{
+			if (source is EntitySource_Misc { Context: LegacyPlayer.AbilitySourceContext })
+				FromAbility = true;
+			else if (source is EntitySource_Parent { Entity: Projectile parent } && Is(parent))
+				FromAbility = true;
+		}
+	}
+
 	/// <summary>Arcane Orbit: one of three orbs circling the caster while the ability is on. Burns what it touches and fires bolts.</summary>
 	public class ArcaneOrb : ModProjectile
 	{
@@ -92,8 +114,8 @@ namespace Terralayer.Content.Projectiles
 			Projectile.tileCollide = false;
 			Projectile.ignoreWater = true;
 			Projectile.usesLocalNPCImmunity = true;
-			Projectile.localNPCHitCooldown = 20;
-			Projectile.timeLeft = 600;
+			Projectile.localNPCHitCooldown = 30; // 1.3.3: two bites a second (was three)
+			Projectile.timeLeft = LegacyPlayer.PackDuration;
 		}
 
 		public override void AI()

@@ -12,7 +12,7 @@ namespace Terralayer.UI
 	/// </summary>
 	public class GenTextures : ModSystem
 	{
-		private static Texture2D glow, star, vignette;
+		private static Texture2D glow, star, vignette, arrow;
 
 		public static Texture2D Glow => glow ??= Make(64, (x, y) => {
 			float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(32)) / 32f;
@@ -38,6 +38,18 @@ namespace Terralayer.UI
 			return t * t * (3f - 2f * t);
 		});
 
+		/// <summary>1.3.3: a dart-shaped arrowhead pointing right (+X), for the rift pointers at the screen's edge.</summary>
+		public static Texture2D Arrow => arrow ??= Make(64, (x, y) => {
+			int inside = 0;
+			for (int sx = 0; sx < 4; sx++)
+				for (int sy = 0; sy < 4; sy++)
+					if (InPolygon(ArrowPoints, x + (sx + 0.5f) / 4f, y + (sy + 0.5f) / 4f))
+						inside++;
+			return inside / 16f;
+		});
+
+		private static readonly Vector2[] ArrowPoints = { new(58, 32), new(10, 8), new(22, 32), new(10, 56) };
+
 		private static readonly Vector2[] StarPoints = BuildStar();
 
 		private static Vector2[] BuildStar()
@@ -51,11 +63,13 @@ namespace Terralayer.UI
 			return pts;
 		}
 
-		private static bool InStar(float x, float y)
+		private static bool InStar(float x, float y) => InPolygon(StarPoints, x, y);
+
+		private static bool InPolygon(Vector2[] points, float x, float y)
 		{
 			bool inside = false;
-			for (int i = 0, j = StarPoints.Length - 1; i < StarPoints.Length; j = i++) {
-				Vector2 a = StarPoints[i], b = StarPoints[j];
+			for (int i = 0, j = points.Length - 1; i < points.Length; j = i++) {
+				Vector2 a = points[i], b = points[j];
 				if ((a.Y > y) != (b.Y > y) && x < (b.X - a.X) * (y - a.Y) / (b.Y - a.Y) + a.X)
 					inside = !inside;
 			}
@@ -78,12 +92,13 @@ namespace Terralayer.UI
 
 		public override void Unload()
 		{
-			Texture2D g = glow, s = star, v = vignette;
-			glow = star = vignette = null;
+			Texture2D g = glow, s = star, v = vignette, a = arrow;
+			glow = star = vignette = arrow = null;
 			Main.QueueMainThreadAction(() => {
 				g?.Dispose();
 				s?.Dispose();
 				v?.Dispose();
+				a?.Dispose();
 			});
 		}
 	}

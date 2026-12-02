@@ -21,6 +21,11 @@ namespace Terralayer.Common.Heirs
 		Riftwalker,   // rift magic; travels between explored rooms
 		Chronomancer, // frost, clockwork guns and old blades; rewinds time
 		Fishron,      // Tidecaller: secret class, unlocked by defeating Duke Fishron
+		Spelunker,    // 1.3.3: mining side class; its charter is sold, rarely, by the Peddler
+		Corsair,      // 1.3.3 secret: beat the pirate siege
+		Discordant,   // 1.3.3 secret: claim the Rod of Discord
+		Lunarch,      // 1.3.3 secret: slay the Moon Lord
+		Empress,      // 1.3.3 secret: defeat the Empress of Light by night and by day in her Court
 		Count
 	}
 
@@ -63,7 +68,7 @@ namespace Terralayer.Common.Heirs
 				"Earthshatter", "Plunge to the ground and split it: shockwaves erupt to both sides. Then rage for 5 seconds (+20% damage, lifesteal).",
 				AbilityKind.Burst, 40f, new Color(255, 110, 90)),
 			new("Beastmaster", "Keeper", "+8% summon damage, +1 minion slot",
-				"Spirit Pack", "Howl up a pack of three spectral wolves that hunt for 10 seconds. Your minions and whips deal 25% more meanwhile.",
+				"Spirit Pack", "Howl up a pack of three spectral wolves that hunt for 8 seconds. Your minions and whips deal 25% more meanwhile.",
 				AbilityKind.Burst, 50f, new Color(255, 200, 110)),
 			new("Riftwalker", "Wayfarer", "+8% magic and ranged damage; rift travel grants a burst of speed",
 				"Rift Jump", "Open the floor map and step straight into any room you have already explored. (At home: a short blink.)",
@@ -74,6 +79,21 @@ namespace Terralayer.Common.Heirs
 			new("Tidecaller", "Tidelord", "+8% damage, swims like a fish; Fishron Wings are part of the heir",
 				"Typhoon", "Loose six razor typhoons that seek out enemies near the cursor.",
 				AbilityKind.Burst, 40f, new Color(90, 200, 225)),
+			new("Spelunker", "Prospector", "+25% gold found, +25% tool damage; coins fly to you and treasure glows",
+				"Gold Rush", "Fling a spray of gold coins at the cursor and gild every enemy nearby (they drop more coins). For 8 seconds you find 50% more gold.",
+				AbilityKind.Burst, 40f, new Color(255, 200, 70)),
+			new("Corsair", "Captain", "+8% melee and ranged damage, +8 defense (pirate garb is light)",
+				"Broadside", "Fire a broadside of six cannonballs at the cursor. For 5 seconds after, you attack 25% faster.",
+				AbilityKind.Burst, 40f, new Color(215, 75, 60)),
+			new("Discordant", "Harbinger", "+10% magic and summon damage; the Rod of Discord's Chaos State wears off twice as fast",
+				"Discord", "Tear through space up to 25 tiles toward the cursor, untouchable for a second. Crystal shards burst where you left and where you land, and enemies near your landing are confused for 3 seconds.",
+				AbilityKind.Burst, 35f, new Color(255, 110, 210)),
+			new("Lunarch", "Moonborn", "+8% damage, +4% crit chance, +20 max mana, +1 minion slot",
+				"Moonfall", "Phantasmal arrows rain down on the cursor for a second and a half. For 5 seconds after, you deal 15% more damage.",
+				AbilityKind.Burst, 45f, new Color(120, 255, 190)),
+			new("Empress", "Radiant", "+10% damage, +5% crit chance, +10% movement speed",
+				"Prismatic Rain", "A prismatic star crashes down on each of up to ten enemies near the cursor. For 5 seconds after, you shine: +10% damage and no knockback.",
+				AbilityKind.Burst, 40f, new Color(255, 175, 235)),
 		};
 
 		public static ClassInfo Get(HeirClass c) => Infos[(int)c];
@@ -114,6 +134,35 @@ namespace Terralayer.Common.Heirs
 				case HeirClass.Fishron:
 					p.GetDamage(DamageClass.Generic) += 0.08f;
 					p.accFlipper = true;
+					break;
+				case HeirClass.Spelunker:
+					// +25% gold found is added in LegacyPlayer.PostUpdateEquips; tool damage in ToolWeapons.
+					p.goldRing = true;     // coins fly to you
+					p.findTreasure = true; // Spelunker sight: treasure glows
+					break;
+				case HeirClass.Corsair:
+					p.GetDamage(DamageClass.Melee) += 0.08f;
+					p.GetDamage(DamageClass.Ranged) += 0.08f;
+					p.statDefense += 8; // the pirate garb is vanity: no armor of its own
+					break;
+				case HeirClass.Discordant: {
+					p.GetDamage(DamageClass.Magic) += 0.10f;
+					p.GetDamage(DamageClass.Summon) += 0.10f;
+					int chaos = p.FindBuffIndex(BuffID.ChaosState);
+					if (chaos >= 0 && p.buffTime[chaos] > 1)
+						p.buffTime[chaos]--; // an extra tick a tick: half as long
+					break;
+				}
+				case HeirClass.Lunarch:
+					p.GetDamage(DamageClass.Generic) += 0.08f;
+					p.GetCritChance(DamageClass.Generic) += 4;
+					p.statManaMax2 += 20;
+					p.maxMinions += 1;
+					break;
+				case HeirClass.Empress:
+					p.GetDamage(DamageClass.Generic) += 0.10f;
+					p.GetCritChance(DamageClass.Generic) += 5;
+					p.moveSpeed += 0.10f;
 					break;
 				case HeirClass.Chronomancer:
 					p.GetAttackSpeed(DamageClass.Generic) += 0.06f;
@@ -214,6 +263,22 @@ namespace Terralayer.Common.Heirs
 			new("Chronarch", "Chronarch", HeirClass.Chronomancer, 3, "Hourwarden", new int[] { ItemID.TitaniumHeadgear, ItemID.TitaniumBreastplate, ItemID.TitaniumLeggings }, new int[] { ItemID.CrossNecklace }, ItemID.FlowerofFrost, 75 * G, 7),
 			// Tidecaller: secret. Not a starter; unlocked after Duke Fishron falls at the hidden sea.
 			new("Tidecaller", "Tidecaller", HeirClass.Fishron, 0, null, new int[] { ItemID.AnglerHat, ItemID.AnglerVest, ItemID.AnglerPants }, new int[] { ItemID.FishronWings }, ItemID.Swordfish, 150 * G, 8),
+			// Spelunker (1.3.3): a side class like the Tidecaller. Unlocked by a Spelunker's Charter, sold rarely by the Peddler.
+			new("Spelunker", "Spelunker", HeirClass.Spelunker, 0, null, new int[] { ItemID.MiningHelmet, ItemID.MiningShirt, ItemID.MiningPants }, new int[0], ItemID.CopperPickaxe, 0, 9),
+			// The secret classes (1.3.3), each unlocked by its secret quest (see SecretClasses). Like the Tidecaller, their
+			// strength matches their place in the Secrets branch: the Corsair starts with stage-2 gear, the Discordant
+			// stage 3, the Lunarch stage 4 (a tier-5 class's).
+			new("Corsair", "Corsair", HeirClass.Corsair, 0, null, new int[] { ItemID.PirateHat, ItemID.PirateShirt, ItemID.PiratePants }, new int[] { ItemID.LuckyCoin }, ItemID.FalconBlade, 0, 10),
+			new("Discordant", "Discordant", HeirClass.Discordant, 0, null, new int[] { ItemID.AncientHallowedHood, ItemID.AncientHallowedPlateMail, ItemID.AncientHallowedGreaves }, new int[0], ItemID.UnholyTrident, 0, 11),
+			new("Lunarch", "Lunarch", HeirClass.Lunarch, 0, null, new int[] { ItemID.StardustHelmet, ItemID.StardustBreastplate, ItemID.StardustLeggings }, new int[] { ItemID.CelestialStone }, ItemID.StarWrath, 0, 12),
+			// The Empress (secret, 1.3.3): four classes, one per treasure, all unlocked by her Court. Each starts with the
+			// stage-4 weapon of its line and evolves into her treasure. The Terraprisma Sovereign joins once the daytime
+			// Empress has fallen to each of the four (see SecretClasses).
+			new("EmpressStarlight", "Starlight Knight", HeirClass.Empress, 0, null, new int[] { ItemID.AncientHallowedMask, ItemID.AncientHallowedPlateMail, ItemID.AncientHallowedGreaves }, new int[0], ItemID.ChlorophyteClaymore, 0, 13),
+			new("EmpressEventide", "Eventide Archer", HeirClass.Empress, 0, null, new int[] { ItemID.AncientHallowedHelmet, ItemID.AncientHallowedPlateMail, ItemID.AncientHallowedGreaves }, new int[0], ItemID.PulseBow, 0, 13),
+			new("EmpressKaleidoscope", "Kaleidoscope Dancer", HeirClass.Empress, 0, null, new int[] { ItemID.AncientHallowedHood, ItemID.AncientHallowedPlateMail, ItemID.AncientHallowedGreaves }, new int[0], ItemID.MaceWhip, 0, 13),
+			new("EmpressNightglow", "Nightglow Sage", HeirClass.Empress, 0, null, new int[] { ItemID.AncientHallowedHeadgear, ItemID.AncientHallowedPlateMail, ItemID.AncientHallowedGreaves }, new int[0], ItemID.RainbowGun, 0, 13),
+			new("EmpressTerraprisma", "Terraprisma Sovereign", HeirClass.Empress, 0, null, new int[] { ItemID.FairyQueenMask, ItemID.AncientHallowedPlateMail, ItemID.AncientHallowedGreaves }, new int[] { ItemID.RainbowWings }, ItemID.EmpressBlade, 0, 13),
 			new("Timeless", "the Timeless", HeirClass.Chronomancer, 5, "Chronarch", new int[] { ItemID.SpectreMask, ItemID.SpectreRobe, ItemID.SpectrePants }, new int[] { ItemID.CharmofMyths }, ItemID.Keybrand, 300 * G, 7),
 		};
 
@@ -239,6 +304,10 @@ namespace Terralayer.Common.Heirs
 			["Timekeeper"] = new ClassVariant[] { new("Clockhand", ItemID.TheUndertaker), new("Hourblade", ItemID.LeadBroadsword) },
 			["Hourwarden"] = new ClassVariant[] { new("Frostbinder", ItemID.SapphireStaff) },
 			["Tidecaller"] = new ClassVariant[] { new("Harpooner", ItemID.Harpoon), new("Tidecaster", ItemID.AquaScepter) },
+			["Spelunker"] = new ClassVariant[] { new("Tunneler", ItemID.DeathbringerPickaxe), new("Rockbreaker", ItemID.LeadHammer) },
+			["Corsair"] = new ClassVariant[] { new("Gunner", ItemID.QuadBarrelShotgun), new("Chainhand", ItemID.Mace) },
+			["Discordant"] = new ClassVariant[] { new("Phasewarden", ItemID.Arkhalis), new("Xenocaller", ItemID.XenoStaff) },
+			["Lunarch"] = new ClassVariant[] { new("Skybow", ItemID.DD2BetsyBow), new("Nebulist", ItemID.NebulaBlaze) },
 		};
 
 		/// <summary>Every way this class can start: its own weapon first, then any variants.</summary>
@@ -255,8 +324,11 @@ namespace Terralayer.Common.Heirs
 		/// <summary>The tier-0 class of a path (used for old saves and as a fallback).</summary>
 		public static ClassKit Starter(HeirClass path) => All.Find(k => k.Path == path && k.Tier == 0);
 
-		/// <summary>Tier-0 classes come unlocked, except the secret Tidecaller.</summary>
-		public static bool IsStarter(ClassKit k) => k.Tier == 0 && k.Path != HeirClass.Fishron;
+		/// <summary>Tier-0 classes come unlocked, except the secret classes.</summary>
+		public static bool IsStarter(ClassKit k) => k.Tier == 0 && !IsSideClass(k);
+
+		/// <summary>The secret classes (Secrets branch of the skill tree): unlocked by their secret quests, never by the tree's tiers.</summary>
+		public static bool IsSideClass(ClassKit k) => SecretClasses.IsSecret(k.Path);
 
 		/// <summary>Guardian trophy (floor number) required before this tier can be unlocked.</summary>
 		public static int RequiredFloor(ClassKit k) => k.Tier;

@@ -214,6 +214,7 @@ namespace Terralayer.Common.World
 
 		public override void PostWorldLoad()
 		{
+			heraldChecked = false;
 			if (!IsTerralayerWorld || Main.netMode == NetmodeID.MultiplayerClient)
 				return;
 			// Bring older Terralayer worlds up to date. 1.3: the Shrine of Guardians comes down; its trophies hang in
@@ -227,6 +228,10 @@ namespace Terralayer.Common.World
 			}
 			Homestead.PlaceDummies(this);
 			Homestead.RepairStructures(this);
+			// 1.3.3: every standing building gets (or refreshes) its sign.
+			for (int i = 0; i < Structures.All.Count; i++)
+				if (HasBuilt(Structures.All[i].Key))
+					Structures.EnsureSign(Structures.All[i], Structures.PlotCenter(i, LobbyCenterX), LobbyGroundY);
 			if (!CreditSign)
 				CreditSign = Homestead.PlaceCreditSign(this);
 		}
@@ -262,6 +267,8 @@ namespace Terralayer.Common.World
 		{
 			Moon = MoonState.Won;
 			RecordBossKill(NPCID.MoonLordCore);
+			foreach (Player p in Main.ActivePlayers)
+				Secrets.SecretPlayer.Award(p, Secrets.SecretFlag.MoonLordSlain); // 1.3.3: unlocks the Lunarch
 			Chat.Announce("The Moon Lord is no more. Your house is legend. Step through the portal to return home.", new Color(110, 230, 255));
 			Sync();
 		}
@@ -489,6 +496,8 @@ namespace Terralayer.Common.World
 
 		// ------------------------------------------------------------------ global rules
 
+		private bool heraldChecked;
+
 		public override void PostUpdateWorld()
 		{
 			if (!IsTerralayerWorld)
@@ -507,8 +516,12 @@ namespace Terralayer.Common.World
 				Main.StopSlimeRain(false);
 			Main.hardMode = false;
 			UpdateMoonFight();
-			if (Main.GameUpdateCount % 300 == 0)
+			// 1.3.3: the Herald isn't saved with the world. Checking only every 5 seconds left the plaza empty for a while
+			// after loading (until you wandered off and back); now he's put back on the first tick, then checked each second.
+			if (!heraldChecked || Main.GameUpdateCount % 60 == 0) {
+				heraldChecked = true;
 				Content.NPCs.Herald.EnsurePresent();
+			}
 		}
 	}
 }

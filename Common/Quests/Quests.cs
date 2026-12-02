@@ -30,6 +30,9 @@ namespace Terralayer.Common.Quests
 		Burdened,     // slay floor F's guardian with an heir carrying 2+ burdens
 		Pilgrim,      // use N shrines in one descent
 		DeepDive,     // from floor 1, reach floor F in one descent
+		// Unique (1.3.3): never rolled; posted once each, tracked without accepting, rainbow five stars.
+		EmpressCourt, // the Empress's Court: defeat the Empress of Light by night and by day
+		PrismaticSet, // defeat the daytime Empress as each of her four classes
 		Count
 	}
 
@@ -69,6 +72,8 @@ namespace Terralayer.Common.Quests
 		public int Progress;
 		public bool Complete;
 		public List<QuestReward> Rewards = new();
+		/// <summary>1.3.3: the least difficulty the descent must be on for this quest to count (Normal: any).</summary>
+		public DungeonDifficulty Difficulty;
 
 		public TagCompound Save() => new() {
 			["type"] = (byte)Type,
@@ -77,6 +82,7 @@ namespace Terralayer.Common.Quests
 			["progress"] = Progress,
 			["complete"] = Complete,
 			["rewards"] = Rewards.Select(r => r.Save()).ToList(),
+			["diff"] = (byte)Difficulty,
 		};
 
 		public static Quest Load(TagCompound t)
@@ -88,11 +94,12 @@ namespace Terralayer.Common.Quests
 				Progress = t.GetInt("progress"),
 				Complete = t.GetBool("complete"),
 				Rewards = t.GetList<TagCompound>("rewards").Select(QuestReward.Load).ToList(),
+				Difficulty = (DungeonDifficulty)Math.Min((int)t.GetByte("diff"), (int)DungeonDifficulty.Master),
 			};
 			return q.Type < QuestType.Count ? q : null;
 		}
 
-		public bool Same(Quest o) => o != null && o.Type == Type && o.Param == Param;
+		public bool Same(Quest o) => o != null && o.Type == Type && o.Param == Param && o.Difficulty == Difficulty;
 	}
 
 	public static class QuestDefs
@@ -123,7 +130,10 @@ namespace Terralayer.Common.Quests
 			_ => "Legendary"
 		};
 
-		public static string Title(Quest q) => q.Type switch {
+		/// <summary>The quest's name, with its difficulty in front when it needs a harder descent.</summary>
+		public static string Title(Quest q) => (q.Difficulty != DungeonDifficulty.Normal ? $"[{DifficultyDefs.Name(q.Difficulty)}] " : "") + BaseTitle(q);
+
+		private static string BaseTitle(Quest q) => q.Type switch {
 			QuestType.Guardian => $"Bounty: Guardian of the {FloorDefs.Get(q.Param).Name}",
 			QuestType.Purist => "The Purist",
 			QuestType.Flawless => "Untouchable",
@@ -136,11 +146,73 @@ namespace Terralayer.Common.Quests
 			QuestType.Burdened => "Burdened Blood",
 			QuestType.Pilgrim => "Pilgrim",
 			QuestType.DeepDive => "Deep Dive",
+			QuestType.EmpressCourt => "The Empress's Court",
+			QuestType.PrismaticSet => "The Prismatic Set",
 			_ => "?"
 		};
 
+		// ------------------------------------------------------------------ unique quests (1.3.3)
+
+		/// <summary>Unique quests: posted once each, tracked without accepting, shown with rainbow stars.</summary>
+		public static bool IsUnique(Quest q) => q.Type is QuestType.EmpressCourt or QuestType.PrismaticSet;
+
+		public static string TierOf(Quest q) => IsUnique(q) ? "Unique" : Tier(q.Stars);
+
+		public static Color ColorOf(Quest q) => IsUnique(q) ? Main.DiscoColor : StarColor(q.Stars);
+
+		/// <summary>The text with each letter tinted along a rainbow.</summary>
+		public static string Rainbow(string text)
+		{
+			var sb = new System.Text.StringBuilder();
+			for (int i = 0; i < text.Length; i++) {
+				if (text[i] == ' ') {
+					sb.Append(' ');
+					continue;
+				}
+				Color c = Main.hslToRgb(i / (float)Math.Max(1, text.Length) * 0.85f, 1f, 0.72f);
+				sb.Append($"[c/{c.Hex3()}:{(text[i] == ']' ? ' ' : text[i])}]");
+			}
+			return sb.ToString();
+		}
+
+		private static string Step(bool done, string text) => done ? $"[c/78FF8C:(done)] {text}" : $"[c/A0A0B4:(to do)] {text}";
+
+		/// <summary>A unique quest's steps, ticked off from what the family has done so far.</summary>
+		public static string DescribeUnique(Quest q, Player p)
+		{
+			var sp = p.GetModPlayer<Secrets.SecretPlayer>();
+			if (q.Type == QuestType.EmpressCourt) {
+				bool chart = p.inventory.Any(i => i.ModItem is FloorChart c && c.Floor == FloorDefs.Count);
+				return "A rift of every colour is said to open on the deepest floor, for those the Empress has already wronged. "
+					+ Step(sp.RodOfDiscord, "Claim the Rod of Discord (take the Key of Light to the Empress's hallowed chest).") + " "
+					+ Step(chart || sp.EmpressSlain, "Buy the Cartographer's chart of floor 5 and carry it down.") + " "
+					+ Step(sp.EmpressSlain, "Find the prismatic rift it reveals; defeat the Empress of Light by night, then by day.")
+					+ " Reward: the Empress's classes.";
+			}
+			var names = Heirs.SecretClasses.EmpressKits.Select(k => Step(sp.EmpressVictories.Contains(k), Heirs.ClassKits.Get(k).Name));
+			return "Defeat the daytime Empress as each of her four classes: " + string.Join("  ", names) + ". Reward: the Terraprisma Sovereign.";
+		}
+
+		public static List<QuestReward> UniqueRewards(QuestType type) => type == QuestType.EmpressCourt
+			? new List<QuestReward> { new(RewardKind.Gold, 300), new(RewardKind.WeaponRune, 1, Rarity.Legendary), new(RewardKind.ArmorRune, 1, Rarity.Legendary), new(RewardKind.Blessing, 3) }
+			: new List<QuestReward> { new(RewardKind.Gold, 500), new(RewardKind.WeaponRune, 1, Rarity.Legendary), new(RewardKind.Tempering, 3), new(RewardKind.Blessing, 5) };
+
 		/// <param name="weapon">The current heir's starting weapon, for the Purist's text.</param>
 		public static string Describe(Quest q, string weapon)
+		{
+			string text = BaseDescribe(q, weapon);
+			return q.Difficulty == DungeonDifficulty.Normal ? text
+				: $"{text} The descent must be on {DifficultyDefs.Name(q.Difficulty)} difficulty or harder (set it at the Gatekeeper).";
+		}
+
+		/// <summary>Quests that can ask for a harder descent: the ones judged on one floor or one descent.</summary>
+		public static bool CanBeHarder(QuestType t) => t is QuestType.Guardian or QuestType.Purist or QuestType.Flawless
+			or QuestType.Swift or QuestType.Ascetic or QuestType.Sober or QuestType.Burdened or QuestType.Cartographer or QuestType.DeepDive;
+
+		/// <summary>Does the current descent's difficulty satisfy this quest?</summary>
+		public static bool DifficultyMet(Quest q) => DepthsSystem.Instance.Difficulty >= q.Difficulty;
+
+		private static string BaseDescribe(Quest q, string weapon)
 		{
 			int f = q.Param;
 			string guardian = $"Slay floor {f}'s guardian ({FloorDefs.Get(f).Name})";
@@ -165,6 +237,7 @@ namespace Terralayer.Common.Quests
 		public static int Target(Quest q) => q.Type switch {
 			QuestType.Slayer => q.Param,
 			QuestType.Pilgrim => q.Param,
+			QuestType.PrismaticSet => 4,
 			_ => 1
 		};
 
@@ -177,6 +250,8 @@ namespace Terralayer.Common.Quests
 			var taken = avoid.Where(a => a != null).ToList();
 			for (int attempt = 0; attempt < 60; attempt++) {
 				var q = new Quest { Type = (QuestType)rng.Next((int)QuestType.Count) };
+				if (IsUnique(q))
+					continue; // posted by QuestPlayer.UpdateUnique, never rolled
 				int f = rng.Next(1, top + 1);
 				switch (q.Type) {
 					case QuestType.Guardian:
@@ -221,9 +296,20 @@ namespace Terralayer.Common.Quests
 						q.Stars = q.Param;
 						break;
 				}
+				// 1.3.3: some floor quests ask for an Expert (about 1 in 4) or Master (about 1 in 10) descent: a star more
+				// (two for Master, up to five) and their gold scaled like the difficulty's.
+				if (CanBeHarder(q.Type)) {
+					double roll = rng.NextDouble();
+					q.Difficulty = roll < 0.10 ? DungeonDifficulty.Master : roll < 0.35 ? DungeonDifficulty.Expert : DungeonDifficulty.Normal;
+					q.Stars = Math.Min(5, q.Stars + (int)q.Difficulty);
+				}
 				if (taken.Any(t => t.Same(q)))
 					continue;
 				q.Rewards = RollRewards(q.Stars, rng);
+				if (q.Difficulty != DungeonDifficulty.Normal)
+					for (int i = 0; i < q.Rewards.Count; i++)
+						if (q.Rewards[i].Kind == RewardKind.Gold)
+							q.Rewards[i] = new QuestReward(RewardKind.Gold, (int)Math.Round(q.Rewards[i].Amount * DifficultyDefs.Gold(q.Difficulty)));
 				return q;
 			}
 			// Fallback: a plain bounty.

@@ -210,6 +210,7 @@ namespace Terralayer.Common.Depths.Rooms
 			}
 
 			CaveExtras(r, f, rng);
+			Gen.RemoveFloating(I); // overlapping carves left blocks hanging in mid-air
 			Gen.Smooth(I);
 			if (CaveGrass(f) != 0)
 				Gen.Grassify(I, CaveRock(f), CaveGrass(f));
@@ -955,7 +956,10 @@ namespace Terralayer.Common.Depths.Rooms
 			trap.HasTile = true;
 			trap.TileType = TileID.Traps;
 			trap.TileFrameY = (short)(style * 18);
-			trap.TileFrameX = (short)(faceRight ? 18 : 0);
+			// Dart, flame and venom traps face left at frame 0 and right at 18. Spiky ball (3) and spear (4) traps have
+			// four facings: 0/18 down, 36 up, 54 left, 72 right. 1.3.3: they used to get 0/18 and fired at the floor.
+			bool fourWay = style is 3 or 4;
+			trap.TileFrameX = (short)(fourWay ? (faceRight ? 72 : 54) : (faceRight ? 18 : 0));
 			trap.Slope = SlopeType.Solid;
 			trap.IsHalfBlock = false;
 

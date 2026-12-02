@@ -26,6 +26,9 @@ namespace Terralayer.Common.Quests
 		public List<Quest> Board = new();
 		public List<Quest> Active = new();
 		public int Completed;
+		/// <summary>1.3.3: unique quests on the board (tracked without accepting) and the ones already claimed.</summary>
+		public List<Quest> Unique = new();
+		public HashSet<QuestType> UniqueClaimed = new();
 
 		// ---- this descent (not saved)
 		private bool runActive;
@@ -50,14 +53,20 @@ namespace Terralayer.Common.Quests
 			tag["questBoard"] = Board.Select(q => q.Save()).ToList();
 			tag["questActive"] = Active.Select(q => q.Save()).ToList();
 			tag["questsDone"] = Completed;
+			tag["questUnique"] = Unique.Select(q => q.Save()).ToList();
+			tag["questUniqueClaimed"] = UniqueClaimed.Select(t => (int)t).ToArray();
 		}
 
 		public override void LoadData(TagCompound tag)
 		{
 			try {
 				Board = tag.GetList<TagCompound>("questBoard").Select(Quest.Load).Where(q => q != null).ToList();
-				Active = tag.GetList<TagCompound>("questActive").Select(Quest.Load).Where(q => q != null).Take(QuestDefs.MaxActive).ToList();
+				var active = tag.GetList<TagCompound>("questActive").Select(Quest.Load).Where(q => q != null).ToList();
+				// Up to three ordinary quests, plus any accepted unique quest (they don't take a slot).
+				Active = active.Where(q => !QuestDefs.IsUnique(q)).Take(QuestDefs.MaxActive).Concat(active.Where(QuestDefs.IsUnique)).ToList();
 				Completed = tag.GetInt("questsDone");
+				Unique = tag.GetList<TagCompound>("questUnique").Select(Quest.Load).Where(q => q != null && QuestDefs.IsUnique(q)).ToList();
+				UniqueClaimed = new HashSet<QuestType>(tag.GetIntArray("questUniqueClaimed").Select(i => (QuestType)i));
 			}
 			catch (Exception e) {
 				Mod.Logger.Warn("Skipped unreadable quest data: " + e.Message);
@@ -77,9 +86,22 @@ namespace Terralayer.Common.Quests
 				Board.Add(QuestDefs.Generate(rng, MaxFloor, Board.Concat(Active)));
 		}
 
+		/// <summary>Accepted ordinary quests: the ones that count toward the three-quest limit (unique quests don't).</summary>
+		public int SlotsUsed => Active.Count(q => !QuestDefs.IsUnique(q));
+
 		public bool Accept(Quest q)
 		{
-			if (Active.Count >= QuestDefs.MaxActive || !Board.Remove(q))
+			// 1.3.3: a unique quest is accepted like any notice, but never takes one of the three slots.
+			if (QuestDefs.IsUnique(q)) {
+				if (!Unique.Remove(q))
+					return false;
+				Active.Add(q);
+				SoundEngine.PlaySound(SoundID.Unlock);
+				Main.NewText($"Unique quest accepted: {QuestDefs.Title(q)}. It doesn't take one of your quest slots.", Main.DiscoColor);
+				UpdateUnique();
+				return true;
+			}
+			if (SlotsUsed >= QuestDefs.MaxActive || !Board.Remove(q))
 				return false;
 			Active.Add(q);
 			EnsureBoard();
@@ -90,8 +112,14 @@ namespace Terralayer.Common.Quests
 
 		public void Abandon(Quest q)
 		{
-			if (Active.Remove(q))
-				Main.NewText($"Quest abandoned: {QuestDefs.Title(q)}.", Color.Gray);
+			if (!Active.Remove(q))
+				return;
+			// A unique quest goes back on the board rather than away for good.
+			if (QuestDefs.IsUnique(q)) {
+				q.Complete = false;
+				Unique.Add(q);
+			}
+			Main.NewText($"Quest abandoned: {QuestDefs.Title(q)}.", Color.Gray);
 		}
 
 		public bool Reroll()
@@ -110,10 +138,52 @@ namespace Terralayer.Common.Quests
 		{
 			if (!q.Complete || !Active.Remove(q))
 				return;
+			List<string> got = GiveRewards(q.Rewards);
+			if (QuestDefs.IsUnique(q))
+				UniqueClaimed.Add(q.Type);
+			Completed++;
+			EnsureBoard();
+			SoundEngine.PlaySound(SoundID.ResearchComplete);
+			Main.NewText($"Reward claimed for {QuestDefs.Title(q)}: {string.Join(", ", got)}.", QuestDefs.ColorOf(q));
+		}
+
+		// ------------------------------------------------------------------ unique quests (1.3.3)
+
+		/// <summary>
+		/// Posts the unique quest once its time has come and ticks it off. Nothing appears until the daytime Empress has
+		/// fallen once (the Court stays a secret); then the Prismatic Set is pinned to the board. Only an accepted unique
+		/// quest can complete. (The Empress's Court notice from earlier 1.3.3 builds is withdrawn.)
+		/// </summary>
+		public void UpdateUnique()
+		{
+			if (!TerralayerWorld.Active)
+				return;
+			var sp = Player.GetModPlayer<Secrets.SecretPlayer>();
+			Unique.RemoveAll(q => q.Type == QuestType.EmpressCourt);
+			Active.RemoveAll(q => q.Type == QuestType.EmpressCourt && !q.Complete);
+			if (sp.EmpressSlain && !Has(QuestType.PrismaticSet))
+				Post(QuestType.PrismaticSet);
+			int victories = Heirs.SecretClasses.EmpressVictories(Player);
+			foreach (Quest q in Unique.Concat(Active).Where(q => q.Type == QuestType.PrismaticSet))
+				q.Progress = Math.Min(victories, QuestDefs.Target(q));
+			foreach (Quest q in Active.Where(q => q.Type == QuestType.PrismaticSet && q.Progress >= QuestDefs.Target(q)).ToList())
+				Complete(q);
+		}
+
+		private bool Has(QuestType t) => UniqueClaimed.Contains(t) || Unique.Any(q => q.Type == t) || Active.Any(q => q.Type == t);
+
+		private void Post(QuestType t)
+		{
+			Unique.Add(new Quest { Type = t, Stars = 5, Rewards = QuestDefs.UniqueRewards(t) });
+			Main.NewText($"A unique notice is pinned to the Herald's board: {QuestDefs.Title(Unique[^1])}.", Main.DiscoColor);
+		}
+
+		private List<string> GiveRewards(List<QuestReward> rewards)
+		{
 			var lp = Legacy;
 			var rng = new Random(Main.rand.Next());
 			var got = new List<string>();
-			foreach (QuestReward r in q.Rewards) {
+			foreach (QuestReward r in rewards) {
 				switch (r.Kind) {
 					case RewardKind.Gold:
 						Coins.PutInInventory(Player, r.Amount * Coins.Gold);
@@ -137,10 +207,7 @@ namespace Terralayer.Common.Quests
 				}
 				got.Add(QuestDefs.RewardText(r));
 			}
-			Completed++;
-			EnsureBoard();
-			SoundEngine.PlaySound(SoundID.ResearchComplete);
-			Main.NewText($"Reward claimed for {QuestDefs.Title(q)}: {string.Join(", ", got)}.", QuestDefs.StarColor(q.Stars));
+			return got;
 		}
 
 		private void Give(Item item)
@@ -164,7 +231,7 @@ namespace Terralayer.Common.Quests
 			q.Complete = true;
 			q.Progress = QuestDefs.Target(q);
 			SoundEngine.PlaySound(SoundID.AchievementComplete);
-			Main.NewText($"Quest complete: {QuestDefs.Title(q)} ({new string('*', q.Stars)})! Return to the Herald to claim your reward.", QuestDefs.StarColor(q.Stars));
+			Main.NewText($"{(QuestDefs.IsUnique(q) ? "Unique quest" : "Quest")} complete: {QuestDefs.Title(q)} ({new string('*', q.Stars)})! Return to the Herald to claim your reward.", QuestDefs.ColorOf(q));
 		}
 
 		private IEnumerable<Quest> Open => Active.Where(q => !q.Complete).ToList();
@@ -194,7 +261,7 @@ namespace Terralayer.Common.Quests
 			floorArrival = Main.GameUpdateCount;
 			guardianHits = 0;
 			foreach (Quest q in Open)
-				if (q.Type == QuestType.DeepDive && runStartFloor == 1 && floor >= q.Param)
+				if (q.Type == QuestType.DeepDive && runStartFloor == 1 && floor >= q.Param && QuestDefs.DifficultyMet(q))
 					Complete(q);
 		}
 
@@ -206,7 +273,7 @@ namespace Terralayer.Common.Quests
 			int burdens = lp.Traits.Count(t => !TraitDefs.Get(t).Positive);
 			uint elapsed = Main.GameUpdateCount - floorArrival;
 			foreach (Quest q in Open) {
-				if (q.Param != floor)
+				if (q.Param != floor || !QuestDefs.DifficultyMet(q))
 					continue;
 				bool done = q.Type switch {
 					QuestType.Guardian => true,
@@ -236,6 +303,34 @@ namespace Terralayer.Common.Quests
 
 		public void OnDeath() => runActive = false;
 
+		// ------------------------------------------------------------------ 1.3.3: timers and restriction warnings
+
+		/// <summary>Timed quests running right now (on their floor, this descent), with the ticks left (negative: too late).</summary>
+		public List<(Quest quest, int ticksLeft)> Timers()
+		{
+			var list = new List<(Quest, int)>();
+			var depths = DepthsSystem.Instance;
+			if (!runActive || !Legacy.InRun || depths.Plan == null)
+				return list;
+			int elapsed = (int)(Main.GameUpdateCount - floorArrival);
+			foreach (Quest q in Open)
+				if (q.Type == QuestType.Swift && depths.Floor == q.Param && QuestDefs.DifficultyMet(q))
+					list.Add((q, QuestDefs.SwiftMinutes(q.Param) * 3600 - elapsed));
+			return list;
+		}
+
+		/// <summary>Open quests that taking a Boon now would fail.</summary>
+		public List<Quest> FailedByBoon() => !runActive || tookBoon ? new List<Quest>()
+			: Open.Where(q => q.Type == QuestType.Ascetic && q.Param >= DepthsSystem.Instance.Floor).ToList();
+
+		/// <summary>Open quests that evolving your weapon now would fail.</summary>
+		public List<Quest> FailedByEvolving() => !runActive || evolved ? new List<Quest>()
+			: Open.Where(q => q.Type == QuestType.Purist && q.Param >= DepthsSystem.Instance.Floor).ToList();
+
+		/// <summary>Open quests that fighting with a different weapon would fail.</summary>
+		public List<Quest> FailedByOtherWeapon() => !runActive || usedOtherWeapon ? new List<Quest>()
+			: Open.Where(q => q.Type == QuestType.Purist && q.Param >= DepthsSystem.Instance.Floor).ToList();
+
 		public void OnEvolved() => evolved = true;
 
 		public void OnBoonTaken() => tookBoon = true;
@@ -255,6 +350,8 @@ namespace Terralayer.Common.Quests
 
 		public override void PostUpdate()
 		{
+			if (Player.whoAmI == Main.myPlayer && TerralayerWorld.Active && Main.GameUpdateCount % 60 == 45)
+				UpdateUnique();
 			if (Player.whoAmI != Main.myPlayer || !runActive || !TerralayerWorld.Active)
 				return;
 			if (Player.HasBuff(BuffID.PotionSickness))
@@ -271,7 +368,7 @@ namespace Terralayer.Common.Quests
 			if (depths.Plan == null || !lp.InRun)
 				return;
 			foreach (Quest q in Open)
-				if (q.Type == QuestType.Cartographer && depths.Floor == q.Param && lp.VisitedRooms.Count >= depths.Plan.Rooms.Count)
+				if (q.Type == QuestType.Cartographer && depths.Floor == q.Param && lp.VisitedRooms.Count >= depths.Plan.Rooms.Count && QuestDefs.DifficultyMet(q))
 					Complete(q);
 		}
 

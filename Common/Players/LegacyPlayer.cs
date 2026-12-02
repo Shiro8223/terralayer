@@ -13,6 +13,7 @@ using Terralayer.Common.Systems;
 using Terralayer.Common.Utilities;
 using Terralayer.Common.World;
 using Terralayer.Content.Items;
+using Terralayer.Content.Projectiles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -64,17 +65,23 @@ namespace Terralayer.Common.Players
 		// ---- Lineage ----
 		public bool PendingHeirChoice = true;
 		public List<HeirData> HeirOptions = new();
+		/// <summary>1.3.3, Heraldry Hall: this generation's free reroll of the candidates has been used.</summary>
+		public bool HeirRerollUsed;
 		public List<AncestorRecord> Ancestors = new();
 
 		// ---- Meta progression ----
 		public int[] Upgrades = new int[(int)UpgradeType.Count];
 		public HashSet<string> UnlockedKits = new();
+		/// <summary>1.3.3: unlocked classes the family has taken out of the heir pool (chosen on the Skill Tree).</summary>
+		public HashSet<string> PoolOff = new();
 		public HashSet<int> Trophies = new();
 		public HashSet<string> InitializedWorlds = new();
 
 		// ---- Current descent ----
 		public bool InRun;
 		public int RunFloor;
+		/// <summary>1.3.3: the difficulty this family descends at, chosen at the Gatekeeper.</summary>
+		public DungeonDifficulty ChosenDifficulty;
 		public bool SecondWindUsed;
 		public bool RevealNextFloor;
 		public bool ChartActive;
@@ -105,6 +112,7 @@ namespace Terralayer.Common.Players
 		public bool HoverShrine;
 		public bool HoverForge;
 		public bool HoverMoonPortal;
+		public bool HoverCourtPortal, HoverCourtReturn;
 		public bool HoverMoonReturn;
 		public bool HoverSea;
 		public bool HoverSeaReturn;
@@ -179,10 +187,14 @@ namespace Terralayer.Common.Players
 			tag["generation"] = Generation;
 			tag["abilityOverride"] = AbilityOverride.HasValue ? (int)AbilityOverride.Value : -1;
 			tag["pending"] = PendingHeirChoice;
+			tag["heirRerollUsed"] = HeirRerollUsed;
+			tag["heirDescents"] = HeirDescents;
+			tag["difficulty"] = (byte)ChosenDifficulty;
 			tag["options"] = HeirOptions.Select(o => o.Save()).ToList();
 			tag["ancestors"] = Ancestors.Select(a => a.Save()).ToList();
 			tag["upgrades"] = Upgrades;
 			tag["unlockedKits"] = UnlockedKits.ToList();
+			tag["poolOff"] = PoolOff.ToList();
 			tag["trophies"] = Trophies.ToList();
 			tag["worlds"] = InitializedWorlds.ToList();
 			tag["revealNext"] = RevealNextFloor;
@@ -200,6 +212,9 @@ namespace Terralayer.Common.Players
 			AbilityOverride = ov >= 0 && ov < (int)HeirClass.Count ? (HeirClass)ov : null;
 			PendingHeirChoice = Safe(() => !tag.ContainsKey("pending") || tag.GetBool("pending"), true) || Heir == null;
 			HeirOptions = Safe(() => tag.GetList<TagCompound>("options").Select(HeirData.Load).ToList(), new List<HeirData>());
+			HeirRerollUsed = tag.GetBool("heirRerollUsed");
+			HeirDescents = Safe(() => tag.GetInt("heirDescents"), 0);
+			ChosenDifficulty = (DungeonDifficulty)Math.Min((int)Safe(() => tag.GetByte("difficulty"), (byte)0), (int)DungeonDifficulty.Master);
 			Ancestors = Safe(() => tag.GetList<TagCompound>("ancestors").Select(AncestorRecord.Load).ToList(), new List<AncestorRecord>());
 			int[] saved = Safe(() => tag.GetIntArray("upgrades"), Array.Empty<int>());
 			Upgrades = new int[(int)UpgradeType.Count];
@@ -207,6 +222,10 @@ namespace Terralayer.Common.Players
 			foreach (string k in Safe(() => tag.GetList<string>("unlockedKits"), (IList<string>)new List<string>()))
 				if (ClassKits.Get(k) != null)
 					UnlockedKits.Add(k);
+			// The heir pool. Saves from before 1.3.3 start as the old rule left them: a class upgraded past is out.
+			PoolOff = tag.ContainsKey("poolOff")
+				? new HashSet<string>(Safe(() => tag.GetList<string>("poolOff"), (IList<string>)new List<string>()))
+				: new HashSet<string>(UnlockedKits.Where(key => ClassKits.All.Any(k => k.Parent == key && UnlockedKits.Contains(k.Key))));
 			Trophies = new HashSet<int>(Safe(() => tag.GetList<int>("trophies"), (IList<int>)new List<int>()));
 			InitializedWorlds = new HashSet<string>(Safe(() => tag.GetList<string>("worlds"), (IList<string>)new List<string>()));
 			RevealNextFloor = Safe(() => tag.GetBool("revealNext"), false);
@@ -228,20 +247,60 @@ namespace Terralayer.Common.Players
 			}
 		}
 
+		// ---- Multiplayer sync ----
+		// Only the owning client knows the whole heir (traits, upgrades, boons), so it sends the results other machines
+		// need: the server reads gold find / class / run state on kills, other clients draw ability visuals.
+		private float netGoldFind = 1f;
+
 		public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
 		{
 			ModPacket p = TerralayerNet.StartPlayerSync(Player.whoAmI);
 			p.Write((byte)Class);
+			p.Write((short)(AbilityOverride.HasValue ? (int)AbilityOverride.Value : -1));
 			p.Write(GoldFind);
+			p.Write(InRun);
+			p.Write((byte)RunFloor);
+			p.Write(AbilityOn);
 			p.Send(toWho, fromWho);
 		}
 
 		public void ReceiveSync(BinaryReader r)
 		{
 			var cls = (HeirClass)r.ReadByte();
+			short over = r.ReadInt16();
+			float gold = r.ReadSingle();
+			bool inRun = r.ReadBoolean();
+			int floor = r.ReadByte();
+			bool on = r.ReadBoolean();
+			if (Player.whoAmI == Main.myPlayer)
+				return; // never let an echo overwrite our own state
 			Heir ??= new HeirData();
 			Heir.Class = cls;
-			GoldFind = r.ReadSingle();
+			AbilityOverride = over < 0 ? null : (HeirClass)over;
+			netGoldFind = GoldFind = gold;
+			InRun = inRun;
+			RunFloor = floor;
+			AbilityOn = on;
+		}
+
+		public override void CopyClientState(ModPlayer targetCopy)
+		{
+			var c = (LegacyPlayer)targetCopy;
+			c.Heir ??= new HeirData();
+			c.Heir.Class = Class;
+			c.AbilityOverride = AbilityOverride;
+			c.GoldFind = GoldFind;
+			c.InRun = InRun;
+			c.RunFloor = RunFloor;
+			c.AbilityOn = AbilityOn;
+		}
+
+		public override void SendClientChanges(ModPlayer clientPlayer)
+		{
+			var c = (LegacyPlayer)clientPlayer;
+			if (c.Class != Class || c.AbilityOverride != AbilityOverride || Math.Abs(c.GoldFind - GoldFind) > 0.001f
+				|| c.InRun != InRun || c.RunFloor != RunFloor || c.AbilityOn != AbilityOn)
+				SyncPlayer(-1, Main.myPlayer, false);
 		}
 
 		// ------------------------------------------------------------------ entering a world
@@ -258,9 +317,11 @@ namespace Terralayer.Common.Players
 				return;
 			string id = TerralayerWorld.Instance.WorldId;
 			if (InitializedWorlds.Contains(id)) {
+				// 1.3.3: arriving without a weapon used to hand out the whole kit again (weapon, armor, potions): a free
+				// kit, fusable and sellable, every time you rejoined. Now it's just the spare weapon (RearmIfEmptyHanded).
 				if (Heir != null && !PendingHeirChoice && !Player.inventory.Any(i => RefinedWeapon.Of(i) != null))
-					GiveKit();
-				else if (Heir != null && !InRun)
+					RearmIfEmptyHanded();
+				if (Heir != null && !InRun)
 					EquipHook();
 				if (Heir != null && !PendingHeirChoice)
 					EnsureInnateAccessories();
@@ -379,6 +440,10 @@ namespace Terralayer.Common.Players
 
 		public override void PostBuyItem(NPC vendor, Item[] shopInventory, Item item)
 		{
+			if (item.ModItem is Content.Items.ClassWrit) {
+				BoughtWrit(item);
+				return;
+			}
 			if (vendor.type == ModContent.GetInstance<Content.NPCs.Runeweaver>().Type && (item.ModItem is RuneItem || item.ModItem is ArmorRuneItem)) {
 				List<Item> stock = RuneStock.Generate(RuneStockSeed);
 				for (int i = 0; i < stock.Count; i++)
@@ -429,6 +494,10 @@ namespace Terralayer.Common.Players
 			// Permanent Night Owl: the Depths are dark enough without fumbling for torches.
 			Player.nightVision = true;
 
+			// 1.3.3: at the homestead you always have vanilla's DPS Meter readout (for testing on the target dummies).
+			if (!InRun && TerralayerWorld.Instance.InLobby(Player.Center.ToTileCoordinates()))
+				Player.accDreamCatcher = true;
+
 			ClassDefs.ApplyPassive(Player, Class);
 			if (AbilityOn)
 				ClassDefs.ApplySustained(Player, AbilityClass);
@@ -447,13 +516,23 @@ namespace Terralayer.Common.Players
 			if (Player.statManaMax2 < MinimumMana)
 				Player.statManaMax2 = MinimumMana;
 
+			// 1.3.3: no fall damage at the homestead (or anywhere outside a descent): you can't kill yourself in spawn.
+			if (!InRun || TerralayerWorld.Instance.InLobby(Player.Center.ToTileCoordinates()))
+				Player.noFallDmg = true;
+
 			// Wings are a luxury down here: about a third of their usual flight time.
 			if (Player.wingTimeMax > 0)
 				Player.wingTimeMax = Math.Max(20, (int)(Player.wingTimeMax * 0.35f));
 
 			float boonGold = 0f;
 			Boons.Apply(Player, RunBoons, ref boonGold);
-			GoldFind = 1f + (Heir?.GoldBonus ?? 0f) + 0.08f * Upgrades[(int)UpgradeType.Fortune] + ArmorGoldBonus + boonGold;
+			// Other machines can't compute this (no traits/upgrades/boons here): use what the owner sent.
+			if (Main.netMode != NetmodeID.SinglePlayer && Player.whoAmI != Main.myPlayer) {
+				GoldFind = netGoldFind;
+				return;
+			}
+			GoldFind = 1f + (Heir?.GoldBonus ?? 0f) + 0.08f * Upgrades[(int)UpgradeType.Fortune] + ArmorGoldBonus + boonGold
+				+ (Class == HeirClass.Spelunker ? SpelunkerGold : 0f) + (GoldRushTicks > 0 ? GoldRushGold : 0f);
 		}
 
 		public override void UpdateLifeRegen()
@@ -486,6 +565,9 @@ namespace Terralayer.Common.Players
 			if (Traits.Contains(HeirTrait.Brittle))
 				modifiers.FinalDamage *= 1.25f;
 			float cap = HitCap(modifiers.DamageSource);
+			// 1.3.3: harder descents let more of each hit through (never past 90%: still no one-shots but champions').
+			if (cap > 0f && InRun)
+				cap = Math.Min(0.9f, cap * DifficultyDefs.HitCapScale(DepthsSystem.Instance.Difficulty));
 			if (cap > 0f)
 				modifiers.SetMaxDamage(Math.Max(1, (int)(Player.statLifeMax2 * cap)));
 		}
@@ -497,6 +579,11 @@ namespace Terralayer.Common.Players
 		/// </summary>
 		private float HitCap(PlayerDeathReason source)
 		{
+			// 1.3.3, the Empress's Court: by night her hits take at most 55% of your life, by day (enraged) 75%. In
+			// vanilla the daytime Empress kills in one hit; here it takes two.
+			var court = Secrets.EmpressCourt.Instance;
+			if (court.Active && Secrets.EmpressCourt.InCourt(Player.Center))
+				return court.Daytime ? 0.75f : 0.55f;
 			if (!InRun)
 				return 0f;
 			FloorBand band = FloorBalance.For(DepthsSystem.Instance.Floor);
@@ -520,12 +607,32 @@ namespace Terralayer.Common.Players
 		{
 			if (!TerralayerWorld.Active || target.friendly || target.lifeMax <= 5)
 				return;
-			float rate = 1f + 0.15f * Upgrades[(int)UpgradeType.ChargeMastery];
-			if (!AbilityOn)
-				Charge = Math.Min(MaxCharge, Charge + Math.Min(3f, damageDone * 0.04f) * rate);
 			if (target.life <= 0 && Traits.Contains(HeirTrait.Bloodthirsty))
 				Player.Heal(5);
 			OnAbilityHit(target, damageDone);
+		}
+
+		// Charge comes from your own weapons and minions only. (1.3.3) It used to come from every hit, so an ability's
+		// own projectiles refilled it: three Spirit Pack wolves biting for ten seconds earned more than the 50 charge
+		// the pack cost, and a Beastmaster could keep it up forever. Aegis Charge's hits (ApplyDamageToNPC) and any
+		// projectile an ability spawned now earn nothing.
+		public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) => GainCharge(target, damageDone);
+
+		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+		{
+			if (!AbilityProjectile.Is(proj))
+				GainCharge(target, damageDone);
+		}
+
+		/// <summary>1.3.3: charge from hits halved (2% of damage dealt, at most 1.5 a hit; was 4% and 3), so abilities take twice as long to build.</summary>
+		public const float ChargePerDamage = 0.02f, ChargePerHitCap = 1.5f;
+
+		private void GainCharge(NPC target, int damageDone)
+		{
+			if (!TerralayerWorld.Active || target.friendly || target.lifeMax <= 5 || AbilityOn)
+				return;
+			float rate = (1f + 0.15f * Upgrades[(int)UpgradeType.ChargeMastery]) * (ClarityTicks > 0 ? ClarityRate : 1f);
+			Charge = Math.Min(MaxCharge, Charge + Math.Min(ChargePerHitCap, damageDone * ChargePerDamage) * rate);
 		}
 
 		public bool RuneReady(RuneType type, int cooldownTicks)
@@ -586,6 +693,7 @@ namespace Terralayer.Common.Players
 			if (Player.inventory.Any(i => RefinedWeapon.Of(i) != null) || RefinedWeapon.Of(Main.mouseItem) != null)
 				return;
 			Item weapon = Heir.CreateWeapon();
+			RefinedWeapon.Of(weapon).Spare = true;
 			Give(weapon);
 			GiveAmmoFor(weapon);
 			Main.NewText($"{HeirTitle} picks up a spare {weapon.Name}.", ClassInfo.Color);
@@ -628,6 +736,11 @@ namespace Terralayer.Common.Players
 				if (i == Player.selectedItem && Player.itemAnimation > 0)
 					continue;
 
+				if (RefinedWeapon.Of(Player.inventory[first]).Spare || RefinedWeapon.Of(item).Spare) {
+					seen[item.type] = ResolveSpare(first, i);
+					continue;
+				}
+
 				int target = first, material = i;
 				if (!RefinedWeapon.CanMerge(Player.inventory[target], Player.inventory[material])) {
 					(target, material) = (material, target);
@@ -655,6 +768,33 @@ namespace Terralayer.Common.Players
 			FuseRunes();
 			MergeAccessories();
 		}
+
+		/// <summary>
+		/// 1.3.3: two copies of a weapon where one is a spare (see <see cref="RefinedWeapon.Spare"/>). A spare never fuses
+		/// with anything: if it did, its free refinement could be turned into real refinement. When the other copy has at
+		/// least as much invested (the heir's own weapon turning up), the spare is put away; otherwise both are left as
+		/// they are. Returns the slot to treat as this type's first copy.
+		/// </summary>
+		private int ResolveSpare(int a, int b)
+		{
+			RefinedWeapon ra = RefinedWeapon.Of(Player.inventory[a]), rb = RefinedWeapon.Of(Player.inventory[b]);
+			if (ra.Spare && rb.Spare) {
+				Player.inventory[b].TurnToAir();
+				return a;
+			}
+			int spare = ra.Spare ? a : b, other = ra.Spare ? b : a;
+			Item s = Player.inventory[spare], o = Player.inventory[other];
+			if (RefinedWeapon.Of(o).TotalFusions < RefinedWeapon.Of(s).TotalFusions)
+				return other;
+			CombatText.NewText(Player.Hitbox, new Color(190, 190, 205), $"Your own {o.Name} is back: the spare is put away");
+			s.TurnToAir();
+			return other;
+		}
+
+		/// <summary>1.3.3: a spare weapon can't be sold (it would be a free weapon to sell every time you dropped yours).</summary>
+		public override bool CanSellItem(NPC vendor, Item[] shopInventory, Item item) =>
+			!TerralayerWorld.Active || RefinedWeapon.CanSell(item)
+				&& !(Heir != null && RefinedWeapon.Of(item) != null && Loot.SameLine(item.type, Heir.WeaponType));
 
 		/// <summary>Two copies of an accessory (carried or worn) merge into one a forge stage higher, kept where the worn one was.</summary>
 		private void MergeAccessories()
@@ -857,17 +997,81 @@ namespace Terralayer.Common.Players
 		}
 
 		/// <summary>
-		/// The classes heirs can roll: every unlocked class except those the family has already upgraded past (once a
-		/// Knight is unlocked, no more Squires). Top-tier classes and side classes like the Tidecaller always stay.
+		/// The classes heirs can roll. 1.3.3: the family chooses them on the Skill Tree: every unlocked class is in unless
+		/// it's been taken out (unlocking a successor takes its parent out by default; it can be put back). Never empty.
 		/// </summary>
-		public List<string> HeirPool() => UnlockedKits
-			.Where(key => !ClassKits.All.Any(k => k.Parent == key && UnlockedKits.Contains(k.Key)))
-			.ToList();
+		public List<string> HeirPool()
+		{
+			var pool = UnlockedKits.Where(k => !PoolOff.Contains(k)).ToList();
+			return pool.Count > 0 ? pool : UnlockedKits.ToList();
+		}
+
+		public bool InPool(string key) => UnlockedKits.Contains(key) && !PoolOff.Contains(key);
+
+		/// <summary>Puts an unlocked class into the heir pool or takes it out. The pool can't be emptied.</summary>
+		public bool TogglePool(string key, out string why)
+		{
+			why = null;
+			if (!UnlockedKits.Contains(key)) {
+				why = "Unlock that class first.";
+				return false;
+			}
+			if (PoolOff.Remove(key))
+				return true;
+			if (UnlockedKits.Count(k => !PoolOff.Contains(k)) <= 1) {
+				why = "At least one class has to stay in the heir pool.";
+				return false;
+			}
+			PoolOff.Add(key);
+			return true;
+		}
 
 		public void EnsureHeirOptions()
 		{
 			if (HeirOptions.Count == 0)
 				HeirOptions = RollHeirs();
+		}
+
+		// ------------------------------------------------------------------ Heraldry Hall (1.3.3)
+
+		public static bool HeraldryBuilt => TerralayerWorld.Active && TerralayerWorld.Instance.HasBuilt("Heraldry");
+
+		/// <summary>What the Heraldry Hall charges to choose a class: rising with the tier; secret classes by their Secrets tier.</summary>
+		public static long ClassFee(ClassKit k)
+		{
+			SecretClass secret = SecretClasses.For(k.Path);
+			return (secret != null ? 20 * secret.Tier : 8 + 12 * k.Tier) * Coins.Gold;
+		}
+
+		/// <summary>The classes the Hall can offer: the same ones heirs roll from.</summary>
+		public List<ClassKit> PickableClasses() => HeirPool().Select(ClassKits.Get).Where(k => k != null).OrderBy(k => ClassKits.IsSideClass(k)).ThenBy(k => k.Path).ThenBy(k => k.Tier).ToList();
+
+		/// <summary>Heraldry Hall: one free reroll of the three candidates per generation.</summary>
+		public bool RerollHeirs()
+		{
+			if (!HeraldryBuilt || !PendingHeirChoice || HeirRerollUsed)
+				return false;
+			HeirRerollUsed = true;
+			HeirOptions = RollHeirs();
+			SoundEngine.PlaySound(SoundID.Item4);
+			return true;
+		}
+
+		/// <summary>Heraldry Hall: pay to make all three candidates heirs of <paramref name="kit"/> (traits and weapons still roll).</summary>
+		public bool ChooseClassForFee(ClassKit kit)
+		{
+			if (!HeraldryBuilt || !PendingHeirChoice || kit == null || !HeirPool().Contains(kit.Key))
+				return false;
+			if (!Player.BuyItem(ClassFee(kit))) {
+				Main.NewText("The heralds want their fee first.", Color.OrangeRed);
+				return false;
+			}
+			int startLevel = 1 + Upgrades[(int)UpgradeType.ForgeMastery];
+			float affinity = 0.25f * Upgrades[(int)UpgradeType.RuneAffinity];
+			HeirOptions = HeirGenerator.Roll(new[] { kit.Key }, 3, startLevel, affinity);
+			SoundEngine.PlaySound(SoundID.Coins);
+			Main.NewText($"The heralds trace the bloodline: three {kit.Name}s step forward.", ClassDefs.Get(kit.Path).Color);
+			return true;
 		}
 
 		public void ChooseHeir(HeirData heir)
@@ -876,6 +1080,8 @@ namespace Terralayer.Common.Players
 			AbilityOverride = null;
 			Generation++;
 			PendingHeirChoice = false;
+			HeirRerollUsed = false;
+			HeirDescents = 0;
 			HeirOptions.Clear();
 			Charge = MaxCharge;
 			AbilityOn = false;
@@ -894,6 +1100,8 @@ namespace Terralayer.Common.Players
 			if (Heir == null)
 				return;
 			Item weapon = Heir.CreateWeapon();
+			if (RefinedWeapon.Of(weapon) is RefinedWeapon starter)
+				starter.Starter = true; // 1.3.3: the heir's own weapon can't be sold
 			Give(weapon);
 			GiveAmmoFor(weapon);
 			EquipHook();
@@ -909,8 +1117,8 @@ namespace Terralayer.Common.Players
 			}
 			foreach (int acc in Heir.Kit.Accessories) {
 				var item = new Item(acc);
-				if (Class == HeirClass.Fishron && AccessoryForge.Of(item) is AccessoryForge f)
-					f.Innate = true; // built-in Fishron Wings
+				if (SecretClasses.IsSecret(Class) && AccessoryForge.Of(item) is AccessoryForge f)
+					f.Innate = true; // part of the class (Fishron Wings, the Corsair's Lucky Coin...): can't be sold or merged
 				EquipAccessory(item);
 			}
 			EnsureInnateAccessories();
@@ -1035,9 +1243,9 @@ namespace Terralayer.Common.Players
 
 			float goldMult = GoldFind;
 			if (Main.netMode == NetmodeID.MultiplayerClient)
-				TerralayerNet.RequestRun(floor, Class, goldMult, EnemyLifeScaling);
+				TerralayerNet.RequestRun(floor, Class, goldMult, EnemyLifeScaling, ChosenDifficulty);
 			else
-				ArriveInDepths(DepthsSystem.Instance.StartRun(floor, Player, Class, goldMult, EnemyLifeScaling), DepthsSystem.Instance.Floor);
+				ArriveInDepths(DepthsSystem.Instance.StartRun(floor, Player, Class, goldMult, EnemyLifeScaling, ChosenDifficulty), DepthsSystem.Instance.Floor);
 		}
 
 		public void ArriveInDepths(Vector2 position, int floor)
@@ -1050,6 +1258,7 @@ namespace Terralayer.Common.Players
 			RunFloor = floor;
 			riftCooldown = 45;
 			if (newRun) {
+				HeirDescents++;
 				SecondWindUsed = false;
 				BloodDebt = 0f;
 				ClearRunRewards();
@@ -1086,11 +1295,29 @@ namespace Terralayer.Common.Players
 			Main.NewText("New rooms stay sealed until the room you're in is cleared, but you can always fall back to rooms you've explored. Find the guardian's arena. Right-click rifts to travel.", new Color(170, 170, 190));
 
 			if (RevealNextFloor) {
+				// A chart bought before 1.3.3 (they revealed whichever floor came next).
 				RevealNextFloor = false;
 				ChartActive = true;
 				Main.NewText("The Cartographer's chart reveals this floor.", new Color(200, 230, 160));
 			}
+			else if (UseChartFor(floor)) {
+				ChartActive = true;
+				Main.NewText($"Your chart of floor {floor} fills itself in: every room and rift.", new Color(200, 230, 160));
+				if (Secrets.EmpressCourt.PortalShown(this))
+					Main.NewText("One corner of the chart won't stay one colour. Somewhere on this floor, a prismatic rift waits...", Main.DiscoColor);
+			}
 			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnArrive(floor, newRun);
+		}
+
+		/// <summary>1.3.3: a carried chart of this floor is used up to reveal it.</summary>
+		private bool UseChartFor(int floor)
+		{
+			for (int i = 0; i < Player.inventory.Length; i++)
+				if (Player.inventory[i].ModItem is FloorChart c && c.Floor == floor) {
+					Player.inventory[i].TurnToAir();
+					return true;
+				}
+			return false;
 		}
 
 		/// <summary>Ends the descent (on the next update). The heir comes home with everything they carry.</summary>
@@ -1183,6 +1410,7 @@ namespace Terralayer.Common.Players
 
 			HoverRift = null;
 			HoverShrine = HoverForge = HoverMoonPortal = HoverMoonReturn = HoverSea = HoverSeaReturn = false;
+			HoverCourtPortal = HoverCourtReturn = false;
 			InteractInRange = false;
 			if (Player.dead || Main.mapFullscreen || Main.drawingPlayerChat || Player.talkNPC >= 0 || Main.playerInventory && Player.mouseInterface)
 				return true;
@@ -1212,6 +1440,17 @@ namespace Terralayer.Common.Players
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 						Secrets.SecretEvents.Instance.OpenSea();
 					Teleport(Secrets.OceanArena.Arrival(Player), TeleportationStyleID.TeleporterTile);
+					return false;
+				}
+				return true;
+			}
+			// The Empress's Court: the way home from its west end.
+			if (Secrets.EmpressCourt.Instance.Built && Secrets.EmpressCourt.InCourt(Player.Center)
+				&& Hover(Homestead.PortalArea(Secrets.EmpressCourt.ReturnPortal), ItemID.MagicMirror)) {
+				HoverCourtReturn = true;
+				if (rightPressed && InteractInRange) {
+					Player.RemoveAllGrapplingHooks();
+					Player.Spawn(PlayerSpawnContext.RecallFromItem);
 					return false;
 				}
 				return true;
@@ -1263,6 +1502,17 @@ namespace Terralayer.Common.Players
 				HoverMoonPortal = true;
 				if (rightPressed && InteractInRange && riftCooldown <= 0) {
 					EnterMoonFight();
+					return false;
+				}
+				return true;
+			}
+
+			// 1.3.3: the prismatic rift to the Empress's Court, on floor 5 for a chart-holder with the Rod of Discord.
+			if (Secrets.EmpressCourt.PortalShown(this) && Secrets.EmpressCourt.PortalSpot(out int courtRoom, out Point courtSpot)
+				&& courtRoom == room.Id && Hover(Homestead.PortalArea(courtSpot), ItemID.EmpressButterfly)) {
+				HoverCourtPortal = true;
+				if (rightPressed && InteractInRange && riftCooldown <= 0) {
+					EnterCourt();
 					return false;
 				}
 				return true;
@@ -1320,6 +1570,32 @@ namespace Terralayer.Common.Players
 				TerralayerNet.RequestMoonFight();
 			else
 				Teleport(TerralayerWorld.Instance.StartMoonFight(Player), TeleportationStyleID.TeleporterTile);
+		}
+
+		/// <summary>
+		/// 1.3.3: through the prismatic rift to the Empress's Court. As with the Moon Lord, the descent ends quietly (you
+		/// keep everything) and the Court's own rift brings you home afterwards.
+		/// </summary>
+		/// <summary>The /tl court test shortcut: straight into the Empress's Court.</summary>
+		public void TestEnterCourt() => EnterCourt();
+
+		private void EnterCourt()
+		{
+			riftCooldown = 30;
+			if (InRun) {
+				pendingEnd = null;
+				InRun = false;
+				AbilityOn = false;
+				ResetAbilityState();
+				BloodDebt = 0f;
+				PendingEvolutionSlot = -1;
+				ClearRunRewards();
+				RefreshRuneStock(quiet: true);
+			}
+			if (Main.netMode == NetmodeID.MultiplayerClient)
+				TerralayerNet.RequestCourt();
+			else
+				Teleport(Secrets.EmpressCourt.Instance.Start(Player), TeleportationStyleID.TeleporterTile);
 		}
 
 		private void UseRift(RiftPlan rift)
@@ -1486,6 +1762,7 @@ namespace Terralayer.Common.Players
 			Array.Clear(RunBoons);
 			PendingRoomRewards = 0;
 			RewardOffered = false;
+			ClarityTicks = 0;
 		}
 
 		public void OnGuardianSlain(int floor)

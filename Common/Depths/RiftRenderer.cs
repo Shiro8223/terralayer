@@ -141,6 +141,8 @@ namespace Terralayer.Common.Depths
 				DrawPortal(sb, tex, Homestead.SeaPortalPos(world), view, frame, pulse, new Color(80, 200, 255), lp.HoverSea, $"{prompt}: The hidden sea", lp.InteractInRange);
 			if (world.SeaBuilt)
 				DrawPortal(sb, tex, Secrets.OceanArena.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverSeaReturn, $"{prompt}: Return home", lp.InteractInRange);
+			if (Secrets.EmpressCourt.Instance.Built)
+				DrawPortal(sb, tex, Secrets.EmpressCourt.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverCourtReturn, $"{prompt}: Return home", lp.InteractInRange);
 
 			if (depths.Plan == null) {
 				sb.End();
@@ -171,6 +173,20 @@ namespace Terralayer.Common.Depths
 					if (lp.HoverMoonPortal)
 						Utils.DrawBorderString(sb, $"{prompt}: ???", at - new Vector2(0, 64), lp.InteractInRange ? new Color(90, 255, 200) : Color.Gray, 0.9f, 0.5f, 1f);
 				}
+			}
+
+			// 1.3.3: the prismatic rift to the Empress's Court (floor 5, for a chart-holder with the Rod of Discord).
+			if (Secrets.EmpressCourt.PortalShown(lp) && Secrets.EmpressCourt.PortalSpot(out _, out Point cp) && view.Contains(cp)) {
+				Vector2 at = new Vector2(cp.X * 16 + 8, (cp.Y - 2) * 16) - Main.screenPosition;
+				Color prism = Main.DiscoColor;
+				sb.Draw(tex, at, new Rectangle(0, frame * 64, 48, 64), prism, 0f, new Vector2(24, 32), pulse * 1.5f, SpriteEffects.None, 0f);
+				Lighting.AddLight(new Vector2(cp.X * 16 + 8, (cp.Y - 3) * 16), prism.ToVector3());
+				if (Main.rand.NextBool(3)) {
+					Dust d = Dust.NewDustDirect(new Vector2((cp.X - 1) * 16, (cp.Y - 5) * 16), 48, 72, Terraria.ID.DustID.RainbowMk2, 0f, -1f, 0, Main.hslToRgb(Main.rand.NextFloat(), 1f, 0.7f), 1f);
+					d.noGravity = true;
+				}
+				if (lp.HoverCourtPortal)
+					Utils.DrawBorderString(sb, $"{prompt}: The Empress's Court (ends the descent)", at - new Vector2(0, 60), lp.InteractInRange ? prism : Color.Gray, 0.9f, 0.5f, 1f);
 			}
 
 			foreach (RiftPlan rift in depths.Plan.Rifts) {
