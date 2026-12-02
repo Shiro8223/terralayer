@@ -26,6 +26,20 @@ namespace Terralayer.UI
 		private DeathBackdrop backdrop;
 		public bool DeathMode { get; private set; }
 
+		// 1.3.3: who and which candidates the cards were built for. The screen used to outlive the character it was built
+		// for: leave to the menu with the choice up, come back (a fresh player instance), and the old cards stayed, their
+		// buttons choosing an heir for the stale instance. The pick "worked" but the prompt never went away.
+		private LegacyPlayer builtFor;
+		private HeirData[] builtOptions = Array.Empty<HeirData>();
+		// 1.3.3, Heraldry Hall: the class picker over the cards, and whether the last build was the death screen.
+		private bool pickerOpen;
+		private bool lastDeath;
+		private bool builtReroll, builtHeraldry;
+
+		/// <summary>Do the cards on screen belong to someone else, or to candidates that have since changed?</summary>
+		public bool IsStale(LegacyPlayer lp) => builtFor != lp || !builtOptions.SequenceEqual(lp.HeirOptions)
+			|| builtReroll != lp.HeirRerollUsed || builtHeraldry != LegacyPlayer.HeraldryBuilt;
+
 		public override void OnInitialize()
 		{
 			backdrop = new DeathBackdrop();
@@ -42,6 +56,13 @@ namespace Terralayer.UI
 			DeathMode = deathMode && lp.LastDeath != null;
 			backdrop.Record = DeathMode ? lp.LastDeath : null;
 			root.RemoveAllChildren();
+			if (builtFor != lp || !builtOptions.SequenceEqual(lp.HeirOptions))
+				pickerOpen = false; // new candidates: back to the cards
+			builtFor = lp;
+			builtOptions = lp.HeirOptions.ToArray();
+			builtReroll = lp.HeirRerollUsed;
+			builtHeraldry = LegacyPlayer.HeraldryBuilt;
+			lastDeath = deathMode;
 
 			if (DeathMode) {
 				root.Width.Set(1080, 0);
@@ -54,8 +75,10 @@ namespace Terralayer.UI
 				var title = new UIText("Choose who carries the name", 0.48f, large: true) { HAlign = 0.5f };
 				title.TextColor = new Color(235, 220, 200);
 				root.Append(title);
-				for (int i = 0; i < lp.HeirOptions.Count; i++)
-					root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 44, true));
+				if (!pickerOpen)
+					for (int i = 0; i < lp.HeirOptions.Count; i++)
+						root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 44, true));
+				HeraldryButtons(lp, 4, 44);
 			}
 			else {
 				root.Width.Set(1020, 0);
@@ -84,10 +107,93 @@ namespace Terralayer.UI
 					root.Append(fate);
 				}
 
-				for (int i = 0; i < lp.HeirOptions.Count; i++)
-					root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 92, false));
+				if (!pickerOpen)
+					for (int i = 0; i < lp.HeirOptions.Count; i++)
+						root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 92, false));
+				HeraldryButtons(lp, 4, 92);
 			}
 			Recalculate();
+		}
+
+		/// <summary>
+		/// 1.3.3, Heraldry Hall: a free reroll of the candidates (once per generation) and a class picker (for a fee),
+		/// top right. The picker replaces the cards until a class is chosen or it's closed.
+		/// </summary>
+		private void HeraldryButtons(LegacyPlayer lp, int buttonsTop, int contentTop)
+		{
+			if (!LegacyPlayer.HeraldryBuilt)
+				return;
+			var reroll = new TextButton(lp.HeirRerollUsed ? "Rerolled" : "Reroll (free)", () => {
+				LegacyPlayer current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+				if (current.RerollHeirs())
+					Rebuild(current, lastDeath);
+			}, 0.8f).WithEnabled(!lp.HeirRerollUsed);
+			reroll.Width.Set(130, 0);
+			reroll.Height.Set(32, 0);
+			reroll.Left.Set(-282, 1f);
+			reroll.Top.Set(buttonsTop, 0);
+			root.Append(reroll);
+
+			var pick = new TextButton(pickerOpen ? "Back to heirs" : "Choose a class...", () => {
+				pickerOpen = !pickerOpen;
+				Rebuild(Main.LocalPlayer.GetModPlayer<LegacyPlayer>(), lastDeath);
+			}, 0.8f);
+			pick.Width.Set(146, 0);
+			pick.Height.Set(32, 0);
+			pick.Left.Set(-146, 1f);
+			pick.Top.Set(buttonsTop, 0);
+			root.Append(pick);
+
+			if (!pickerOpen)
+				return;
+
+			// The picker: every class heirs can roll, with its fee. Paying makes all three candidates that class.
+			var panel = new UIPanel();
+			panel.Top.Set(contentTop, 0);
+			panel.Width.Set(0, 1f);
+			panel.Height.Set(-contentTop - 4, 1f);
+			panel.BackgroundColor = new Color(30, 28, 50) * 0.97f;
+			root.Append(panel);
+			var hint = UIFactory.Text("The Heraldry Hall traces your bloodline: pay a class's fee and all three candidates are of that class (their traits and weapons still roll).", 0.78f, new Color(210, 205, 230));
+			hint.Width.Set(0, 1f);
+			panel.Append(hint);
+
+			var list = new UIList();
+			list.Top.Set(46, 0);
+			list.Width.Set(-24, 1f);
+			list.Height.Set(-46, 1f);
+			list.ListPadding = 4f;
+			list.ManualSortMethod = _ => { };
+			panel.Append(list);
+			var bar = new UIScrollbar { HAlign = 1f };
+			bar.Top.Set(50, 0);
+			bar.Height.Set(-54, 1f);
+			panel.Append(bar);
+			list.SetScrollbar(bar);
+
+			const int perRow = 4;
+			var kits = lp.PickableClasses();
+			for (int i = 0; i < kits.Count; i += perRow) {
+				var row = new UIElement();
+				row.Width.Set(0, 1f);
+				row.Height.Set(34, 0);
+				for (int j = 0; j < perRow && i + j < kits.Count; j++) {
+					ClassKit kit = kits[i + j];
+					string label = $"{kit.Name} ({Coins.FormatPlain(LegacyPlayer.ClassFee(kit))})";
+					var b = new TextButton(label, () => {
+						LegacyPlayer current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+						if (current.ChooseClassForFee(kit)) {
+							pickerOpen = false;
+							Rebuild(current, lastDeath);
+						}
+					}, 0.72f);
+					b.Left.Set(0, j / (float)perRow);
+					b.Width.Set(-6, 1f / perRow);
+					b.Height.Set(32, 0);
+					row.Append(b);
+				}
+				list.Add(row);
+			}
 		}
 
 		private static UIElement Card(LegacyPlayer lp, HeirData heir, int index, int count, int top, bool death)
@@ -142,7 +248,12 @@ namespace Terralayer.UI
 			foreach (RuneSocket rune in heir.Runes)
 				list.Add(UIFactory.Text("Socketed rune: " + RarityDefs.Tag(rune.Rarity, RuneDefs.Get(rune.Type).Name), 0.8f));
 
-			var choose = new TextButton(death ? "Take up the name" : "Choose", () => lp.ChooseHeir(heir));
+			// Always the local player as they are now, and only a candidate they're actually being offered.
+			var choose = new TextButton(death ? "Take up the name" : "Choose", () => {
+				var current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+				if (current.PendingHeirChoice && current.HeirOptions.Contains(heir))
+					current.ChooseHeir(heir);
+			});
 			choose.Width.Set(0, 1f);
 			choose.Height.Set(38, 0);
 			choose.VAlign = 1f;

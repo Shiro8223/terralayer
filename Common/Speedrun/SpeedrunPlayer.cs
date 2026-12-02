@@ -238,7 +238,7 @@ namespace Terralayer.Common.Speedrun
 
 		// ------------------------------------------------------------------ ending
 
-		private bool Tracking() => Player.whoAmI == Main.myPlayer && ChallengeWorld.Active && Run != null && !Run.Finished && Run.ClientRunId == CW.AttemptId;
+		private bool Tracking() => Main.netMode == NetmodeID.SinglePlayer && Player.whoAmI == Main.myPlayer && ChallengeWorld.Active && Run != null && !Run.Finished && Run.ClientRunId == CW.AttemptId;
 
 		private void End(RunStatus status, string reason)
 		{

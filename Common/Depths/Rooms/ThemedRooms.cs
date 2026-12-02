@@ -154,6 +154,7 @@ namespace Terralayer.Common.Depths.Rooms
 			var clip = new Rectangle(I.X, I.Y, I.Width, r.FloorY - 20 - I.Y);
 			for (int x = I.X + 4; x < I.Right - 4; x += Rand(rng, 6, 11))
 				Gen.Ellipse(x, ceiling, Rand(rng, 2, 5), Rand(rng, 2, 4), true, TileID.Granite, rng, 0.3f, clip);
+			Gen.RemoveFloating(clip); // a noisy stalactite can come away from the ceiling
 			Gen.Smooth(new Rectangle(I.X, I.Y, I.Width, ceiling + 6 - I.Y));
 		}
 	}

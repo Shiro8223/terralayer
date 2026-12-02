@@ -126,6 +126,18 @@ namespace Terralayer.Common.World
 					Gen.Place(l + 3, t + 1, TileID.Banners, 1);
 					Gen.Place(r - 3, t + 1, TileID.Banners, 1);
 				}),
+			// 1.3.3. Appended, never inserted: a building's plot comes from its place in this list.
+			new("Heraldry", "Heraldry Hall", "Keepers of the family's bloodlines. On the heir screen: choose your next heir's class for a fee, and reroll the candidates once each generation.", 400 * Coins.Gold,
+				24, 11, true, TileID.MarbleBlock, WallID.WhiteDynasty, TileID.BlueDynastyShingles,
+				null,
+				(l, r, f, t) => {
+					Gen.PlaceOnFloor(l + 5, f, TileID.Bookcases);
+					Gen.PlaceOnFloor((l + r) / 2, f, TileID.Thrones);
+					Gen.PlaceOnFloor(r - 5, f, TileID.Bookcases);
+					Gen.Place(l + 3, t + 1, TileID.Banners, 2);
+					Gen.Place(r - 3, t + 1, TileID.Banners, 2);
+					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers, 1);
+				}),
 		};
 
 		public static StructureDef Get(string key) => All.Find(s => s.Key == key);
@@ -209,10 +221,66 @@ namespace Terralayer.Common.World
 				d.Furnish?.Invoke(left, right, floorY, topY);
 				Gen.FrameArea(area);
 				Gen.Resync(area);
+				EnsureSign(d, cx, groundY);
 
 				if (d.Resident != null)
 					MoveIn(d.Resident(), (left + right) / 2, floorY);
 			});
+		}
+
+		// ------------------------------------------------------------------ signs (1.3.3)
+
+		/// <summary>What a building's sign says: its name, what it does and the skill-tree upgrades it opens.</summary>
+		public static string SignText(StructureDef d)
+		{
+			var lines = new List<string> { d.Name, d.Description };
+			for (var t = (UpgradeType)0; t < UpgradeType.Count; t++) {
+				UpgradeInfo u = Upgrades.Get(t);
+				if (u.Structure == d.Key)
+					lines.Add($"{u.Name}: {u.Description}");
+			}
+			return string.Join("\n", lines);
+		}
+
+		/// <summary>
+		/// 1.3.3: a sign just outside each building's west door saying what the building does. Placed when it's built,
+		/// and on every world load for buildings that stand without one (its text is rewritten each time, so it keeps
+		/// up with changes). Server / singleplayer / world gen.
+		/// </summary>
+		public static void EnsureSign(StructureDef d, int cx, int groundY)
+		{
+			Gen.Run(() => {
+				int x = cx - d.Width / 2 - 3;
+				var area = new Rectangle(x - 1, groundY - 3, 4, 4);
+				int id = FindSign(x, groundY);
+				if (id < 0) {
+					for (int dx = 0; dx < 2; dx++) {
+						Gen.Solid(x + dx, groundY, d.Block);
+						for (int y = groundY - 2; y < groundY; y++)
+							Gen.Air(x + dx, y);
+					}
+					Gen.FrameArea(area);
+					if (!Gen.PlaceOnFloor(x, groundY, TileID.Signs))
+						return;
+					id = FindSign(x, groundY);
+				}
+				if (id >= 0)
+					Sign.TextSign(id, SignText(d));
+				Gen.Resync(area);
+			});
+		}
+
+		private static int FindSign(int x, int groundY)
+		{
+			for (int ty = groundY - 3; ty < groundY; ty++)
+				for (int tx = x - 1; tx <= x + 2; tx++) {
+					if (!Gen.InWorld(tx, ty))
+						continue;
+					Tile t = Main.tile[tx, ty];
+					if (t.HasTile && t.TileType == TileID.Signs)
+						return Sign.ReadSign(tx, ty, true);
+				}
+			return -1;
 		}
 
 		public static void MoveIn(int npcType, int x, int floorY)

@@ -130,6 +130,8 @@ namespace Terralayer.UI
 			var depths = DepthsSystem.Instance;
 			RoomPlan current = depths.RoomOf(lp.Player);
 			float pulse = 0.6f + 0.4f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
+			// 1.3.3: the room hiding the prismatic rift, ringed in shifting colour on a floor-5 chart.
+			int courtRoom = Common.Secrets.EmpressCourt.PortalShown(lp) && Common.Secrets.EmpressCourt.PortalSpot(out int cr, out _) ? cr : -1;
 
 			// Corridors first so rooms draw over them.
 			foreach (RoomPlan r in g.Rooms)
@@ -149,7 +151,10 @@ namespace Terralayer.UI
 				RoomState state = r.Id < depths.Rooms.Length ? depths.Rooms[r.Id] : null;
 				bool target = select && lp.CanPickRoom(r.Id);
 
+				bool court = r.Id == courtRoom;
 				Color fill = visited ? Color.Lerp(new Color(60, 56, 90), color, 0.35f) : new Color(30, 28, 45);
+				if (court)
+					fill = Color.Lerp(fill, Main.DiscoColor, 0.35f);
 				if (state != null && state.Locked)
 					fill = new Color(110, 40, 40);
 				if (select && !target)
@@ -169,7 +174,21 @@ namespace Terralayer.UI
 				string label = revealed ? icon : "?";
 				if (state != null && state.Cleared && visited && r.Kind is RoomKind.Combat or RoomKind.Ambush)
 					label = big ? "ok" : "";
-				if (label.Length > 0 && rect.Height >= 10)
+				if (court) {
+					// 1.3.3: the Empress's Court is marked plainly: a pulsing rainbow star in a ringed room.
+					Rectangle ring = rect;
+					ring.Inflate(3, 3);
+					Draw.Border(sb, ring, Main.DiscoColor, big ? 3 : 2);
+					Texture2D star = GenTextures.Star;
+					float size = Math.Max(rect.Height, 12) * 1.25f / star.Width * (0.9f + 0.1f * pulse);
+					Vector2 at = rect.Center.ToVector2();
+					sb.Draw(GenTextures.Glow, at, null, new Color(255, 255, 255, 0) * 0.35f, 0f, GenTextures.Glow.Size() / 2f, size * 1.6f, SpriteEffects.None, 0f);
+					sb.Draw(star, at, null, Color.Black * 0.8f, 0f, star.Size() / 2f, size * 1.15f, SpriteEffects.None, 0f);
+					sb.Draw(star, at, null, Main.DiscoColor, Main.GlobalTimeWrappedHourly * 0.6f, star.Size() / 2f, size, SpriteEffects.None, 0f);
+					if (big)
+						Utils.DrawBorderString(sb, "Empress's Court", new Vector2(rect.Center.X, rect.Bottom + 10), Main.DiscoColor, 0.7f, 0.5f, 0.5f);
+				}
+				else if (label.Length > 0 && rect.Height >= 10)
 					Utils.DrawBorderString(sb, label, new Vector2(rect.Center.X, rect.Center.Y + 2), revealed ? color : Color.Gray, Math.Clamp(rect.Height / 26f, 0.45f, 1f), 0.5f, 0.5f);
 			}
 		}
@@ -269,6 +288,8 @@ namespace Terralayer.UI
 			DrawGraph(sb, lp, plan, g, select, hovered, true);
 
 			string legend = "S entrance   ! ambush   $ treasure   + shrine   R runeforge   M merchant   B guardian   ? unexplored   red = sealed";
+			if (Common.Secrets.EmpressCourt.PortalShown(lp))
+				legend += "   rainbow star = the Empress's Court";
 			Utils.DrawBorderString(sb, legend, new Vector2((frame.X + side.X) / 2f, frame.Bottom - 26), new Color(170, 170, 195), 0.7f, 0.5f, 0.5f);
 
 			if (hovered >= 0) {
@@ -277,6 +298,8 @@ namespace Terralayer.UI
 					Main.hoverItemName = lp.CanPickRoom(hovered)
 						? $"{(shard ? "Wayshard" : "Rift Jump")} to: {(KindRevealed(lp, h) ? KindName(ShownKind(lp, h)) : "explored room")}"
 						: depths.RoomOf(player)?.Id == hovered ? "You are here" : shard && depths.Rooms[hovered].Entered ? "Not cleared yet" : "Not explored yet";
+				else if (Common.Secrets.EmpressCourt.PortalShown(lp) && Common.Secrets.EmpressCourt.PortalSpot(out int courtRoom, out _) && courtRoom == hovered)
+					Main.hoverItemName = $"{(KindRevealed(lp, h) ? KindName(ShownKind(lp, h)) : "Unexplored")}: a prismatic rift to the Empress's Court waits here";
 				else
 					Main.hoverItemName = KindRevealed(lp, h) ? KindName(ShownKind(lp, h)) : "Unexplored";
 

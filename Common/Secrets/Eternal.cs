@@ -24,13 +24,14 @@ namespace Terralayer.Common.Secrets
 			var item = new Item(type, stack);
 			if (item.TryGetGlobalItem(out EternalItem e))
 				e.Eternal = true;
+			item.value = 0; // worth nothing to a shop (selling is blocked anyway, see SecretPlayer.CanSellItem)
 			return item;
 		}
 
 		public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
 		{
 			if (Eternal && TerralayerWorld.Active)
-				tooltips.Add(new TooltipLine(Mod, "Eternal", "Eternal: a secret's reward. Your family keeps it through every death.") { OverrideColor = new Color(255, 220, 120) });
+				tooltips.Add(new TooltipLine(Mod, "Eternal", "Eternal: a secret's reward. Your family keeps it through every death. It can't be sold.") { OverrideColor = new Color(255, 220, 120) });
 		}
 
 		public override void SaveData(Item item, TagCompound tag)
@@ -39,10 +40,20 @@ namespace Terralayer.Common.Secrets
 				tag["eternal"] = true;
 		}
 
-		public override void LoadData(Item item, TagCompound tag) => Eternal = tag.ContainsKey("eternal");
+		public override void LoadData(Item item, TagCompound tag)
+		{
+			Eternal = tag.ContainsKey("eternal");
+			if (Eternal)
+				item.value = 0;
+		}
 
 		public override void NetSend(Item item, BinaryWriter writer) => writer.Write(Eternal);
 
-		public override void NetReceive(Item item, BinaryReader reader) => Eternal = reader.ReadBoolean();
+		public override void NetReceive(Item item, BinaryReader reader)
+		{
+			Eternal = reader.ReadBoolean();
+			if (Eternal)
+				item.value = 0;
+		}
 	}
 }

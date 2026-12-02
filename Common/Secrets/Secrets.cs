@@ -22,12 +22,46 @@ namespace Terralayer.Common.Secrets
 	/// Pirate Map (Wall of Flesh bridge) -> pirate siege -> the hidden sea -> the Angler's Golden Bug Net ->
 	/// five golden creatures -> Golden Fishing Rod and Truffle Worm -> Duke Fishron -> the Tidecaller class.
 	/// </summary>
+	/// <summary>Secret milestones the server witnesses but each player's own save must record (multiplayer, 1.3.3).</summary>
+	public enum SecretFlag : byte { SiegeWon, DukeSlain, MoonLordSlain }
+
 	public class SecretPlayer : ModPlayer
 	{
+		/// <summary>Records a milestone for <paramref name="p"/>: directly in singleplayer, by packet to that client from a server.</summary>
+		public static void Award(Player p, SecretFlag flag)
+		{
+			if (Main.netMode == NetmodeID.Server) {
+				p.GetModPlayer<SecretPlayer>().Set(flag, grant: false);
+				TerralayerNet.SendSecretFlag(p, flag);
+			}
+			else {
+				p.GetModPlayer<SecretPlayer>().Set(flag, grant: true);
+			}
+		}
+
+		public void Set(SecretFlag flag, bool grant)
+		{
+			switch (flag) {
+				case SecretFlag.SiegeWon: SiegeWon = true; break;
+				case SecretFlag.DukeSlain: DukeSlain = true; break;
+				case SecretFlag.MoonLordSlain: MoonLordSlain = true; break;
+			}
+			if (grant)
+				Heirs.SecretClasses.Grant(Player);
+		}
+
 		public bool MetAngler;
 		public bool RodOfDiscord;
 		public bool AnglerRewarded;
 		public bool DukeSlain;
+		/// <summary>1.3.3: won the pirate siege (unlocks the Corsair).</summary>
+		public bool SiegeWon;
+		/// <summary>1.3.3: slew the Moon Lord (unlocks the Lunarch).</summary>
+		public bool MoonLordSlain;
+		/// <summary>1.3.3: defeated the daytime Empress in her Court (unlocks the Empress classes).</summary>
+		public bool EmpressSlain;
+		/// <summary>1.3.3: the Empress classes (kit keys) that have defeated the daytime Empress (four unlock the Terraprisma Sovereign).</summary>
+		public HashSet<string> EmpressVictories = new();
 
 		public const int GoldenCreaturesNeeded = 5;
 
@@ -37,6 +71,10 @@ namespace Terralayer.Common.Secrets
 			tag["rodOfDiscord"] = RodOfDiscord;
 			tag["anglerRewarded"] = AnglerRewarded;
 			tag["dukeSlain"] = DukeSlain;
+			tag["siegeWon"] = SiegeWon;
+			tag["moonLordSlain"] = MoonLordSlain;
+			tag["empressSlain"] = EmpressSlain;
+			tag["empressVictories"] = EmpressVictories.ToList();
 		}
 
 		public override void LoadData(TagCompound tag)
@@ -45,7 +83,14 @@ namespace Terralayer.Common.Secrets
 			RodOfDiscord = tag.GetBool("rodOfDiscord");
 			AnglerRewarded = tag.GetBool("anglerRewarded");
 			DukeSlain = tag.GetBool("dukeSlain");
+			SiegeWon = tag.GetBool("siegeWon");
+			MoonLordSlain = tag.GetBool("moonLordSlain");
+			EmpressSlain = tag.GetBool("empressSlain");
+			EmpressVictories = new HashSet<string>(tag.GetList<string>("empressVictories"));
 		}
+
+		/// <summary>The item types the secret quests hand out as eternal rewards.</summary>
+		public static readonly int[] EternalTypes = { ItemID.GoldenBugNet, ItemID.RodofDiscord, ItemID.GoldenFishingRod };
 
 		/// <summary>The rewards are eternal: if one has gone missing (death, a dropped item), it comes back.</summary>
 		public void EnsureEternals()
@@ -58,17 +103,52 @@ namespace Terralayer.Common.Secrets
 				Ensure(ItemID.GoldenFishingRod);
 		}
 
+		/// <summary>
+		/// One copy, wherever it is: carried, held, worn or in any of the banks. (1.3.3: it used to look only at the
+		/// inventory, so a reward put in the safe, or dropped on the floor, was replaced, and the spare could be sold.)
+		/// Extra carried copies of an eternal reward are folded away.
+		/// </summary>
 		private void Ensure(int type)
 		{
-			if (Player.inventory.Any(i => i.type == type) || Main.mouseItem.type == type)
+			var carried = Player.inventory.Where(i => i.type == type && EternalItem.Is(i)).ToList();
+			for (int k = 1; k < carried.Count; k++)
+				carried[k].TurnToAir();
+			if (Has(type))
 				return;
 			Player.QuickSpawnItem(Player.GetSource_Misc("TerralayerSecret"), EternalItem.Make(type));
 		}
 
+		private bool Has(int type)
+		{
+			bool In(Item[] items) => items.Any(i => i != null && i.type == type);
+			return Main.mouseItem.type == type || In(Player.inventory) || In(Player.armor) || In(Player.miscEquips)
+				|| In(Player.bank.item) || In(Player.bank2.item) || In(Player.bank3.item) || In(Player.bank4.item);
+		}
+
+		/// <summary>
+		/// 1.3.3: the daytime Empress fell with this player in her Court (local player; from the server in multiplayer).
+		/// Unlocks the Empress classes; the heir's own Empress class counts toward the Terraprisma Sovereign.
+		/// </summary>
+		public void OnCourtVictory()
+		{
+			EmpressSlain = true;
+			var lp = Player.GetModPlayer<LegacyPlayer>();
+			string kit = lp.Heir?.KitKey;
+			if (kit != null && Heirs.SecretClasses.EmpressKits.Contains(kit) && EmpressVictories.Add(kit))
+				Main.NewText($"The Empress has fallen to a {Heirs.ClassKits.Get(kit).Name}: {Heirs.SecretClasses.EmpressVictories(Player)}/4 toward the Terraprisma Sovereign.", Main.DiscoColor);
+			Heirs.SecretClasses.Grant(Player);
+		}
+
+		/// <summary>1.3.3: secret rewards can't be sold. They come back whenever they go missing, so each sale paid out again.</summary>
+		public override bool CanSellItem(NPC vendor, Item[] shopInventory, Item item) =>
+			!TerralayerWorld.Active || !(EternalItem.Is(item) || EternalTypes.Contains(item.type));
+
 		public override void OnEnterWorld()
 		{
-			if (TerralayerWorld.Active)
-				EnsureEternals();
+			if (!TerralayerWorld.Active)
+				return;
+			EnsureEternals();
+			Heirs.SecretClasses.Grant(Player);
 		}
 
 		public override void PostUpdate()
@@ -77,6 +157,8 @@ namespace Terralayer.Common.Secrets
 				return;
 			if (Main.GameUpdateCount % 120 == 0)
 				EnsureEternals();
+			if (Main.GameUpdateCount % 60 == 30)
+				Heirs.SecretClasses.Grant(Player); // 1.3.3: a finished secret quest unlocks its secret class
 
 			// The Empress's chest: put the Key of Light in it and it turns into the Rod of Discord.
 			int chest = Player.chest;
@@ -84,6 +166,8 @@ namespace Terralayer.Common.Secrets
 				int key = Array.FindIndex(c.item, i => i.type == ItemID.LightKey);
 				if (key >= 0 && !RodOfDiscord) {
 					c.item[key] = EternalItem.Make(ItemID.RodofDiscord);
+					if (Main.netMode == NetmodeID.MultiplayerClient)
+						NetMessage.SendData(MessageID.SyncChestItem, -1, -1, null, chest, key); // the server's chest too
 					RodOfDiscord = true;
 					SoundEngine.PlaySound(SoundID.Unlock, Player.Center);
 					Main.NewText("The Key of Light melts into the chest... and leaves behind the Rod of Discord. It is yours for good.", new Color(255, 180, 255));
@@ -97,8 +181,14 @@ namespace Terralayer.Common.Secrets
 		/// </summary>
 		public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
 		{
-			if (!TerralayerWorld.Active || attempt.playerFishingConditions.BaitItemType != ItemID.TruffleWorm)
+			if (!TerralayerWorld.Active)
 				return;
+			// 1.3.3: fishing exists for one thing only, Duke Fishron. Nothing else ever bites: no fish, crates or quest fish.
+			itemDrop = -1;
+			if (attempt.playerFishingConditions.BaitItemType != ItemID.TruffleWorm || attempt.playerFishingConditions.PoleItemType != ItemID.GoldenFishingRod) {
+				npcSpawn = -1;
+				return;
+			}
 			bool atSea = OceanArena.InReach(new Vector2(attempt.X * 16 + 8, attempt.Y * 16 + 8));
 			if (AnglerRewarded && atSea && !attempt.inLava && !attempt.inHoney && !NPC.AnyNPCs(NPCID.DukeFishron)) {
 				npcSpawn = NPCID.DukeFishron;
@@ -161,6 +251,11 @@ namespace Terralayer.Common.Secrets
 			NPCID.PirateDeckhand, NPCID.PirateDeckhand, NPCID.PirateDeckhand, NPCID.PirateCorsair, NPCID.PirateCorsair,
 			NPCID.PirateDeadeye, NPCID.PirateDeadeye, NPCID.PirateCrossbower, NPCID.PirateCrossbower, NPCID.Parrot,
 		};
+
+		// 1.3.3: clients need the hallowed chest's index (the Rod of Discord quest happens on their side).
+		public override void NetSend(System.IO.BinaryWriter writer) => writer.Write((short)LightChest);
+
+		public override void NetReceive(System.IO.BinaryReader reader) => LightChest = reader.ReadInt16();
 
 		public override void ClearWorld()
 		{
@@ -265,7 +360,9 @@ namespace Terralayer.Common.Secrets
 				Chat.Announce("The pirates sail back into the smoke...", Color.Gray);
 				return;
 			}
-			Chat.Announce("The last pirate falls. A salt wind blows across the bridge... and carries you away.", new Color(120, 220, 255));
+			foreach (Player p in inside)
+				SecretPlayer.Award(p, SecretFlag.SiegeWon);
+			Chat.Announce("The last pirate falls. A salt wind blows across the bridge... and carries you away. A secret class answers: the Corsair.", new Color(120, 220, 255));
 			OpenSea();
 			foreach (Player p in inside)
 				TerralayerNet.SendTeleport(p, OceanArena.Arrival(p));
@@ -294,12 +391,51 @@ namespace Terralayer.Common.Secrets
 		{
 			var w = TerralayerWorld.Instance;
 			foreach (Player p in Main.player.Where(pl => pl.active && OceanArena.InReach(pl.Center)))
-				p.GetModPlayer<SecretPlayer>().DukeSlain = true;
+				SecretPlayer.Award(p, SecretFlag.DukeSlain);
 			if (!w.DukeRelic) {
 				w.DukeRelic = true; // his trophy now hangs in floor 1's Trophy Room
 				TerralayerWorld.Sync();
 			}
-			Chat.Announce("Duke Fishron sinks beneath the waves! A secret frame in the Trophy Room fills, and a new class answers the tide: the Tidecaller (Skill Tree, Classes).", new Color(90, 220, 255));
+			Chat.Announce("Duke Fishron sinks beneath the waves! A secret frame in the Trophy Room fills, and a secret class answers the tide: the Tidecaller.", new Color(90, 220, 255));
+		}
+	}
+
+	/// <summary>
+	/// 1.3.3: in a Terralayer world the only rod that casts is the Golden Fishing Rod, and only with a Truffle Worm as its
+	/// bait, to fish up Duke Fishron at the hidden sea. No other rod, no generic bait, no fishing for loot.
+	/// </summary>
+	public class FishingRules : GlobalItem
+	{
+		private static uint lastMessage;
+
+		public override bool AppliesToEntity(Item entity, bool lateInstantiation) => entity.fishingPole > 0;
+
+		/// <summary>The bait a cast would use: vanilla takes the first bait in the ammo slots, then the inventory.</summary>
+		private static int NextBait(Player p)
+		{
+			for (int i = 54; i < 58; i++)
+				if (!p.inventory[i].IsAir && p.inventory[i].bait > 0)
+					return p.inventory[i].type;
+			for (int i = 0; i < 50; i++)
+				if (!p.inventory[i].IsAir && p.inventory[i].bait > 0)
+					return p.inventory[i].type;
+			return 0;
+		}
+
+		public override bool CanUseItem(Item item, Player player)
+		{
+			if (!TerralayerWorld.Active)
+				return true;
+			bool golden = item.type == ItemID.GoldenFishingRod;
+			if (golden && NextBait(player) == ItemID.TruffleWorm)
+				return true;
+			if (player.whoAmI == Main.myPlayer && Main.GameUpdateCount - lastMessage > 90) {
+				lastMessage = Main.GameUpdateCount;
+				Main.NewText(golden
+					? "Nothing down here bites on common bait. Only a Truffle Worm will do (first in your bait slots)."
+					: "Only the Golden Fishing Rod casts in these waters, and only with a Truffle Worm.", new Color(150, 200, 230));
+			}
+			return false;
 		}
 	}
 
@@ -314,6 +450,14 @@ namespace Terralayer.Common.Secrets
 		{
 			if (!TerralayerWorld.Active)
 				return true;
+			// 1.3.3: a multiplayer client asks the server, which runs the siege (and answers with SiegeReply).
+			if (player.whoAmI == Main.myPlayer && Main.netMode == NetmodeID.MultiplayerClient) {
+				if (Main.GameUpdateCount - lastMessage > 60) {
+					lastMessage = Main.GameUpdateCount;
+					TerralayerNet.RequestSiege();
+				}
+				return false;
+			}
 			if (player.whoAmI == Main.myPlayer && Main.netMode != NetmodeID.MultiplayerClient) {
 				if (SecretEvents.Instance.TryStartSiege(player, out string why)) {
 					if (--item.stack <= 0)

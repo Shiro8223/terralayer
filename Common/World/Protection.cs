@@ -18,6 +18,12 @@ namespace Terralayer.Common.World
 
 		public override bool CanExplode(int i, int j, int type) => !Locked || Breakable(type);
 
+		/// <summary>
+		/// 1.3.3: breaking scenery drops nothing (grass seeds, glowing mushrooms, herbs, cobwebs, vines...). Loot comes from
+		/// Terralayer's own sources. Pots still break open as usual.
+		/// </summary>
+		public override bool CanDrop(int i, int j, int type) => !Locked || type == TileID.Pots;
+
 		public override bool CanPlace(int i, int j, int type) => !Locked;
 
 		public override bool CanReplace(int i, int j, int type, int tileTypeBeingPlaced) => !Locked;

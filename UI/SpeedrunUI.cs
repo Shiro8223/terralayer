@@ -312,13 +312,15 @@ namespace Terralayer.UI
 
 		public void OpenBoard()
 		{
+			if (!SpeedrunClient.Enabled || ui == null)
+				return;
 			state.OpenBoard();
 			ui.SetState(state);
 		}
 
 		public void ShowResult()
 		{
-			if (ui == null)
+			if (!SpeedrunClient.Enabled || ui == null)
 				return;
 			state.OpenResult();
 			ui.SetState(state);

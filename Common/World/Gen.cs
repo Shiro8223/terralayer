@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -269,6 +270,51 @@ namespace Terralayer.Common.World
 		}
 
 		/// <summary>Rounds off jagged corners the way vanilla world gen does.</summary>
+		/// <summary>
+		/// 1.3.3: removes floating blocks. Every solid tile in <paramref name="area"/> must join (side to side, not just
+		/// at a corner) to the area's edge, where the room's walls are; islands left hanging in the air by overlapping
+		/// carves are cleared. Returns how many tiles went.
+		/// </summary>
+		public static int RemoveFloating(Rectangle area)
+		{
+			int w = area.Width, h = area.Height;
+			if (w <= 0 || h <= 0)
+				return 0;
+			var joined = new bool[w, h];
+			var queue = new Queue<Point>();
+			void Seed(int x, int y)
+			{
+				int lx = x - area.X, ly = y - area.Y;
+				if (lx < 0 || ly < 0 || lx >= w || ly >= h || joined[lx, ly] || !IsSolid(x, y))
+					return;
+				joined[lx, ly] = true;
+				queue.Enqueue(new Point(x, y));
+			}
+			for (int x = area.Left; x < area.Right; x++) {
+				Seed(x, area.Top);
+				Seed(x, area.Bottom - 1);
+			}
+			for (int y = area.Top; y < area.Bottom; y++) {
+				Seed(area.Left, y);
+				Seed(area.Right - 1, y);
+			}
+			while (queue.Count > 0) {
+				Point p = queue.Dequeue();
+				Seed(p.X + 1, p.Y);
+				Seed(p.X - 1, p.Y);
+				Seed(p.X, p.Y + 1);
+				Seed(p.X, p.Y - 1);
+			}
+			int removed = 0;
+			for (int x = area.Left; x < area.Right; x++)
+				for (int y = area.Top; y < area.Bottom; y++)
+					if (!joined[x - area.X, y - area.Y] && IsSolid(x, y)) {
+						Air(x, y);
+						removed++;
+					}
+			return removed;
+		}
+
 		public static void Smooth(Rectangle r)
 		{
 			for (int x = r.Left + 1; x < r.Right - 1; x++) {

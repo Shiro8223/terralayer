@@ -80,6 +80,33 @@ namespace Terralayer.Common.Items
 				new int[] { ItemID.DeathbringerPickaxe, ItemID.MoltenPickaxe, ItemID.AdamantiteDrill, ItemID.ChlorophyteDrill, ItemID.LaserDrill },
 				new int[] { ItemID.LeadHammer, ItemID.MeteorHamaxe, ItemID.MoltenHamaxe, ItemID.Pwnhammer, ItemID.TheAxe },
 			},
+			// Corsair (secret, 1.3.3): cutlasses, flintlocks and chains.
+			[HeirClass.Corsair] = new[] {
+				new int[] { ItemID.GoldBroadsword, ItemID.FalconBlade, ItemID.BeamSword, ItemID.Frostbrand, ItemID.DD2SquireBetsySword },
+				new int[] { ItemID.RedRyder, ItemID.QuadBarrelShotgun, ItemID.OnyxBlaster, ItemID.VortexBeater, ItemID.SDMG },
+				new int[] { ItemID.ChainKnife, ItemID.Mace, ItemID.FlamingMace, ItemID.KOCannon, ItemID.ChainGuillotines },
+			},
+			// Discordant (secret, 1.3.3): staves, summons and phaseblades of chaos. (The Empress of Light's own weapons
+			// belong to the Empress class.)
+			[HeirClass.Discordant] = new[] {
+				new int[] { ItemID.EmeraldStaff, ItemID.RubyStaff, ItemID.UnholyTrident, ItemID.InfernoFork, ItemID.NebulaArcanum },
+				new int[] { ItemID.FlinxStaff, ItemID.StormTigerStaff, ItemID.XenoStaff, ItemID.StardustCellStaff, ItemID.RainbowCrystalStaff },
+				new int[] { ItemID.PurplePhaseblade, ItemID.PurplePhasesaber, ItemID.Arkhalis, ItemID.DD2SquireDemonSword, ItemID.DayBreak },
+			},
+			// Lunarch (secret, 1.3.3): blades, bows and tomes that end in the Moon Lord's treasures.
+			[HeirClass.Lunarch] = new[] {
+				new int[] { ItemID.PlatinumBroadsword, ItemID.BoneSword, ItemID.TitaniumSword, ItemID.StarWrath, ItemID.Meowmere },
+				new int[] { ItemID.PlatinumBow, ItemID.HellwingBow, ItemID.DaedalusStormbow, ItemID.DD2BetsyBow, ItemID.Phantasm },
+				new int[] { ItemID.TopazStaff, ItemID.BookofSkulls, ItemID.ClingerStaff, ItemID.NebulaBlaze, ItemID.LastPrism },
+			},
+			// Empress (secret, 1.3.3): five lines, each ending in one of the Empress of Light's treasures.
+			[HeirClass.Empress] = new[] {
+				new int[] { ItemID.PearlwoodSword, ItemID.WhitePhaseblade, ItemID.WhitePhasesaber, ItemID.ChlorophyteClaymore, ItemID.PiercingStarlight },
+				new int[] { ItemID.PearlwoodBow, ItemID.DemonBow, ItemID.Marrow, ItemID.PulseBow, ItemID.FairyQueenRangedItem },
+				new int[] { ItemID.AbigailsFlower, ItemID.FireWhip, ItemID.CoolWhip, ItemID.MaceWhip, ItemID.RainbowWhip },
+				new int[] { ItemID.AmberStaff, ItemID.DemonScythe, ItemID.NimbusRod, ItemID.RainbowGun, ItemID.FairyQueenMagicItem },
+				new int[] { ItemID.VampireFrogStaff, ItemID.SanguineStaff, ItemID.DeadlySphereStaff, ItemID.MoonlordTurretStaff, ItemID.EmpressBlade },
+			},
 		};
 
 		private static HashSet<int> lineWeapons;
@@ -89,6 +116,16 @@ namespace Terralayer.Common.Items
 		{
 			lineWeapons ??= Lines.Values.SelectMany(l => l).SelectMany(l => l).ToHashSet();
 			return lineWeapons.Contains(type);
+		}
+
+		/// <summary>The last stage of the line <paramref name="type"/> belongs to (itself if it's in none).</summary>
+		public static int EvolutionLineEnd(int type)
+		{
+			foreach (int[][] path in Lines.Values)
+				foreach (int[] line in path)
+					if (Array.IndexOf(line, type) >= 0)
+						return line[^1];
+			return type;
 		}
 
 		// Thin pools, mobility early. No wings before tier 4. No basic Grappling Hook: every heir already starts with one.
@@ -195,7 +232,7 @@ namespace Terralayer.Common.Items
 		/// <summary>Rolls a weapon: 85% for <paramref name="favored"/>'s path.</summary>
 		public static Item RollWeapon(int floor, HeirClass favored, int rarityBias, Random rng)
 		{
-			// The odd off-path weapon never comes from the secret Tidecaller lines.
+			// The odd off-path weapon only ever comes from the eight open paths, never a secret class's lines.
 			HeirClass cls = rng.NextDouble() < 0.85 ? favored : (HeirClass)rng.Next((int)HeirClass.Fishron);
 			int[] pool = WeaponPool(cls, StageForFloor(floor, rng));
 			return RefinedWeapon.Create(pool[rng.Next(pool.Length)], RarityDefs.Roll(rarityBias, rng));

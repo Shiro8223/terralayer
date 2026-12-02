@@ -76,30 +76,52 @@ namespace Terralayer.Content.NPCs
 		public override string GetChat()
 		{
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+			more = false;
 			long purse = Coins.InPurse(Main.LocalPlayer) * lp.TollPercent / 100;
 			long safe = Coins.InBanks(Main.LocalPlayer) * lp.SafeTollPercent / 100;
 			string today = $"{lp.TollPercent}% of your purse ({Coins.FormatPlain(purse)}) and {lp.SafeTollPercent}% of what's in the safe ({Coins.FormatPlain(safe)})";
 			return Pick(
 				$"Down is easy. Up is the hard part. Toll today: {today}. The safe's the cheaper place to keep it.",
 				$"Coin in your pocket pays me {lp.TollPercent}%. Coin in the safe pays half that. Whatever you find down there, you keep - if you live.",
-				$"The Depths reshape themselves after every descent. Rifts link the rooms. Find the guardian. Toll: {today}.");
+				$"The Depths reshape themselves after every descent. Rifts link the rooms. Find the guardian. Toll: {today}.")
+				+ $" Difficulty: {(Common.Speedrun.ChallengeWorld.Active ? "Normal (challenge)" : DifficultyDefs.Name(lp.ChosenDifficulty))}.";
 		}
+
+		// 1.3.3: short button labels (long ones ran past the chat box). "Difficulty" opens a picker window; with the
+		// speedrun board available, the second button is "More..." with both behind it.
+		private static bool more;
 
 		public override void SetChatButtons(ref string button, ref string button2)
 		{
-			button = $"Descend (floor 1: {FloorDefs.Get(1).Name})";
-			button2 = "Speedrun challenges";
-		}
-
-		/// <summary>Every descent starts at the top: floor 1. The second button opens the speedrun challenge board.</summary>
-		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
-		{
-			CloseChat();
-			if (!firstButton) {
-				ModContent.GetInstance<UI.SpeedrunUISystem>().OpenBoard();
+			bool speedrun = Common.Speedrun.SpeedrunClient.Enabled;
+			if (more) {
+				button = "Difficulty";
+				button2 = "Speedrun";
 				return;
 			}
-			Main.LocalPlayer.GetModPlayer<LegacyPlayer>().RequestEnterRun(1);
+			button = "Descend";
+			button2 = speedrun ? "More..." : "Difficulty";
+		}
+
+		/// <summary>Every descent starts at the top: floor 1.</summary>
+		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
+		{
+			bool speedrun = Common.Speedrun.SpeedrunClient.Enabled;
+			if (!more && !firstButton && speedrun) {
+				more = true;
+				Main.npcChatText = "Set how hard the Depths fight back (and how well they pay), or try a speedrun challenge.";
+				return;
+			}
+			bool difficulty = more ? firstButton : !firstButton;
+			bool board = more && !firstButton;
+			more = false;
+			CloseChat();
+			if (difficulty)
+				ModContent.GetInstance<UISystem>().OpenDifficulty();
+			else if (board)
+				ModContent.GetInstance<UI.SpeedrunUISystem>().OpenBoard();
+			else
+				Main.LocalPlayer.GetModPlayer<LegacyPlayer>().RequestEnterRun(1);
 		}
 	}
 
@@ -227,12 +249,13 @@ namespace Terralayer.Content.NPCs
 		}
 	}
 
-	/// <summary>Cartographer's Tower. Sells charts that reveal the next floor, and can pin the layout in place.</summary>
+	/// <summary>
+	/// Cartographer's Tower: the homestead's artist. 1.3.3: sells a chart for each opened floor (dearer the deeper it
+	/// goes; see FloorChart), and can pin the layout in place.
+	/// </summary>
 	[AutoloadHead]
 	public class Cartographer : LegacyTownNPC
 	{
-		public const long ChartPrice = 3 * Coins.Gold;
-
 		protected override int VanillaTemplate => NPCID.Painter;
 		protected override int VanillaHeadIndex => 17;
 		protected override string[] Names => new[] { "Mercator", "Ines", "Ptolemy", "Odile", "Ansel", "Rosalind" };
@@ -241,12 +264,21 @@ namespace Terralayer.Content.NPCs
 		public override string GetChat() => TerralayerWorld.Instance.LayoutPinned
 			? "Your layout is pinned: same rooms, same rifts, every descent. The Gatekeeper charges extra for it."
 			: Pick("The Depths reshape after every descent. I can pin them in place, for a price at the gate.",
-				$"A chart of the first floor you reach next time? {Coins.FormatPlain(ChartPrice)}. Every room, every rift.");
+				"A chart for every floor you've opened. The deeper the floor, the harder it was to draw. Every room, every rift.",
+				"The fifth floor's chart gave me trouble. Some corners wouldn't stay one colour.");
 
 		public override void SetChatButtons(ref string button, ref string button2)
 		{
-			button = $"Buy Chart ({Coins.FormatPlain(ChartPrice)})";
+			button = "Buy Charts";
 			button2 = TerralayerWorld.Instance.LayoutPinned ? "Unpin Layout" : "Pin Layout";
+		}
+
+		public override void AddShops()
+		{
+			var shop = new NPCShop(Type, "Charts");
+			for (int f = 1; f <= FloorDefs.Count; f++)
+				shop.Add(FloorChart.Create(f), FloorOpened(f));
+			shop.Register();
 		}
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
@@ -260,18 +292,7 @@ namespace Terralayer.Content.NPCs
 				Main.npcChatText = now ? "Pinned. Your next descents will match the last one." : "Unpinned. The Depths will shift again.";
 				return;
 			}
-			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
-			if (lp.RevealNextFloor) {
-				Main.npcChatText = "You already carry one of my charts.";
-				return;
-			}
-			if (!Main.LocalPlayer.BuyItem(ChartPrice)) {
-				Main.npcChatText = "Come back with coin.";
-				return;
-			}
-			SoundEngine.PlaySound(SoundID.Coins);
-			lp.RevealNextFloor = true;
-			Main.npcChatText = "Here. It fills itself in the moment you arrive.";
+			shopName = "Charts";
 		}
 	}
 

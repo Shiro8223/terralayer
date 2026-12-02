@@ -36,6 +36,15 @@ Configs: {
 			Tooltip: Multiplies bonus gold from enemies, chests and rooms.
 		}
 	}
+
+	SpeedrunConfig: {
+		DisplayName: Speedrun Config
+
+		WikiAddress: {
+			Label: Wiki Address
+			Tooltip: ""
+		}
+	}
 }
 
 NPCs: {
@@ -262,6 +271,16 @@ Items: {
 
 	QuakeRune: {
 		DisplayName: Quake Rune
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Floor Chart
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Class Writ
 		Tooltip: ""
 	}
 }

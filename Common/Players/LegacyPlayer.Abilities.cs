@@ -62,6 +62,24 @@ namespace Terralayer.Common.Players
 
 		private int surgeTicks;
 
+		// Corsair (secret, 1.3.3)
+		public int BroadsideTicks;
+
+		// Lunarch (secret, 1.3.3)
+		public int MoonfallTicks;
+		private int moonfallRain;
+		private Vector2 moonfallTarget;
+		private float moonfallTop;
+
+		// Empress (secret, 1.3.3)
+		public int RadianceTicks;
+
+		// Clarity (room reward, 1.3.3): charge builds faster for a while.
+		public const int ClarityDuration = 2 * 60 * 60;
+		public const int ClarityCharge = 25;
+		public const float ClarityRate = 2f;
+		public int ClarityTicks;
+
 		// Spelunker (1.3.3)
 		public const float SpelunkerGold = 0.25f;
 		public const float GoldRushGold = 0.5f;
@@ -80,7 +98,9 @@ namespace Terralayer.Common.Players
 		private int trailHead;
 		private int trailCount;
 
-		private IEntitySource AbilitySource => Player.GetSource_Misc("TerralayerAbility");
+		public const string AbilitySourceContext = "TerralayerAbility";
+
+		private IEntitySource AbilitySource => Player.GetSource_Misc(AbilitySourceContext);
 
 		private int AbilityDamage(DamageClass cls)
 		{
@@ -92,6 +112,7 @@ namespace Terralayer.Common.Players
 		{
 			chargeTicks = stormTicks = slamTicks = 0;
 			BulwarkTicks = AmbushTicks = RageTicks = PackTicks = surgeTicks = GoldRushTicks = 0;
+			BroadsideTicks = MoonfallTicks = moonfallRain = RadianceTicks = 0;
 			RiftSelecting = false;
 			wayshardChannel = 0;
 			wayshardTarget = -1;
@@ -139,6 +160,10 @@ namespace Terralayer.Common.Players
 					HeirClass.Chronomancer => Rewind(),
 					HeirClass.Fishron => Typhoon(),
 					HeirClass.Spelunker => GoldRush(),
+					HeirClass.Corsair => Broadside(),
+					HeirClass.Discordant => Discord(),
+					HeirClass.Lunarch => Moonfall(),
+					HeirClass.Empress => PrismaticRain(),
 					_ => false
 				};
 				if (!used)
@@ -355,13 +380,21 @@ namespace Terralayer.Common.Players
 
 		// ------------------------------------------------------------------ Beastmaster: Spirit Pack
 
+		/// <summary>1.3.3: 8 seconds (was 10), and the pack's own bites no longer refill the charge that summoned it.</summary>
+		public const int PackDuration = 8 * 60;
+
 		private bool SpiritPack()
 		{
-			int damage = (int)(AbilityDamage(DamageClass.Summon) * 1.1f);
+			// 1.3.3: 0.8x ability damage a bite (was 1.1x), and each wolf bites twice a second (was three times).
+			int damage = (int)(AbilityDamage(DamageClass.Summon) * 0.8f);
 			int type = ModContent.ProjectileType<SpiritWolf>();
+			// A fresh howl replaces the pack rather than adding to it: never more than three wolves.
+			foreach (Projectile p in Main.ActiveProjectiles)
+				if (p.owner == Player.whoAmI && p.type == type)
+					p.Kill();
 			for (int i = 0; i < 3; i++)
 				Projectile.NewProjectile(AbilitySource, Player.Center + new Vector2((i - 1) * 24, -8), new Vector2((i - 1) * 3f, -4f), type, damage, 3f, Player.whoAmI, i);
-			PackTicks = 600;
+			PackTicks = PackDuration;
 			SoundEngine.PlaySound(SoundID.Item44, Player.Center);
 			return true;
 		}
@@ -683,6 +716,125 @@ namespace Terralayer.Common.Players
 			return true;
 		}
 
+		// ------------------------------------------------------------------ Corsair: Broadside (secret, 1.3.3)
+
+		private bool Broadside()
+		{
+			Vector2 aim = Player.DirectionTo(Main.MouseWorld);
+			int damage = (int)(AbilityDamage(DamageClass.Ranged) * 1.4f);
+			for (int i = 0; i < 6; i++) {
+				Vector2 v = aim.RotatedBy(MathHelper.ToRadians(-15 + 6 * i)) * Main.rand.NextFloat(13f, 16f);
+				Projectile.NewProjectile(AbilitySource, Player.Center, v, ProjectileID.CannonballFriendly, damage, 8f, Player.whoAmI);
+			}
+			BroadsideTicks = 5 * 60;
+			for (int i = 0; i < 24; i++) {
+				Dust d = Dust.NewDustPerfect(Player.Center + aim * 16f, DustID.Smoke, aim.RotatedByRandom(0.6f) * Main.rand.NextFloat(2f, 6f), 80, default, 1.6f);
+				d.noGravity = true;
+			}
+			Main.instance.CameraModifiers.Add(new PunchCameraModifier(Player.Center, -aim, 6f, 6f, 14, 800f, "TerralayerBroadside"));
+			SoundEngine.PlaySound(SoundID.Item14, Player.Center);
+			SoundEngine.PlaySound(SoundID.Item38, Player.Center);
+			return true;
+		}
+
+		// ------------------------------------------------------------------ Discordant: Discord (secret, 1.3.3)
+
+		private bool Discord()
+		{
+			Vector2 from = Player.Center;
+			if (!Blink(25 * 16, 60))
+				return false;
+			ChaosBurst(from, confuse: false);
+			ChaosBurst(Player.Center, confuse: true);
+			SoundEngine.PlaySound(SoundID.Item8, Player.Center);
+			return true;
+		}
+
+		private void ChaosBurst(Vector2 at, bool confuse)
+		{
+			int damage = (int)(AbilityDamage(DamageClass.Magic) * 0.7f);
+			for (int i = 0; i < 8; i++) {
+				Vector2 v = (MathHelper.TwoPi * i / 8f).ToRotationVector2() * 7f;
+				Projectile.NewProjectile(AbilitySource, at, v, ProjectileID.CrystalShard, damage, 2f, Player.whoAmI);
+			}
+			for (int i = 0; i < 30; i++) {
+				Dust d = Dust.NewDustPerfect(at, i % 2 == 0 ? DustID.PinkTorch : DustID.CrystalPulse, Main.rand.NextVector2CircularEdge(5f, 5f), 0, default, 1.4f);
+				d.noGravity = true;
+			}
+			if (!confuse)
+				return;
+			foreach (NPC n in Main.ActiveNPCs)
+				if (!n.friendly && !n.townNPC && n.lifeMax > 5 && !n.boss && Vector2.Distance(n.Center, at) < 12 * 16)
+					n.AddBuff(BuffID.Confused, 3 * 60);
+		}
+
+		// ------------------------------------------------------------------ Lunarch: Moonfall (secret, 1.3.3)
+
+		private bool Moonfall()
+		{
+			Vector2 target = Main.MouseWorld;
+			if (Vector2.Distance(target, Player.Center) > 60 * 16)
+				target = Player.Center + Player.DirectionTo(target) * 60 * 16;
+			moonfallTarget = target;
+			moonfallRain = 90;
+			// Arrows fall from just under whatever ceiling is above the target, as Arrowstorm's do.
+			Point t = target.ToTileCoordinates();
+			int up = 1;
+			while (up < 40 && !WorldGen.SolidTile(t.X, t.Y - up))
+				up++;
+			moonfallTop = target.Y - (up - 1) * 16 + 8;
+			MoonfallTicks = 90 + 5 * 60;
+			SoundEngine.PlaySound(SoundID.Item105, Player.Center);
+			return true;
+		}
+
+		private void TickMoonfall()
+		{
+			if (moonfallRain <= 0)
+				return;
+			moonfallRain--;
+			if (moonfallRain % 3 != 0)
+				return;
+			var from = new Vector2(moonfallTarget.X + Main.rand.Next(-110, 111), moonfallTop);
+			if (Collision.SolidCollision(from - new Vector2(4), 8, 8))
+				return;
+			var to = new Vector2(moonfallTarget.X + Main.rand.Next(-50, 51), moonfallTarget.Y);
+			Vector2 vel = Vector2.Normalize(to - from) * 20f;
+			Projectile.NewProjectile(AbilitySource, from, vel, ProjectileID.MoonlordArrow, (int)(AbilityDamage(DamageClass.Ranged) * 0.85f), 3f, Player.whoAmI);
+		}
+
+		// ------------------------------------------------------------------ Empress: Prismatic Rain (secret, 1.3.3)
+
+		private bool PrismaticRain()
+		{
+			Vector2 cursor = Main.MouseWorld;
+			var near = new List<NPC>();
+			foreach (NPC n in Main.ActiveNPCs)
+				if (n.CanBeChasedBy() && Vector2.Distance(n.Center, cursor) < 30 * 16)
+					near.Add(n);
+			var targets = near.OrderBy(n => Vector2.Distance(n.Center, cursor)).Take(10).Select(n => n.Center).ToList();
+			if (targets.Count == 0)
+				targets.Add(cursor);
+			int damage = (int)(AbilityDamage(DamageClass.Magic) * 1.6f);
+			foreach (Vector2 to in targets) {
+				// From just under the ceiling above the target (at most 24 tiles up), so it never starts inside rock.
+				Point t = to.ToTileCoordinates();
+				int up = 1;
+				while (up < 24 && !WorldGen.SolidTile(t.X, t.Y - up))
+					up++;
+				var from = new Vector2(to.X + Main.rand.Next(-48, 49), to.Y - (up - 1) * 16 + 8);
+				Vector2 vel = Vector2.Normalize(to - from + new Vector2(0.01f, 0f)) * 18f;
+				Projectile.NewProjectile(AbilitySource, from, vel, ProjectileID.HallowStar, damage, 4f, Player.whoAmI);
+				for (int i = 0; i < 8; i++) {
+					Dust d = Dust.NewDustPerfect(from, DustID.RainbowMk2, Main.rand.NextVector2Circular(3f, 3f), 0, Main.hslToRgb(Main.rand.NextFloat(), 1f, 0.7f), 1.1f);
+					d.noGravity = true;
+				}
+			}
+			RadianceTicks = 5 * 60;
+			SoundEngine.PlaySound(SoundID.Item105, Player.Center);
+			return true;
+		}
+
 		// ------------------------------------------------------------------ per tick
 
 		/// <summary>Local player, every tick (from PostUpdate).</summary>
@@ -693,12 +845,17 @@ namespace Terralayer.Common.Players
 			TickSlam();
 			TickRiftSelect();
 			TickWayshard();
+			TickMoonfall();
 			RecordTrail();
 			if (BulwarkTicks > 0) BulwarkTicks--;
 			if (AmbushTicks > 0) AmbushTicks--;
 			if (RageTicks > 0) RageTicks--;
 			if (PackTicks > 0) PackTicks--;
 			if (GoldRushTicks > 0) GoldRushTicks--;
+			if (ClarityTicks > 0) ClarityTicks--;
+			if (BroadsideTicks > 0) BroadsideTicks--;
+			if (MoonfallTicks > 0) MoonfallTicks--;
+			if (RadianceTicks > 0) RadianceTicks--;
 			if (surgeTicks > 0) surgeTicks--;
 			if (rageHealCooldown > 0) rageHealCooldown--;
 
@@ -758,6 +915,14 @@ namespace Terralayer.Common.Players
 				Player.GetDamage(DamageClass.Summon) += 0.25f;
 			if (surgeTicks > 0)
 				Player.moveSpeed += 0.35f;
+			if (BroadsideTicks > 0)
+				Player.GetAttackSpeed(DamageClass.Generic) += 0.25f;
+			if (MoonfallTicks > 0 && moonfallRain <= 0)
+				Player.GetDamage(DamageClass.Generic) += 0.15f;
+			if (RadianceTicks > 0) {
+				Player.GetDamage(DamageClass.Generic) += 0.10f;
+				Player.noKnockback = true;
+			}
 		}
 
 		/// <summary>Rage's lifesteal (from OnHitNPC).</summary>

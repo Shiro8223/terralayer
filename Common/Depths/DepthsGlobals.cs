@@ -8,6 +8,7 @@ using Terralayer.Common.Players;
 using Terralayer.Common.Utilities;
 using Terralayer.Common.World;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -89,6 +90,77 @@ namespace Terralayer.Common.Depths
 
 		public const float ChampionScale = 1.3f;
 
+		// ------------------------------------------------------------------ 1.3.3: the kamikaze bee
+
+		/// <summary>How much harder a champion bee's sting hits on top of a champion's damage (it spends itself on it).</summary>
+		public const float KamikazeImpact = 2.5f;
+
+		/// <summary>Chance a kamikaze bee shot down drops the Garland, vanilla's flower crown.</summary>
+		public const float FlowerCrownChance = 0.25f;
+
+		public static bool IsBee(int type) => type is NPCID.Bee or NPCID.BeeSmall;
+
+		/// <summary>
+		/// A champion bee. Vanilla bees are fragile and mixed up in other NPCs' fights (bees and every other NPC hurt each
+		/// other on contact), so a champion bee used to die almost at once. Now only players can hurt it, it's always
+		/// hostile, and it's a kamikaze: a rare, fast, very hard sting that spends it (no prize). Shoot it down first.
+		/// </summary>
+		public bool Kamikaze(NPC npc) => Champion && IsBee(npc.type);
+
+		/// <summary>Set when a kamikaze bee spends itself on a sting: it leaves no prize.</summary>
+		public bool Spent;
+
+		/// <summary>1.3.3: the Empress of Light of the Court (1 = night, 2 = day). Server side.</summary>
+		public byte CourtPhase;
+
+		public override void Load() => On_NPC.Transform += Transform;
+
+		/// <summary>
+		/// 1.3.3: NPC.Transform runs SetDefaults, which wipes every GlobalNPC's fields. Enemies that change form (Lihzahrds
+		/// dropping to all fours at half life, creepers climbing onto walls) used to lose everything Terralayer knew about
+		/// them: a Lihzahrd champion stopped being a champion, its life pool and its prize went with it. Now the new form
+		/// keeps its tags, its life and wounds, its value and (rescaled for its new body) its floor and champion stats.
+		/// </summary>
+		private static void Transform(On_NPC.orig_Transform orig, NPC self, int newType)
+		{
+			if (!TerralayerWorld.Active || !self.TryGetGlobalNPC(out DepthsNPC current) || !(current.FromDepths || current.Pirate || current.HallowedMimic)) {
+				orig(self, newType);
+				return;
+			}
+			var old = (DepthsNPC)current.MemberwiseClone(); // a copy: SetDefaults may reset the instance itself
+			int life = self.life, lifeMax = self.lifeMax;
+			float value = self.value;
+			orig(self, newType);
+			if (!self.active || self.type != newType || !self.TryGetGlobalNPC(out DepthsNPC g))
+				return;
+
+			g.FromDepths = old.FromDepths;
+			g.Guardian = old.Guardian;
+			g.Champion = old.Champion;
+			g.Mimic = old.Mimic;
+			g.Trial = old.Trial;
+			g.Affix = old.Affix;
+			g.Pirate = old.Pirate;
+			g.HallowedMimic = old.HallowedMimic;
+			g.SpawnValue = old.SpawnValue;
+			g.Room = old.Room;
+			g.Floor = old.Floor;
+			g.DamageRatio = old.DamageRatio;
+			g.Age = old.Age;
+			g.graceChecked = old.graceChecked;
+			g.graceEligible = old.graceEligible;
+
+			// Damage and defence come from the new body, scaled into the floor's band like any room enemy.
+			if (g.FromDepths && !g.Guardian && !g.Mimic)
+				g.DamageRatio = FloorBalance.Apply(self, g.Floor, DepthsSystem.Instance.FloorLifeMult, (g.Trial ? 1f : TerralayerConfig.Instance.EnemyStrength) * DepthsSystem.Instance.DifficultyStrength);
+			self.lifeMax = Math.Max(1, lifeMax);
+			self.life = Math.Clamp(life, 1, self.lifeMax);
+			self.value = value;
+			if (g.Champion)
+				DepthsSystem.ApplyChampionStats(self, g.Floor);
+			self.netUpdate = true;
+		}
+
 		public static Color AffixColor(ChampionAffix a) => a switch {
 			ChampionAffix.Brutal => new Color(255, 70, 40),
 			ChampionAffix.Armored => new Color(120, 175, 255),
@@ -123,6 +195,8 @@ namespace Terralayer.Common.Depths
 		{
 			if (!TerralayerWorld.Active)
 				return true;
+			if (CourtPhase > 0)
+				return !Secrets.EmpressCourt.Instance.Active; // the Court removes her itself
 			if (FromDepths && !Guardian)
 				return false;
 			if (npc.type == NPCID.DukeFishron)
@@ -162,8 +236,26 @@ namespace Terralayer.Common.Depths
 
 		public override void ModifyTypeName(NPC npc, ref string typeName)
 		{
-			if (Champion)
+			if (Kamikaze(npc))
+				typeName = $"{Affix} Kamikaze {typeName}";
+			else if (Champion)
 				typeName = $"{Affix} Champion {typeName}";
+		}
+
+		/// <summary>1.3.3: no champion can be hurt by other NPCs (vanilla bees sting everything they touch). Its prize is yours to win.</summary>
+		public override bool CanBeHitByNPC(NPC npc, NPC attacker) => !Champion;
+
+		/// <summary>A kamikaze bee saves its sting for players.</summary>
+		public override bool CanHitNPC(NPC npc, NPC target) => !Kamikaze(npc);
+
+		/// <summary>A kamikaze bee is only hurt by players' attacks: not traps, not other monsters' shots.</summary>
+		public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
+		{
+			if (!Kamikaze(npc))
+				return null;
+			bool players = projectile.friendly && !projectile.hostile && !projectile.npcProj && !projectile.trap
+				&& projectile.owner >= 0 && projectile.owner < Main.maxPlayers;
+			return players ? null : false;
 		}
 
 		/// <summary>Wisps of the affix colour rising off a champion.</summary>
@@ -205,6 +297,10 @@ namespace Terralayer.Common.Depths
 
 		public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
 		{
+			if (Kamikaze(npc)) {
+				Detonate(npc);
+				return;
+			}
 			if (!Champion || Affix != ChampionAffix.Vampiric || Main.netMode == NetmodeID.MultiplayerClient)
 				return;
 			int heal = Math.Max(1, npc.lifeMax / 12);
@@ -213,9 +309,110 @@ namespace Terralayer.Common.Depths
 			npc.netUpdate = true;
 		}
 
+		/// <summary>The kamikaze bee's sting spends it: a burst of honey and it's gone, with no prize.</summary>
+		private void Detonate(NPC npc)
+		{
+			Spent = true;
+			SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.6f, Pitch = 0.4f }, npc.Center);
+			SoundEngine.PlaySound(SoundID.NPCDeath1, npc.Center);
+			if (Main.netMode != NetmodeID.Server)
+				for (int i = 0; i < 24; i++) {
+					Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, i % 3 == 0 ? DustID.Torch : DustID.Honey, 0f, 0f, 0, default, 1.4f);
+					d.velocity = Main.rand.NextVector2Circular(5f, 5f);
+					d.noGravity = true;
+				}
+			if (Main.netMode == NetmodeID.MultiplayerClient)
+				return;
+			npc.life = 0;
+			npc.active = false;
+			if (Main.netMode == NetmodeID.Server)
+				NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
+		}
+
+		private int stuckTicks;
+
+		/// <summary>
+		/// Failsafe: a walking room enemy wedged inside solid tiles (a slime jumping into a wall, a champion that grew
+		/// against one) for a second is moved back to open floor in its room.
+		/// </summary>
+		private void CheckStuck(NPC npc)
+		{
+			if (!FromDepths || Guardian || npc.noTileCollide || Main.netMode == NetmodeID.MultiplayerClient
+				|| (Main.GameUpdateCount + (uint)npc.whoAmI) % 6 != 0)
+				return;
+			// Inset a little so merely touching a wall (or standing on a slope) doesn't count.
+			var inner = new Vector2(npc.position.X + 4, npc.position.Y + 4);
+			bool stuck = Collision.SolidCollision(inner, Math.Max(2, npc.width - 8), Math.Max(2, npc.height - 8));
+			stuckTicks = stuck ? stuckTicks + 6 : 0;
+			if (stuckTicks >= 60) {
+				stuckTicks = 0;
+				DepthsSystem.Instance.Unstick(npc, Room);
+			}
+		}
+
+		// ---- 1.3.3: guardians fight with their Expert / Master attacks on harder descents ----
+		// Vanilla bosses choose their moves from Main.expertMode / masterMode, i.e. the world's own difficulty, and a
+		// Terralayer world is a Normal world. Around a guardian's AI, vanilla's own per-frame override (the one Journey
+		// mode's difficulty slider uses) is switched on, then put back: the world file is never touched, and vanilla
+		// clears the override itself every frame anyway. Damage taken still follows the world's (Normal) rules.
+		private static readonly System.Reflection.FieldInfo ExpertOverride =
+			typeof(Main).GetField("_overrideForExpertMode", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+		private static readonly System.Reflection.FieldInfo MasterOverride =
+			typeof(Main).GetField("_overrideForMasterMode", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+		private static bool modeSwapped;
+		private static object savedExpert, savedMaster;
+
+		/// <summary>A guardian (or a segment of one, like the Eater of Worlds' body) on a Depths floor.</summary>
+		private static bool IsGuardianBody(NPC npc)
+		{
+			if (!npc.TryGetGlobalNPC(out DepthsNPC g))
+				return false;
+			if (g.Guardian)
+				return true;
+			if (npc.realLife >= 0 && npc.realLife < Main.maxNPCs && Main.npc[npc.realLife].active
+				&& Main.npc[npc.realLife].TryGetGlobalNPC(out DepthsNPC head) && head.Guardian)
+				return true;
+			return npc.boss && g.FromDepths;
+		}
+
+		public override bool PreAI(NPC npc)
+		{
+			if (ExpertOverride == null || MasterOverride == null || !TerralayerWorld.Active)
+				return true;
+			DungeonDifficulty d = DepthsSystem.Instance.Difficulty;
+			if (d == DungeonDifficulty.Normal || !IsGuardianBody(npc))
+				return true;
+			savedExpert = ExpertOverride.GetValue(null);
+			savedMaster = MasterOverride.GetValue(null);
+			ExpertOverride.SetValue(null, (bool?)true);
+			MasterOverride.SetValue(null, (bool?)(d == DungeonDifficulty.Master));
+			modeSwapped = true;
+			return true;
+		}
+
+		private static void RestoreMode()
+		{
+			if (!modeSwapped)
+				return;
+			ExpertOverride.SetValue(null, savedExpert);
+			MasterOverride.SetValue(null, savedMaster);
+			modeSwapped = false;
+		}
+
 		public override void PostAI(NPC npc)
 		{
+			RestoreMode();
+			if (Kamikaze(npc)) {
+				npc.friendly = false; // a friendly bee that becomes a champion turns on you
+				npc.dontTakeDamageFromHostiles = true;
+			}
 			UpdateGrace(npc);
+			CheckStuck(npc);
+			// Slimes carry nothing down here (vanilla stuffs a Golden Key, a bomb or a potion inside some of them).
+			if (TerralayerWorld.Active && npc.aiStyle == NPCAIStyleID.Slime && npc.ai[1] > 0 && Main.netMode != NetmodeID.MultiplayerClient) {
+				npc.ai[1] = 0;
+				npc.netUpdate = true;
+			}
 			if (!Champion || Affix != ChampionAffix.Regenerating || Main.netMode == NetmodeID.MultiplayerClient)
 				return;
 			if (npc.life < npc.lifeMax && (Main.GameUpdateCount + npc.whoAmI) % 60 == 0) {
@@ -253,6 +450,8 @@ namespace Terralayer.Common.Depths
 				depths.OnGuardianKilled();
 			if (npc.type == NPCID.MoonLordCore)
 				TerralayerWorld.Instance.OnMoonLordSlain();
+			if (CourtPhase > 0)
+				Secrets.EmpressCourt.Instance.OnEmpressSlain(npc, CourtPhase);
 			if (FromDepths && !Guardian && npc.lastInteraction is >= 0 and < Main.maxPlayers && Main.player[npc.lastInteraction].active)
 				Main.player[npc.lastInteraction].GetModPlayer<Speedrun.SpeedrunPlayer>().OnKill();
 			if (!Guardian)
@@ -288,8 +487,12 @@ namespace Terralayer.Common.Depths
 			var source = new EntitySource_Misc("Terralayer");
 			if (Champion)
 				Item.NewItem(source, npc.Hitbox, Trial ? Loot.RollWeapon(Floor, cls, 2, rng) : Loot.RollMain(Floor, cls, 1, rng, 0.5, 0.25));
+			if (Kamikaze(npc) && !Spent && rng.NextDouble() < FlowerCrownChance)
+				Item.NewItem(source, npc.Hitbox, ItemID.GarlandHat);
+			if (FromDepths)
+				Cosmetics.MaybeVanity(npc, this, rng); // 1.3.3: rare vanity
 			if (Mimic)
-				DungeonBuilder.DropLoot(npc.Hitbox, ChestKind.Gold, Floor, cls, goldFind * depths.StreakMultiplier);
+				DungeonBuilder.DropLoot(npc.Hitbox, ChestKind.Gold, Floor, cls, goldFind * depths.GoldBonus);
 		}
 	}
 
@@ -320,16 +523,33 @@ namespace Terralayer.Common.Depths
 			ItemID.CopperCoin, ItemID.SilverCoin, ItemID.GoldCoin, ItemID.PlatinumCoin,
 		};
 
+		/// <summary>
+		/// 1.3.3: vanilla's zone keys never turn up. The Depths' dungeon walls count as a Dungeon, so its 1-in-65 Golden Key
+		/// (and slimes carrying one) kept slipping through. Only Terralayer's own scripted drops (EntitySource_Misc) may make them.
+		/// </summary>
+		private static readonly HashSet<int> Keys = new() {
+			ItemID.GoldenKey, ItemID.ShadowKey, ItemID.JungleKey, ItemID.CorruptionKey, ItemID.CrimsonKey, ItemID.HallowedKey,
+			ItemID.FrozenKey, ItemID.DungeonDesertKey, ItemID.JungleKeyMold, ItemID.CorruptionKeyMold, ItemID.CrimsonKeyMold,
+			ItemID.HallowedKeyMold, ItemID.FrozenKeyMold,
+		};
+
 		public override void OnSpawn(Item item, IEntitySource source)
 		{
 			if (!TerralayerWorld.Active)
 				return;
+			if (Keys.Contains(item.type) && source is not EntitySource_Misc) {
+				item.TurnToAir();
+				item.active = false;
+				return;
+			}
 			if (Homestead.IsRelicItem(item.type)) {
 				item.TurnToAir();
 				item.active = false;
 				return;
 			}
-			if (source is EntitySource_Loot loot && loot.Entity is NPC && !Allowed.Contains(item.type)) {
+			// Anything an NPC drops (its loot, or the item a slime carries) is filtered.
+			bool fromNpc = source is EntitySource_Loot { Entity: NPC } or EntitySource_Death { Entity: NPC };
+			if (fromNpc && !Allowed.Contains(item.type)) {
 				item.TurnToAir();
 				item.active = false;
 			}

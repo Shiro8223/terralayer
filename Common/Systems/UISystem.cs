@@ -27,7 +27,7 @@ namespace Terralayer.Common.Systems
 		{
 			Ability = KeybindLoader.RegisterKeybind(Mod, "ClassAbility", "F");
 			Estate = KeybindLoader.RegisterKeybind(Mod, "OpenEstate", "U");
-			Map = KeybindLoader.RegisterKeybind(Mod, "DepthsMap", "N");
+			Map = KeybindLoader.RegisterKeybind(Mod, "DepthsMap", "Tab");
 		}
 
 		public override void Unload()
@@ -76,6 +76,7 @@ namespace Terralayer.Common.Systems
 		private RoomRewardUI rewardUI;
 		private QuestUI questUI;
 		private SmithUI smithUI;
+		private DifficultyUI difficultyUI;
 		private bool heirShownDead;
 		public bool BigMap;
 
@@ -99,6 +100,8 @@ namespace Terralayer.Common.Systems
 			questUI.Activate();
 			smithUI = new SmithUI();
 			smithUI.Activate();
+			difficultyUI = new DifficultyUI();
+			difficultyUI.Activate();
 			wipeUI = new WipeWarningUI();
 			wipeUI.Activate();
 			evolveUI = new EvolveUI();
@@ -111,6 +114,14 @@ namespace Terralayer.Common.Systems
 			screenInterface = new UserInterface();
 			wipeInterface = new UserInterface();
 
+			// 1.3.3: vanilla's map never draws in a Terralayer world, in any style. Hiding its interface layer only
+			// covered the framed minimap: the overlay style (F9 cycles frame / overlay / off) is drawn straight from
+			// Main.DoDraw, and showed the whole world, every Depths room included, over the screen.
+			On_Main.DrawMap += (orig, self, gameTime) => {
+				if (!TerralayerWorld.Active || Main.gameMenu)
+					orig(self, gameTime);
+			};
+
 			// Vanilla's fullscreen map never opens in a Terralayer world: its key opens Terralayer's map instead.
 			On_Player.TryOpeningFullscreenMap += (orig, self) => {
 				if (TerralayerWorld.Active && self.whoAmI == Main.myPlayer && !Main.gameMenu)
@@ -121,6 +132,17 @@ namespace Terralayer.Common.Systems
 		}
 
 		public bool ScreenOpen => screenInterface?.CurrentState != null;
+
+		/// <summary>1.3.3: nothing stays up across a trip to the menu (screens kept stale player references).</summary>
+		public override void OnWorldUnload()
+		{
+			heirInterface?.SetState(null);
+			screenInterface?.SetState(null);
+			wipeInterface?.SetState(null);
+			evolveInterface?.SetState(null);
+			rewardInterface?.SetState(null);
+			BigMap = false;
+		}
 
 		private bool CanOpenScreen(bool allowInRun = false)
 		{
@@ -172,6 +194,14 @@ namespace Terralayer.Common.Systems
 			screenInterface.SetState(smithUI);
 		}
 
+		/// <summary>1.3.3: the Gatekeeper's difficulty picker.</summary>
+		public void OpenDifficulty()
+		{
+			if (!CanOpenScreen())
+				return;
+			screenInterface.SetState(difficultyUI);
+		}
+
 		public void OpenQuestBoard()
 		{
 			if (!CanOpenScreen())
@@ -180,8 +210,14 @@ namespace Terralayer.Common.Systems
 			screenInterface.SetState(questUI);
 		}
 
+		private uint lastMapToggle = uint.MaxValue;
+
 		public void ToggleMap()
 		{
+			// Our key and vanilla's map key (routed here too) can be the same key: one press, one toggle.
+			if (lastMapToggle == Main.GameUpdateCount)
+				return;
+			lastMapToggle = Main.GameUpdateCount;
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 			if (lp.RiftSelecting) {
 				lp.RiftSelecting = false;
@@ -197,6 +233,9 @@ namespace Terralayer.Common.Systems
 		{
 			if (Main.gameMenu || !TerralayerWorld.Active)
 				return;
+			// Hidden under the settings menu, so not clickable through it either.
+			if (SettingsOpen)
+				return;
 
 			Player player = Main.LocalPlayer;
 			var lp = player.GetModPlayer<LegacyPlayer>();
@@ -205,7 +244,7 @@ namespace Terralayer.Common.Systems
 
 			// After a death the heir choice *is* the death screen; otherwise it's the plain picker.
 			bool wantHeir = !lp.PendingWipeConfirm && lp.PendingHeirChoice;
-			if (wantHeir && (heirInterface.CurrentState == null || heirShownDead != player.dead)) {
+			if (wantHeir && (heirInterface.CurrentState == null || heirShownDead != player.dead || heirUI.IsStale(lp))) {
 				lp.EnsureHeirOptions();
 				heirShownDead = player.dead;
 				heirUI.Rebuild(lp, player.dead);
@@ -287,13 +326,19 @@ namespace Terralayer.Common.Systems
 			int mouse = layers.FindIndex(l => l.Name == "Vanilla: Mouse Text");
 			if (mouse >= 0) {
 				layers.Insert(mouse, new LegacyGameInterfaceLayer("Terralayer: Screens", () => {
+					// 1.3.3: this layer sits near the top of the stack, so it used to draw the minimap, purse and any open
+					// screen over the settings menu (Esc) and its sub-pages (keybinds, mod config). Not any more.
+					if (SettingsOpen)
+						return true;
 					var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 					if (!DeathScreenUp) {
 						if (MapOpen)
 							DepthsMap.DrawFull(Main.spriteBatch, lp.RiftSelecting);
 						else {
+							RiftArrows.Draw(Main.spriteBatch);
 							int bottom = DepthsMap.DrawMinimap(Main.spriteBatch);
-							DrawPurse(Math.Max(bottom, 96) + 8);
+							int below = DrawPurse(Math.Max(bottom, 96) + 8);
+							DrawQuestTimers(below + 8);
 						}
 					}
 					screenInterface.Draw(Main.spriteBatch, new GameTime());
@@ -305,6 +350,9 @@ namespace Terralayer.Common.Systems
 				}, InterfaceScaleType.UI));
 			}
 		}
+
+		/// <summary>Vanilla's settings menu or one of its full-screen pages (keybinds, mod config) is open.</summary>
+		public static bool SettingsOpen => Main.ingameOptionsWindow || Main.inFancyUI;
 
 		/// <summary>Life, mana and ability charge as bars, top right.</summary>
 		// The bars ease toward their values instead of snapping, so a max-mana or max-life change (equipping gear)
@@ -367,11 +415,11 @@ namespace Terralayer.Common.Systems
 		}
 
 		/// <summary>The money panel: purse and safe as coin stacks, under the minimap (or the bars at home).</summary>
-		private static void DrawPurse(int top)
+		private static int DrawPurse(int top)
 		{
 			Player p = Main.LocalPlayer;
 			if (p.dead || Main.playerInventory)
-				return;
+				return top;
 			SpriteBatch sb = Main.spriteBatch;
 			long purse = Coins.InPurse(p), safe = Coins.InBanks(p);
 			int rows = safe > 0 ? 2 : 1;
@@ -381,6 +429,35 @@ namespace Terralayer.Common.Systems
 			CoinRow(sb, "Purse", purse, new Vector2(panel.X + 8, panel.Y + 6));
 			if (safe > 0)
 				CoinRow(sb, "Safe", safe, new Vector2(panel.X + 8, panel.Y + 30));
+			return panel.Bottom;
+		}
+
+		/// <summary>
+		/// 1.3.3: a countdown for every timed quest running right now (Swift Descent on its floor), under the purse.
+		/// Turns orange in the last minute, red when time's up.
+		/// </summary>
+		private static int DrawQuestTimers(int top)
+		{
+			Player p = Main.LocalPlayer;
+			if (p.dead || Main.playerInventory)
+				return top - 8;
+			var timers = p.GetModPlayer<Quests.QuestPlayer>().Timers();
+			if (timers.Count == 0)
+				return top - 8;
+			SpriteBatch sb = Main.spriteBatch;
+			var panel = new Rectangle(HudRight - HudWidth, top, HudWidth, 8 + timers.Count * 22);
+			Draw.Rect(sb, panel, new Color(20, 22, 34) * 0.8f);
+			Draw.Border(sb, panel, new Color(120, 160, 230) * 0.8f, 2);
+			int y = panel.Y + 5;
+			foreach ((Quests.Quest q, int left) in timers) {
+				int secs = Math.Max(0, left) / 60;
+				string time = left > 0 ? $"{secs / 60}:{secs % 60:00}" : "time's up";
+				Color c = left <= 0 ? new Color(255, 80, 80) : left < 3600 ? new Color(255, 170, 60) : new Color(220, 230, 255);
+				Utils.DrawBorderString(sb, Quests.QuestDefs.Title(q), new Vector2(panel.X + 8, y), new Color(190, 200, 230), 0.72f);
+				Utils.DrawBorderString(sb, time, new Vector2(panel.Right - 8, y), c, 0.8f, 1f);
+				y += 22;
+			}
+			return panel.Bottom;
 		}
 
 		private static void CoinRow(SpriteBatch sb, string label, long copper, Vector2 at)
