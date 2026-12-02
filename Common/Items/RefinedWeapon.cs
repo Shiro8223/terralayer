@@ -40,12 +40,24 @@ namespace Terralayer.Common.Items
 		public List<RuneSocket> Runes = new();
 		/// <summary>Bought from a shop: can't be fed into another weapon as merge material.</summary>
 		public bool Bought;
+		/// <summary>
+		/// 1.3.3: a spare, handed out when the heir turned up with no weapon at all. It never fuses (either way) and can't
+		/// be sold: when the heir's own copy turns up again, the spare is simply put away. (Dropping your weapon, taking
+		/// the spare, then picking the weapon back up used to fuse the two, a free stack of refinement every time.)
+		/// </summary>
+		public bool Spare;
+
+		/// <summary>1.3.3: the weapon an heir starts with (or retrains into). It can't be sold; merging and evolving keep the mark.</summary>
+		public bool Starter;
+
+		/// <summary>Can this weapon go to a shop? Never a spare or a starter.</summary>
+		public static bool CanSell(Item item) => Of(item) is not RefinedWeapon r || !r.Spare && !r.Starter;
 
 		public override bool InstancePerEntity => true;
 
 		public static bool IsWeapon(Item item) =>
 			item.damage > 0 && item.maxStack == 1 && !item.accessory && item.useStyle != ItemUseStyleID.None &&
-			item.ammo == AmmoID.None && !item.consumable && item.pick == 0 && item.axe == 0 && item.hammer == 0 &&
+			item.ammo == AmmoID.None && !item.consumable && (item.pick == 0 && item.axe == 0 && item.hammer == 0 || Loot.IsLineWeapon(item.type)) &&
 			item.createTile < 0 && item.headSlot < 0 && item.bodySlot < 0 && item.legSlot < 0;
 
 		public override bool AppliesToEntity(Item entity, bool lateInstantiation) => lateInstantiation && IsWeapon(entity);
@@ -117,12 +129,12 @@ namespace Terralayer.Common.Items
 			return item;
 		}
 
-		/// <summary>Can <paramref name="other"/> be folded into <paramref name="target"/>? Shop-bought copies can't be material.</summary>
+		/// <summary>Can <paramref name="other"/> be folded into <paramref name="target"/>? Shop-bought copies can't be material; spares never fuse.</summary>
 		public static bool CanMerge(Item target, Item other)
 		{
 			var t = Of(target);
 			var o = Of(other);
-			return t != null && o != null && target.type == other.type && !o.Bought && t.Level < MaxLevel;
+			return t != null && o != null && target.type == other.type && !o.Bought && !o.Spare && !t.Spare && t.Level < MaxLevel;
 		}
 
 		/// <summary>Folds <paramref name="other"/> into <paramref name="target"/>: +1 refinement, best rarity, spare runes carried over.</summary>
@@ -136,6 +148,7 @@ namespace Terralayer.Common.Items
 			// A plain found copy is one fusion; an already-refined copy brings everything invested in it.
 			t.AddFusions(1 + o.TotalFusions);
 			t.Peak = Math.Max(t.Peak, o.Peak);
+			t.Starter |= o.Starter;
 			if (o.Rarity > t.Rarity)
 				t.Rarity = o.Rarity;
 			foreach (RuneSocket rune in o.Runes) {
@@ -197,6 +210,8 @@ namespace Terralayer.Common.Items
 				r.Peak = f.Peak;
 				r.Fusion = f.Fusion;
 				r.Bought = f.Bought;
+				r.Spare = f.Spare;
+				r.Starter = f.Starter;
 				r.Runes = new List<RuneSocket>(f.Runes);
 				item.rare = RarityDefs.Vanilla(f.Rarity);
 			}
@@ -227,7 +242,12 @@ namespace Terralayer.Common.Items
 
 		public override float UseSpeedMultiplier(Item item, Player player) => TerralayerWorld.Active ? 1f + Math.Min(0.08f, 0.01f * (Level - 1)) : 1f;
 
-		public override void UpdateInventory(Item item, Player player) => item.rare = RarityDefs.Vanilla(Rarity);
+		public override void UpdateInventory(Item item, Player player)
+		{
+			item.rare = RarityDefs.Vanilla(Rarity);
+			if (Spare || Starter)
+				item.value = 0;
+		}
 
 		public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
 		{
@@ -253,6 +273,10 @@ namespace Terralayer.Common.Items
 			}
 			if (Bought)
 				tooltips.Add(new TooltipLine(Mod, "Bought", "Shop-bought: can't be fused into another weapon") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
+			if (Spare)
+				tooltips.Add(new TooltipLine(Mod, "Spare", "Spare: put away when your own copy turns up. Can't be fused or sold.") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
+			else if (Starter)
+				tooltips.Add(new TooltipLine(Mod, "Starter", "Starter weapon: your heir's own. Can't be sold.") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
 			foreach (RuneSocket rune in Runes)
 				tooltips.Add(new TooltipLine(Mod, "Rune", $"  {RuneDefs.Get(rune.Type).Name} Rune ({RarityDefs.Name(rune.Rarity)}): {RuneDefs.Describe(rune)}") { OverrideColor = RarityDefs.Color(rune.Rarity) });
 			for (int i = Runes.Count; i < RuneSlots; i++)
@@ -290,6 +314,10 @@ namespace Terralayer.Common.Items
 			tag["peak"] = Peak;
 			tag["fusion"] = Fusion;
 			tag["bought"] = Bought;
+			if (Spare)
+				tag["spare"] = true;
+			if (Starter)
+				tag["starter"] = true;
 			tag["rarity"] = (byte)Rarity;
 			tag["runes"] = Runes.Select(r => (int)r.Type * 16 + (int)r.Rarity).ToList();
 		}
@@ -300,6 +328,8 @@ namespace Terralayer.Common.Items
 			Peak = Math.Max(Level, tag.GetInt("peak"));
 			Fusion = Math.Clamp(tag.GetInt("fusion"), 0, Level);
 			Bought = tag.GetBool("bought");
+			Spare = tag.ContainsKey("spare");
+			Starter = tag.ContainsKey("starter");
 			Rarity = (Rarity)tag.GetByte("rarity");
 			Runes = tag.GetList<int>("runes").Select(v => new RuneSocket((RuneType)(v / 16), (Rarity)(v % 16))).ToList();
 		}
@@ -310,6 +340,8 @@ namespace Terralayer.Common.Items
 			writer.Write((byte)Peak);
 			writer.Write((byte)Fusion);
 			writer.Write(Bought);
+			writer.Write(Spare);
+			writer.Write(Starter);
 			writer.Write((byte)Rarity);
 			writer.Write((byte)Runes.Count);
 			foreach (RuneSocket r in Runes) {
@@ -324,6 +356,8 @@ namespace Terralayer.Common.Items
 			Peak = reader.ReadByte();
 			Fusion = reader.ReadByte();
 			Bought = reader.ReadBoolean();
+			Spare = reader.ReadBoolean();
+			Starter = reader.ReadBoolean();
 			Rarity = (Rarity)reader.ReadByte();
 			int n = reader.ReadByte();
 			Runes = new List<RuneSocket>();

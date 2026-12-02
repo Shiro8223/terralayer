@@ -89,7 +89,7 @@ namespace Terralayer.UI
 			list.Add(Row("Open the Family Skill Tree", $"{learned} levels learned. New branches open as you raise buildings.", "",
 				() => ModContent.GetInstance<UISystem>().OpenSkillTree(), "Open"));
 
-			list.Add(Note("Classes are unlocked on the Classes page of the Skill Tree: each tier needs its parent class and that floor's guardian trophy."));
+			list.Add(Note("Classes are unlocked on the Skill Tree (each tier needs its parent class and that floor's guardian trophy). Click an unlocked class there to choose whether heirs can roll it."));
 
 			// --- Legacy ---
 			list.Add(Header("Legacy"));
@@ -124,18 +124,18 @@ namespace Terralayer.UI
 
 		private static UIElement Row(string name, string description, string price, Action buy, string buttonText = "Buy")
 		{
-			var row = new UIPanel();
+			var desc = new RichText(description, 0.72f, new Color(200, 200, 210), true);
+			desc.Top.Set(16, 0);
+			desc.Width.Set(-240, 1f);
+
+			var row = new FitRow(desc);
 			row.Width.Set(0, 1f);
-			row.Height.Set(58, 0);
+			row.Height.Set(FitRow.Least, 0);
 			row.BackgroundColor = new Color(45, 50, 90) * 0.9f;
 
 			var nameText = new RichText(name, 0.92f, Color.White, false);
 			nameText.Top.Set(-6, 0);
 			row.Append(nameText);
-
-			var desc = new RichText(description, 0.72f, new Color(200, 200, 210), true);
-			desc.Top.Set(16, 0);
-			desc.Width.Set(-240, 1f);
 			row.Append(desc);
 
 			var priceText = new RichText(price, 0.82f, Color.White, false) { HAlign = 1f };
@@ -152,6 +152,28 @@ namespace Terralayer.UI
 				row.Append(button);
 			}
 			return row;
+		}
+
+		/// <summary>
+		/// 1.3.3: a row that grows to fit its wrapped description. Rows were a fixed 58 pixels, so a long description
+		/// (the Heraldry Hall's runs to three lines) spilled out of its box.
+		/// </summary>
+		private class FitRow : UIPanel
+		{
+			public const float Least = 58f;
+			private readonly UIElement desc;
+
+			public FitRow(UIElement desc) => this.desc = desc;
+
+			public override void Recalculate()
+			{
+				base.Recalculate();
+				float need = Math.Max(Least, desc.Top.Pixels + desc.Height.Pixels + PaddingTop + PaddingBottom);
+				if (Math.Abs(Height.Pixels - need) > 0.5f) {
+					Height.Set(need, 0);
+					base.Recalculate();
+				}
+			}
 		}
 
 		public override void Update(GameTime gameTime)

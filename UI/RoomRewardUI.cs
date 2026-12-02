@@ -24,6 +24,7 @@ namespace Terralayer.UI
 		private readonly RichText[] bodies = new RichText[3];
 		private readonly UIPanel[] cards = new UIPanel[3];
 		private readonly CardIcon[] icons = new CardIcon[3];
+		private readonly QuestWarnIcon[] warns = new QuestWarnIcon[3];
 		private int shownSerial = -1;
 
 		public override void OnInitialize()
@@ -64,6 +65,12 @@ namespace Terralayer.UI
 				rarities[i].Top.Set(16, 0);
 				card.Append(rarities[i]);
 
+				warns[i] = new QuestWarnIcon { HAlign = 1f };
+				warns[i].Width.Set(26, 0);
+				warns[i].Height.Set(26, 0);
+				warns[i].Top.Set(-4, 0);
+				card.Append(warns[i]);
+
 				bodies[i] = UIFactory.Text("", 0.76f, new Color(225, 225, 235));
 				bodies[i].Top.Set(40, 0);
 				card.Append(bodies[i]);
@@ -95,12 +102,39 @@ namespace Terralayer.UI
 				bodies[i].SetText(lp.CardText(c));
 				icons[i].Item = lp.CardIcon(c);
 				icons[i].Glow = color;
+				warns[i].Text = lp.QuestWarning(c);
 			}
 			if (changed)
 				root.Recalculate();
 			title.SetText(lp.PendingRoomRewards > 1 ? $"Room cleared! Choose a reward ({lp.PendingRoomRewards} waiting)" : "Room cleared! Choose a reward");
 			base.Update(gameTime);
 			UIFactory.CaptureMouse(root);
+		}
+	}
+
+	/// <summary>
+	/// 1.3.3: a red chest in a card's corner when taking it would fail an accepted quest. Hover it to see which.
+	/// </summary>
+	public class QuestWarnIcon : UIElement
+	{
+		public string Text;
+
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			if (string.IsNullOrEmpty(Text))
+				return;
+			CalculatedStyle d = GetDimensions();
+			Vector2 center = d.Center();
+			float pulse = 0.8f + 0.2f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 5f);
+			Texture2D glow = GenTextures.Glow;
+			sb.Draw(glow, center, null, new Color(255, 40, 40, 0) * 0.5f * pulse, 0f, glow.Size() / 2f, 0.55f, SpriteEffects.None, 0f);
+			int item = Terraria.ID.ItemID.CrimsonChest;
+			Main.instance.LoadItem(item);
+			Texture2D tex = TextureAssets.Item[item].Value;
+			float scale = Math.Min(1f, 22f / Math.Max(tex.Width, tex.Height));
+			sb.Draw(tex, center, null, Color.White, 0f, tex.Size() / 2f, scale, SpriteEffects.None, 0f);
+			if (IsMouseHovering)
+				Main.hoverItemName = UIFactory.Wrap(Text, 380);
 		}
 	}
 

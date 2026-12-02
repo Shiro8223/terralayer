@@ -109,9 +109,18 @@ namespace Terralayer.UI
 			var qp = Main.LocalPlayer.GetModPlayer<QuestPlayer>();
 			qp.EnsureBoard();
 			string weapon = qp.StartingWeaponName();
-			bool full = qp.Active.Count >= QuestDefs.MaxActive;
+			bool full = qp.SlotsUsed >= QuestDefs.MaxActive;
 
 			board.Clear();
+			// 1.3.3: a unique quest is pinned above the notices. It can always be accepted: it never takes a slot.
+			qp.UpdateUnique();
+			foreach (Quest q in qp.Unique) {
+				Quest quest = q;
+				board.Add(new QuestCard(quest, weapon, false, "Accept", () => {
+					if (qp.Accept(quest))
+						needsRebuild = true;
+				}));
+			}
 			foreach (Quest q in qp.Board) {
 				Quest quest = q;
 				board.Add(new QuestCard(quest, weapon, false, full ? "Board full" : "Accept", full ? null : () => {
@@ -130,7 +139,7 @@ namespace Terralayer.UI
 				else
 					mine.Add(new QuestCard(quest, weapon, true, "Abandon", () => { qp.Abandon(quest); needsRebuild = true; }));
 			}
-			activeHeader.SetText($"Your quests ({qp.Active.Count}/{QuestDefs.MaxActive})");
+			activeHeader.SetText($"Your quests ({qp.SlotsUsed}/{QuestDefs.MaxActive})");
 			doneText.SetText($"Quests completed: {qp.Completed}");
 		}
 
@@ -157,28 +166,35 @@ namespace Terralayer.UI
 	public class QuestCard : UIPanel
 	{
 		private readonly Color color;
+		private readonly bool unique;
+		// 1.3.3: a unique card flows top to bottom (description, then status) and grows to fit, instead of pinning the
+		// status line to its bottom edge, where the longer unique description ran into it.
+		private RichText descText, statusText;
 
 		public QuestCard(Quest q, string weapon, bool accepted, string action, Action onClick)
 		{
-			color = QuestDefs.StarColor(q.Stars);
+			unique = QuestDefs.IsUnique(q);
+			color = unique ? new Color(255, 175, 235) : QuestDefs.StarColor(q.Stars);
 			Width.Set(0, 1f);
-			Height.Set(accepted ? 158 : 142, 0);
+			Height.Set(unique ? (accepted ? 190 : 170) : accepted ? 158 : 142, 0);
 			BackgroundColor = Color.Lerp(new Color(62, 47, 33), color, 0.12f) * 0.96f;
 			BorderColor = color * 0.85f;
 			SetPadding(10);
 
-			var title = new RichText(QuestDefs.Title(q), 0.92f, color, false);
+			var title = new RichText(unique ? QuestDefs.Rainbow("Unique: " + QuestDefs.Title(q)) : QuestDefs.Title(q), 0.92f, color, false);
 			title.Top.Set(-4, 0);
 			Append(title);
 
-			var stars = new StarRating(q.Stars) { HAlign = 1f };
+			var stars = new StarRating(q.Stars, unique) { HAlign = 1f };
 			stars.Top.Set(-4, 0);
 			Append(stars);
 
-			var desc = new RichText(QuestDefs.Describe(q, weapon), 0.74f, new Color(235, 225, 205), true);
+			string text = unique ? QuestDefs.DescribeUnique(q, Main.LocalPlayer) : QuestDefs.Describe(q, weapon);
+			var desc = new RichText(text, 0.74f, new Color(235, 225, 205), true);
 			desc.Top.Set(20, 0);
 			desc.Width.Set(-104, 1f);
 			Append(desc);
+			descText = desc;
 
 			if (accepted) {
 				string status;
@@ -187,6 +203,10 @@ namespace Terralayer.UI
 				if (q.Complete) {
 					status = "Complete! Claim your reward.";
 					sc = new Color(120, 255, 140);
+				}
+				else if (unique) {
+					status = $"Unique: doesn't take a quest slot. Progress: {q.Progress}/{target}";
+					sc = new Color(255, 200, 240);
 				}
 				else if (target > 1) {
 					status = q.Type == QuestType.Pilgrim ? $"Best descent so far: {q.Progress}/{target}" : $"Progress: {q.Progress}/{target}";
@@ -199,6 +219,7 @@ namespace Terralayer.UI
 				var st = new RichText(status, 0.74f, sc, false);
 				st.Top.Set(-58, 1f);
 				Append(st);
+				statusText = st;
 			}
 
 			var rewards = new RewardRow(q.Rewards);
@@ -215,12 +236,32 @@ namespace Terralayer.UI
 			Append(button);
 		}
 
+		public override void Recalculate()
+		{
+			base.Recalculate();
+			if (!unique)
+				return;
+			// The status sits right under the description; the card is as tall as its content plus the rewards row.
+			float y = descText.Top.Pixels + descText.Height.Pixels + 4;
+			if (statusText != null) {
+				statusText.Top.Set(y, 0);
+				y += statusText.Height.Pixels + 4;
+			}
+			float need = y + 40 + PaddingTop + PaddingBottom;
+			if (System.Math.Abs(Height.Pixels - need) > 0.5f) {
+				Height.Set(need, 0);
+				base.Recalculate();
+			}
+		}
+
 		protected override void DrawSelf(SpriteBatch spriteBatch)
 		{
 			base.DrawSelf(spriteBatch);
-			// A coloured spine down the left edge.
+			// A coloured spine down the left edge (a shifting rainbow for a unique quest).
 			CalculatedStyle d = GetDimensions();
-			global::Terralayer.UI.Draw.Rect(spriteBatch, new Rectangle((int)d.X + 3, (int)d.Y + 6, 4, (int)d.Height - 12), color * 0.9f);
+			if (unique)
+				BorderColor = Main.DiscoColor;
+			global::Terralayer.UI.Draw.Rect(spriteBatch, new Rectangle((int)d.X + 3, (int)d.Y + 6, 4, (int)d.Height - 12), (unique ? Main.DiscoColor : color) * 0.9f);
 		}
 	}
 
@@ -228,10 +269,12 @@ namespace Terralayer.UI
 	public class StarRating : UIElement
 	{
 		private readonly int stars;
+		private readonly bool unique;
 
-		public StarRating(int stars)
+		public StarRating(int stars, bool unique = false)
 		{
 			this.stars = Math.Clamp(stars, 1, 5);
+			this.unique = unique;
 			Width.Set(94, 0);
 			Height.Set(36, 0);
 		}
@@ -246,12 +289,15 @@ namespace Terralayer.UI
 			for (int i = 0; i < 5; i++) {
 				var at = new Vector2(d.X + 9 + i * 19, d.Y + 10);
 				bool lit = i < stars;
+				// Unique: five rainbow stars, each a step along the colour wheel, all of it turning.
+				if (unique)
+					c = Main.hslToRgb((Main.GlobalTimeWrappedHourly * 0.35f + i * 0.2f) % 1f, 1f, 0.68f);
 				if (lit)
 					sb.Draw(glow, at, null, new Color(c.R, c.G, c.B, 0) * 0.55f, 0f, glow.Size() / 2f, 0.5f * twinkle, SpriteEffects.None, 0f);
 				sb.Draw(star, at, null, Color.Black * 0.8f, 0f, star.Size() / 2f, 0.31f, SpriteEffects.None, 0f);
 				sb.Draw(star, at, null, lit ? c : new Color(55, 44, 34), 0f, star.Size() / 2f, 0.26f * (lit ? twinkle : 1f), SpriteEffects.None, 0f);
 			}
-			Utils.DrawBorderString(sb, QuestDefs.Tier(stars), new Vector2(d.X + d.Width / 2f, d.Y + 22), c, 0.68f, 0.5f, 0f);
+			Utils.DrawBorderString(sb, unique ? "Unique" : QuestDefs.Tier(stars), new Vector2(d.X + d.Width / 2f, d.Y + 22), unique ? Main.DiscoColor : c, 0.68f, 0.5f, 0f);
 		}
 	}
 

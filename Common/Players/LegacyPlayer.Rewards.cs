@@ -52,10 +52,13 @@ namespace Terralayer.Common.Players
 				CardType.CatchBreath => Charge < MaxCharge - 15 || lifeFrac <= 0.85f,
 				CardType.Recharge => Charge < MaxCharge - 15,
 				CardType.FullRestore => lifeFrac < 0.7f || Charge < MaxCharge / 2 || Player.statMana < Player.statManaMax2 / 2,
-				CardType.Clarity => Charge < MaxCharge - 15 || Player.statMana < Player.statManaMax2,
+				CardType.Clarity => ClarityTicks < ClarityDuration / 2,
 				CardType.Refine or CardType.DoubleRefine or CardType.Masterwork => r != null && r.Level < RefinedWeapon.MaxLevel,
 				CardType.Reforge => ReforgeTarget() != null,
 				CardType.Ascension => r != null && (Loot.EvolutionOf(w.type) > 0 || r.Level < RefinedWeapon.MaxLevel),
+				// Hone needs a step of rarity to climb; Exalt two whole steps (it never wastes one).
+				CardType.Hone => r != null && r.Rarity < Rarity.Legendary,
+				CardType.Exalt => r != null && r.Rarity <= Rarity.Rare,
 				_ => true
 			};
 		}
@@ -79,7 +82,8 @@ namespace Terralayer.Common.Players
 		{
 			// Fall back a rarity at a time if nothing of this one fits right now.
 			for (Rarity r = rarity; r >= Rarity.Common; r--) {
-				var pool = RewardCards.OfRarity(r).Where(t => !used.Contains(t) && Valid(t)).ToList();
+				var families = used.Select(RewardCards.Family).Where(f => f != 0).ToHashSet();
+				var pool = RewardCards.OfRarity(r).Where(t => !used.Contains(t) && !families.Contains(RewardCards.Family(t)) && Valid(t)).ToList();
 				if (pool.Count == 0)
 					continue;
 				var card = new RewardCard { Type = pool[rng.Next(pool.Count)] };
@@ -102,7 +106,7 @@ namespace Terralayer.Common.Players
 					card.ItemRarity = RarityDefs.Roll(1, rng);
 					break;
 				case CardType.GildedArsenal: {
-					int[] pool = Loot.WeaponPool(rng.NextDouble() < 0.85 ? Class : (HeirClass)rng.Next((int)HeirClass.Count), Math.Min(3, Loot.StageForFloor(Depth, rng) + 1));
+					int[] pool = Loot.WeaponPool(rng.NextDouble() < 0.85 ? Class : (HeirClass)rng.Next((int)HeirClass.Fishron), Math.Min(3, Loot.StageForFloor(Depth, rng) + 1));
 					card.Item = pool[rng.Next(pool.Length)];
 					card.ItemRarity = (Rarity)Math.Max((int)Rarity.Rare, (int)RarityDefs.Roll(2, rng));
 					break;
@@ -129,7 +133,7 @@ namespace Terralayer.Common.Players
 				CardType.Recharge => "Restore 50 ability charge.",
 				CardType.CatchBreath => $"Restore 20% life (+{heal(0.2f)}) and 30 ability charge.",
 				CardType.Bandage => $"Restore 10% life now, then regenerate for 30 seconds.",
-				CardType.Clarity => $"Refill your mana, restore 25 ability charge and 10% life.",
+				CardType.Clarity => $"Restore {ClarityCharge} ability charge, then build charge twice as fast for {ClarityDuration / 3600} minutes.",
 				CardType.Rations => $"Well Fed for 5 minutes (small boost to most stats) and restore 15% life.",
 				CardType.SparePotion => $"A {Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)} for later.",
 				CardType.Tonic => "Ironskin (+8 defense) for 2 minutes and restore 15% life.",
@@ -160,17 +164,74 @@ namespace Terralayer.Common.Players
 					: $"Your {weapon} gains two refinement levels.",
 				CardType.LineBlessing => "Five random Boons for this descent.",
 				CardType.LegendaryRune => "A Legendary rune.",
+				CardType.Hone => RarityUpText(1),
+				CardType.Exalt => RarityUpText(2),
 				_ => ""
 			};
+		}
+
+		/// <summary>
+		/// 1.3.3: what taking this card would cost you on the quest board, or null. Cards are never removed from the pool
+		/// for it: the reward screen marks them instead (hover the mark to see which quests).
+		/// </summary>
+		public string QuestWarning(RewardCard c)
+		{
+			var qp = Player.GetModPlayer<Quests.QuestPlayer>();
+			string Names(List<Quests.Quest> qs) => string.Join(", ", qs.Select(q => $"{Quests.QuestDefs.Title(q)} (floor {q.Param})"));
+			List<Quests.Quest> hit;
+			switch (c.Type) {
+				case CardType.Boon:
+				case CardType.TwinBoon:
+				case CardType.Triumph:
+				case CardType.LineBlessing:
+					hit = qp.FailedByBoon();
+					return hit.Count > 0 ? $"Taking this fails: {Names(hit)} (no Boons on that descent)." : null;
+				case CardType.Mystery:
+					hit = qp.FailedByBoon();
+					return hit.Count > 0 ? $"Might fail: {Names(hit)}. The cache sometimes holds Boons." : null;
+				case CardType.Ascension:
+					hit = CarriedClassWeapon() is Item w && Loot.EvolutionOf(w.type) > 0 ? qp.FailedByEvolving() : new List<Quests.Quest>();
+					return hit.Count > 0 ? $"Taking this fails: {Names(hit)} (your weapon evolves)." : null;
+				case CardType.Arsenal:
+				case CardType.GildedArsenal:
+					hit = qp.FailedByOtherWeapon();
+					return hit.Count > 0 ? $"Fighting with this weapon fails: {Names(hit)} (starting weapon only)." : null;
+				default:
+					return null;
+			}
 		}
 
 		/// <summary>The icon a card shows: the weapon it gives or works on where that makes sense.</summary>
 		public int CardIcon(RewardCard c) => c.Type switch {
 			CardType.Arsenal or CardType.GildedArsenal or CardType.Charm or CardType.Trinket => c.Item,
-			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork or CardType.Ascension => CarriedClassWeapon()?.type ?? RewardCards.Get(c.Type).Icon(),
+			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork or CardType.Ascension or CardType.Hone or CardType.Exalt => CarriedClassWeapon()?.type ?? RewardCards.Get(c.Type).Icon(),
 			CardType.Reforge => ReforgeTarget()?.type ?? RewardCards.Get(c.Type).Icon(),
 			_ => RewardCards.Get(c.Type).Icon()
 		};
+
+		/// <summary>1.3.3, Hone / Exalt: what your class weapon's rarity becomes.</summary>
+		private string RarityUpText(int steps)
+		{
+			Item w = CarriedClassWeapon();
+			var r = RefinedWeapon.Of(w);
+			if (r == null)
+				return "Raises your class weapon's rarity.";
+			var to = (Rarity)Math.Min((int)Rarity.Legendary, (int)r.Rarity + steps);
+			int slots = RarityDefs.RuneSlots(to) - RarityDefs.RuneSlots(r.Rarity);
+			return $"Your {w.Name} rises from {RarityDefs.Tag(r.Rarity, RarityDefs.Name(r.Rarity))} to {RarityDefs.Tag(to, RarityDefs.Name(to))}"
+				+ (slots > 0 ? $" (+{slots} rune slot{(slots > 1 ? "s" : "")})." : ".");
+		}
+
+		private void RaiseRarity(int steps)
+		{
+			Item w = CarriedClassWeapon();
+			var r = RefinedWeapon.Of(w);
+			if (r == null)
+				return;
+			r.Rarity = (Rarity)Math.Min((int)Rarity.Legendary, (int)r.Rarity + steps);
+			w.rare = RarityDefs.Vanilla(r.Rarity);
+			CombatText.NewText(Player.Hitbox, RarityDefs.Color(r.Rarity), $"{RarityDefs.Name(r.Rarity)}!", true);
+		}
 
 		private string RefineText(int copies)
 		{
@@ -204,9 +265,9 @@ namespace Terralayer.Common.Players
 					Player.AddBuff(BuffID.Regeneration, 60 * 30);
 					break;
 				case CardType.Clarity:
-					Restore(0.10f, 25);
-					Player.statMana = Player.statManaMax2;
-					Player.ManaEffect(Player.statManaMax2);
+					// 1.3.3: about ability charge now (it was a mana refill; mana refills itself steadily since 1.3.3).
+					Restore(0f, ClarityCharge);
+					ClarityTicks = ClarityDuration;
 					break;
 				case CardType.Rations:
 					Restore(0.15f, 0);
@@ -266,6 +327,8 @@ namespace Terralayer.Common.Players
 				case CardType.Ascension: Ascend(); break;
 				case CardType.LineBlessing: RandomBoons(5, rng); break;
 				case CardType.LegendaryRune: GiveAnnounced(Loot.RuneOfRarity(Rarity.Legendary, rng)); break;
+				case CardType.Hone: RaiseRarity(1); break;
+				case CardType.Exalt: RaiseRarity(2); break;
 			}
 			Color color = RarityDefs.Color(RewardCards.Get(c.Type).Rarity);
 			CombatText.NewText(Player.Hitbox, color, RewardCards.Get(c.Type).Name, true);

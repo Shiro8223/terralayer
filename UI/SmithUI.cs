@@ -357,7 +357,7 @@ namespace Terralayer.UI
 		/// <summary>Spare gear only: not in hand, not favourited, and never the heir's own class weapon.</summary>
 		public static bool Sellable(Item item, int slot, LegacyPlayer lp)
 		{
-			if (item == null || item.IsAir || item.favorited || slot == lp.Player.selectedItem || !IsGear(item) || AccessoryForge.Of(item)?.Innate == true || Common.Secrets.EternalItem.Is(item))
+			if (item == null || item.IsAir || item.favorited || slot == lp.Player.selectedItem || !IsGear(item) || AccessoryForge.Of(item)?.Innate == true || !RefinedWeapon.CanSell(item) || Common.Secrets.EternalItem.Is(item))
 				return false;
 			if (lp.Heir != null && RefinedWeapon.Of(item) != null && Loot.SameLine(item.type, lp.Heir.WeaponType))
 				return false;

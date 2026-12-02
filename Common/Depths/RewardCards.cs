@@ -25,6 +25,8 @@ namespace Terralayer.Common.Depths
 		Mystery, AscendantRune, Triumph, Masterwork, GildedArsenal,
 		// Legendary
 		Ascension, LineBlessing, LegendaryRune,
+		// 1.3.3 (appended so earlier values stay put): Hone is Epic, Exalt Legendary
+		Hone, Exalt,
 		Count
 	}
 
@@ -75,6 +77,24 @@ namespace Terralayer.Common.Depths
 			new("Ascension", Rarity.Legendary, () => ItemID.LifeCrystal),
 			new("Blessing of the Line", Rarity.Legendary, () => ItemID.SoulofLight),
 			new("Legendary Rune", Rarity.Legendary, () => ModContent.ItemType<QuakeRune>()),
+
+			new("Hone", Rarity.Epic, () => ItemID.SharpeningStation),
+			new("Exalt", Rarity.Legendary, () => ItemID.LunarBar),
+		};
+
+		/// <summary>
+		/// 1.3.3: cards that do the same kind of thing share a family, and one offer never holds two of a family (no
+		/// Refine beside a Double Refine, no Hone beside an Exalt). 0: a family of its own.
+		/// </summary>
+		public static int Family(CardType t) => t switch {
+			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork or CardType.Ascension => 1,
+			CardType.Boon or CardType.TwinBoon or CardType.Triumph or CardType.LineBlessing => 2,
+			CardType.RuneStone or CardType.AscendantRune or CardType.LegendaryRune => 3,
+			CardType.Arsenal or CardType.GildedArsenal => 4,
+			CardType.Charm or CardType.Trinket => 5,
+			CardType.Hone or CardType.Exalt => 6,
+			CardType.SparePotion or CardType.Satchel => 7,
+			_ => 0
 		};
 
 		public static CardInfo Get(CardType t) => Infos[(int)t];

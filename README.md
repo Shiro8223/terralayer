@@ -59,7 +59,7 @@ This folder is linked into tModLoader as `Documents\My Games\Terraria\tModLoader
 
 ## Classes (Skill Tree → Classes)
 
-Classes are armour sets plus a weapon; higher tiers add accessories. A path's identity is its passive and its ability (armour set bonuses are off). Each tier needs its parent class, the trophy from that floor's guardian, and gold: 10g, 30g, 75g, 150g, then 300g (3 platinum at most; 1.3 cut them from up to 7.5 platinum). The Tidecaller costs 150g. Tier-0 and tier-1 classes have **variants** with different starting weapons.
+Classes are armour sets plus a weapon; higher tiers add accessories. A path's identity is its passive and its ability (armour set bonuses are off). Each tier needs its parent class, the trophy from that floor's guardian, and gold: 10g, 30g, 75g, 150g, then 300g (3 platinum at most; 1.3 cut them from up to 7.5 platinum). Tier-0 and tier-1 classes have **variants** with different starting weapons. The five **secret classes** (1.3.3) live in the Secrets branch on the skill tree's Upgrades page, one per tier, and each unlocks when its secret quest is done (no gold).
 
 | Path | Ability | Tier 0 → … → top |
 |---|---|---|
@@ -68,9 +68,20 @@ Classes are armour sets plus a weapon; higher tiers add accessories. A path's id
 | Arcane | **Arcane Orbit** (toggle): three orbs circle you, burning foes and firing bolts; spells cost 40% less | Apprentice → Magus → Meteor Mage → Crystal Sorcerer → Hallowed Mage → Spectre Archmage |
 | Shadow | **Shade Step**: blink 20 tiles; the next hit within 2s is a 150% critical ambush | Footpad → Shade → Duelist → Crystal Assassin → Ninja Master |
 | Warrior | **Earthshatter**: plunge and slam, shockwaves roll both ways, then 5s of rage (+20% damage, lifesteal) | Brawler → Gladiator → Berserker → Warlord |
-| Beastmaster | **Spirit Pack**: three spectral wolves hunt for 10s; minions and whips +25% meanwhile | Acolyte → Beekeeper → Whipmaster → Spider Queen → Tiki Shaman |
+| Beastmaster | **Spirit Pack**: three spectral wolves hunt for 8s; minions and whips +25% meanwhile | Acolyte → Beekeeper → Whipmaster → Spider Queen → Tiki Shaman |
 | Riftwalker | **Rift Jump**: open the map and step into any explored room (a short blink at home); rift travel gives a burst of speed | Rift Initiate → Waystrider → Voidwalker → Rift Lord |
 | Chronomancer | **Rewind**: snap back to where you were 3s ago, with that moment's life if higher, shedding debuffs | Timekeeper → Hourwarden → Chronarch → the Timeless |
+
+**Secret classes** (Secrets branch, 1.3.3):
+
+| Tier | Class | Ability and passive | Secret quest |
+|---|---|---|---|
+| T1 | Spelunker | **Gold Rush**: a spray of gold coins, nearby enemies gilded (Midas), 8s of +50% gold found. +25% gold found, +25% tool damage, coin magnet, treasure sight | Buy and use a **Spelunker's Charter** (the Peddler, rarely, from floor 2) |
+| T2 | Corsair | **Broadside**: six cannonballs at the cursor, then 5s of +25% attack speed. +8% melee and ranged damage, +8 defense; Lucky Coin | Win the **pirate siege** on the Wall of Flesh's bridge |
+| T3 | Tidecaller | **Typhoon**: six seeking razor typhoons. +8% damage, swims; built-in Fishron Wings | Slay **Duke Fishron** at the hidden sea |
+| T4 | Discordant | **Discord**: tear 25 tiles toward the cursor; crystal shards burst at both ends, enemies at the landing confused. +10% magic and summon damage; Chaos State wears off twice as fast | Claim the **Rod of Discord** (Key of Light to the Empress's hallowed chest) |
+| T5 | Lunarch | **Moonfall**: phantasmal arrows rain on the cursor, then 5s of +15% damage. +8% damage, +4% crit, +20 mana, +1 minion; Stardust armor and Star Wrath | Slay the **Moon Lord** |
+| T6 | The Empress | **Prismatic Rain**: a prismatic star on each of up to ten enemies, then 5s of +10% damage and no knockback. +10% damage, +5% crit, +10% speed. Four classes: Starlight Knight, Eventide Archer, Kaleidoscope Dancer, Nightglow Sage; the **Terraprisma Sovereign** after beating her by day as each | **The Empress's Court**: with the Rod of Discord, the floor-5 chart reveals a prismatic rift; defeat the Empress by night, then by day |
 
 ## Shrines
 
@@ -86,7 +97,7 @@ Hidden quests whose rewards are **eternal**: the family keeps them through every
 
 - **The Key of Light.** On floors 4 and 5 a treasure room may hide a **Hallowed Mimic**; it drops a Key of Light. When the Empress of Light falls, a hallowed chest appears in her arena: put the key in it and it becomes the **Rod of Discord**.
 - **The hidden sea.** A crimson chest waits at the far right end of the Wall of Flesh's hellbridge, holding a **Pirate Map**. Use it on the bridge once the Wall is dead and a pirate army boards; defeat 50 and the wind carries you to a hidden sea at the world's edge. The **Angler** waits there ("I never thought someone would make it here. Prove it wasn't a fluke.") and gives you a **Golden Bug Net**: from then on golden creatures turn up in Depths rooms, and a rift on the plaza (past the Gatehouse) leads back to the sea.
-- **Duke Fishron.** Bring the Angler five golden creatures for a **Golden Fishing Rod** and a **Truffle Worm**; fish the hidden sea with the worm and Duke Fishron rises, as in vanilla (the worm is used up; the Angler trades another for each golden creature). Defeat him and his secret frame appears in the Trophy Room, and the **Tidecaller** class can be bought on the Skill Tree: built-in Fishron Wings, the Typhoon ability (six seeking razor typhoons) and three weapon lines of its own (Swordfish to Anchor, Harpoon to Tactical Shotgun, Aqua Scepter to Tempest Staff).
+- **Duke Fishron.** Bring the Angler five golden creatures for a **Golden Fishing Rod** and a **Truffle Worm**; fish the hidden sea with the worm and Duke Fishron rises, as in vanilla (the worm is used up; the Angler trades another for each golden creature). Defeat him and his secret frame appears in the Trophy Room, and the **Tidecaller** secret class unlocks (Secrets branch, tier 3): built-in Fishron Wings, the Typhoon ability (six seeking razor typhoons) and three weapon lines of its own (Swordfish to Anchor, Harpoon to Tactical Shotgun, Aqua Scepter to Tempest Staff).
 
 ## Rooms
 

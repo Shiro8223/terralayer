@@ -63,11 +63,12 @@ namespace Terralayer.Common.Depths
 			npc.lifeMax = Math.Max(1, (int)(newLife * lifeMult * strength));
 			npc.life = npc.lifeMax;
 			int oldDamage = npc.damage;
-			npc.damage = damage <= 0 ? 0 : Math.Clamp((int)(damage * b.DamageMult * strength), 1, (int)(b.DamageMax * strength));
+			npc.damage = damage <= 0 ? 0 : Math.Clamp((int)(damage * b.DamageMult * strength), 1, (int)(b.DamageMax * Math.Max(1f, strength)));
 			npc.defense = Math.Min(defense, b.DefenseMax);
 			npc.defDefense = npc.defense;
 			npc.defDamage = npc.damage;
-			return oldDamage > 0 ? Math.Clamp(npc.damage / (float)oldDamage, 0.25f, 1.5f) : 1f;
+			// 1.3.3: the ceiling rises with strength, or Expert/Master shots would stay at Normal's.
+			return oldDamage > 0 ? Math.Clamp(npc.damage / (float)oldDamage, 0.25f, 1.5f * Math.Max(1f, strength)) : 1f;
 		}
 
 		/// <summary>
@@ -105,15 +106,20 @@ namespace Terralayer.Common.Depths
 				projectile.active = false; // still materialising: nothing gets fired yet
 				return;
 			}
+			float strength = Depths.DepthsSystem.Instance.DifficultyStrength;
 			if (g.Champion) {
 				FromChampion = true;
+				return;
+			}
+			if (g.Guardian && strength > 1f) {
+				projectile.damage = (int)(projectile.damage * strength); // 1.3.3: guardians' shots scale with difficulty
 				return;
 			}
 			if (!g.FromDepths || g.Guardian || g.Mimic)
 				return;
 			FromRoomEnemy = true;
 			FloorBand b = FloorBalance.For(g.Floor);
-			projectile.damage = Math.Min((int)(projectile.damage * g.DamageRatio), b.DamageMax);
+			projectile.damage = Math.Min((int)(projectile.damage * g.DamageRatio), (int)(b.DamageMax * strength));
 		}
 	}
 }

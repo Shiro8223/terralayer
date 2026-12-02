@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Terralayer.Common.Config;
+using Terralayer.Common.Depths.Rooms;
 using Terralayer.Common.Heirs;
 using Terralayer.Common.Items;
 using Terralayer.Common.Net;
@@ -95,6 +96,15 @@ namespace Terralayer.Common.Depths
 
 		public float StreakMultiplier => 1f + 0.25f * Streak;
 
+		/// <summary>1.3.3: this descent's difficulty, set by whoever starts it (always Normal in a speedrun challenge).</summary>
+		public DungeonDifficulty Difficulty;
+
+		/// <summary>Enemy strength from the difficulty (life and damage).</summary>
+		public float DifficultyStrength => DifficultyDefs.Strength(Difficulty);
+
+		/// <summary>Everything gold the Depths pay: the streak times the difficulty's bonus.</summary>
+		public float GoldBonus => StreakMultiplier * DifficultyDefs.Gold(Difficulty);
+
 		public override void ClearWorld()
 		{
 			Plan = null;
@@ -141,6 +151,7 @@ namespace Terralayer.Common.Depths
 			writer.Write((byte)Floor);
 			writer.Write((byte)Streak);
 			writer.Write(RunLifeMult);
+			writer.Write((byte)Difficulty);
 			writer.Write((byte)Guardian);
 			writer.Write((byte)Rooms.Length);
 			foreach (RoomState s in Rooms)
@@ -158,6 +169,7 @@ namespace Terralayer.Common.Depths
 			int floor = reader.ReadByte();
 			Streak = reader.ReadByte();
 			RunLifeMult = reader.ReadSingle();
+			Difficulty = (DungeonDifficulty)reader.ReadByte();
 			Guardian = (GuardianState)reader.ReadByte();
 			if (Plan == null || Plan.Seed != seed || Floor != floor) {
 				Floor = floor;
@@ -246,7 +258,7 @@ namespace Terralayer.Common.Depths
 		// ------------------------------------------------------------------ runs
 
 		/// <summary>Builds (or joins) the Depths for a player starting a descent. Returns where to stand.</summary>
-		public Vector2 StartRun(int floor, Player player, HeirClass cls, float goldMult, float lifeMult = 1f)
+		public Vector2 StartRun(int floor, Player player, HeirClass cls, float goldMult, float lifeMult = 1f, DungeonDifficulty difficulty = DungeonDifficulty.Normal)
 		{
 			floor = Math.Clamp(floor, 1, TerralayerWorld.Instance.MaxFloorUnlocked);
 			if (Plan == null || PlayersInDepths(player.whoAmI).Count == 0) {
@@ -254,6 +266,9 @@ namespace Terralayer.Common.Depths
 				runClass = cls;
 				runGoldMult = goldMult;
 				RunLifeMult = Math.Max(1f, lifeMult);
+				Difficulty = Speedrun.ChallengeWorld.Active || difficulty >= DungeonDifficulty.Count ? DungeonDifficulty.Normal : difficulty;
+				if (Difficulty != DungeonDifficulty.Normal)
+					Chat.Announce($"A {DifficultyDefs.Name(Difficulty)} descent: the Depths hit harder and pay {DifficultyDefs.Gold(Difficulty):0.##}x the gold.", DifficultyDefs.Color(Difficulty));
 				var world = TerralayerWorld.Instance;
 				int seed;
 				if (Speedrun.ChallengeWorld.Active)
@@ -270,6 +285,9 @@ namespace Terralayer.Common.Depths
 
 		private void BuildFloor(int floor, int seed)
 		{
+			// 1.3.3: whatever is left of the last floor goes first (rooms skipped on the way to the guardian, a finished
+			// run's stragglers). They never despawn, so they used to outlive their floor and roam the new one.
+			RemoveDepthsEnemies(includeGuardians: true);
 			EndForcedNight();
 			Secrets.SecretEvents.Instance.LightChest = -1;
 			Floor = floor;
@@ -280,7 +298,7 @@ namespace Terralayer.Common.Depths
 			Guardian = GuardianState.Dormant;
 			guardianKilled = false;
 
-			DungeonBuilder.BuildFloor(Plan, builtBounds, runClass, runGoldMult * StreakMultiplier * TerralayerConfig.Instance.GoldMultiplier);
+			DungeonBuilder.BuildFloor(Plan, builtBounds, runClass, runGoldMult * GoldBonus * TerralayerConfig.Instance.GoldMultiplier);
 			builtBounds.Clear();
 			builtBounds.AddRange(Plan.Rooms.Select(r => r.Bounds));
 			Sync();
@@ -295,7 +313,7 @@ namespace Terralayer.Common.Depths
 			var travellers = PlayersInDepths();
 			Streak++;
 			BuildFloor(Floor + 1, Speedrun.ChallengeWorld.Active ? Speedrun.ChallengeWorld.Instance.FloorSeed(Floor + 1) : Main.rand.Next(1, int.MaxValue));
-			Chat.Announce($"Floor {Floor}: {Plan.Info.Name}. Gold streak x{StreakMultiplier:0.00}!", new Color(120, 220, 255));
+			Chat.Announce($"Floor {Floor}: {Plan.Info.Name}. Gold streak x{StreakMultiplier:0.00}!" + (Difficulty != DungeonDifficulty.Normal ? $" ({DifficultyDefs.Name(Difficulty)}: x{GoldBonus:0.00} gold)" : ""), new Color(120, 220, 255));
 			foreach (Player p in travellers)
 				TerralayerNet.SendArrive(p, FloorPlan.StandPosition(Plan.Rooms[Plan.StartRoom].Feature, p), Floor);
 		}
@@ -304,7 +322,11 @@ namespace Terralayer.Common.Depths
 
 		public override void PostUpdateWorld()
 		{
-			if (Plan == null || !TerralayerWorld.Active)
+			if (!TerralayerWorld.Active)
+				return;
+			if (Main.GameUpdateCount % 30 == 0)
+				SweepStrays();
+			if (Plan == null)
 				return;
 
 			if (forcingNight) {
@@ -409,12 +431,12 @@ namespace Terralayer.Common.Depths
 			var rng = new Random(Main.rand.Next());
 			List<Vector2> players = PlayerTilesIn(room, trigger);
 			for (int i = 0; i < count + (withChampion ? 1 : 0); i++) {
-				if (!SafeSpawnSpot(room, rng, players, out Point spot))
-					continue;
-
 				int[] pool = EnemiesFor(room);
 				int type = pool[rng.Next(pool.Length)];
-				Spawn(room, type, spot.X * 16 + 8, spot.Y * 16, champion: withChampion && i == count);
+				bool champ = withChampion && i == count;
+				if (!SafeSpawnSpot(room, rng, players, type, champ, out Vector2 at))
+					continue;
+				Spawn(room, type, (int)at.X, (int)at.Y, champion: champ);
 			}
 		}
 
@@ -435,25 +457,72 @@ namespace Terralayer.Common.Depths
 		/// A floor spot at least <see cref="SafeSpawnDistance"/> tiles from every player; failing that (a cramped room),
 		/// the farthest spot found. It used to settle for any spot after six misses, sometimes right on top of you.
 		/// </summary>
-		private static bool SafeSpawnSpot(RoomPlan room, Random rng, List<Vector2> players, out Point spot)
+		private static bool SafeSpawnSpot(RoomPlan room, Random rng, List<Vector2> players, int type, bool champion, out Vector2 bottom)
 		{
-			spot = Point.Zero;
+			bottom = Vector2.Zero;
 			float best = -1f;
 			for (int tries = 0; tries < 30; tries++) {
-				if (!Rooms_FindSpot(room, rng, out Point candidate))
+				if (!FindSpotFor(room, rng, type, champion, out Vector2 candidate))
 					continue;
-				var at = new Vector2(candidate.X, candidate.Y - 1);
+				var at = candidate / 16f - new Vector2(0f, 1f);
 				float nearest = players.Min(p => Vector2.Distance(p, at));
 				if (nearest >= SafeSpawnDistance) {
-					spot = candidate;
+					bottom = candidate;
 					return true;
 				}
 				if (nearest > best) {
 					best = nearest;
-					spot = candidate;
+					bottom = candidate;
 				}
 			}
 			return best >= 0f;
+		}
+
+		/// <summary>
+		/// 1.3.3: open floor in a room wide and tall enough for this NPC's body (champions are 30% bigger), with a tile of
+		/// clearance either side. A one-tile spot used to drop wide enemies into floor gaps and cave crevices where they
+		/// stuck, or half into a wall. Returns the world position for the NPC's bottom-centre.
+		/// </summary>
+		public static bool FindSpotFor(RoomPlan room, Random rng, int type, bool champion, out Vector2 bottom)
+		{
+			int pw = 16, ph = 24;
+			if (ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample)) {
+				pw = sample.width;
+				ph = sample.height;
+			}
+			return FindSpotFor(room, rng, pw, ph, champion, out bottom);
+		}
+
+		public static bool FindSpotFor(RoomPlan room, Random rng, int pixelW, int pixelH, bool champion, out Vector2 bottom)
+		{
+			float grow = champion ? DepthsNPC.ChampionScale : 1f;
+			int w = Math.Max(1, (int)Math.Ceiling(pixelW * grow / 16f));
+			int h = Math.Max(2, (int)Math.Ceiling(pixelH * grow / 16f));
+			// Roomy first, then exactly the body, so a cramped room still gets its enemy.
+			foreach ((int pad, int head) in new[] { (1, h + 1), (0, h) }) {
+				int span = w + 2 * pad;
+				if (RoomArchetype.FindFloorSpot(room.Interior, rng, span, out Point p, head, allowPlatforms: true)) {
+					bottom = new Vector2(p.X * 16 + span * 8, p.Y * 16);
+					return true;
+				}
+			}
+			bottom = Vector2.Zero;
+			return false;
+		}
+
+		/// <summary>Moves an enemy wedged in the tiles back to open floor in its room (server / singleplayer).</summary>
+		public void Unstick(NPC npc, int roomId)
+		{
+			if (Plan == null)
+				return;
+			RoomPlan room = roomId >= 0 && roomId < Plan.Rooms.Count ? Plan.Rooms[roomId] : Plan.RoomAt(npc.Center.ToTileCoordinates());
+			if (room == null)
+				return;
+			if (!FindSpotFor(room, new Random(Main.rand.Next()), npc.width, npc.height, false, out Vector2 bottom))
+				return;
+			npc.Bottom = bottom;
+			npc.velocity = Vector2.Zero;
+			npc.netUpdate = true;
 		}
 
 		/// <summary>The monsters a room spawns: a themed room's own, else the floor's.</summary>
@@ -472,7 +541,7 @@ namespace Terralayer.Common.Depths
 
 			NPC npc = Main.npc[index];
 			FloorInfo f = Plan.Info;
-			float strength = TerralayerConfig.Instance.EnemyStrength;
+			float strength = TerralayerConfig.Instance.EnemyStrength * DifficultyStrength;
 			var g = npc.GetGlobalNPC<DepthsNPC>();
 			g.FromDepths = true;
 			g.Room = room.Id;
@@ -490,7 +559,7 @@ namespace Terralayer.Common.Depths
 				// 1.3: every room enemy is rescaled into its floor's band (see FloorBalance).
 				g.DamageRatio = FloorBalance.Apply(npc, Floor, FloorLifeMult, strength);
 			}
-			npc.value = f.EnemyValue * (0.8f + Main.rand.NextFloat() * 0.4f);
+			npc.value = f.EnemyValue * (0.8f + Main.rand.NextFloat() * 0.4f) * DifficultyDefs.Gold(Difficulty);
 			if (champion)
 				MakeChampion(npc, trial: false);
 			g.SpawnValue = npc.value;
@@ -510,8 +579,22 @@ namespace Terralayer.Common.Depths
 			FloorInfo f = Plan.Info;
 			int[] pool = EnemiesFor(room);
 			int type = pool[Main.rand.Next(pool.Length)];
+			// 1.3.3: it used to appear 18 tiles to one side whatever was there, sometimes inside the shrine's wall.
+			// Now: open floor that fits it, as near that distance from the player as the room allows.
+			var rng = new Random(Main.rand.Next());
+			Vector2 at = p.Bottom;
+			float bestErr = float.MaxValue;
+			for (int tries = 0; tries < 24; tries++) {
+				if (!FindSpotFor(room, rng, type, true, out Vector2 c))
+					continue;
+				float err = Math.Abs(Vector2.Distance(c, p.Bottom) / 16f - 18f);
+				if (err < bestErr) {
+					bestErr = err;
+					at = c;
+				}
+			}
 			Spawning = true;
-			int index = NPC.NewNPC(Entity.GetSource_NaturalSpawn(), (int)p.Center.X + 16 * 18 * (Main.rand.NextBool() ? 1 : -1), (int)p.Bottom.Y - 4, type);
+			int index = NPC.NewNPC(Entity.GetSource_NaturalSpawn(), (int)at.X, (int)at.Y, type);
 			Spawning = false;
 			if (index >= Main.maxNPCs)
 				return;
@@ -520,8 +603,9 @@ namespace Terralayer.Common.Depths
 			g.FromDepths = true;
 			g.Trial = true;
 			g.Floor = Floor;
-			g.DamageRatio = FloorBalance.Apply(npc, Floor, FloorLifeMult, 1f);
-			npc.value = f.EnemyValue;
+			g.Room = room.Id; // 1.3.3: so a trial champion that strays out of the dungeon is put back, not lost
+			g.DamageRatio = FloorBalance.Apply(npc, Floor, FloorLifeMult, DifficultyStrength);
+			npc.value = f.EnemyValue * DifficultyDefs.Gold(Difficulty);
 			MakeChampion(npc, trial: true);
 			g.SpawnValue = npc.value;
 			npc.netUpdate = true;
@@ -536,13 +620,89 @@ namespace Terralayer.Common.Depths
 			var g = npc.GetGlobalNPC<DepthsNPC>();
 			g.Champion = true;
 			g.Affix = (ChampionAffix)Main.rand.Next((int)ChampionAffix.Count);
-			npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * (trial ? 8f : 7f) * (g.Affix == ChampionAffix.Regenerating ? 0.75f : 1f)));
+			// 1.3.3: a kamikaze bee has half a champion's life: it's a race to shoot it down before it reaches you.
+			float life = (trial ? 8f : 7f) * (g.Affix == ChampionAffix.Regenerating ? 0.75f : 1f) * (DepthsNPC.IsBee(npc.type) ? 0.5f : 1f);
+			npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * life));
 			npc.life = npc.lifeMax;
-			npc.damage = (int)(npc.damage * 1.5f * (g.Affix == ChampionAffix.Brutal ? 1.35f : 1f));
-			npc.defense += 6 + 4 * Floor + (g.Affix == ChampionAffix.Armored ? 15 : 0);
-			npc.knockBackResist = 0f;
+			ApplyChampionStats(npc, Floor);
 			npc.value *= trial ? 6f : 5f;
+		}
+
+		/// <summary>
+		/// A champion's fighting stats on top of its floor-balanced ones: half again the damage (more if Brutal), heavy
+		/// armor, no knockback, a bigger body. Also re-applied when a champion changes form (see DepthsNPC.Transform).
+		/// A champion bee (1.3.3) is a kamikaze: always hostile, it hits two and a half times as hard again and spends
+		/// itself on the hit.
+		/// </summary>
+		public static void ApplyChampionStats(NPC npc, int floor)
+		{
+			var g = npc.GetGlobalNPC<DepthsNPC>();
+			npc.damage = (int)(npc.damage * 1.5f * (g.Affix == ChampionAffix.Brutal ? 1.35f : 1f));
+			npc.defense += 6 + 4 * floor + (g.Affix == ChampionAffix.Armored ? 15 : 0);
+			npc.defDefense = npc.defense;
+			npc.knockBackResist = 0f;
+			if (DepthsNPC.IsBee(npc.type)) {
+				npc.friendly = false;
+				npc.damage = (int)(npc.damage * DepthsNPC.KamikazeImpact);
+				npc.lavaImmune = true;
+			}
+			npc.defDamage = npc.damage;
 			DepthsNPC.Grow(npc, DepthsNPC.ChampionScale);
+		}
+
+		/// <summary>
+		/// 1.3.3: Depths enemies never despawn (so you can fall back and return to a fight), but the room failsafes that
+		/// keep them in their rooms only ran while someone was down there. Once a descent ended, the leftovers stayed
+		/// active for good, and anything that flies through walls followed its target up through the rock to the
+		/// homestead. Now, every half second:
+		///  - with nobody in the Depths (the descent is over), every Depths enemy is removed;
+		///  - otherwise, one that has left the dungeon altogether is put back in its room (a room's own sealed fight is
+		///    still handled by <see cref="UpdateClears"/>), or removed if it has no room to go back to.
+		/// Guardians are left to the guardian fight, pirates and the secret bosses to their events.
+		/// </summary>
+		private void SweepStrays()
+		{
+			bool anyoneDown = Plan != null && PlayersInDepths().Count > 0;
+			var rng = new Random(Main.rand.Next());
+			for (int i = 0; i < Main.maxNPCs; i++) {
+				NPC npc = Main.npc[i];
+				if (!npc.active || !npc.TryGetGlobalNPC(out DepthsNPC g) || !g.FromDepths || g.Guardian || g.Pirate || DepthsNPC.IsSecretBoss(npc))
+					continue;
+				if (anyoneDown) {
+					if (Plan.RoomAt(npc.Center.ToTileCoordinates()) != null)
+						continue; // still somewhere in the dungeon
+					bool hasRoom = g.Room >= 0 && g.Room < Rooms.Length && g.Room < Plan.Rooms.Count;
+					if (hasRoom && Rooms[g.Room].Alive.Contains(i) && !Rooms[g.Room].Cleared)
+						continue; // a room enemy: UpdateClears puts it back or writes it off
+					if (hasRoom && FindSpotFor(Plan.Rooms[g.Room], rng, npc.width, npc.height, false, out Vector2 back)) {
+						npc.Bottom = back;
+						npc.velocity = Vector2.Zero;
+						npc.netUpdate = true;
+						continue;
+					}
+				}
+				RemoveNPC(i);
+			}
+		}
+
+		/// <summary>Removes every Depths enemy (and optionally the guardians), leaving pirates and secret bosses alone.</summary>
+		private static void RemoveDepthsEnemies(bool includeGuardians)
+		{
+			for (int i = 0; i < Main.maxNPCs; i++) {
+				NPC npc = Main.npc[i];
+				if (!npc.active || !npc.TryGetGlobalNPC(out DepthsNPC g) || !g.FromDepths || g.Pirate || DepthsNPC.IsSecretBoss(npc))
+					continue;
+				if (g.Guardian && !includeGuardians)
+					continue;
+				RemoveNPC(i);
+			}
+		}
+
+		private static void RemoveNPC(int i)
+		{
+			Main.npc[i].active = false;
+			if (Main.netMode == NetmodeID.Server)
+				NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, i);
 		}
 
 		/// <summary>Called by <see cref="DepthsNPC"/> when one of a room's enemies dies.</summary>
@@ -585,8 +745,8 @@ namespace Terralayer.Common.Depths
 					NPC npc = Main.npc[n];
 					if (room.Bounds.Contains(npc.Center.ToTileCoordinates()))
 						continue;
-					if (!s.Occupied && Rooms_FindSpot(room, rng, out Point back)) {
-						npc.Bottom = new Vector2(back.X * 16 + 8, back.Y * 16);
+					if (!s.Occupied && FindSpotFor(room, rng, npc.width, npc.height, false, out Vector2 back)) {
+						npc.Bottom = back;
 						npc.velocity = Vector2.Zero;
 						npc.netUpdate = true;
 						continue;
@@ -639,7 +799,7 @@ namespace Terralayer.Common.Depths
 					Chat.Announce("Ambush cleared! The rifts reopen.", new Color(120, 255, 140));
 				}
 				else if (trigger != null) {
-					long bonus = (long)(Plan.Info.EnemyValue * 2 * StreakMultiplier * TerralayerConfig.Instance.GoldMultiplier);
+					long bonus = (long)(Plan.Info.EnemyValue * 2 * GoldBonus * TerralayerConfig.Instance.GoldMultiplier);
 					Coins.Drop(trigger.GetSource_Misc("Terralayer"), trigger.Hitbox, bonus);
 					CombatText.NewText(trigger.Hitbox, new Color(255, 215, 80), "Room cleared!", true);
 				}
@@ -726,8 +886,10 @@ namespace Terralayer.Common.Depths
 				g.Floor = Floor;
 				g.Room = arena.Id;
 				// 1.3: life comes from the floor's guardian band (see FloorBalance), plus half the family scaling.
-				npc.lifeMax = FloorBalance.GuardianLife(pick[i], pick, Floor, FloorLifeMult, npc);
+				npc.lifeMax = (int)(FloorBalance.GuardianLife(pick[i], pick, Floor, FloorLifeMult, npc) * DifficultyStrength);
 				npc.life = npc.lifeMax;
+				npc.damage = (int)(npc.damage * DifficultyStrength); // 1.3.3: guardians hit harder on Expert / Master too
+				npc.defDamage = npc.damage;
 				npc.netUpdate = true;
 				Chat.AnnounceKey("Announcement.HasAwoken", new Color(175, 75, 255), npc.TypeName);
 			}
@@ -748,7 +910,7 @@ namespace Terralayer.Common.Depths
 			int floorY = arena.Arch == Archetype.HellBridge ? global::Terralayer.Common.Depths.Rooms.HellBridgeRoom.BridgeY(arena) : arena.FloorY;
 			int chestX = inArena.Count > 0 ? (int)(inArena[0].Center.X / 16) + 3 : arena.Feature.X;
 			if (DungeonBuilder.PlaceLootChest(chestX, floorY, ChestKind.Guardian, arena.Interior) < 0)
-				DungeonBuilder.DropLoot(new Rectangle(chestX * 16, (floorY - 4) * 16, 32, 32), ChestKind.Guardian, Floor, runClass, runGoldMult * StreakMultiplier);
+				DungeonBuilder.DropLoot(new Rectangle(chestX * 16, (floorY - 4) * 16, 32, 32), ChestKind.Guardian, Floor, runClass, runGoldMult * GoldBonus);
 
 			if (lastGuardian == NPCID.HallowBoss) {
 				// Secret: an empty hallowed chest. A Key of Light placed inside becomes the Rod of Discord.

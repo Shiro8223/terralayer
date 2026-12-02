@@ -16,6 +16,7 @@ using Terraria.ModLoader.Config;
 
 namespace Terralayer.Common.Speedrun
 {
+	[Autoload(SpeedrunClient.Enabled)]
 	public class SpeedrunConfig : ModConfig
 	{
 		public override ConfigScope Mode => ConfigScope.ClientSide;
@@ -36,6 +37,11 @@ namespace Terralayer.Common.Speedrun
 	/// </summary>
 	public static class SpeedrunClient
 	{
+		/// <summary>BENCHED: the wiki speedrun backend is not deployed yet. While false, nothing touches the network,
+		/// the /speedrun command and config are not loaded, and the board/result screens and Resident button are hidden.
+		/// Flip to true once the wiki API is live.</summary>
+		public const bool Enabled = false;
+
 		private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
 		private static readonly ConcurrentQueue<Action> MainThread = new();
 		private static bool sendingCheckpoints;
@@ -110,6 +116,10 @@ namespace Terralayer.Common.Speedrun
 
 		private static void Send(HttpMethod method, string path, JObject body, bool auth, Action<Result> done, string idempotencyKey = null)
 		{
+			if (!Enabled) {
+				MainThread.Enqueue(() => done(new Result { Error = "Speedrun challenges are offline for now." }));
+				return;
+			}
 			string token = auth ? Linked?.Token : null;
 			Task.Run(async () => {
 				var result = new Result();

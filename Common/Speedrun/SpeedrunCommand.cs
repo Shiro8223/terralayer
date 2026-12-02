@@ -10,6 +10,8 @@ namespace Terralayer.Common.Speedrun
 	/// <summary>/speedrun: the challenge board, the result screen, status, and a layout check for challenge makers.</summary>
 	public class SpeedrunCommand : ModCommand
 	{
+		public override bool IsLoadingEnabled(Mod mod) => SpeedrunClient.Enabled;
+
 		public override CommandType Type => CommandType.Chat;
 		public override string Command => "speedrun";
 		public override string Usage => "/speedrun | result | status | fingerprint <seed>";
