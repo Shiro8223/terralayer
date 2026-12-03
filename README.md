@@ -1,4 +1,4 @@
-# Terralayer
+# Terralayer: 300k impressions - 67k views - 1k plays 
 
 A tModLoader mod that turns Terraria into its own lineage roguelite. You get a homestead you grow with gold, heirs that replace each other on death, and five procedurally generated floors whose rooms are carved across the whole world and joined by rifts.
 
