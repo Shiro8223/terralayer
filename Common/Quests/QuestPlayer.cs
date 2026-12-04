@@ -46,6 +46,8 @@ namespace Terralayer.Common.Quests
 		private bool tookBoon;
 		private bool drankPotion;
 		private int shrines;
+		/// <summary>1.3.4.1: the shrines counted this descent (floor * 1000 + room), whoever in the party used them.</summary>
+		private readonly HashSet<int> shrinesCounted = new();
 		private uint floorArrival;
 		private int guardianHits;
 		private GuardianState lastGuardian;
@@ -274,6 +276,7 @@ namespace Terralayer.Common.Quests
 				startWeapon = lp.Heir?.WeaponType ?? 0;
 				usedOtherWeapon = evolved = tookBoon = drankPotion = false;
 				shrines = 0;
+				shrinesCounted.Clear();
 				runStartPurse = Coins.InPurse(Player);
 			}
 			floorArrival = Main.GameUpdateCount;
@@ -283,7 +286,11 @@ namespace Terralayer.Common.Quests
 					Complete(q);
 		}
 
-		public void OnGuardianSlain(int floor)
+		/// <summary>
+		/// A floor's guardian fell. 1.3.4.1: every member of the party hears of it, not only those in the arena; Flawless
+		/// still needs you to have been in the fight.
+		/// </summary>
+		public void OnGuardianSlain(int floor, bool inArena = true)
 		{
 			if (Player.whoAmI != Main.myPlayer || !runActive)
 				return;
@@ -296,7 +303,7 @@ namespace Terralayer.Common.Quests
 				bool done = q.Type switch {
 					QuestType.Guardian => true,
 					QuestType.Purist => !usedOtherWeapon && !evolved,
-					QuestType.Flawless => guardianHits <= 3,
+					QuestType.Flawless => inArena && guardianHits <= 3,
 					QuestType.Swift => elapsed <= QuestDefs.SwiftMinutes(floor) * 3600,
 					QuestType.Ascetic => !tookBoon,
 					QuestType.Sober => !drankPotion,
@@ -353,11 +360,43 @@ namespace Terralayer.Common.Quests
 
 		public void OnBoonTaken() => tookBoon = true;
 
-		public void OnShrineUsed()
+		// ------------------------------------------------------------------ 1.3.4.1: shared progress
+
+		/// <summary>
+		/// Quest progress shared by the whole party in multiplayer (any one of you makes it, it counts for everyone on the
+		/// descent), and never doubled: a champion counts once however many of you fought it (it used to count only for
+		/// whoever landed the last hit), a shrine once however many of you used it.
+		/// </summary>
+		public void OnSharedEvent(Net.QuestEventKind kind, int key)
+		{
+			if (Player.whoAmI != Main.myPlayer)
+				return;
+			switch (kind) {
+				case Net.QuestEventKind.ChampionSlain:
+					OnChampionSlain();
+					break;
+				case Net.QuestEventKind.ShrineUsed:
+					if (runActive && shrinesCounted.Add(key))
+						OnShrineUsed();
+					break;
+			}
+		}
+
+		private void OnChampionSlain()
+		{
+			foreach (Quest q in Open)
+				if (q.Type == QuestType.Slayer) {
+					q.Progress++;
+					if (q.Progress >= q.Param)
+						Complete(q);
+				}
+		}
+
+		private void OnShrineUsed()
 		{
 			if (!runActive)
 				return;
-			shrines++;
+			shrines = shrinesCounted.Count;
 			foreach (Quest q in Open)
 				if (q.Type == QuestType.Pilgrim) {
 					q.Progress = Math.Max(q.Progress, Math.Min(shrines, q.Param));
@@ -385,8 +424,13 @@ namespace Terralayer.Common.Quests
 			var lp = Legacy;
 			if (depths.Plan == null || !lp.InRun)
 				return;
+			// 1.3.4.1: rooms anyone in the party has entered count.
+			int entered = 0;
+			for (int i = 0; i < depths.Plan.Rooms.Count; i++)
+				if (lp.VisitedRooms.Contains(i) || i < depths.Rooms.Length && depths.Rooms[i].Entered)
+					entered++;
 			foreach (Quest q in Open)
-				if (q.Type == QuestType.Cartographer && depths.Floor == q.Param && lp.VisitedRooms.Count >= depths.Plan.Rooms.Count && QuestDefs.DifficultyMet(q))
+				if (q.Type == QuestType.Cartographer && depths.Floor == q.Param && entered >= depths.Plan.Rooms.Count && QuestDefs.DifficultyMet(q))
 					Complete(q);
 		}
 
@@ -403,26 +447,22 @@ namespace Terralayer.Common.Quests
 		{
 			if (runActive && item.type != startWeapon && RefinedWeapon.IsWeapon(item))
 				usedOtherWeapon = true;
-			CheckChampion(target);
 		}
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			if (runActive && proj.TryGetGlobalProjectile(out WeaponSource src) && src.ItemType > 0 && src.ItemType != startWeapon)
 				usedOtherWeapon = true;
-			CheckChampion(target);
 		}
 
-		private void CheckChampion(NPC target)
+		/// <summary>
+		/// 1.3.4.1, server or singleplayer (from DepthsNPC.OnKill): a champion died. Everyone on the descent gets one
+		/// Slayer point for it.
+		/// </summary>
+		public static void ChampionSlain()
 		{
-			if (Player.whoAmI != Main.myPlayer || target.life > 0 || !target.TryGetGlobalNPC(out DepthsNPC g) || !g.Champion)
-				return;
-			foreach (Quest q in Open)
-				if (q.Type == QuestType.Slayer) {
-					q.Progress++;
-					if (q.Progress >= q.Param)
-						Complete(q);
-				}
+			foreach (Player p in DepthsSystem.Instance.RunParty())
+				Net.TerralayerNet.SendQuestEvent(p, Net.QuestEventKind.ChampionSlain, 0);
 		}
 	}
 

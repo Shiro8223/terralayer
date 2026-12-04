@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Rejetée :] {0}"
 T9a417a2d6c17: "[c/FF8080:Non envoyée :] {0} (Rien n'est perdu : réessayez quand vous voulez avec /speedrun result.)"
 T23f487e1d9b4: Embuscade repoussée !
 T15afa0970c86: Jouer !
+T5329951a3c6f: Clic droit à nouveau pour rentrer avec votre butin
+Tb11aafcbf910: 1 par rune, vous en avez {0}
+Teccf537b7cec: Délier extrait des runes du réceptacle au hasard : un éclat de voie par rune.
+T759d6fef85b9: Délier extrait {0} {^0:rune;runes} au hasard et coûte {0} {^0:éclat de voie;éclats de voie}. Vous en avez {1}.

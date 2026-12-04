@@ -1,0 +1,4 @@
+1350|Clic destro di nuovo per tornare a casa con il bottino
+1351|1 per runa, ne hai {0}
+1352|Slegare estrae le rune dal recipiente a caso: una scheggia di via per ogni runa.
+1353|Slegare estrae {0} {^0:runa;rune} a caso e costa {0} {^0:scheggia di via;schegge di via}. Ne hai {1}.

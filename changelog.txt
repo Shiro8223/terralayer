@@ -1,3 +1,24 @@
+Terralayer v1.3.4.1
+
+Fixes
+- Guardians: Skeletron could turn into the Dungeon Guardian mid-fight (near-instant death). Guardians now always fight at night
+- A slain guardian sometimes didn't open the way down (no chest, no rifts)
+- Room rewards: Refine, Double Refine, Masterwork, Ascension, Hone, Exalt and Reforge now pick a random weapon you carry, named on the card. Switching weapons no longer changes the card
+- Runeforge: the unbind buttons show their Wayshard cost even when only some sockets are filled
+- Golem: Quake rune eruptions no longer hurt the body while the head is still attached
+
+Multiplayer
+- Loot chests: each player gets their own loot from the same chest, several players can open it at once, and reopening never rerolls it
+- Quests: progress is shared by everyone on the descent (champions, shrines, rooms explored, guardians), counted once each
+- The Peddler is visible to everyone, with the same stock for all
+- No more falling through the floor after following another player to a new floor or into a descent
+- Bombs can't break the terrain
+- Dye drops now appear (and can be picked up)
+- Keys you drop no longer vanish
+
+Changes
+- The gold rift home takes a second right-click to confirm (except the great rift on the last floor)
+
 Terralayer v1.3.4
 
 New look

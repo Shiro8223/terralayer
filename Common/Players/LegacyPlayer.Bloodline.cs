@@ -112,6 +112,11 @@ namespace Terralayer.Common.Players
 				}
 				pendingWritKit = writ.KitKey;
 			}
+			// 1.3.4.1: every player sees the Peddler's Charter now; a family that already holds it isn't sold another.
+			if (item.ModItem is Content.Items.SpelunkersCharter && UnlockedKits.Contains(Content.Items.SpelunkersCharter.KitKey)) {
+				Main.NewText(Loc.T("Your family already holds the Spelunker's charter."), Color.Gray);
+				return false;
+			}
 			return true;
 		}
 

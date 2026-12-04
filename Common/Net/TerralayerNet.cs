@@ -29,6 +29,16 @@ namespace Terralayer.Common.Net
 		SecretFlag,     // server -> client: a secret milestone for your save (1.3.3)
 		RequestSiege,   // client -> server: the Pirate Map was used (1.3.3)
 		SiegeReply,     // server -> client: did the siege start? (1.3.3)
+		QuestEvent,     // both ways (1.3.4.1): kind, key. Shared quest progress for everyone on the run
+		NeedTiles,      // client -> server (1.3.4.1): x, y. Send me the tiles where I just teleported
+		TilesReady,     // server -> client (1.3.4.1): they're sent (and arrive before this)
+	}
+
+	/// <summary>1.3.4.1: quest progress shared by everyone on a descent (see QuestPlayer.OnSharedEvent).</summary>
+	public enum QuestEventKind : byte
+	{
+		ChampionSlain, // key: unused
+		ShrineUsed,    // key: floor * 1000 + room id (one count per shrine, however many use it)
 	}
 
 	public enum WorldAction : byte
@@ -83,8 +93,39 @@ namespace Terralayer.Common.Net
 						DepthsSystem.Instance.Descend();
 					break;
 
-				case PacketType.GuardianSlain:
-					Main.LocalPlayer.GetModPlayer<LegacyPlayer>().OnGuardianSlain(reader.ReadByte());
+				case PacketType.GuardianSlain: {
+					int floor = reader.ReadByte();
+					bool inArena = reader.ReadBoolean();
+					Main.LocalPlayer.GetModPlayer<LegacyPlayer>().OnGuardianSlain(floor, inArena);
+					break;
+				}
+
+				case PacketType.QuestEvent: {
+					var kind = (QuestEventKind)reader.ReadByte();
+					int key = reader.ReadInt32();
+					if (Main.netMode == NetmodeID.Server) {
+						// A client's own event (a shrine it used): pass it on to the rest of its party.
+						foreach (Player p in DepthsSystem.Instance.RunParty(except: whoAmI))
+							SendQuestEvent(p, kind, key);
+					}
+					else
+						Main.LocalPlayer.GetModPlayer<Quests.QuestPlayer>().OnSharedEvent(kind, key);
+					break;
+				}
+
+				case PacketType.NeedTiles: {
+					var at = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+					if (Main.netMode != NetmodeID.Server)
+						break;
+					PushTiles(whoAmI, at);
+					ModPacket reply = Mod.GetPacket();
+					reply.Write((byte)PacketType.TilesReady);
+					reply.Send(whoAmI);
+					break;
+				}
+
+				case PacketType.TilesReady:
+					Main.LocalPlayer.GetModPlayer<LegacyPlayer>().OnTilesReady();
 					break;
 
 				case PacketType.RequestTrial:
@@ -95,6 +136,7 @@ namespace Terralayer.Common.Net
 				case PacketType.RequestMoon:
 					if (Main.netMode == NetmodeID.Server) {
 						Vector2 pos = TerralayerWorld.Instance.StartMoonFight(Main.player[whoAmI]);
+						PushTiles(whoAmI, pos);
 						ModPacket reply = Mod.GetPacket();
 						reply.Write((byte)PacketType.MoonArrive);
 						reply.Write(pos.X);
@@ -114,6 +156,7 @@ namespace Terralayer.Common.Net
 				case PacketType.RequestCourt:
 					if (Main.netMode == NetmodeID.Server) {
 						Vector2 pos = Secrets.EmpressCourt.Instance.Start(Main.player[whoAmI]);
+						PushTiles(whoAmI, pos);
 						ModPacket reply = Mod.GetPacket();
 						reply.Write((byte)PacketType.MoonArrive); // just a teleport
 						reply.Write(pos.X);
@@ -234,6 +277,20 @@ namespace Terralayer.Common.Net
 		/// <summary>Teleports a player into the Depths (server or singleplayer).</summary>
 		private static bool Connected(Player player) => Netplay.Clients[player.whoAmI].IsActive;
 
+		/// <summary>
+		/// 1.3.4.1: sends a client the world around <paramref name="at"/> that it doesn't have yet, or has only as it was
+		/// before the floor there was rebuilt (a rebuild marks its sections unsent). It used to arrive only after the
+		/// client had already teleported there, so a player landing on a new floor (following the host down, or joining
+		/// a descent already under way) stood on stale or missing tiles and could fall through the floor. Sent before
+		/// the arrival, it gets there first.
+		/// </summary>
+		public static void PushTiles(int client, Vector2 at)
+		{
+			if (Main.netMode != NetmodeID.Server || client < 0 || client >= Main.maxPlayers || !Netplay.Clients[client].IsActive)
+				return;
+			RemoteClient.CheckSection(client, at, 1);
+		}
+
 		public static void SendArrive(Player player, Vector2 pos, int floor)
 		{
 			if (Main.netMode == NetmodeID.SinglePlayer) {
@@ -242,6 +299,7 @@ namespace Terralayer.Common.Net
 			}
 			if (!Connected(player))
 				return;
+			PushTiles(player.whoAmI, pos);
 			ModPacket p = Mod.GetPacket();
 			p.Write((byte)PacketType.Arrive);
 			p.Write(pos.X);
@@ -250,10 +308,10 @@ namespace Terralayer.Common.Net
 			p.Send(player.whoAmI);
 		}
 
-		public static void SendGuardianSlain(Player player, int floor)
+		public static void SendGuardianSlain(Player player, int floor, bool inArena)
 		{
 			if (Main.netMode == NetmodeID.SinglePlayer) {
-				player.GetModPlayer<LegacyPlayer>().OnGuardianSlain(floor);
+				player.GetModPlayer<LegacyPlayer>().OnGuardianSlain(floor, inArena);
 				return;
 			}
 			if (!Connected(player))
@@ -261,7 +319,48 @@ namespace Terralayer.Common.Net
 			ModPacket p = Mod.GetPacket();
 			p.Write((byte)PacketType.GuardianSlain);
 			p.Write((byte)floor);
+			p.Write(inArena);
 			p.Send(player.whoAmI);
+		}
+
+		/// <summary>1.3.4.1: server (or singleplayer) to one player: a shared quest event.</summary>
+		public static void SendQuestEvent(Player player, QuestEventKind kind, int key)
+		{
+			if (Main.netMode == NetmodeID.SinglePlayer) {
+				player.GetModPlayer<Quests.QuestPlayer>().OnSharedEvent(kind, key);
+				return;
+			}
+			if (Main.netMode != NetmodeID.Server || !Connected(player))
+				return;
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.QuestEvent);
+			p.Write((byte)kind);
+			p.Write(key);
+			p.Send(player.whoAmI);
+		}
+
+		/// <summary>1.3.4.1: a client's own quest event, for the server to pass on to the rest of the party.</summary>
+		public static void ShareQuestEvent(QuestEventKind kind, int key)
+		{
+			if (Main.netMode != NetmodeID.MultiplayerClient)
+				return;
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.QuestEvent);
+			p.Write((byte)kind);
+			p.Write(key);
+			p.Send();
+		}
+
+		/// <summary>1.3.4.1: a client that just teleported asks for the tiles where it landed (see LegacyPlayer.Teleport).</summary>
+		public static void RequestTiles(Vector2 at)
+		{
+			if (Main.netMode != NetmodeID.MultiplayerClient)
+				return;
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.NeedTiles);
+			p.Write(at.X);
+			p.Write(at.Y);
+			p.Send();
 		}
 
 		public static void SendRoomReward(Player player)
@@ -286,6 +385,7 @@ namespace Terralayer.Common.Net
 			}
 			if (!Connected(player))
 				return;
+			PushTiles(player.whoAmI, pos);
 			ModPacket p = Mod.GetPacket();
 			p.Write((byte)PacketType.MoonArrive);
 			p.Write(pos.X);

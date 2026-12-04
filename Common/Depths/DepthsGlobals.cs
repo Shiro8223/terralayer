@@ -222,7 +222,9 @@ namespace Terralayer.Common.Depths
 			// Duke Fishron is welcome at the hidden sea (baited there); any other stray boss is not.
 			bool strayBoss = npc.boss && source is not EntitySource_Parent
 				&& !(npc.type == NPCID.DukeFishron && Secrets.SecretEvents.SomeoneAtSea());
-			if (vanillaTownsfolk || strayBoss) {
+			// 1.3.4.1: never vanilla's Dungeon Guardian (the 9999-damage skull for pre-Skeletron dungeon visitors). The
+			// Depths' dungeon walls count as a Dungeon and a Terralayer world never downs Skeletron.
+			if (vanillaTownsfolk || strayBoss || npc.type == NPCID.DungeonGuardian) {
 				npc.active = false;
 				if (Main.netMode == NetmodeID.Server)
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
@@ -258,6 +260,8 @@ namespace Terralayer.Common.Depths
 		/// <summary>A kamikaze bee is only hurt by players' attacks: not traps, not other monsters' shots.</summary>
 		public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
 		{
+			if (GolemShielded(npc))
+				return false;
 			if (!Kamikaze(npc))
 				return null;
 			bool players = projectile.friendly && !projectile.hostile && !projectile.npcProj && !projectile.trap
@@ -298,6 +302,12 @@ namespace Terralayer.Common.Depths
 
 		public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
 		{
+			// Anything that strikes the shielded Golem body directly (not through a hit check) does next to nothing.
+			if (GolemShielded(npc)) {
+				modifiers.SetMaxDamage(1);
+				modifiers.HideCombatText();
+				modifiers.DisableKnockback();
+			}
 			if (Champion && Affix == ChampionAffix.Armored)
 				modifiers.FinalDamage *= 0.8f;
 		}
@@ -432,9 +442,60 @@ namespace Terralayer.Common.Depths
 			}
 		}
 
+		// ---- 1.3.4.1: guardians never see daylight ----
+		// Skeletron turns into the Dungeon Guardian (1000 contact damage, 9999 defense, homing) the moment it thinks it's
+		// day, and the Empress of Light enrages into one-hit kills. The server holds midnight during a guardian fight, but
+		// each machine runs these AIs (and every client works out its own contact damage) by its own clock, which could
+		// be a day clock: the fight started at noon and the night hadn't reached that client yet, a time sync lagged, or
+		// the hold was lifted. Rarely, Skeletron came out enraged and killed in a hit or two. Now every guardian (not the
+		// Empress's Court, which wants its daytime fight) runs its AI at night on every machine, and an enraged
+		// Skeletron guardian is calmed back down.
+		private static bool daySwapped;
+		private static bool savedDayTime;
+
+		private static bool HoldNight(NPC npc) => TerralayerWorld.Active && npc.TryGetGlobalNPC(out DepthsNPC g) && g.CourtPhase == 0 && IsGuardianBody(npc);
+
+		private static void RestoreDay()
+		{
+			if (!daySwapped)
+				return;
+			Main.dayTime = savedDayTime;
+			daySwapped = false;
+		}
+
+		/// <summary>
+		/// 1.3.4.1: the Golem's body takes no damage while its head is still attached (vanilla's rule, which a Quake
+		/// rune's eruption landing on the head was getting round). Checked on every machine.
+		/// </summary>
+		public static bool GolemShielded(NPC npc) => npc.type == NPCID.Golem && NPC.AnyNPCs(NPCID.GolemHead);
+
+		public override bool? CanBeHitByItem(NPC npc, Player player, Item item) => GolemShielded(npc) ? false : null;
+
 		public override bool PreAI(NPC npc)
 		{
 			UnstunCaster(npc);
+			if (TerralayerWorld.Active && npc.type == NPCID.DungeonGuardian) {
+				// A Dungeon Guardian that slipped in anyway is gone at once (see OnSpawn).
+				npc.active = false;
+				if (Main.netMode == NetmodeID.Server)
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
+				return false;
+			}
+			if (HoldNight(npc)) {
+				savedDayTime = Main.dayTime;
+				Main.dayTime = false;
+				daySwapped = true;
+				// Skeletron's ai[1] == 2 is its daylight rage; a guardian never has a reason for it.
+				if (npc.type == NPCID.SkeletronHead && npc.ai[1] == 2f) {
+					npc.ai[1] = 0f;
+					npc.ai[2] = 0f;
+					npc.damage = npc.defDamage;
+					npc.defense = npc.defDefense;
+					npc.netUpdate = true;
+				}
+			}
+			if (GolemShielded(npc))
+				npc.dontTakeDamage = true;
 			if (ExpertOverride == null || MasterOverride == null || !TerralayerWorld.Active)
 				return true;
 			DungeonDifficulty d = DepthsSystem.Instance.Difficulty;
@@ -460,6 +521,9 @@ namespace Terralayer.Common.Depths
 		public override void PostAI(NPC npc)
 		{
 			RestoreMode();
+			RestoreDay();
+			if (GolemShielded(npc))
+				npc.dontTakeDamage = true;
 			if (FromDepths && PlainCaster(npc))
 				lastCasterTimer = npc.ai[0];
 			if (Kamikaze(npc)) {
@@ -514,6 +578,9 @@ namespace Terralayer.Common.Depths
 				Secrets.EmpressCourt.Instance.OnEmpressSlain(npc, CourtPhase);
 			if (FromDepths && !Guardian && npc.lastInteraction is >= 0 and < Main.maxPlayers && Main.player[npc.lastInteraction].active)
 				Main.player[npc.lastInteraction].GetModPlayer<Speedrun.SpeedrunPlayer>().OnKill();
+			// 1.3.4.1: a champion counts for every Slayer quest on the descent, not just the last hitter's.
+			if (Champion && !Spent)
+				Quests.QuestPlayer.ChampionSlain();
 			if (!Guardian)
 				depths.OnEnemyKilled(FromDepths ? Room : -1, npc.whoAmI);
 			if (Pirate)
@@ -596,6 +663,10 @@ namespace Terralayer.Common.Depths
 		public override void OnSpawn(Item item, IEntitySource source)
 		{
 			if (!TerralayerWorld.Active)
+				return;
+			// 1.3.4.1: an item a player dropped reaches the server as a sync. It's theirs: never filtered (a dropped key
+			// used to vanish, as if a monster had dropped it).
+			if (source is EntitySource_Sync)
 				return;
 			if (Keys.Contains(item.type) && source is not EntitySource_Misc) {
 				item.TurnToAir(fullReset: true);

@@ -300,9 +300,20 @@ namespace Terralayer.Content.NPCs
 			NPC.dontTakeDamageFromHostiles = true;
 			NPC.immortal = true;
 			AnimationType = NPCID.TravellingMerchant;
+			// 1.3.4.1: synced to every player wherever they are. Vanilla only sends an NPC to players within about 150
+			// tiles when it changes, and the Peddler stands still, so only whoever walked into the trader's camp first
+			// ever saw (or could trade with) it.
+			NPC.netAlways = true;
 		}
 
 		public override bool CheckActive() => false;
+
+		/// <summary>1.3.4.1: a fresh sync every two seconds, for players who joined or arrived after it appeared.</summary>
+		public override void PostAI()
+		{
+			if (Main.netMode == NetmodeID.Server && (Main.GameUpdateCount + (uint)NPC.whoAmI) % 120 == 0)
+				NPC.netUpdate = true;
+		}
 
 		public override bool CanChat() => true;
 
@@ -385,9 +396,9 @@ namespace Terralayer.Content.NPCs
 			int floor = Math.Max(1, depths.Floor);
 			var rng = new Random((depths.Plan?.Seed ?? 1) * 7 + floor * 131);
 			var options = Pool.Where(p => p.floor <= floor).ToList();
-			// 1.3.3: now and then a Spelunker's Charter, until the family has the class.
-			if (!Main.LocalPlayer.GetModPlayer<LegacyPlayer>().UnlockedKits.Contains(SpelunkersCharter.KitKey))
-				options.Add(CharterOption);
+			// 1.3.3: now and then a Spelunker's Charter. 1.3.4.1: whoever you are, so every player sees the same stock
+			// (it used to depend on your own family's unlocks); a family that already has the class can't buy it.
+			options.Add(CharterOption);
 			int slot = 0;
 			items[slot++] = options[0].make(floor, rng); // healing potions, always
 			options.RemoveAt(0);
