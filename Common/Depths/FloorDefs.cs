@@ -1,4 +1,5 @@
 using Terraria.ID;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Depths
 {
@@ -12,8 +13,8 @@ namespace Terralayer.Common.Depths
 
 
 	public record FloorInfo(
-		string Name,
-		string Flavor,
+		string NameText,
+		string FlavorText,
 		Band Band,
 		ushort Brick, ushort BrickWall,
 		ushort Rock, ushort RockWall,
@@ -26,12 +27,16 @@ namespace Terralayer.Common.Depths
 		float EnemyLife, float EnemyDamage, int EnemyValue,
 		int RoomsMin, int RoomsMax,
 		ushort ArenaFloor, ushort ArenaWall,
-		Archetype BossArch = Archetype.Arena);
+		Archetype BossArch = Archetype.Arena)
+	{
+		public string Name => Loc.T(NameText);
+		public string Flavor => Loc.T(FlavorText);
+	}
 
 	public static class FloorDefs
 	{
 		private static readonly FloorInfo[] Floors = {
-			new("Forgotten Halls", "Crumbling stone halls, flooded cellars and trapped corridors.",
+			new(Loc.N("Forgotten Halls"), Loc.N("Crumbling stone halls, flooded cellars and trapped corridors."),
 				Band.Underground,
 				TileID.GrayBrick, WallID.GrayBrick, TileID.Stone, WallID.Stone, TileID.StoneSlab, TileID.GreenMoss,
 				28, 0, 0, 0, 0,
@@ -43,7 +48,7 @@ namespace Terralayer.Common.Depths
 				1.0f, 1.0f, 300, 15, 17,
 				TileID.GrayBrick, WallID.GrayBrick),
 
-			new("Verdant Depths", "Overgrown caverns, hidden pools and gardens open to the sky.",
+			new(Loc.N("Verdant Depths"), Loc.N("Overgrown caverns, hidden pools and gardens open to the sky."),
 				Band.Underground,
 				TileID.RichMahogany, WallID.RichMaogany, TileID.Mud, WallID.MudUnsafe, TileID.LivingWood, TileID.JungleGrass,
 				2, 3, 0, 2, 3,
@@ -55,7 +60,7 @@ namespace Terralayer.Common.Depths
 				1.2f, 1.15f, 800, 17, 19,
 				TileID.Mud, WallID.JungleUnsafe),
 
-			new("Cinder Keep", "A fortress above the underworld, all lava channels and forges.",
+			new(Loc.N("Cinder Keep"), Loc.N("A fortress above the underworld, all lava channels and forges."),
 				Band.Underworld,
 				TileID.ObsidianBrick, WallID.ObsidianBrick, TileID.Ash, WallID.ObsidianBrick, TileID.HellstoneBrick, 0,
 				13, 7, 0, 4, 2,
@@ -66,7 +71,7 @@ namespace Terralayer.Common.Depths
 				0.8f, 0.9f, 2000, 18, 20,
 				TileID.ObsidianBrick, WallID.ObsidianBrick, Archetype.HellBridge),
 
-			new("Prism Spire", "Crystal towers and cloud gardens, up where the air runs thin.",
+			new(Loc.N("Prism Spire"), Loc.N("Crystal towers and cloud gardens, up where the air runs thin."),
 				Band.Sky,
 				TileID.PearlstoneBrick, WallID.PearlstoneBrick, TileID.Sunplate, WallID.DiscWall, TileID.CrystalBlock, 0,
 				22, 5, 0, 0, 1,
@@ -77,7 +82,7 @@ namespace Terralayer.Common.Depths
 				1.0f, 1.0f, 4000, 19, 21,
 				TileID.PearlstoneBrick, WallID.PearlstoneBrick),
 
-			new("Sunken Temple", "The deepest ruins: spear traps, drowned halls and the jungle's heart.",
+			new(Loc.N("Sunken Temple"), Loc.N("The deepest ruins: spear traps, drowned halls and the jungle's heart."),
 				Band.Underground,
 				TileID.LihzahrdBrick, WallID.LihzahrdBrickUnsafe, TileID.Mud, WallID.JungleUnsafe, TileID.Mudstone, TileID.JungleGrass,
 				33, 3, 0, 2, 4,

@@ -18,7 +18,10 @@ namespace Terralayer.Common.Depths
 		Count
 	}
 
-	public record ShrineInfo(string Name, Color Color);
+	public record ShrineInfo(string NameText, Color Color)
+	{
+		public string Name => Loc.T(NameText);
+	}
 
 	/// <summary>
 	/// What a shrine's chamber is built from. <paramref name="Floor2"/> alternates with <paramref name="Floor"/> in a
@@ -29,14 +32,14 @@ namespace Terralayer.Common.Depths
 	public static class Shrines
 	{
 		private static readonly ShrineInfo[] Infos = {
-			new("Blood Altar", new Color(255, 110, 110)),
-			new("Fortune Altar", new Color(255, 215, 90)),
-			new("Altar of Change", new Color(190, 140, 255)),
-			new("Wayward Shrine", new Color(120, 220, 255)),
-			new("Shrine of Trials", new Color(255, 150, 60)),
-			new("Healing Spring", new Color(120, 255, 160)),
-			new("Gambler's Shrine", new Color(255, 240, 140)),
-			new("Shrine of Refinement", new Color(220, 220, 255)),
+			new(Loc.N("Blood Altar"), new Color(255, 110, 110)),
+			new(Loc.N("Fortune Altar"), new Color(255, 215, 90)),
+			new(Loc.N("Altar of Change"), new Color(190, 140, 255)),
+			new(Loc.N("Wayward Shrine"), new Color(120, 220, 255)),
+			new(Loc.N("Shrine of Trials"), new Color(255, 150, 60)),
+			new(Loc.N("Healing Spring"), new Color(120, 255, 160)),
+			new(Loc.N("Gambler's Shrine"), new Color(255, 240, 140)),
+			new(Loc.N("Shrine of Refinement"), new Color(220, 220, 255)),
 		};
 
 		private static readonly ShrineTheme[] Themes = {
@@ -67,14 +70,14 @@ namespace Terralayer.Common.Depths
 		public static long FortunePrice(int floor) => Coins.Gold * 2 * Math.Max(1, floor);
 
 		public static string Offer(ShrineType t, int floor) => t switch {
-			ShrineType.Blood => "give 15% max life (this descent) for a powerful rune",
-			ShrineType.Fortune => $"offer {Coins.FormatPlain(FortunePrice(floor))} for gear from deeper down",
-			ShrineType.Change => "trade your ability for another path's (until this heir dies)",
-			ShrineType.Wayward => "be flung into a random room on this floor",
-			ShrineType.Trial => "summon a champion; defeat it for a strong weapon",
-			ShrineType.Spring => "restore your life and mana, and gain protective blessings",
-			ShrineType.Gamble => "stake 20% of your purse: win 2.5x, or lose it",
-			ShrineType.Refinement => "+1 refinement on your held weapon, for 10% max life (this descent)",
+			ShrineType.Blood => Loc.T("give 15% max life (this descent) for a powerful rune"),
+			ShrineType.Fortune => Loc.T("offer {0} for gear from deeper down", Coins.FormatPlain(FortunePrice(floor))),
+			ShrineType.Change => Loc.T("trade your ability for another path's (until this heir dies)"),
+			ShrineType.Wayward => Loc.T("be flung into a random room on this floor"),
+			ShrineType.Trial => Loc.T("summon a champion; defeat it for a strong weapon"),
+			ShrineType.Spring => Loc.T("restore your life and mana, and gain protective blessings"),
+			ShrineType.Gamble => Loc.T("stake 20% of your purse: win 2.5x, or lose it"),
+			ShrineType.Refinement => Loc.T("+1 refinement on your held weapon, for 10% max life (this descent)"),
 			_ => ""
 		};
 	}

@@ -1,0 +1,226 @@
+676|. Récompense : la Souveraine du Terraprisma.
+677|{0} La descente doit se faire en difficulté {1} ou plus (choisie à la Porte des Profondeurs).
+678|Terrassez le gardien de l'étage {0} ({1})
+679|{0} avec seulement votre arme de départ ({1}). Elle ne doit pas évoluer en chemin.
+680|{0}, en encaissant au plus 3 coups pendant le combat.
+681|{0} dans les {1} minutes suivant votre arrivée à l'étage.
+682|{0} sans prendre un seul bienfait pendant cette descente.
+683|{0} sans boire de potion de soin pendant cette descente.
+684|Rentrez vivant avec au moins {0} or gagné en une seule descente.
+685|Terrassez {0} champions. La progression est conservée d'une descente à l'autre.
+686|Mettez les pieds dans chaque salle de l'étage {0} ({1}) en une seule descente.
+687|{0} avec un héritier portant au moins 2 fardeaux.
+688|Utilisez {0} sanctuaires en une seule descente.
+689|En partant de l'étage 1, atteignez l'étage {0} ({1}) en une seule descente.
+690|{0} or
+691|Rune d'arme {0}
+692|Rune d'armure {0}
+693|{0} potions de soin pour votre prochaine descente
+694|+{0} affinage sur l'arme de votre héritier, conservé tant qu'il vit (de l'or à la place s'il est au maximum)
+695|{0} {^1:bienfait aléatoire;bienfaits aléatoires} au début de votre prochaine descente
+696|La lumière se courbe autour de vous. Voici la Cour de l'Impératrice... et la nuit tombe.
+697|La lumière de l'Impératrice vacille... retournez à sa Cour !
+698|La lumière de la Cour s'éteint. L'Impératrice attendra votre retour.
+699|L'Impératrice se retire... mais la Cour n'en a pas fini avec vous.
+700|L'Impératrice de lumière s'est réveillée !
+701|L'Impératrice de lumière revient, flamboyante de lumière du jour !
+702|L'Impératrice tombe... et le soleil déchire la nuit. Elle se relèvera, en plein jour !
+703|L'Impératrice de lumière diurne est vaincue ! Ses trésors répondent à votre maison. La faille du retour attend au bout ouest de la salle.
+704|L'Impératrice laisse derrière elle :
+705|Éternel : la récompense d'un secret. Votre famille le garde à travers chaque mort. Il ne peut pas être vendu.
+706|L'Impératrice est tombée face à un {0} : {1}/4 vers la Souveraine du Terraprisma.
+707|La Clé de lumière fond dans le coffre... et laisse derrière elle le Bâton de discorde. Il est à vous pour de bon.
+708|Le X sur la carte marque l'extrémité d'un pont au-dessus d'un lac de feu...
+709|Pas tant que le Mur tient debout.
+710|Les pirates sont déjà là !
+711|Une cloche de navire fantôme sonne au-dessus de la lave... Des PIRATES abordent le pont ! Vainquez-en 50.
+712|Pirates vaincus : {0}/{1}
+713|Les pirates repartent dans la fumée...
+714|Le dernier pirate tombe. Un vent salé souffle sur le pont... et vous emporte. Une classe secrète répond : le Corsaire.
+715|Duc Dracosson sombre sous les vagues ! Un cadre secret de la salle des trophées se remplit, et une classe secrète répond à la marée : le Mandemarée.
+716|Ici, rien ne mord aux appâts ordinaires. Seul un ver truffe fera l'affaire (en premier dans vos emplacements d'appât).
+717|Seule la canne à pêche dorée peut lancer dans ces eaux, et seulement avec un ver truffe.
+718|Les défis de speedrun sont en solo uniquement.
+719|Ce monde exécute déjà ce défi.
+720|Ce monde est déjà lié à un autre défi. Créez un nouveau monde pour celui-ci.
+721|Ce défi nécessite la version de génération {0} ; votre Terralayer est en version {1}. Mettez le mod à jour (ou attendez un défi pour votre version).
+722|Ce défi a été créé pour une autre version du format de partie. Mettez Terralayer à jour.
+723|Ce défi nécessite Terralayer {0} ; vous avez {1}.
+724|Ce défi n'a pas encore commencé.
+725|Ce défi est terminé.
+726|Choisissez votre premier héritier avant de commencer.
+727|Commencez le défi depuis le domaine, avant votre première descente.
+728|Ce défi n'autorise pas la voie {0}. Autorisées : {1}.
+729|Seul le premier héritier de votre famille peut relever ce défi. Créez un nouveau personnage.
+730|Ce défi nécessite un monde tout neuf : celui-ci a déjà été exploré.
+731|Ce défi nécessite un monde tout neuf : des bâtiments y ont déjà été construits.
+732|Ce défi nécessite un personnage tout neuf : cette famille a déjà des améliorations, des trophées ou des classes débloquées.
+733|Ce défi nécessite un personnage tout neuf.
+734|Les défis de speedrun sont hors ligne pour le moment.
+735|Le wiki a répondu {0}.
+735|Le wiki a répondu {0}.
+736|Le wiki n'a pas répondu à temps. Vérifiez votre connexion.
+737|Impossible de joindre le wiki. Vérifiez votre connexion.
+738|Tentative enregistrée sur le wiki : les points de contrôle en direct sont activés.
+739|Impossible d'enregistrer la tentative en ligne ({0}). Votre partie est tout de même enregistrée et pourra être soumise à la fin.
+740|Liez d'abord votre compte du wiki.
+741|Le wiki n'a pas reconnu le lien de ce jeu (il a peut-être été révoqué). Liez-le à nouveau et réessayez.
+742|Les défis de speedrun se jouent dans les mondes Terralayer. Créez un nouveau monde avec le mod activé.
+743|Vous n'avez aucune partie de défi terminée à soumettre.
+744|Ce monde est lié à {0}. Votre chrono démarre à la première descente.
+745|Aucune partie de défi.
+746|{0} : {1}, {2}, étage {3}, {4} évènements,
+747|qualifiante
+748|non qualifiante ({0})
+749|, enregistrée en ligne
+750|La tentative de défi de ce monde est terminée. Créez un nouveau monde pour réessayer.
+751|La tentative de défi de ce monde appartient à un autre personnage, cette descente n'est donc pas enregistrée.
+752|Défi lancé : {0}. Le chrono tourne. Un héritier, une vie.
+753|DÉFI TERMINÉ en {0} !
+754|Votre héritier est tombé. Cette tentative de défi est terminée.
+755|Vous avez quitté les Profondeurs avant la chute du dernier gardien. Cette tentative de défi est terminée.
+756|Cela ne peut se faire qu'au domaine.
+757|Vie {0} / {1}
+758|Mana {0} / {1}
+759|La vie ne se régénère pas toute seule ici.\nRestaurez-la grâce aux récompenses de restauration des salles nettoyées, aux potions et aux effets de régénération.
+760|ACTIVE
+761|{0} utilisations
+762|prête
+763|en charge
+764|Bascule : consomme {0:0} de charge par seconde tant qu'elle est active (il en faut {1:0} pour démarrer)
+765|Coûte {0:0} de charge
+766|{0} (voie {1})\n{2}\n{3}. La charge monte quand vous frappez des ennemis ; les récompenses de restauration la remplissent.
+767|temps écoulé
+768|Bourse : {0}
+769|   Coffre-fort : {0}
+770|Roi des slimes
+771|Œil de Cthulhu
+772|Reine des abeilles
+773|Deerclops
+774|Squeletron
+775|Mur de chair
+776|Seigneur de la lune
+777|Le Destructeur
+778|Squeletron Prime
+779|Les Jumeaux
+780|Reine des slimes
+781|Plantera
+782|Golem
+783|Impératrice de lumière
+784|Salle du fondateur
+785|Foyer de l'intendant, gardien de la propriété familiale.
+786|Corps de garde
+787|Le poste du Portier, et le seul chemin vers les Profondeurs.
+788|Forge
+789|Une forge et un forgeron. Débloque Maîtrise de la forge (armes de départ plus fortes) et Puissance.
+790|Cour d'entraînement
+791|Terrain d'entraînement pour vos héritiers. Débloque Vigueur, Rempart, Pied léger et la classe Berserker.
+792|Sanctuaire runique
+793|Une tisseuse de runes vous rejoint. Débloque Affinité runique et la classe Lame d'ombre.
+794|Infirmerie
+795|Une guérisseuse s'installe. Débloque Trousse de campagne (potions gratuites) et Second souffle.
+796|Tour de la cartographe
+797|Une cartographe arrive. Débloque Éclaireur, les cartes d'étage et la classe Mande-bêtes.
+798|Trésorerie
+799|Des chambres fortes pour la fortune familiale. Débloque Allègement du péage et Fortune.
+800|Reliquaire
+801|Une salle de portraits ancestraux. Débloque Bénédiction ancestrale (un bienfait gratuit à chaque descente).
+802|Grand donjon
+803|Le siège d'une grande maison. Débloque Maîtrise de la charge et Héritage des rois.
+804|Salle héraldique
+805|Gardiens des lignées de la famille. À l'écran des héritiers : choisissez la classe de votre prochain héritier contre des frais, et relancez les candidats une fois par génération.
+806|Un trophée de {0} sera accroché dans la salle des trophées.
+807|Quelque chose se déchire dans la salle des trophées...
+808|Vous êtes observé...
+809|Le Seigneur de la lune n'est plus. Votre maison est légendaire. Franchissez le portail pour rentrer.
+810|Le regard du Seigneur de la lune vacille... retournez à l'arène !
+811|{0} a été bâti sur le domaine !
+812|Tous les gardiens oubliés : les cadres de la salle des trophées se vident à la prochaine descente.
+813|Tous les gardiens terrassés : le portail du Seigneur de la lune s'ouvre dans la salle des trophées.
+814|Pose du socle rocheux
+815|Fondation du domaine
+816|+5 % de dégâts par niveau
+817|Maîtrise de la forge
+818|Les héritiers commencent avec +1 affinage d'arme par niveau
+819|Vigueur
+820|+15 vie max. par niveau
+821|Cour
+822|Rempart
+823|+2 défense par niveau
+824|Pied léger
+825|+4 % de vitesse de déplacement par niveau
+826|Affinité runique
+827|+25 % de chances par niveau qu'un héritier commence avec une rune
+828|Sanctuaire
+829|Arcanes
+830|+20 mana max. par niveau
+831|Trousse de campagne
+832|+2 potions de soin au début de chaque descente par niveau
+833|Second souffle
+834|Une fois par descente, survivez à un coup fatal avec 30 % de vie
+835|Éclaireur
+836|La carte indique quel type de salle se trouve derrière chaque faille
+837|Tour
+838|Allègement du péage
+839|Le Portier prend 8 % de moins par niveau
+840|+8 % d'or trouvé par niveau
+841|Bénédiction ancestrale
+842|Chaque descente commence avec un bienfait aléatoire
+843|Maîtrise de la charge
+844|+15 % de vitesse de charge de capacité par niveau
+845|Donjon
+846|Héritage des rois
+847|+5 % de dégâts et +5 % de vie max. par niveau
+848|Grappin
+849|Les grappins tiennent 1 s de plus et se rechargent 0,35 s plus vite par niveau (base : 3 s de prise, 2 s de recharge dans les Profondeurs)
+850|Survie
+851|Agilité
+852|Reconversion : {0}
+853|Voie {0}. {1}.
+854|[F] {0} : {1}
+855|Vous reconvertit immédiatement. Garde votre nom, vos traits et votre génération.
+856|Ouvrir l'étage {0}
+857|Explorer {0} salles à l'étage {1}
+858|Mettre les pieds dans chaque type de salle (n'importe quel étage)
+859|Remporter le trophée du gardien de l'étage 3
+860|Mettre les pieds dans chaque type de salle à l'étage 5
+861|Carte de l'étage {0} : {1}
+862|La prochaine fois que vous arriverez à l'étage {0}, elle se remplira d'elle-même : chaque salle et chaque faille sur votre carte.
+863|Elle est consommée à ce moment-là. Gardez-la dans votre inventaire.
+864|À la lumière, un coin chatoie de toutes les couleurs...
+865|Apportez-les au forgeron du domaine pour affiner une arme
+866|Chaque niveau d'affinage coûte plus d'éclats que le précédent
+867|Chances d'inscription : {0}  (un échec brise la rune)
+868|En stock : {0}
+869|Inscrivez-la à la forge runique du domaine (coûte de l'or)
+870|Conservée si vous rentrez vivant ; perdue si vous mourez
+871|Portez 3 runes identiques pour les fusionner en une rareté supérieure (garde les meilleures chances, +6 %)
+872|Rune d'armure :
+873|Inscrivez-la sur une armure à une forge runique (coûte de l'or)
+874|Clic droit pour ouvrir : une rune aléatoire, d'arme ou d'armure, de n'importe quelle rareté et chance
+875|Votre famille détient déjà la charte du spéléologue.
+876|La classe Spéléologue est débloquée ! Les futurs héritiers peuvent être spéléologues : outils de minage en guise d'armes, et l'œil pour l'or.
+877|Votre famille détient déjà cette charte
+878|Utilisez-la pour débloquer la classe Spéléologue pour votre famille
+879|Les spéléologues se battent avec des pioches, des foreuses et des marteaux, trouvent 25 % d'or en plus et peuvent déclencher une Ruée vers l'or
+880|Accordé : restaure {0} de charge de capacité (un Saut de faille gratuit)
+881|Les autres héritiers les canalisent pour voyager vers une salle nettoyée
+882|À utiliser dans les Profondeurs pour choisir une salle explorée et nettoyée sur la carte, puis canaliser 1,5 seconde pour la traverser
+883|Ne s'ouvre pas tant que votre salle est scellée ; subir des dégâts interrompt la canalisation (l'éclat n'est pas consommé)
+884|Usage unique
+885|De retour en un seul morceau, et avec {0} {^0:exploit;exploits} qui méritent salaire ! Voyons le tableau.
+886|Primes, paris, défis. Prenez-en jusqu'à trois. Plus l'exploit est dur, plus il y a d'étoiles à côté, et plus la bourse est grosse.
+887|Chaque héritier pense être celui qui vaincra les Profondeurs avec une lame de cuivre. Prouvez-le, et je paierai.
+888|Les étoiles d'un avis vous disent à quel point ça va faire mal. Vert, c'est une promenade. Cramoisi, un enterrement.
+889|Pas besoin de finir une quête d'un coup. Échouez, mourez, réessayez avec l'héritier suivant. Le tableau attend.
+890|Mettre l'héritier à la retraite
+891|Changer de classe
+892|Mettre {0} à la retraite
+893|Laissez tomber
+894|Tableau des quêtes
+895|Lignée
+896|Prêt à passer la main ? Retirez-vous, et votre successeur garde vos pièces et toutes les runes que vous portez, et
+897|part béni pour sa première descente ({0} bénédictions pour l'instant ; davantage plus vous avez servi longtemps).
+898|Ou gardez votre nom et payez les hérauts pour vous reconvertir dans une autre classe. Ce n'est pas donné.
+899|{0} raccroche son équipement pour de bon. Votre équipement et tout ce qui n'est pas pièce ou rune part avec lui.
+900|Votre successeur reçoit {0} bénédictions. Sûr ?

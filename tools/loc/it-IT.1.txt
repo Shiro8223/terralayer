@@ -1,0 +1,225 @@
+1|Potenza
+2|+4% danni
+3|Vigore
+4|+15 vita max.
+5|Pelle di pietra
+6|+2 difesa
+7|Precisione
+8|+3% probabilità di critico
+9|Rapidità
+10|+5% velocità di movimento
+11|Frenesia
+12|+4% velocità d'attacco
+13|Rinnovamento
+14|+1 rigenerazione vita
+15|Intuito
+16|+20 mana max.
+17|Avidità
+18|+6% oro trovato
+19|+{0}% danni
+20|+{0} vita
+21|+{0} dif.
+22|+{0}% crit.
+23|+{0}% vel.
+24|+{0}% vel. attacco
+25|+{0} rigen.
+26|+{0} mana
+27|+{0}% oro
+28|brutale
+29|corazzato
+30|vampirico
+31|rigenerante
+32|{1} kamikaze {0}
+33|{1} campione {0}
+34|Il Mimic consacrato lascia cadere una Chiave della luce. Qualcosa, da qualche parte, attende di essere aperto...
+35|Una discesa {0}: le Profondità colpiscono più forte e pagano {1:0.##}x l'oro.
+36|Piano {0}: {1}. Serie d'oro x{2:0.00}!
+37| ({0}: x{1:0.00} oro)
+38|Qualcosa di dorato luccica in questa stanza...
+39|Gli ultimi difensori della stanza fuggono nell'oscurità.
+40|Imboscata! Presagi blu divampano: arrivano una seconda ondata e un campione. La via resta sigillata finché non cadono.
+41|Imboscata respinta! I varchi si riaprono.
+42|Stanza ripulita!
+43|Tutte le camere di questo piano sono ripulite. Resta solo il guardiano.
+44|I varchi si affievoliscono. Il guardiano di {0} si risveglia...
+45|Il guardiano si ritira nell'oscurità...
+46|Uno scrigno consacrato compare scintillando. Sembra aspettare una chiave.
+47|Si apre un nuovo piano: {0}. Ora il Custode può mandarti laggiù.
+48|le Profondità sono conquistate! Entra nel varco dorato per tornare nella gloria
+49|entra nel varco viola per scendere, o in quello dorato per mettere al sicuro il bottino e tornare a casa
+50|Il guardiano di {0} è caduto! Compare uno scrigno; {1}.
+51|Esperto
+52|Maestro
+53|Normale
+54|Normale: le Profondità così come sono.
+55|{0}: nemici e guardiani hanno {1:0}x la vita e colpiscono {2:0}x più forte; ogni moneta rende {3:0.##}x.
+56|Sale dimenticate
+57|Sale di pietra in rovina, cantine allagate e corridoi pieni di trappole.
+58|Profondità verdeggianti
+59|Caverne invase dalla vegetazione, pozze nascoste e giardini a cielo aperto.
+60|Rocca di cenere
+61|Una fortezza sopra gli inferi, tutta canali di lava e fucine.
+62|Guglia prismatica
+63|Torri di cristallo e giardini di nuvole, lassù dove l'aria si fa sottile.
+64|Tempio sommerso
+65|Le rovine più profonde: trappole a lancia, sale sommerse e il cuore della giungla.
+66|Medicare
+67|Ricarica
+68|Riprendere fiato
+69|Benda
+70|Lucidità
+71|Razioni da campo
+72|Pozione di scorta
+73|Tonico pelle di ferro
+74|Affinare
+75|Riforgiare
+76|Beneficio
+77|Borsa di monete
+78|Borsa delle pozioni
+79|Ripristino totale
+80|Ciondolo
+81|Arsenale
+82|Doppio beneficio
+83|Pietra runica
+84|Armeria
+85|Gingillo
+86|Doppio affinamento
+87|Scorta misteriosa
+88|Runa ascendente
+89|Trionfo
+90|Capolavoro
+91|Arsenale dorato
+92|Ascensione
+93|Benedizione della stirpe
+94|Runa leggendaria
+95|Affilare
+96|Esaltare
+97|Torna a casa (termina la discesa)
+98|Torna nella gloria
+99|Torna a casa con il bottino (+15% oro)
+100|Scendi al piano {0} (serie d'oro +25%)
+101|Sigillato durante lo scontro
+102|Sigillato: ripulisci questa stanza per proseguire
+103|Arena del guardiano
+104|Ripiega:
+105|Torna a:
+106|Sala dei trofei
+107|Inesplorata
+108|Clic destro
+109|Troppo lontano
+110|Forgia runica (incidi rune)
+111|{0}: Torna a casa
+112|{0}: Il mare nascosto
+113|Forgia runica da campo (incidi l'equipaggiamento che porti)
+114|{0}: La Corte dell'Imperatrice (termina la discesa)
+115|Fossa dello Slime re
+116|La Conca che osserva
+117|L'Alveare reale
+118|La Tana gelata
+119|La Cattedrale d'ossa
+120|La Fonderia di ferro
+121|La Corte di cristallo
+122|La Boscaglia
+123|L'Altare del sole
+124|Il Santuario prismatico
+125|Arena
+126|Altare di sangue
+127|Altare della fortuna
+128|Altare del cambiamento
+129|Santuario errante
+130|Santuario delle prove
+131|Fonte curativa
+132|Santuario del giocatore
+133|Santuario dell'affinamento
+134|cedere il 15% della vita max. (questa discesa) per una runa potente
+135|offrire {0} per equipaggiamento dalle profondità
+136|scambiare la tua abilità con quella di un altro sentiero (finché questo erede non muore)
+137|essere scagliato in una stanza casuale di questo piano
+138|evocare un campione; sconfiggilo per un'arma potente
+139|ripristinare vita e mana, e ottenere benedizioni protettive
+140|puntare il 20% della borsa: vincere 2,5x, o perderlo
+141|+1 affinamento sull'arma impugnata, in cambio del 10% della vita max. (questa discesa)
+142|Guardiano
+143|Ser
+144|+10% vita max., +4 difesa, immunità al contraccolpo mentre pari
+145|Carica dell'egida
+146|Carica con lo scudo verso il cursore, intoccabile, travolgendo i nemici. Poi subisci il 40% di danni in meno per 3 secondi.
+147|Tiratore
+148|Sentinella
+149|+8% danni a distanza, +6% critico a distanza
+150|Tempesta di frecce
+151|Balza all'indietro e richiama una tempesta di frecce sul cursore per 2 secondi.
+152|Arcano
+153|Magus
+154|+20 mana max., +8% danni magici
+155|Orbita arcana
+156|Tre sfere arcane ti girano attorno, bruciando ciò che toccano e colpendo i nemici vicini. Gli incantesimi costano il 40% di mana in meno.
+157|Ombra
+158|Spettro
+159|+10% velocità di movimento, +5% probabilità di critico
+160|Passo d'ombra
+161|Teletrasportati fino a 20 caselle verso il cursore, intoccabile per un attimo. Il tuo prossimo colpo entro 2 secondi è un'imboscata critica al 150%.
+162|Guerriero
+163|Predone
+164|+10% vita max., +8% velocità in mischia
+165|Spaccaterra
+166|Piomba al suolo e squarcialo: onde d'urto esplodono su entrambi i lati. Poi vai in furia per 5 secondi (+20% danni, rubavita).
+167|Signore delle bestie
+168|Custode delle bestie
+169|+8% danni da evocazione, +1 slot servitore
+170|Branco spirituale
+171|Ulula per richiamare un branco di tre lupi spettrali che cacciano per 8 secondi. I tuoi servitori e le fruste infliggono il 25% in più nel frattempo.
+172|Camminavarchi
+173|Viandante
+174|+8% danni magici e a distanza; viaggiare nei varchi dà uno scatto di velocità
+175|Salto del varco
+176|Apri la mappa del piano ed entra direttamente in una stanza già esplorata. (A casa: un breve teletrasporto.)
+177|Cronomante
+178|Orologiaio
+179|+6% velocità d'attacco; la nausea da pozione passa il 25% più in fretta
+180|Riavvolgere
+181|Torna dov'eri 3 secondi fa, con la vita e il mana di allora (se erano di più), liberandoti di ogni malus.
+182|Richiamamaree
+183|Signore delle maree
+184|+8% danni, nuota come un pesce; le ali del Duca Pescedrago fanno parte dell'erede
+185|Tifone
+186|Scatena sei tifoni taglienti che cercano i nemici vicino al cursore.
+187|Speleologo
+188|Cercatore
+189|+25% oro trovato, +25% danni con gli attrezzi; le monete volano verso di te e i tesori brillano
+190|Febbre dell'oro
+191|Lancia una pioggia di monete d'oro verso il cursore e indora ogni nemico vicino (lasciano più monete). Per 8 secondi trovi il 50% di oro in più.
+192|Corsaro
+193|Capitano
+194|+8% danni in mischia e a distanza, +8 difesa (l'abbigliamento pirata è leggero)
+195|Bordata
+196|Spara una bordata di sei palle di cannone verso il cursore. Per i 5 secondi successivi attacchi il 25% più velocemente.
+197|Discordante
+198|Araldo del caos
+199|+10% danni magici e da evocazione; lo stato di caos della Verga della discordia dura la metà
+200|Discordia
+201|Squarcia lo spazio fino a 25 caselle verso il cursore, intoccabile per un secondo. Frammenti di cristallo esplodono alla partenza e all'arrivo, e i nemici vicini all'atterraggio restano confusi per 3 secondi.
+202|Lunarca
+203|Figlio della luna
+204|+8% danni, +4% probabilità di critico, +20 mana max., +1 slot servitore
+205|Caduta lunare
+206|Frecce fantasmatiche piovono sul cursore per un secondo e mezzo. Per i 5 secondi successivi infliggi il 15% di danni in più.
+207|Imperatrice
+208|Radiosa
+209|+10% danni, +5% probabilità di critico, +10% velocità di movimento
+210|Pioggia prismatica
+211|Una stella prismatica si abbatte su ciascuno di massimo dieci nemici vicino al cursore. Per i 5 secondi successivi risplendi: +10% danni e nessun contraccolpo.
+212|Scudiero
+213|Cavaliere
+214|Templare
+215|Campione fuso
+216|Paladino
+217|Colosso
+218|Cacciatore
+219|Ranger fossile
+220|Pistolero negromante
+221|Ranger del gelo
+222|Cecchino in micetite
+223|Apprendista
+224|Mago delle meteore
+225|Stregone di cristallo

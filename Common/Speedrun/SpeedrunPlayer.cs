@@ -15,6 +15,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Speedrun
 {
@@ -104,13 +105,13 @@ namespace Terralayer.Common.Speedrun
 				return;
 			if (newDescent) {
 				if (Run != null && Run.ClientRunId == CW.AttemptId && Run.Finished) {
-					Main.NewText("This world's challenge attempt is over. Create a new world to try again.", Color.Orange);
+					Main.NewText(Loc.T("This world's challenge attempt is over. Create a new world to try again."), Color.Orange);
 					return;
 				}
 				if (CW.AttemptId == "")
 					Begin(floor);
 				else if (Run == null || Run.ClientRunId != CW.AttemptId) {
-					Main.NewText("This world's challenge attempt belongs to another character, so this descent isn't recorded.", Color.Orange);
+					Main.NewText(Loc.T("This world's challenge attempt belongs to another character, so this descent isn't recorded."), Color.Orange);
 					return;
 				}
 			}
@@ -157,7 +158,7 @@ namespace Terralayer.Common.Speedrun
 				Run.Invalidate("the descent didn't start on floor 1");
 			if (lp.Generation > 1 && def.FirstHeirOnly)
 				Run.Invalidate("not the family's first heir");
-			Main.NewText($"Challenge started: {def.Title}. The clock is running. One heir, one life.", new Color(110, 230, 255));
+			Main.NewText(Loc.T("Challenge started: {0}. The clock is running. One heir, one life.", def.Title), new Color(110, 230, 255));
 			SpeedrunClient.RegisterIfConsented(Run);
 		}
 
@@ -207,7 +208,7 @@ namespace Terralayer.Common.Speedrun
 					["kills"] = run.Kills, ["guardians"] = run.GuardiansDefeated,
 				});
 				sp.End(RunStatus.Completed, null);
-				Main.NewText($"CHALLENGE COMPLETED in {RunState.FormatTime(run.ElapsedMs)}!", new Color(255, 215, 80));
+				Main.NewText(Loc.T("CHALLENGE COMPLETED in {0}!", RunState.FormatTime(run.ElapsedMs)), new Color(255, 215, 80));
 			}
 			else
 				SpeedrunClient.SendCheckpoints(run);
@@ -222,7 +223,7 @@ namespace Terralayer.Common.Speedrun
 			if (CW.Challenge.FirstHeirOnly || Run.Deaths > CW.Challenge.DeathsAllowed) {
 				Run.Invalidate("the heir died");
 				End(RunStatus.Failed, null);
-				Main.NewText("Your heir has fallen. This challenge attempt is over.", Color.OrangeRed);
+				Main.NewText(Loc.T("Your heir has fallen. This challenge attempt is over."), Color.OrangeRed);
 			}
 		}
 
@@ -233,7 +234,7 @@ namespace Terralayer.Common.Speedrun
 				return;
 			Run.Add(RunEvents.RunAbandoned, new() { ["how"] = how.ToString(), ["floor"] = Run.CurrentFloor });
 			End(RunStatus.Abandoned, null);
-			Main.NewText("You left the Depths before the final guardian fell. This challenge attempt is over.", Color.Orange);
+			Main.NewText(Loc.T("You left the Depths before the final guardian fell. This challenge attempt is over."), Color.Orange);
 		}
 
 		// ------------------------------------------------------------------ ending

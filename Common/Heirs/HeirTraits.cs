@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Heirs
 {
@@ -15,40 +16,42 @@ namespace Terralayer.Common.Heirs
 	}
 
 	/// <summary>GoldBonus is extra gold found, as a fraction. Burdens are worth taking for the gold.</summary>
-	public record TraitInfo(string Name, string Description, float GoldBonus)
+	public record TraitInfo(string NameText, string DescriptionText, float GoldBonus)
 	{
+		public string Name => Loc.T(NameText);
+		public string Description => Loc.T(DescriptionText);
 		public bool Positive => GoldBonus <= 0f;
 	}
 
 	public static class TraitDefs
 	{
 		private static readonly TraitInfo[] Infos = {
-			new("Swift", "+25% movement speed", 0f),
-			new("Sturdy", "+8 defense", 0f),
-			new("Lucky", "+0.3 luck: better loot rolls and crits", 0f),
-			new("Featherweight", "Innate Lucky Horseshoe: no fall damage", 0f),
-			new("Bloodthirsty", "Heal 5 life whenever you slay a foe", 0f),
-			new("Night Eyes", "You give off a soft light", 0f),
-			new("Quick Hands", "+12% attack speed", 0f),
-			new("Eagle Eye", "+10% crit chance", 0f),
-			new("Treasure Sense", "See treasure and chests through walls", 0f),
-			new("Danger Sense", "See traps and hazards through walls", 0f),
-			new("Gilled", "Innate Diving Gear: breathe and swim underwater", 0f),
-			new("Cloud Step", "Innate Cloud in a Bottle: a double jump", 0f),
-			new("Wall Crawler", "Innate Tiger Climbing Gear: cling to and climb walls", 0f),
-			new("Magnetic", "Innate Treasure Magnet: items fly to you from afar", 0f),
-			new("Thick Skin", "Reflect 50% of contact damage", 0f),
+			new(Loc.N("Swift"), Loc.N("+25% movement speed"), 0f),
+			new(Loc.N("Sturdy"), Loc.N("+8 defense"), 0f),
+			new(Loc.N("Lucky"), Loc.N("+0.3 luck: better loot rolls and crits"), 0f),
+			new(Loc.N("Featherweight"), Loc.N("Innate Lucky Horseshoe: no fall damage"), 0f),
+			new(Loc.N("Bloodthirsty"), Loc.N("Heal 5 life whenever you slay a foe"), 0f),
+			new(Loc.N("Night Eyes"), Loc.N("You give off a soft light"), 0f),
+			new(Loc.N("Quick Hands"), Loc.N("+12% attack speed"), 0f),
+			new(Loc.N("Eagle Eye"), Loc.N("+10% crit chance"), 0f),
+			new(Loc.N("Treasure Sense"), Loc.N("See treasure and chests through walls"), 0f),
+			new(Loc.N("Danger Sense"), Loc.N("See traps and hazards through walls"), 0f),
+			new(Loc.N("Gilled"), Loc.N("Innate Diving Gear: breathe and swim underwater"), 0f),
+			new(Loc.N("Cloud Step"), Loc.N("Innate Cloud in a Bottle: a double jump"), 0f),
+			new(Loc.N("Wall Crawler"), Loc.N("Innate Tiger Climbing Gear: cling to and climb walls"), 0f),
+			new(Loc.N("Magnetic"), Loc.N("Innate Treasure Magnet: items fly to you from afar"), 0f),
+			new(Loc.N("Thick Skin"), Loc.N("Reflect 50% of contact damage"), 0f),
 
-			new("Glass Bones", "-35% max life, +20% damage", 0.15f),
-			new("Myopic", "Darkness clouds your vision", 0.30f),
-			new("Hemophiliac", "Regeneration effects don't work; heals are 20% weaker", 0.20f),
-			new("Brittle", "Take 25% more damage", 0.25f),
-			new("Weak Arms", "-15% damage", 0.20f),
-			new("Clumsy", "-15% attack speed", 0.15f),
-			new("Heavy", "You fall faster and jump lower", 0.15f),
-			new("Frail Mind", "-50% max mana", 0.10f),
-			new("Cursed Purse", "-15% max life", 0.40f),
-			new("Sluggish", "-15% movement speed", 0.15f),
+			new(Loc.N("Glass Bones"), Loc.N("-35% max life, +20% damage"), 0.15f),
+			new(Loc.N("Myopic"), Loc.N("Darkness clouds your vision"), 0.30f),
+			new(Loc.N("Hemophiliac"), Loc.N("Regeneration effects don't work; heals are 20% weaker"), 0.20f),
+			new(Loc.N("Brittle"), Loc.N("Take 25% more damage"), 0.25f),
+			new(Loc.N("Weak Arms"), Loc.N("-15% damage"), 0.20f),
+			new(Loc.N("Clumsy"), Loc.N("-15% attack speed"), 0.15f),
+			new(Loc.N("Heavy"), Loc.N("You fall faster and jump lower"), 0.15f),
+			new(Loc.N("Frail Mind"), Loc.N("-50% max mana"), 0.10f),
+			new(Loc.N("Cursed Purse"), Loc.N("-15% max life"), 0.40f),
+			new(Loc.N("Sluggish"), Loc.N("-15% movement speed"), 0.15f),
 		};
 
 		public static TraitInfo Get(HeirTrait t) => Infos[(int)t];

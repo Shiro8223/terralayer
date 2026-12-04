@@ -1,0 +1,225 @@
+676|. Ricompensa: la Sovrana del Terraprisma.
+677|{0} La discesa deve essere a difficoltà {1} o superiore (scelta al Cancello delle Profondità).
+678|Uccidi il guardiano del piano {0} ({1})
+679|{0} usando solo la tua arma iniziale ({1}). Non deve evolvere lungo il cammino.
+680|{0}, subendo al massimo 3 colpi durante lo scontro.
+681|{0} entro {1} minuti dall'arrivo sul piano.
+682|{0} senza prendere nemmeno un beneficio in quella discesa.
+683|{0} senza bere pozioni curative in quella discesa.
+684|Torna a casa vivo con almeno {0} oro guadagnato in una sola discesa.
+685|Uccidi {0} campioni. I progressi si conservano tra le discese.
+686|Metti piede in ogni stanza del piano {0} ({1}) in una sola discesa.
+687|{0} con un erede che porti almeno 2 fardelli.
+688|Usa {0} santuari in una sola discesa.
+689|Partendo dal piano 1, raggiungi il piano {0} ({1}) in una sola discesa.
+690|{0} oro
+691|Runa per armi {0}
+692|Runa per armature {0}
+693|{0} pozioni curative per la tua prossima discesa
+694|+{0} affinamento sull'arma del tuo erede, finché l'erede vive (oro invece, se è già al massimo)
+695|{0} {^1:beneficio casuale;benefici casuali} all'inizio della tua prossima discesa
+696|La luce si piega intorno a te. Questa è la Corte dell'Imperatrice... e sta calando la notte.
+697|La luce dell'Imperatrice vacilla... torna alla sua Corte!
+698|La luce della Corte si spegne. L'Imperatrice attenderà il tuo ritorno.
+699|L'Imperatrice si ritira... ma la Corte non ha ancora finito con te.
+700|L'Imperatrice della luce si è risvegliata!
+701|L'Imperatrice della luce ritorna, ardente di luce diurna!
+702|L'Imperatrice cade... e il sole squarcia la notte. Si rialzerà, alla luce del giorno!
+703|L'Imperatrice della luce diurna è sconfitta! I suoi tesori rispondono alla tua casata. Il varco di casa attende all'estremità ovest della sala.
+704|L'Imperatrice lascia dietro di sé:
+705|Eterno: la ricompensa di un segreto. La tua famiglia lo conserva attraverso ogni morte. Non può essere venduto.
+706|L'Imperatrice è caduta per mano di un {0}: {1}/4 verso la Sovrana del Terraprisma.
+707|La Chiave della luce si fonde nello scrigno... e lascia la Verga della discordia. È tua per sempre.
+708|La X sulla mappa segna l'estremità di un ponte su un lago di fuoco...
+709|Non finché il Muro è in piedi.
+710|I pirati sono già qui!
+711|Una spettrale campana di nave rintocca sopra la lava... I PIRATI abbordano il ponte! Sconfiggine 50.
+712|Pirati sconfitti: {0}/{1}
+713|I pirati salpano di nuovo nel fumo...
+714|L'ultimo pirata cade. Un vento salmastro soffia sul ponte... e ti porta via. Una classe segreta risponde: il Corsaro.
+715|Il Duca Pescedrago sprofonda tra le onde! Una cornice segreta nella sala dei trofei si riempie, e una classe segreta risponde alla marea: il Richiamamaree.
+716|Quaggiù niente abbocca alle esche comuni. Serve un verme tartufo (primo negli slot delle esche).
+717|In queste acque lancia solo la canna da pesca d'oro, e solo con un verme tartufo.
+718|Le sfide speedrun sono solo in giocatore singolo.
+719|Questo mondo sta già eseguendo quella sfida.
+720|Questo mondo è già legato a un'altra sfida. Crea un nuovo mondo per questa.
+721|Questa sfida richiede la versione di generazione {0}; il tuo Terralayer è alla versione {1}. Aggiorna la mod (o attendi una sfida per la tua versione).
+722|Questa sfida è stata creata per un'altra versione del formato di partita. Aggiorna Terralayer.
+723|Questa sfida richiede Terralayer {0}; tu hai {1}.
+724|Questa sfida non è ancora iniziata.
+725|Questa sfida è terminata.
+726|Scegli il tuo primo erede prima di iniziare.
+727|Inizia la sfida dalla tenuta, prima della tua prima discesa.
+728|Questa sfida non consente il sentiero {0}. Consentiti: {1}.
+729|Solo il primo erede della tua famiglia può affrontare questa sfida. Crea un nuovo personaggio.
+730|Questa sfida richiede un mondo nuovo di zecca: questo è già stato esplorato.
+731|Questa sfida richiede un mondo nuovo di zecca: qui sono già stati costruiti edifici.
+732|Questa sfida richiede un personaggio nuovo di zecca: questa famiglia ha già potenziamenti, trofei o classi sbloccate.
+733|Questa sfida richiede un personaggio nuovo di zecca.
+734|Le sfide speedrun sono offline per ora.
+735|La wiki ha risposto {0}.
+736|La wiki non ha risposto in tempo. Controlla la connessione.
+737|Impossibile raggiungere la wiki. Controlla la connessione.
+738|Tentativo registrato sulla wiki: i checkpoint dal vivo sono attivi.
+739|Impossibile registrare il tentativo online ({0}). La tua partita viene comunque registrata e potrà essere inviata alla fine.
+740|Prima collega il tuo account della wiki.
+741|La wiki non ha riconosciuto il collegamento di questo gioco (forse è stato revocato). Ricollegalo e riprova.
+742|Le sfide speedrun si giocano nei mondi di Terralayer. Crea un nuovo mondo con la mod attiva.
+743|Non hai nessuna partita di sfida completata da inviare.
+744|Questo mondo è legato a {0}. Il tuo cronometro parte alla prima discesa.
+745|Nessuna partita di sfida.
+746|{0}: {1}, {2}, piano {3}, {4} eventi,
+747|valida
+748|non valida ({0})
+749|, registrata online
+750|Il tentativo di sfida di questo mondo è terminato. Crea un nuovo mondo per riprovare.
+751|Il tentativo di sfida di questo mondo appartiene a un altro personaggio, quindi questa discesa non viene registrata.
+752|Sfida iniziata: {0}. Il cronometro corre. Un erede, una vita.
+753|SFIDA COMPLETATA in {0}!
+754|Il tuo erede è caduto. Questo tentativo di sfida è terminato.
+755|Hai lasciato le Profondità prima che cadesse l'ultimo guardiano. Questo tentativo di sfida è terminato.
+756|Si può fare solo una volta tornati alla tenuta.
+757|Vita {0} / {1}
+758|Mana {0} / {1}
+759|Qui la vita non si rigenera da sola.\nRipristinala con le ricompense di ripristino delle stanze ripulite, le pozioni e gli effetti di rigenerazione.
+760|ATTIVA
+761|{0} usi
+762|pronta
+763|in carica
+764|Interruttore: consuma {0:0} di carica al secondo mentre è attiva (servono {1:0} per avviarla)
+765|Costa {0:0} di carica
+766|{0} (sentiero {1})\n{2}\n{3}. La carica aumenta quando colpisci i nemici; le ricompense di ripristino la riempiono.
+767|tempo scaduto
+768|Borsa: {0}
+769|   Cassaforte: {0}
+770|Slime re
+771|Occhio di Cthulhu
+772|Ape regina
+773|Deerclops
+774|Skeletron
+775|Muro di carne
+776|Signore della Luna
+777|Il Distruttore
+778|Skeletron primario
+779|I Gemelli
+780|Slime regina
+781|Plantera
+782|Golem
+783|Imperatrice della luce
+784|Sala del fondatore
+785|Casa dell'amministratore, custode della tenuta di famiglia.
+786|Corpo di guardia
+787|La postazione del Custode, e l'unica via per scendere nelle Profondità.
+788|Fucina
+789|Una forgia e un fabbro. Sblocca Maestria della forgia (armi iniziali più forti) e Potenza.
+790|Cortile d'addestramento
+791|Terreno di allenamento per i tuoi eredi. Sblocca Vigore, Baluardo, Piè veloce e la classe Berserker.
+792|Santuario runico
+793|Una tessitrice di rune si unisce a te. Sblocca Affinità runica e la classe Lama d'ombra.
+794|Infermeria
+795|Arriva una guaritrice. Sblocca Kit da campo (pozioni gratis) e Secondo respiro.
+796|Torre della cartografa
+797|Arriva una cartografa. Sblocca Ricognizione, le mappe dei piani e la classe Richiamabestie.
+798|Tesoreria
+799|Caveau per la fortuna di famiglia. Sblocca Sgravio del pedaggio e Fortuna.
+800|Reliquiario
+801|Una sala di ritratti degli antenati. Sblocca Benedizione ancestrale (un beneficio gratis a ogni discesa).
+802|Gran mastio
+803|La sede di una grande casata. Sblocca Maestria della carica ed Eredità dei re.
+804|Sala araldica
+805|Custodi delle stirpi della famiglia. Nella schermata degli eredi: scegli la classe del prossimo erede pagando una tariffa e ritira i candidati una volta per generazione.
+806|Un trofeo di {0} sarà appeso nella sala dei trofei.
+807|Qualcosa si squarcia nella sala dei trofei...
+808|Sei osservato...
+809|Il Signore della Luna non è più. La tua casata è leggenda. Attraversa il portale per tornare a casa.
+810|Lo sguardo del Signore della Luna vacilla... torna nell'arena!
+811|{0} è stato costruito nella tenuta!
+812|Tutti i guardiani dimenticati: le cornici della sala dei trofei si svuotano alla prossima discesa.
+813|Tutti i guardiani uccisi: il portale del Signore della Luna si apre nella sala dei trofei.
+814|Posa del substrato roccioso
+815|Fondazione della tenuta
+816|+5% danni per livello
+817|Maestria della forgia
+818|Gli eredi iniziano con +1 affinamento dell'arma per livello
+819|Vigore
+820|+15 vita max. per livello
+821|Cortile
+822|Baluardo
+823|+2 difesa per livello
+824|Piè veloce
+825|+4% velocità di movimento per livello
+826|Affinità runica
+827|+25% di probabilità per livello che un erede inizi con una runa
+828|Santuario
+829|Arcana
+830|+20 mana max. per livello
+831|Kit da campo
+832|+2 pozioni curative all'inizio di ogni discesa per livello
+833|Secondo respiro
+834|Una volta per discesa, sopravvivi a un colpo mortale con il 30% di vita
+835|Ricognizione
+836|La mappa mostra che tipo di stanza c'è dietro ogni varco
+837|Torre
+838|Sgravio del pedaggio
+839|Il Custode prende l'8% in meno per livello
+840|+8% oro trovato per livello
+841|Benedizione ancestrale
+842|Ogni discesa inizia con un beneficio casuale
+843|Maestria della carica
+844|+15% velocità di carica dell'abilità per livello
+845|Mastio
+846|Eredità dei re
+847|+5% danni e +5% vita max. per livello
+848|Rampino
+849|I rampini tengono 1 s in più e si ricaricano 0,35 s prima per livello (base: 3 s di presa, 2 s di ricarica nelle Profondità)
+850|Sopravvivenza
+851|Agilità
+852|Riaddestra: {0}
+853|Sentiero {0}. {1}.
+854|[F] {0}: {1}
+855|Ti riaddestra subito. Mantieni nome, tratti e generazione.
+856|Apri il piano {0}
+857|Esplora {0} stanze del piano {1}
+858|Metti piede in ogni tipo di stanza (qualsiasi piano)
+859|Vinci il trofeo del guardiano del piano 3
+860|Metti piede in ogni tipo di stanza del piano 5
+861|Mappa del piano {0}: {1}
+862|La prossima volta che arrivi al piano {0}, si completa da sola: ogni stanza e ogni varco sulla tua mappa.
+863|Si consuma in quel momento. Tienila nell'inventario.
+864|Tenuta controluce, un angolo luccica di ogni colore...
+865|Portali al fabbro della tenuta per affinare un'arma
+866|Ogni livello di affinamento costa più schegge del precedente
+867|Probabilità di incisione: {0}  (un fallimento frantuma la runa)
+868|In negozio: {0}
+869|Incidila alla forgia runica della tenuta (costa oro)
+870|Conservata se torni a casa vivo; persa se muori
+871|Porta 3 rune identiche per fonderle in una rarità superiore (mantiene la probabilità migliore, +6%)
+872|Runa per armature:
+873|Incidila su un'armatura in una forgia runica (costa oro)
+874|Clic destro per aprire: una runa casuale, per armi o armature, di qualsiasi rarità e probabilità
+875|La tua famiglia possiede già la licenza dello speleologo.
+876|La classe Speleologo è sbloccata! I futuri eredi possono essere speleologi: attrezzi da scavo come armi e un occhio per l'oro.
+877|La tua famiglia possiede già questa licenza
+878|Usala per sbloccare la classe Speleologo per la tua famiglia
+879|Gli speleologi combattono con picconi, trivelle e martelli, trovano il 25% di oro in più e possono scatenare una Febbre dell'oro
+880|Sintonizzata: ripristina {0} di carica abilità (un Salto del varco gratis)
+881|Gli altri eredi le canalizzano per viaggiare verso una stanza ripulita
+882|Usala nelle Profondità per scegliere sulla mappa una stanza esplorata e ripulita, poi canalizza per 1,5 secondi per attraversarla
+883|Non si apre mentre la tua stanza è sigillata; subire danni interrompe la canalizzazione (la scheggia non viene consumata)
+884|Monouso
+885|Tornato tutto intero, e con {0} {^0:impresa;imprese} che vale la pena pagare! Diamo un'occhiata alla bacheca.
+886|Taglie, scommesse, sfide. Prendine fino a tre. Più è dura l'impresa, più stelle accanto, e più gonfia la borsa.
+887|Ogni erede pensa di essere quello che batterà le Profondità con una lama di rame. Dimostralo, e pagherò.
+888|Le stelle su un avviso ti dicono quanto farà male. Verde è una passeggiata. Cremisi è un funerale.
+889|Non devi finire una missione in un colpo solo. Fallisci, muori, riprova col prossimo erede. La bacheca aspetta.
+890|Ritira l'erede
+891|Cambia classe
+892|Ritira {0}
+893|Lascia stare
+894|Bacheca delle missioni
+895|Stirpe
+896|Pronto a farti da parte? Ritirati, e il tuo successore tiene le tue monete e ogni runa che porti, e
+897|affronta la sua prima discesa benedetto ({0} benedizioni ora; di più quanto più a lungo hai servito).
+898|Oppure tieni il tuo nome e paga gli araldi per riaddestrarti in un'altra classe. Non costa poco.
+899|{0} appende l'equipaggiamento al chiodo per sempre. Il tuo equipaggiamento e tutto ciò che non è moneta o runa se ne va con lui.
+900|Il tuo successore riceve {0} benedizioni. Sicuro?

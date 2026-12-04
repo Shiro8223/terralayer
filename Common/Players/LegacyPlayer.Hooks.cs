@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terralayer.Common.World;
 using Terraria;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Players
 {
@@ -56,7 +57,7 @@ namespace Terralayer.Common.Players
 				HookHeld++;
 				if (HookHeld >= HookHoldMax) {
 					Player.RemoveAllGrapplingHooks();
-					CombatText.NewText(Player.Hitbox, new Color(150, 200, 255), "Hook slips!");
+					CombatText.NewText(Player.Hitbox, new Color(150, 200, 255), Loc.T("Hook slips!"));
 					StartHookCooldown();
 				}
 			}
@@ -80,6 +81,11 @@ namespace Terralayer.Common.Players
 				Player.controlHook = false;
 				Player.releaseHook = false;
 			}
+			// 1.3.4: Esc (the inventory key) closes a Terralayer screen or the map. Caught here, just before vanilla's own
+			// inventory toggle in the same update, and marked as handled, so the inventory never flashes open.
+			if (Player.whoAmI == Main.myPlayer && Player.controlInv && Player.releaseInventory
+				&& ModContent.GetInstance<Systems.UISystem>().HandleEscape())
+				Player.releaseInventory = false;
 		}
 
 		/// <summary>Nor by using the hook item itself from the hotbar.</summary>

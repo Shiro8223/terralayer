@@ -1,0 +1,225 @@
+676|. Recompensa: a Soberana do Terraprisma.
+677|{0} A descida precisa ser na dificuldade {1} ou maior (escolhida no Portão das Profundezas).
+678|Mate o guardião do andar {0} ({1})
+679|{0} usando só sua arma inicial ({1}). Ela não pode evoluir no caminho.
+680|{0}, levando no máximo 3 golpes durante a luta.
+681|{0} em até {1} minutos depois de chegar ao andar.
+682|{0} sem pegar uma única bênção naquela descida.
+683|{0} sem beber poção de cura naquela descida.
+684|Volte vivo para casa com pelo menos {0} de ouro ganho em uma única descida.
+685|Mate {0} campeões. O progresso continua entre as descidas.
+686|Pise em todas as salas do andar {0} ({1}) em uma única descida.
+687|{0} com um herdeiro que carregue pelo menos 2 fardos.
+688|Use {0} santuários em uma única descida.
+689|Partindo do andar 1, chegue ao andar {0} ({1}) em uma única descida.
+690|{0} de ouro
+691|Runa de arma {0}
+692|Runa de armadura {0}
+693|{0} poções de cura para sua próxima descida
+694|+{0} de refinamento na arma do seu herdeiro, mantido enquanto ele viver (ouro no lugar, se já estiver no máximo)
+695|{0} {^1:bênção aleatória;bênçãos aleatórias} no início da sua próxima descida
+696|A luz se curva ao seu redor. Esta é a Corte da Imperatriz... e a noite está caindo.
+697|A luz da Imperatriz vacila... volte para a Corte dela!
+698|A luz da Corte se apaga. A Imperatriz vai esperar seu retorno.
+699|A Imperatriz recua... mas a Corte ainda não acabou com você.
+700|A Imperatriz da Luz despertou!
+701|A Imperatriz da Luz retorna, ardendo com a luz do dia!
+702|A Imperatriz cai... e o sol rasga a noite. Ela vai se erguer de novo, à luz do dia!
+703|A Imperatriz da Luz diurna foi derrotada! Os tesouros dela respondem à sua casa. A fenda para casa espera no extremo oeste do salão.
+704|A Imperatriz deixa para trás:
+705|Eterno: a recompensa de um segredo. Sua família o mantém a cada morte. Não pode ser vendido.
+706|A Imperatriz caiu diante de um {0}: {1}/4 rumo à Soberana do Terraprisma.
+707|A Chave da Luz derrete dentro do baú... e deixa para trás o Cetro da Discórdia. Ele é seu para sempre.
+708|O X no mapa marca a ponta de uma ponte sobre um lago de fogo...
+709|Não enquanto a Parede estiver de pé.
+710|Os piratas já estão aqui!
+711|Um sino de navio fantasma toca sobre a lava... PIRATAS estão abordando a ponte! Derrote 50 deles.
+712|Piratas derrotados: {0}/{1}
+713|Os piratas voltam a navegar para dentro da fumaça...
+714|O último pirata cai. Um vento salgado sopra pela ponte... e leva você embora. Uma classe secreta responde: o Corsário.
+715|O Duque Peixe-dragão afunda sob as ondas! Uma moldura secreta na sala dos troféus se preenche, e uma classe secreta responde à maré: o Chamador das marés.
+716|Aqui embaixo nada morde isca comum. Só uma minhoca trufada serve (a primeira nos seus espaços de isca).
+717|Só a vara de pescar dourada lança nestas águas, e só com uma minhoca trufada.
+718|Desafios de speedrun são apenas para um jogador.
+719|Este mundo já está executando esse desafio.
+720|Este mundo já está vinculado a outro desafio. Crie um mundo novo para este.
+721|Este desafio exige a versão de geração {0}; seu Terralayer está na versão {1}. Atualize o mod (ou espere um desafio para a sua versão).
+722|Este desafio foi feito para outra versão do formato de partida. Atualize o Terralayer.
+723|Este desafio exige o Terralayer {0}; você tem {1}.
+724|Este desafio ainda não começou.
+725|Este desafio terminou.
+726|Escolha seu primeiro herdeiro antes de começar.
+727|Comece o desafio na herdade, antes da sua primeira descida.
+728|Este desafio não permite a senda {0}. Permitidas: {1}.
+729|Só o primeiro herdeiro da sua família pode aceitar este desafio. Crie um personagem novo.
+730|Este desafio exige um mundo novinho: este já foi explorado.
+731|Este desafio exige um mundo novinho: já foram erguidos prédios aqui.
+732|Este desafio exige um personagem novinho: esta família já tem melhorias, troféus ou classes desbloqueadas.
+733|Este desafio exige um personagem novinho.
+734|Os desafios de speedrun estão offline por enquanto.
+735|A wiki respondeu {0}.
+736|A wiki não respondeu a tempo. Verifique sua conexão.
+737|Não foi possível contatar a wiki. Verifique sua conexão.
+738|Tentativa registrada na wiki: checkpoints ao vivo ativados.
+739|Não foi possível registrar a tentativa online ({0}). Sua partida continua gravada e pode ser enviada no fim.
+740|Vincule sua conta da wiki primeiro.
+741|A wiki não reconheceu o vínculo deste jogo (ele pode ter sido revogado). Vincule de novo e tente outra vez.
+742|Desafios de speedrun acontecem em mundos do Terralayer. Crie um mundo novo com o mod ativado.
+743|Você não tem nenhuma partida de desafio concluída para enviar.
+744|Este mundo está vinculado a {0}. Seu relógio começa na primeira descida.
+745|Nenhuma partida de desafio.
+746|{0}: {1}, {2}, andar {3}, {4} eventos,
+747|qualificada
+748|não qualificada ({0})
+749|, registrada online
+750|A tentativa de desafio deste mundo acabou. Crie um mundo novo para tentar de novo.
+751|A tentativa de desafio deste mundo pertence a outro personagem, então esta descida não é registrada.
+752|Desafio iniciado: {0}. O relógio está correndo. Um herdeiro, uma vida.
+753|DESAFIO CONCLUÍDO em {0}!
+754|Seu herdeiro caiu. Esta tentativa de desafio acabou.
+755|Você saiu das Profundezas antes de o último guardião cair. Esta tentativa de desafio acabou.
+756|Isso só pode ser feito de volta à herdade.
+757|Vida {0} / {1}
+758|Mana {0} / {1}
+759|A vida não se regenera sozinha aqui.\nRestaure-a com recompensas de restauração de salas limpas, poções e efeitos de regeneração.
+760|ATIVA
+761|{0} usos
+762|pronta
+763|carregando
+764|Alternar: consome {0:0} de carga por segundo enquanto ativa (precisa de {1:0} para começar)
+765|Custa {0:0} de carga
+766|{0} (senda {1})\n{2}\n{3}. A carga aumenta quando você acerta inimigos; recompensas de restauração a recarregam.
+767|o tempo acabou
+768|Bolsa: {0}
+769|   Cofre: {0}
+770|Slime Rei
+771|Olho de Cthulhu
+772|Abelha Rainha
+773|Deerclops
+774|Esqueletron
+775|Parede de Carne
+776|Senhor da Lua
+777|O Destruidor
+778|Esqueletron Alfa
+779|Os Gêmeos
+780|Slime Rainha
+781|Plantera
+782|Golem
+783|Imperatriz da Luz
+784|Salão do Fundador
+785|Lar do administrador, guardião da propriedade da família.
+786|Guarita
+787|O posto do Porteiro e o único caminho para baixo, rumo às Profundezas.
+788|Ferraria
+789|Uma forja e um ferreiro. Desbloqueia Maestria da forja (armas iniciais mais fortes) e Poder.
+790|Pátio de treino
+791|Campo de treino para seus herdeiros. Desbloqueia Vigor, Baluarte, Pés ligeiros e a classe Berserker.
+792|Santuário rúnico
+793|Uma tecelã de runas se junta a você. Desbloqueia Afinidade rúnica e a classe Lâmina sombria.
+794|Enfermaria
+795|Uma curandeira se muda para cá. Desbloqueia Kit de campanha (poções grátis) e Segundo fôlego.
+796|Torre da cartógrafa
+797|Uma cartógrafa chega. Desbloqueia Reconhecimento, mapas de andar e a classe Chamador de feras.
+798|Tesouraria
+799|Cofres para a fortuna da família. Desbloqueia Alívio do pedágio e Fortuna.
+800|Relicário
+801|Um salão de retratos dos ancestrais. Desbloqueia Bênção ancestral (uma bênção grátis em cada descida).
+802|Grande torre de menagem
+803|A sede de uma grande casa. Desbloqueia Maestria da carga e Legado dos reis.
+804|Salão heráldico
+805|Guardiões das linhagens da família. Na tela de herdeiros: escolha a classe do próximo herdeiro por uma taxa e role os candidatos de novo uma vez por geração.
+806|Um troféu de {0} será pendurado na sala dos troféus.
+807|Algo se rasga na sala dos troféus...
+808|Você está sendo observado...
+809|O Senhor da Lua não existe mais. Sua casa é lendária. Atravesse o portal para voltar para casa.
+810|O olhar do Senhor da Lua vacila... volte para a arena!
+811|{0} foi construído na herdade!
+812|Todos os guardiões esquecidos: as molduras da sala dos troféus se esvaziam na próxima descida.
+813|Todos os guardiões mortos: o portal do Senhor da Lua se abre na sala dos troféus.
+814|Erguendo o leito de rocha
+815|Fundando a herdade
+816|+5% de dano por nível
+817|Maestria da forja
+818|Herdeiros começam com +1 de refinamento de arma por nível
+819|Vigor
+820|+15 de vida máx. por nível
+821|Pátio
+822|Baluarte
+823|+2 de defesa por nível
+824|Pés ligeiros
+825|+4% de velocidade de movimento por nível
+826|Afinidade rúnica
+827|+25% de chance por nível de um herdeiro começar com uma runa
+828|Santuário
+829|Arcana
+830|+20 de mana máx. por nível
+831|Kit de campanha
+832|+2 poções de cura no início de cada descida por nível
+833|Segundo fôlego
+834|Uma vez por descida, sobreviva a um golpe fatal com 30% de vida
+835|Reconhecimento
+836|O mapa mostra que tipo de sala fica atrás de cada fenda
+837|Torre
+838|Alívio do pedágio
+839|O Porteiro cobra 8% a menos por nível
+840|+8% de ouro encontrado por nível
+841|Bênção ancestral
+842|Toda descida começa com uma bênção aleatória
+843|Maestria da carga
+844|+15% de taxa de carga da habilidade por nível
+845|Torre de menagem
+846|Legado dos reis
+847|+5% de dano e +5% de vida máx. por nível
+848|Gancho
+849|Ganchos seguram 1 s a mais e recarregam 0,35 s mais rápido por nível (base: 3 s de pegada, 2 s de recarga nas Profundezas)
+850|Sobrevivência
+851|Agilidade
+852|Retreinar: {0}
+853|Senda {0}. {1}.
+854|[F] {0}: {1}
+855|Retreina você agora. Mantém seu nome, traços e geração.
+856|Abrir o andar {0}
+857|Explorar {0} salas no andar {1}
+858|Pisar em todos os tipos de sala (qualquer andar)
+859|Ganhar o troféu do guardião do andar 3
+860|Pisar em todos os tipos de sala no andar 5
+861|Mapa do andar {0}: {1}
+862|Da próxima vez que você chegar ao andar {0}, ele se preenche sozinho: cada sala e cada fenda no seu mapa.
+863|É consumido quando isso acontece. Mantenha-o no inventário.
+864|Contra a luz, um canto cintila em todas as cores...
+865|Leve isto ao ferreiro da herdade para refinar uma arma
+866|Cada nível de refinamento custa mais fragmentos que o anterior
+867|Chance de inscrição: {0}  (uma falha despedaça a runa)
+868|Em estoque: {0}
+869|Inscreva-a na forja rúnica da herdade (custa ouro)
+870|Mantida se você voltar vivo para casa; perdida se morrer
+871|Carregue 3 runas idênticas para fundi-las numa raridade maior (mantém a melhor chance, +6%)
+872|Runa de armadura:
+873|Inscreva-a numa armadura em uma forja rúnica (custa ouro)
+874|Clique com o botão direito para abrir: uma runa aleatória, de arma ou armadura, de qualquer raridade e chance
+875|Sua família já tem o alvará do espeleólogo.
+876|A classe Espeleólogo foi desbloqueada! Futuros herdeiros podem ser espeleólogos: ferramentas de mineração como armas e olho para o ouro.
+877|Sua família já tem este alvará
+878|Use para desbloquear a classe Espeleólogo para sua família
+879|Espeleólogos lutam com picaretas, brocas e martelos, encontram 25% mais ouro e podem convocar uma Corrida do ouro
+880|Sintonizado: restaura {0} de carga de habilidade (um Salto de fenda grátis)
+881|Outros herdeiros os canalizam para viajar até uma sala limpa
+882|Use nas Profundezas para escolher uma sala explorada e limpa no mapa, depois canalize por 1,5 segundo para atravessar
+883|Não abre enquanto sua sala estiver selada; levar dano interrompe a canalização (o fragmento não é gasto)
+884|Uso único
+885|De volta inteiro, e com {0} {^0:façanha;façanhas} que vale a pena pagar! Vamos ver o quadro.
+886|Recompensas, apostas, desafios. Pegue até três. Quanto mais difícil a façanha, mais estrelas ao lado e mais gorda a bolsa.
+887|Todo herdeiro acha que vai vencer as Profundezas com uma lâmina de cobre. Prove, e eu pago.
+888|As estrelas num aviso dizem o quanto vai doer. Verde é um passeio. Carmesim é um funeral.
+889|Você não precisa terminar uma missão de uma vez. Falhe, morra, tente de novo com o próximo herdeiro. O quadro espera.
+890|Aposentar herdeiro
+891|Mudar de classe
+892|Aposentar {0}
+893|Deixa pra lá
+894|Quadro de missões
+895|Linhagem
+896|Pronto para se afastar? Aposente-se, e seu sucessor fica com suas moedas e todas as runas que você carrega, e
+897|entra na primeira descida abençoado ({0} bênçãos agora; mais quanto mais tempo você servir).
+898|Ou mantenha seu nome e pague os arautos para retreiná-lo em outra classe. Não sai barato.
+899|{0} pendura o equipamento de vez. Seu equipamento e tudo o que não for moeda ou runa vai junto.
+900|Seu sucessor recebe {0} bênçãos. Tem certeza?

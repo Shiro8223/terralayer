@@ -1,0 +1,225 @@
+1|Puissance
+2|+4 % de dégâts
+3|Vigueur
+4|+15 vie max.
+5|Peau de pierre
+6|+2 défense
+7|Précision
+8|+3 % de chances de coup critique
+9|Célérité
+10|+5 % de vitesse de déplacement
+11|Frénésie
+12|+4 % de vitesse d'attaque
+13|Renouveau
+14|+1 régénération de vie
+15|Clairvoyance
+16|+20 mana max.
+17|Avidité
+18|+6 % d'or trouvé
+19|+{0} % dégâts
+20|+{0} vie
+21|+{0} déf.
+22|+{0} % crit.
+23|+{0} % vitesse
+24|+{0} % vit. d'attaque
+25|+{0} régén.
+26|+{0} mana
+27|+{0} % or
+28|brutal
+29|cuirassé
+30|vampirique
+31|régénérant
+32|{1} kamikaze {0}
+33|{1} champion {0}
+34|Le Mimic sacré lâche une Clé de lumière. Quelque part, quelque chose attend d'être déverrouillé...
+35|Une descente en {0} : les Profondeurs frappent plus fort et paient {1:0.##}x l'or.
+36|Étage {0} : {1}. Série d'or x{2:0.00} !
+37| ({0} : x{1:0.00} or)
+38|Quelque chose de doré luit dans cette salle...
+39|Les derniers défenseurs de la salle s'enfuient dans l'obscurité.
+40|Embuscade ! Des présages bleus s'embrasent : une seconde vague et un champion arrivent. La voie reste scellée jusqu'à leur chute.
+41|Embuscade repoussée ! Les failles se rouvrent.
+42|Salle nettoyée !
+43|Toutes les chambres de cet étage sont nettoyées. Il ne reste que le gardien.
+44|Les failles s'assombrissent. Le gardien de {0} s'éveille...
+45|Le gardien se retire dans l'obscurité...
+46|Un coffre sacré se matérialise en scintillant. Il semble attendre une clé.
+47|Un nouvel étage s'ouvre : {0}. Le Portier peut désormais vous y envoyer.
+48|les Profondeurs sont conquises ! Entrez dans la faille dorée pour rentrer dans la gloire
+49|entrez dans la faille violette pour descendre, ou dans la dorée pour mettre votre butin à l'abri et rentrer
+50|Le gardien de {0} est tombé ! Un coffre apparaît ; {1}.
+51|Expert
+52|Maître
+53|Normal
+54|Normal : les Profondeurs telles qu'elles sont.
+55|{0} : ennemis et gardiens ont {1:0}x la vie et frappent {2:0}x plus fort ; chaque pièce rapporte {3:0.##}x.
+56|Salles oubliées
+57|Salles de pierre en ruine, caves inondées et couloirs piégés.
+58|Profondeurs verdoyantes
+59|Cavernes envahies par la végétation, bassins cachés et jardins à ciel ouvert.
+60|Donjon des cendres
+61|Une forteresse au-dessus des Enfers, toute en canaux de lave et en forges.
+62|Flèche prismatique
+63|Tours de cristal et jardins de nuages, là-haut où l'air se raréfie.
+64|Temple englouti
+65|Les ruines les plus profondes : pièges à lances, salles noyées et le cœur de la jungle.
+66|Soins
+67|Recharge
+68|Reprendre son souffle
+69|Bandage
+70|Clarté
+71|Rations de campagne
+72|Potion de réserve
+73|Tonique de peau de fer
+74|Affiner
+75|Reforger
+76|Bienfait
+77|Bourse
+78|Sacoche à potions
+79|Restauration totale
+80|Breloque
+81|Arsenal
+82|Double bienfait
+83|Pierre runique
+84|Armurerie
+85|Colifichet
+86|Double affinage
+87|Cache mystère
+88|Rune ascendante
+89|Triomphe
+90|Chef-d'œuvre
+91|Arsenal doré
+92|Ascension
+93|Bénédiction de la lignée
+94|Rune légendaire
+95|Aiguiser
+96|Exalter
+97|Rentrer (met fin à la descente)
+98|Rentrer dans la gloire
+99|Rentrer avec votre butin (+15 % d'or)
+100|Descendre à l'étage {0} (série d'or +25 %)
+101|Scellée pendant le combat
+102|Scellée : nettoyez cette salle pour continuer
+103|Arène du gardien
+104|Se replier :
+105|Retour à :
+106|Salle des trophées
+107|Inexplorée
+108|Clic droit
+109|Trop loin
+110|Forge runique (inscrire des runes)
+111|{0} : Rentrer
+112|{0} : La mer cachée
+113|Forge runique de campagne (inscrire l'équipement porté)
+114|{0} : La Cour de l'Impératrice (met fin à la descente)
+115|Fosse du Roi des slimes
+116|Le Creux qui veille
+117|La Ruche royale
+118|La Tanière gelée
+119|La Cathédrale d'os
+120|La Fonderie de fer
+121|La Cour de cristal
+122|Le Fourré
+123|L'Autel du soleil
+124|Le Sanctuaire prismatique
+125|Arène
+126|Autel de sang
+127|Autel de fortune
+128|Autel du changement
+129|Sanctuaire vagabond
+130|Sanctuaire des épreuves
+131|Source de guérison
+132|Sanctuaire du joueur
+133|Sanctuaire de l'affinage
+134|donner 15 % de vie max. (cette descente) pour une rune puissante
+135|offrir {0} pour de l'équipement venu de plus bas
+136|échanger votre capacité contre celle d'une autre voie (jusqu'à la mort de cet héritier)
+137|être projeté dans une salle aléatoire de cet étage
+138|invoquer un champion ; vainquez-le pour une arme puissante
+139|restaurer votre vie et votre mana, et recevoir des bénédictions protectrices
+140|miser 20 % de votre bourse : gagner 2,5x, ou tout perdre
+141|+1 affinage sur l'arme tenue, pour 10 % de vie max. (cette descente)
+142|Gardien
+143|Sire
+144|+10 % vie max., +4 défense, immunité au recul en bloquant
+145|Charge d'égide
+146|Chargez au bouclier vers le curseur, intouchable, en renversant les ennemis. Puis subissez 40 % de dégâts en moins pendant 3 secondes.
+147|Tireur
+148|Sentinelle
+149|+8 % de dégâts à distance, +6 % de critique à distance
+150|Tempête de flèches
+151|Bondissez en arrière et faites pleuvoir des flèches sur le curseur pendant 2 secondes.
+152|Arcane
+153|Mage
+154|+20 mana max., +8 % de dégâts magiques
+155|Orbite arcanique
+156|Trois orbes arcaniques tournent autour de vous, brûlant ce qu'ils touchent et tirant sur les ennemis proches. Les sorts coûtent 40 % de mana en moins.
+157|Ombre
+158|Spectre
+159|+10 % de vitesse de déplacement, +5 % de chances de critique
+160|Pas de l'ombre
+161|Clignez jusqu'à 20 cases vers le curseur, intouchable un instant. Votre prochain coup dans les 2 secondes est une embuscade critique à 150 %.
+162|Guerrier
+163|Pillard
+164|+10 % vie max., +8 % de vitesse de mêlée
+165|Fend-la-terre
+166|Plongez au sol et fendez-le : des ondes de choc jaillissent des deux côtés. Puis entrez en rage 5 secondes (+20 % de dégâts, vol de vie).
+167|Maître des bêtes
+168|Gardien des bêtes
+169|+8 % de dégâts d'invocation, +1 emplacement de sbire
+170|Meute spirituelle
+171|Hurlez pour appeler une meute de trois loups spectraux qui chassent pendant 8 secondes. Vos sbires et fouets infligent 25 % de plus pendant ce temps.
+172|Arpenteur des failles
+173|Voyageur
+174|+8 % de dégâts magiques et à distance ; voyager par les failles donne un regain de vitesse
+175|Saut de faille
+176|Ouvrez la carte de l'étage et entrez directement dans une salle déjà explorée. (Au domaine : un court clignement.)
+177|Chronomancien
+178|Horloger
+179|+6 % de vitesse d'attaque ; le mal des potions disparaît 25 % plus vite
+180|Rembobiner
+181|Revenez là où vous étiez il y a 3 secondes, avec la vie et le mana d'alors (s'ils étaient plus élevés), en vous débarrassant de tous les malus.
+182|Mandemarée
+183|Seigneur des marées
+184|+8 % de dégâts, nage comme un poisson ; les ailes de Duc Dracosson font partie de l'héritier
+185|Typhon
+186|Libérez six typhons tranchants qui traquent les ennemis proches du curseur.
+187|Spéléologue
+188|Prospecteur
+189|+25 % d'or trouvé, +25 % de dégâts des outils ; les pièces volent vers vous et les trésors brillent
+190|Ruée vers l'or
+191|Projetez une gerbe de pièces d'or vers le curseur et dorez chaque ennemi proche (ils lâchent plus de pièces). Pendant 8 secondes, vous trouvez 50 % d'or en plus.
+192|Corsaire
+193|Capitaine
+194|+8 % de dégâts de mêlée et à distance, +8 défense (la tenue de pirate est légère)
+195|Bordée
+196|Tirez une bordée de six boulets de canon vers le curseur. Pendant les 5 secondes suivantes, vous attaquez 25 % plus vite.
+197|Discordant
+198|Augure
+199|+10 % de dégâts magiques et d'invocation ; l'état chaotique du Bâton de discorde dure deux fois moins
+200|Discorde
+201|Déchirez l'espace jusqu'à 25 cases vers le curseur, intouchable pendant une seconde. Des éclats de cristal jaillissent au départ et à l'arrivée, et les ennemis proches de l'atterrissage sont désorientés 3 secondes.
+202|Lunarque
+203|Né de la lune
+204|+8 % de dégâts, +4 % de chances de critique, +20 mana max., +1 emplacement de sbire
+205|Chute lunaire
+206|Des flèches fantasmagoriques pleuvent sur le curseur pendant une seconde et demie. Pendant les 5 secondes suivantes, vous infligez 15 % de dégâts en plus.
+207|Impératrice
+208|Radieuse
+209|+10 % de dégâts, +5 % de chances de critique, +10 % de vitesse de déplacement
+210|Pluie prismatique
+211|Une étoile prismatique s'abat sur jusqu'à dix ennemis proches du curseur. Pendant les 5 secondes suivantes, vous rayonnez : +10 % de dégâts et aucun recul.
+212|Écuyer
+213|Chevalier
+214|Templier
+215|Champion en fusion
+216|Paladin
+217|Mastodonte
+218|Chasseur
+219|Rôdeur fossile
+220|Nécro-tireur
+221|Rôdeur de givre
+222|Tireur d'élite en champignite
+223|Apprenti
+224|Mage météorique
+225|Sorcier de cristal

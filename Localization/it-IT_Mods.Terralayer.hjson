@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Abilità di classe
+	OpenEstate.DisplayName: Apri la proprietà
+}
+
+Conditions: {
+	Floor1: Dopo l'apertura del piano 1
+	Floor2: Dopo l'apertura del piano 2
+	Floor3: Dopo l'apertura del piano 3
+	Floor4: Dopo l'apertura del piano 4
+	Floor5: Dopo l'apertura del piano 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Impostazioni di Terralayer
+
+		TollPercent: {
+			Label: Pedaggio del Custode (%)
+			Tooltip: Quota delle monete che porti che il Custode prende a ogni discesa. Le monete in cassaforte pagano la metà. Sgravio del pedaggio riduce entrambe.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Pedaggio extra con disposizione fissata (%)
+			Tooltip: Si aggiunge al pedaggio finché la cartografa mantiene fissa la disposizione del dungeon.
+		}
+
+		EnemyStrength: {
+			Label: Forza dei nemici delle Profondità
+			Tooltip: Moltiplica vita e danni dei nemici nelle Profondità.
+		}
+
+		GoldMultiplier: {
+			Label: Moltiplicatore d'oro
+			Tooltip: Moltiplica l'oro bonus da nemici, scrigni e stanze.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Impostazioni speedrun
+
+		WikiAddress: {
+			Label: Indirizzo della wiki
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Amministratore
+
+		TownNPCMood: {
+			Content: La proprietà è in ordine, e anch'io.
+			NoHome: Un amministratore senza proprietà? Trovami una stanza, per favore.
+			FarFromHome: Sono molto lontano da casa.
+			DislikeCrowded: Qui comincia a esserci troppa gente.
+			HateCrowded: Davvero troppa gente in questa casa!
+			LoveSpace: Tanto spazio. Delizioso.
+			LikeNPC_Princess: Mi piace {NPCName}.
+			Princess_LovesNPC: Mi piace {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Custode
+
+		TownNPCMood: {
+			Content: Gli affari vanno. La gente continua a scendere.
+			NoHome: Anche un custode ha bisogno di un cancello. O almeno di una porta.
+			FarFromHome: Sono molto lontano da casa.
+			DislikeCrowded: Qui comincia a esserci troppa gente.
+			HateCrowded: Davvero troppa gente in questa casa!
+			LoveSpace: Tanto spazio. Delizioso.
+			LikeNPC_Princess: Mi piace {NPCName}.
+			Princess_LovesNPC: Mi piace {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Fabbro
+
+		TownNPCMood: {
+			Content: La forgia è calda, il martello pesante. La vita è bella.
+			NoHome: Dove dovrei mettere un'incudine?
+			FarFromHome: Sono molto lontano da casa.
+			DislikeCrowded: Qui comincia a esserci troppa gente.
+			HateCrowded: Davvero troppa gente in questa casa!
+			LoveSpace: Tanto spazio. Delizioso.
+			LikeNPC_Princess: Mi piace {NPCName}.
+			Princess_LovesNPC: Mi piace {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Tessitrice di rune
+
+		TownNPCMood: {
+			Content: I fili sono calmi oggi.
+			NoHome: Non posso tessere senza muri intorno.
+			FarFromHome: Sono molto lontano da casa.
+			DislikeCrowded: Qui comincia a esserci troppa gente.
+			HateCrowded: Davvero troppa gente in questa casa!
+			LoveSpace: Tanto spazio. Delizioso.
+			LikeNPC_Princess: Mi piace {NPCName}.
+			Princess_LovesNPC: Mi piace {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Guaritrice
+
+		TownNPCMood: {
+			Content: Tutti rattoppati. Per ora.
+			NoHome: Una guaritrice senza infermeria è solo una persona con delle bende.
+			FarFromHome: Sono molto lontano da casa.
+			DislikeCrowded: Qui comincia a esserci troppa gente.
+			HateCrowded: Davvero troppa gente in questa casa!
+			LoveSpace: Tanto spazio. Delizioso.
+			LikeNPC_Princess: Mi piace {NPCName}.
+			Princess_LovesNPC: Mi piace {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Cartografa
+
+		TownNPCMood: {
+			Content: Tutto è esattamente dove l'ho disegnato.
+			NoHome: Mi disegnerei una casa, ma non sembra funzionare.
+			FarFromHome: Sono molto lontano da casa.
+			DislikeCrowded: Qui comincia a esserci troppa gente.
+			HateCrowded: Davvero troppa gente in questa casa!
+			LoveSpace: Tanto spazio. Delizioso.
+			LikeNPC_Princess: Mi piace {NPCName}.
+			Princess_LovesNPC: Mi piace {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Venditore ambulante
+	Herald.DisplayName: Araldo
+	LostAngler.DisplayName: Pescatore
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Sfera arcana
+	SpiritWolf.DisplayName: Lupo spirituale
+	WaveOmen.DisplayName: Presagio dell'ondata
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Sacchetto di rune sigillato
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Scheggia di affinamento
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Scheggia di via
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Licenza dello speleologo
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Runa della tenacia
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Runa del vigore
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Runa della rapidità
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Runa della protezione
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Runa del rinnovamento
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Runa della furia
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Runa dello zefiro
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Runa della concentrazione
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Runa della fortuna
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Runa delle spine
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Runa della mietitura
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Runa della scissione
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Runa della brace
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Runa del gelo
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Runa della tempesta
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Runa vampirica
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Runa della pioggia di stelle
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Runa dell'alveare
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Runa del veleno
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Runa di Mida
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Runa del terremoto
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Mappa del piano
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Atto di classe
+		Tooltip: ""
+	}
+}

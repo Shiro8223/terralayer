@@ -1,0 +1,222 @@
+1126|{0} {^0:modyfikator;modyfikatory;modyfikatorów}
+1127|[c/FFD24A:Znalezione złoto: +{0:0}%]
+1128|{0} ścieżki {1}
+1129|Dziedzic {0}
+1130|POLEGŁEŚ
+1131|Tu spoczywa {0}, {1}  -  pokolenie {2}
+1132|Poległ na piętrze {0}: {1}
+1133|Poległ poza Głębinami
+1134|{0}   |   Oczyszczone komnaty: {1}   |   Pokonani strażnicy: {2}
+1135|[c/FFD75A:Każda moneta wraca do domu: {0}]
+1136|   |   Sejf nietknięty: {0}
+1137|SAKIEWKA
+1138|SEJF
+1139|Wyjdź
+1140|Odśwież ({0})
+1141|Przyjmij
+1142|Tablica pełna
+1143|Brak zaprzysiężonych zadań. Weź ogłoszenie z tablicy; zostanie tutaj, przez kolejnych dziedziców, aż odbierzesz nagrodę lub je porzucisz.
+1144|Odbierz
+1145|Porzuć
+1146|ZAPRZYSIĘŻONE ZADANIA  {0}/{1}
+1147|ZAPRZYSIĘŻONE ZADANIA
+1148|OGŁOSZENIA
+1149|TABLICA ZADAŃ HEROLDA
+1150|RANGA POSZUKIWACZA PRZYGÓD
+1151|{0} PD  |  najwyższa ranga
+1152|{0} / {1} PD
+1153|Następna: {0}  -  {1}
+1154|Ukończone zadania: {0}
+1155|+{0} PD
+1156|AWANS!
+1157|{0}: {1}\nNastępna: {2} ({3} PD): {4}
+1158|Unikalne:
+1159|Ukończone! Odbierz nagrodę.
+1160|Unikalne: nie zajmuje miejsca na zadanie. Postęp: {0}/{1}
+1161|Najlepsze zejście dotąd: {0}/{1}
+1162|Postęp: {0}/{1}
+1163|W toku: oceniane podczas zejść.
+1164|{0} PD poszukiwacza przygód: podnosi twoją rangę
+1165|ZMIEŃ KLASĘ
+1166|ZMIANA KLASY
+1167|Ścieżka {0}  -  tajna klasa
+1168|Ścieżka {0}  -  poziom {1}
+1169|EKWIPUNEK
+1170|PASYWNA
+1171|ZDOLNOŚĆ [{0}]  {1}
+1172|ZACZYNA Z
+1173|OPŁATA
+1174|Zachowujesz imię, cechy i pokolenie.
+1175|{0} {^1:nagroda za komnatę czeka;nagrody za komnaty czekają;nagród za komnaty czeka}\nKliknij, by wybrać
+1176|Wybierz nagrodę  -  czeka: {0}
+1177|Wybierz nagrodę
+1178|WYBIERZ
+1179|Nagrody za komnaty wyciszone: poczekają w złotej skrzyni w prawym dolnym rogu. Kliknij ją, by wybrać.
+1180|Nagrody za komnaty włączone: pojawią się po oczyszczeniu komnat.
+1181|Włącz: nagrody pojawiają się po oczyszczeniu komnat
+1182|Wycisz: nagrody czekają w skrzyni (prawy dolny róg), aż będziesz gotów
+1183|Później
+1184|NACZYNIA
+1185|RUNY
+1186|UWOLNIJ WSZYSTKIE ({0})
+1187|UWOLNIJ {0}
+1188|WPISZ
+1189|Uwolnij wszystkie ({0})
+1190|Uwolnij {0}
+1191|Kuźnia run wyciąga: {0} ({1} {^2:Odłamek drogi;Odłamki drogi;Odłamków drogi}).
+1192|Runa {1} ({0})
+1193|Nie masz broni na pasku szybkiego dostępu ani założonego pancerza.
+1194|{0}  |  gniazda {1}/{2}
+1195|[c/5AF064:{0}%] : [c/FF5A5A:{1}%]   {2}
+1196|Nie masz run typu: {0}. Znajdź je w Głębinach albo kup u tkaczki run lub domokrążcy.
+1197|pancerz
+1198|broń
+1199|{0}: wtopiona na miejsce. ({1}% szansy utrzymane)
+1200|{0}: pękła w żarze i się roztrzaskała. ({1}% szansy na porażkę)
+1201|Przynieś broń lub załóż pancerz, by wpisywać.
+1202|Brak wpisanych run
+1203|{0}: gniazda {1}/{2}
+1204|UWOLNIONE x{0}
+1205|UWOLNIONA
+1206|WPISANE x{0}
+1207|WPISANA
+1208|ROZTRZASKANE x{0}
+1209|ROZTRZASKANA
+1210|WPISANE: {0}  |  ROZTRZASKANE: {1}
+1211|Wszystkie gniazda są pełne. Uwolnij runy, by zrobić miejsce: wyciągane są losowo, po jednym Odłamku drogi każda.
+1212|Odłamki drogi: {0}
+1213|Upuść ją na świecące gniazdo
+1214|{0} {^1:runa przygotowana;runy przygotowane;run przygotowanych}: kliknij runę w gnieździe, by ją zabrać
+1215|Przeciągaj runy na świecące gniazda, by wstawić kilka naraz
+1216|[c/{0}:{1}] [c/5AF064:{2}%]
+1217|POLOWA KUŹNIA RUN
+1218|KUŹNIA RUN
+1219|PRZYGOTOWANA
+1220|Ulepszenia
+1221|Klasy
+1222|Sekrety
+1223|RODOWE DRZEWKO UMIEJĘTNOŚCI
+1224|Pokonaj dzienną Cesarzową każdą z jej czterech klas ({0}/4).
+1225|Tajne zadanie:
+1226|Wymaga klasy {0}.
+1227|Wymaga trofeum strażnika piętra {0}.
+1228|Zdobądź trofeum strażnika piętra {0}, by odsłonić tę klasę.
+1229| Klasa {0} opuszcza pulę dziedziców (kliknij ją w drzewku umiejętności, by ją przywrócić).
+1230|Klasa {0} odblokowana! Przyszli dziedzice mogą nią zostać: {1}.{2}
+1231|Już opanowane.
+1232|Najpierw zbuduj: {0}.
+1233|Najpierw poznaj: {0}.
+1234|ULEPSZENIA
+1235|KLASY
+1236|Ścieżka {0}
+1237|Pasywna
+1238|Zdolność
+1239|SEKRETY
+1240|Jeszcze nic nie odkryto...
+1241|RÓD {0}
+1242|Pokolenie
+1243|Poznane
+1244|Poziomy ulepszeń: {0}
+1245|Pula dziedziców
+1246|Klasy: {0}
+1247|Wszystko tutaj dzieli każdy dziedzic.
+1248|OPANOWANE
+1249|Opanowane.
+1250|Wymaga: {0} (zbuduj w majątku).
+1251|Wymaga: {0}.
+1252|Następny poziom: {0}. Kliknij, by poznać.
+1253|Efekt
+1254|Poziom
+1255|Budynek
+1256|Szept
+1257|Wskazówka
+1258|Zapieczętowane. Żadne złoto tego nie otworzy: odsłoni się, gdy zadanie zostanie wykonane.
+1259|Odblokuj
+1260|Ukryte.
+1261|Ścieżka
+1262|{0}, tajna klasa (poziom {1})
+1263|{0}, poziom {1}
+1264|Pancerz
+1265| (brak premii za zestaw w Terralayer)
+1266|Akcesoria
+1267|Zaczyna z
+1268|W puli dziedziców. Kliknij, by usunąć.
+1269|Poza pulą dziedziców. Kliknij, by przywrócić.
+1270|Odblokuj za {0}. Kliknij, by kupić.
+1271|Kuźnia
+1272|Stół majsterkowicza
+1273|Lada
+1274|STOJAK NA BROŃ
+1275|W pełni udoskonalona
+1276|Nie masz broni.
+1277|UDERZ W KOWADŁO
+1278|[c/{0}:Odłamki: {1} (masz {2})]   [c/FFD75A:{3}]
+1279|PRZEPISY
+1280|Gotowe do połączenia
+1281|Na razie nic się nie łączy
+1282|Masz część z tego
+1283|Gotowe
+1284|Części: {0}/{1}
+1285|POŁĄCZ
+1286|Półki są puste: w plecaku nie masz zbędnej broni, pancerza ani akcesoriów. (Noszony ekwipunek, przedmiot w ręce, ulubione i broń klasowa nigdy nie są oferowane.)
+1287|[i:{0}] [c/E6B4FF:Odłamki udoskonalenia: {1}]
+1288|KUŹNIA
+1289|Wybierz broń ze stojaka.
+1290|W PEŁNI UDOSKONALONA
+1291|Kowal nie nauczy już niczego tego ostrza.
+1292|Obrażenia z udoskonalenia +{0:0}%  ->  +{1:0}%
+1293|Przy +{0} może ewoluować w: {1} (ewolucja przywraca +0).
+1294|Odłamki: {0}
+1295|Odłamki: {0}/{1}
+1296|{0} (nie stać cię)
+1297|Na razie nic do majsterkowania: znajdź akcesoria, które się łączą.
+1298|Kosztuje {0} odłamków udoskonalenia i {1}   |   części zostają zużyte; wynik dostaje nowy modyfikator
+1299|Brakuje ci części zaznaczonych na czerwono.
+1300|SKUPUJEMY ZBĘDNĄ BROŃ, PANCERZE I AKCESORIA
+1301|Kowal łączy je w: {0}.
+1302|Sprzedano {0} za {1}.
+1303|Proszę wiki o kod...
+1304|Czekam, aż zatwierdzisz go na stronie...
+1305|Wyzwania speedrun
+1306|Połączono z wiki jako [c/6EE6FF:{0}].
+1307|Brak połączonego konta wiki. Nadal możesz grać i nagrywać wyzwanie; połącz konto, by przesyłać przebiegi.
+1308|Ten świat jest powiązany z [c/FFD750:{0}] (ziarno {1}, {2}).
+1309|Zegar rusza przy pierwszym zejściu. Porozmawiaj z Odźwiernym, gdy będziesz gotów.
+1310|Próba w tym świecie się skończyła.
+1311|Próba w toku: {0}.
+1312|Wczytuję wyzwania z wiki...
+1313|Obecnie nie trwają żadne wyzwania. Sprawdź stronę Speedrunów na wiki.
+1314|dowolna klasa
+1315|Rozpocznij to wyzwanie
+1316|{0} Zarejestruj moją próbę online
+1317|Rejestracja wysyła twoje połączone konto, to wyzwanie i punkty kontrolne w trakcie gry (osiągnięte piętra, pokonani strażnicy, śmierć, meta). Jest wymagana do statusu Zweryfikowane. Przebieg i tak jest nagrywany; nic więcej nie jest wysyłane, dopóki nie zdecydujesz się go przesłać.
+1318|Połącz konto wiki
+1319|Odłącz tę grę
+1320|{0} jest zablokowane w tym świecie. Każde piętro zostanie wygenerowane z ziarna {1}. Zegar rusza przy pierwszym zejściu.
+1321|Połącz konto wiki
+1322|1. Otwórz stronę łączenia na wiki i zaloguj się przez Steam.
+1323|2. Wpisz ten kod:
+1324|Twoja tożsamość Steam jest sprawdzana przez stronę, nigdy wysyłana z gry. Gra otrzymuje tylko token połączenia, zapisany we własnym pliku w folderze Terrarii (nie w żadnym zapisie). Możesz go w każdej chwili unieważnić na stronie.
+1325|Anuluj
+1326|Kod wygasł. Anuluj i spróbuj ponownie.
+1327|Połączono z wiki jako {0}.
+1328|Kod jest już nieważny. Anuluj i spróbuj ponownie.
+1329|Brak przebiegu wyzwania
+1330|WYZWANIE UKOŃCZONE
+1331|KONIEC PRZEBIEGU
+1332|Czas  [c/FFFFFF:{0}]     Oczyszczone piętra  [c/FFFFFF:{1}]     Śmierci  [c/FFFFFF:{2}]
+1333|[c/FF9A6A:Nie kwalifikuje się do rankingu: {0}.] Nadal możesz przesłać go na swój profil.
+1334|Ta próba nie została zarejestrowana online, więc przesłany przebieg czeka na weryfikację, zanim trafi do rankingu.
+1335|Przesłanie wysyła: twoje połączone konto wiki, to wyzwanie, dziennik przebiegu (piętra, komnaty, strażnicy, błogosławieństwa, ewentualna śmierć i czasy), imię i klasę dziedzica oraz końcowy ekwipunek. Nic więcej z twojego komputera. Tak czy inaczej możesz normalnie grać dalej.
+1336|[c/6EE66E:Przesłano i zweryfikowano.] Jest w rankingu.
+1337|[c/FFD750:Przesłano: oczekuje na weryfikację.] {0}
+1338|[c/FF8080:Wiki odrzuciło ten przebieg:] {0}
+1339|Połącz konto, by przesłać
+1340|Przesyłanie...
+1341|Prześlij przebieg
+1342|Nie przesyłaj
+1343|Wysyłanie...
+1344|[c/6EE66E:Zweryfikowano!] {0}
+1345|[c/FFD750:Odebrano, oczekuje na weryfikację.] {0}
+1346|[c/FF8080:Odrzucono:] {0}
+1347|[c/FF8080:Nie wysłano:] {0} (Nic nie przepadło: spróbuj ponownie w każdej chwili poleceniem /speedrun result.)

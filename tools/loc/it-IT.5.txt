@@ -1,0 +1,225 @@
+901|Per riaddestrarti servono gli araldi di una sala araldica. Chiedi all'amministratore di costruirne una.
+902|Nella tua riserva di eredi non c'è nessun'altra classe in cui riaddestrarti.
+903|Un altro giorno nelle Profondità, allora.
+904|Il pescatore ti porge un retino dorato. Ora nelle Profondità compariranno creature dorate: catturane cinque e portale qui. Dietro di te si è aperto un varco verso casa, e uno nella tenuta riporta qui.
+905|Non avrei mai pensato che qualcuno arrivasse fin qui. Dimostra che non è stata fortuna.
+906|Cinque creature dorate. Catturate con quel retino, laggiù nei buchi in cui strisci. Ne hai {0}.
+907|Metti quel verme tartufo sulla lenza e lancialo sopra l'acqua. Non saprà resistere.
+908|Finiti i vermi tartufo? Te ne scambio uno per una creatura dorata.
+909|Consegna {0} creature dorate
+910|Scambia per un verme tartufo (1 creatura dorata)
+911|Non sono cinque. Torna con {0} creature dorate.
+912|Però. Non era fortuna. Tieni: una canna d'oro, e l'unica esca a cui il Duca non resiste. Metti il verme tartufo sulla lenza e lancialo sopra il mare.
+913|Ne hai già uno. Vai a lanciarlo!
+914|Niente creatura dorata, niente esca. Vai a catturarne una.
+915|Un verme tartufo. Lancialo sopra l'acqua e tieniti forte.
+916| Prossimo sulla mia lista: {0}, per {1}.
+917|Bentornato a casa, {0}. Non hai attrezzi, né piccone, né ascia, ma hai monete, e le monete costruiscono.{1}
+918|Ogni moneta spesa qui sopravvive a chi l'ha guadagnata. Il pedaggio del Custode no.{0}
+919|Generazione {0}. I ritratti continuano a moltiplicarsi.{1}
+920|Proprietà
+921|Albero delle abilità
+922|Il libro di famiglia è ancora vuoto.
+923|Antenati recenti:
+924|Gen. {0} {1} - {2}
+925|il {0}% della tua borsa ({1}) e il {2}% di ciò che c'è in cassaforte ({3})
+926|Scendere è facile. Risalire è la parte difficile. Pedaggio di oggi: {0}. La cassaforte è il posto più conveniente dove tenerlo.
+927|Le monete in tasca mi rendono il {0}%. Quelle in cassaforte la metà. Ciò che trovi laggiù lo tieni... se sopravvivi.
+928|Le Profondità si rimodellano dopo ogni discesa. I varchi collegano le stanze. Trova il guardiano. Pedaggio: {0}.
+929| Difficoltà: {0}.
+930|Normale (sfida)
+931|Scendi
+932|Speedrun
+933|Portami schegge dalle Profondità e martellerò un altro filo su quella lama. Ognuna costa più della precedente.
+934|Due gingilli che dovrebbero essere uno? Posso unirli. A pagamento.
+935|Hai equipaggiamento che non indossi? Lo compro io. Meglio monete nella borsa che ruggine nello zaino.
+936|Non vendo armi. Quelle buone si trovano, si fondono e si guadagnano.
+937|Forgia
+938|Le mie scorte viaggiano coi fili: sei rune, mai le stesse due volte. Torna dopo la tua prossima discesa e sarà tutto cambiato.
+939|Ti senti fortunato? Un sacchetto sigillato contiene una runa. Potrebbe essere un rottame comune, o una leggenda con probabilità perfetta.
+940|Porta tre rune dello stesso tipo e rarità e si fonderanno in qualcosa di più raro e più stabile: la runa fusa mantiene la probabilità migliore delle tre.
+941|Negozio
+942|Pozioni, bende e una bella ramanzina. Le prime due si pagano.
+943|Grazie al Kit da campo preparo pozioni per ogni erede, gratis. Prego.
+944|Ho ricucito tre generazioni della tua famiglia. Quasi sempre le stesse ferite.
+945|La tua disposizione è fissata: stesse stanze, stessi varchi, a ogni discesa. Il Custode fa pagare un extra.
+946|Le Profondità si rimodellano dopo ogni discesa. Posso fissarle, a un prezzo pagato al cancello.
+947|Una mappa per ogni piano che hai aperto. Più il piano è profondo, più è stato difficile disegnarlo. Ogni stanza, ogni varco.
+948|La mappa del quinto piano mi ha dato filo da torcere. Alcuni angoli non volevano restare di un colore.
+949|Mappe e atlante
+950|Ah, un cliente! Quaggiù i prezzi sono alti. Domanda e offerta, e nessuno offre niente.
+951|Ali, stivali, rampini: cose che tengono i piedi lontani dagli spuntoni. Interessato?
+952|Ho visto passare molti eredi. Alcuni perfino due volte. Facce diverse, stesso naso di famiglia.
+953|Compra mappa
+954|Togli lo spillo
+955|Fissa l'atlante
+956|La cartografa te l'ha già disegnata. Torna dopo la tua prossima discesa.
+957|La cartografa scuote la testa: «Prima {0}, poi la disegno.»
+958|Non puoi permettertelo.
+959|La cartografa arrotola la mappa del piano {0}: {1}. Si completa da sola quando arrivi.
+960|Non puoi permetterti l'atlante.
+961|Lo spillo viene tolto. Le Profondità torneranno a cambiare.
+962|L'atlante è fissato: le tue prossime discese manterranno questa disposizione (il pedaggio del Custode aumenta finché è fissato).
+963|IL TAVOLO DELLA CARTOGRAFA
+964|Piano {0} mappato
+965|Una copia nuova dopo la tua prossima discesa.
+966|PIANO {0}
+967|Non mappato
+968|L'atlante è fissato
+969|Ogni discesa mantiene le stesse stanze e gli stessi varchi. Si srotola di nuovo quando torni dalle Profondità, se vuoi togliere lo spillo.
+970|ATLANTE DELLE VIE FISSE
+971|L'atlante è fissato: ogni discesa mantiene le stesse stanze e gli stessi varchi. Il pedaggio del Custode resta più alto finché è fissato. Togli lo spillo perché le Profondità tornino a cambiare.
+972|Una mappa delle Profondità disegnata per tenerle ferme. Fissala e ogni discesa manterrà le stesse stanze e gli stessi varchi, così potrai imparare la strada. Costa più di qualsiasi mappa, e il pedaggio del Custode aumenta finché è fissata.
+973|FISSATO
+974|Ingresso
+975|Imboscata
+976|Tesoro
+977|Santuario
+978|Mercante
+979|Forgia runica
+980|Camera
+981|Corte dell'Imperatrice
+982|Piano {0}: {1}
+983|[c/FF7850:Il guardiano si risveglia!]
+984|[c/FF5050:SCONTRO COL GUARDIANO]
+985|[c/FFD75A:Guardiano ucciso]
+986|Ripulite {0}/{1}  [c/FF7070:stanza sigillata]
+987|Ripulite {0}/{1}
+988|[{0}] mappa
+989|Scheggia di via: scegli una stanza ripulita
+990|Salto del varco: scegli una stanza esplorata
+991|La tenuta
+992|Clicca su una stanza luminosa, poi resta fermo: un colpo interrompe la canalizzazione   |   [{0}] per annullare
+993|Clicca su una stanza luminosa   |   [{0}] o [{1}] per annullare
+994|[{0}] o Esc per chiudere
+995|Sei a casa. La mappa del piano si completa mentre esplori le Profondità.
+996|Piano più profondo aperto: {0}
+997|{0} verso: {1}
+998|Scheggia di via
+999|stanza esplorata
+1000|Sei qui
+1001|Non ancora ripulita
+1002|Non ancora esplorata
+1003|{0}: qui attende un varco prismatico verso la Corte dell'Imperatrice
+1004|Ripulita
+1005|Sigillata   (stella arcobaleno: la Corte dell'Imperatrice)
+1006|Sigillata
+1007|{0}  |  generazione {1}
+1008| (+{0:0}% oro)
+1009|Oro trovato +{0:0}%
+1010|{0}% di carica
+1011|Statistiche
+1012|Questa discesa
+1013|Camere ripulite: {0}/{1}
+1014|Oro x{0:0.00}
+1015|   Nemici x{0:0.00} vita
+1016|Missioni  {0}/{1}  |  {2}
+1017|Nessuna accettata. Visita l'Araldo in piazza.
+1018|  [c/78FF8C:completata: riscuotila]
+1019|Ricompense:
+1020|Runa per armature {0}
+1021|{0} pozioni
+1022|+{0} tempra
+1023|{0} beneficio
+1024|[c/78FF8C:+{0:0}%]
+1025|[c/FF6E6E:{0:0}%]
+1026|[c/8C8C9B:+0%]
+1027|Vita
+1028|Mana
+1029|Difesa
+1030|Crit.
+1031|Vel. att.
+1032|Movimento
+1033|Rigen.
+1034|{0:0.#}/s
+1035|[c/78FF8C:+{0}/s]
+1036|[c/8C8C9B:+0/s]
+1037|Oro
+1038|Un mondo sfida è sempre a difficoltà Normale. Clicca per scendere.
+1039| Ultima scelta: {0}.
+1040|Scegli la tua discesa
+1041|{0:0.##}x oro
+1042|Chiudi
+1043|Tenuta
+1044|Cronaca di famiglia
+1045|Prossima costruzione
+1046|La tenuta è completa
+1047|Piano di costruzione   {0}/{1}
+1048|Albero delle abilità di famiglia
+1049|{0} {^1:livello appreso;livelli appresi}, condivisi da ogni erede. Nuovi rami si aprono man mano che costruisci edifici. Lì si sbloccano anche le classi: ogni livello richiede la sua classe madre e il trofeo del guardiano di quel piano.
+1050|Apri l'albero delle abilità
+1051|La casata di {0}
+1052|Generazione {0}   |   Trofei dei guardiani: {1} (+{2}% danni, +{3} vita max.)   |   Piano più profondo aperto: {4}
+1053|Porta il nome ora: [c/{0}:{1}], {2} del sentiero {3}.
+1054|Coloro che vennero prima
+1055|Il libro di famiglia è ancora vuoto. La sua prima pagina si scrive quando un erede cade nelle Profondità o si ritira nella proprietà.
+1056|LA CRONACA DI FAMIGLIA
+1057|LA PROPRIETÀ
+1058|{0} caselle
+1059|La tua proprietà è leggendaria!
+1060|Commissiona
+1061|Erigilo
+1062|COMPLETO
+1063|La tenuta è completa
+1064|Tutti i {0} edifici sono in piedi, dalla Sala del fondatore alla Sala araldica.
+1065|PROSPETTO
+1066|Costo: {0}
+1067|Costo: niente
+1068|Residente:
+1069|[c/{0}:{1}]   sentiero {2}
+1070|Questo è un mondo di Terralayer
+1071|Terralayer è un gioco a sé. Per giocare qui, questo personaggio verrà privato di TUTTO ciò che porta:\n
+1072|- ogni oggetto, moneta, pezzo d'armatura, accessorio, tintura, animale, cavalcatura e rampino\n
+1073|- il contenuto del suo salvadanaio, cassaforte, forgia difensiva e caveau del vuoto\n
+1074|- i cristalli di vita, frutti della vita e cristalli di mana consumati\n
+1075|Verrà anche impostato su Softcore. Non si può annullare. Usa un personaggio nuovo se vuoi conservare intatto questo.
+1076|Spoglia questo personaggio ed entra
+1077|Lascia questo mondo
+1078|Rarità e rune restano.  L'affinamento torna a +0.
+1079|EVOLVE IN
+1080|ORA
+1081|EVOLVI
+1082|TIENI
+1083|La stirpe resiste. Scegli chi si eleva.
+1084|Scegli il tuo erede
+1085|La casata {0} inizia la sua discesa. Scegli il primo erede che impugnerà la lama.
+1086|Generazione {0} della casata {1}. La stirpe deve scendere di nuovo.
+1087|Ultimo erede:
+1088|Eredi ritirati
+1089|Ritira gli eredi (gratis)
+1090|Torna agli eredi
+1091|Scegli una classe...
+1092|Fai risalire la stirpe a una classe: paga la sua tariffa e tutti e tre gli eredi saranno di quella classe. Tratti e armi restano casuali.
+1093|Primogenito
+1094|Secondogenito
+1095|Terzogenito
+1096|Quartogenito
+1097|Quintogenito
+1098|Rialzati
+1099|Rivendica la stirpe
+1100|Maestria del sentiero
+1101|[F] attiva/disattiva, {0:0}/s
+1102|[F] {0:0} di carica
+1103|Arte di battaglia
+1104|[c/{0}:{1}]
+1105|Tratti della stirpe
+1106|{0} {^0:tratto;tratti}
+1107|[c/{0}:Pregio]
+1108|[c/{0}:Difetto]  [c/FFD24A:+{1:0}% oro]
+1109|[c/{0}:{1}]   {2}
+1110|{0} difesa
+1111|Elmo
+1112|Torso
+1113|Gambe
+1114|incastro per runa vuoto
+1115|{0}  |  +{1} difesa  |  {2}
+1116|Accessorio  |  legato alla stirpe: non vendibile
+1117|Accessorio  |  equipaggiamento di classe
+1118|Innato  |  dalla nascita ({0})
+1119|Arma
+1120|{0} ({1})  |  velocità: {2}  |
+1121|{0}% critico  |  contraccolpo: {1}
+1122|  |  {0} mana
+1123|[c/{0}:Runa: {1}] ({2}): {3}
+1124|{0} {^1:incastro per runa vuoto;incastri per runa vuoti}: incidi alla forgia runica
+1125|Attributi

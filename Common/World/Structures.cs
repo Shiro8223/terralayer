@@ -15,8 +15,8 @@ namespace Terralayer.Common.World
 	/// </summary>
 	public record StructureDef(
 		string Key,
-		string Name,
-		string Description,
+		string NameText,
+		string DescriptionText,
 		long Cost,
 		int Width,
 		int Height,
@@ -25,12 +25,16 @@ namespace Terralayer.Common.World
 		ushort Wall,
 		ushort Roof,
 		Func<int> Resident,
-		Action<int, int, int, int> Furnish); // left, right, floorY, topY
+		Action<int, int, int, int> Furnish) // left, right, floorY, topY
+	{
+		public string Name => Loc.T(NameText);
+		public string Description => Loc.T(DescriptionText);
+	}
 
 	public static class Structures
 	{
 		public static readonly List<StructureDef> All = new() {
-			new("Hall", "Founder's Hall", "Home of the Steward, keeper of the family estate.", 0,
+			new("Hall", Loc.N("Founder's Hall"), Loc.N("Home of the Steward, keeper of the family estate."), 0,
 				26, 10, true, TileID.WoodBlock, WallID.Planked, TileID.RedDynastyShingles,
 				() => ModContent.NPCType<Steward>(),
 				(l, r, f, t) => {
@@ -40,7 +44,7 @@ namespace Terralayer.Common.World
 					Gen.PlaceOnFloor(r - 5, f, TileID.GrandfatherClocks);
 					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers);
 				}),
-			new("Gatehouse", "Gatehouse", "The Gatekeeper's post, and the only way down into the Depths.", 0,
+			new("Gatehouse", Loc.N("Gatehouse"), Loc.N("The Gatekeeper's post, and the only way down into the Depths."), 0,
 				20, 10, true, TileID.GrayBrick, WallID.GrayBrick, TileID.BlueDynastyShingles,
 				() => ModContent.NPCType<Gatekeeper>(),
 				(l, r, f, t) => {
@@ -48,7 +52,7 @@ namespace Terralayer.Common.World
 					Gen.Place(l + 4, t + 1, TileID.Banners, 0);
 					Gen.Place(r - 4, t + 1, TileID.Banners, 0);
 				}),
-			new("Smithy", "Smithy", "A forge and a Smith. Unlocks Forge Mastery (stronger starting weapons) and Might.", 10 * Coins.Gold,
+			new("Smithy", Loc.N("Smithy"), Loc.N("A forge and a Smith. Unlocks Forge Mastery (stronger starting weapons) and Might."), 10 * Coins.Gold,
 				24, 9, true, TileID.StoneSlab, WallID.StoneSlab, TileID.RedDynastyShingles,
 				() => ModContent.NPCType<Smith>(),
 				(l, r, f, t) => {
@@ -58,7 +62,7 @@ namespace Terralayer.Common.World
 					Gen.PlaceOnFloor(r - 5, f, TileID.MythrilAnvil);
 					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers, 1);
 				}),
-			new("Yard", "Training Yard", "Sparring ground for your heirs. Unlocks Vitality, Bulwark, Fleetfoot and the Berserker class.", 25 * Coins.Gold,
+			new("Yard", Loc.N("Training Yard"), Loc.N("Sparring ground for your heirs. Unlocks Vitality, Bulwark, Fleetfoot and the Berserker class."), 25 * Coins.Gold,
 				30, 0, false, TileID.WoodBlock, WallID.WhiteDynasty, TileID.WoodBlock,
 				null,
 				(l, r, f, t) => {
@@ -72,7 +76,7 @@ namespace Terralayer.Common.World
 					Gen.PlaceOnFloor(l + 1, f, TileID.Lampposts);
 					Gen.PlaceOnFloor(r - 1, f, TileID.Lampposts);
 				}),
-			new("Sanctum", "Rune Sanctum", "A Runeweaver joins you. Unlocks Rune Affinity and the Shadowblade class.", 45 * Coins.Gold,
+			new("Sanctum", Loc.N("Rune Sanctum"), Loc.N("A Runeweaver joins you. Unlocks Rune Affinity and the Shadowblade class."), 45 * Coins.Gold,
 				24, 11, true, TileID.PearlstoneBrick, WallID.PearlstoneBrick, TileID.BlueDynastyShingles,
 				() => ModContent.NPCType<Runeweaver>(),
 				(l, r, f, t) => {
@@ -82,7 +86,7 @@ namespace Terralayer.Common.World
 					Gen.PlaceOnFloor(r - 5, f, TileID.BewitchingTable);
 					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers, 2);
 				}),
-			new("Infirmary", "Infirmary", "A Healer moves in. Unlocks Field Kit (free potions) and Second Wind.", 70 * Coins.Gold,
+			new("Infirmary", Loc.N("Infirmary"), Loc.N("A Healer moves in. Unlocks Field Kit (free potions) and Second Wind."), 70 * Coins.Gold,
 				24, 9, true, TileID.MarbleBlock, WallID.MarbleBlock, TileID.RedDynastyShingles,
 				() => ModContent.NPCType<Healer>(),
 				(l, r, f, t) => {
@@ -91,7 +95,7 @@ namespace Terralayer.Common.World
 					Gen.PlaceOnFloor(r - 6, f, TileID.Beds);
 					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers, 3);
 				}),
-			new("Tower", "Cartographer's Tower", "A Cartographer arrives. Unlocks Scouting, floor charts and the Beastcaller class.", 100 * Coins.Gold,
+			new("Tower", Loc.N("Cartographer's Tower"), Loc.N("A Cartographer arrives. Unlocks Scouting, floor charts and the Beastcaller class."), 100 * Coins.Gold,
 				18, 16, true, TileID.GrayBrick, WallID.Planked, TileID.BlueDynastyShingles,
 				() => ModContent.NPCType<Cartographer>(),
 				(l, r, f, t) => {
@@ -100,7 +104,7 @@ namespace Terralayer.Common.World
 					Gen.PlaceOnFloor(r - 4, f - 8, TileID.Bookcases);
 					Gen.Torch(l + 2, f - 11, 0);
 				}),
-			new("Treasury", "Treasury", "Vaults for the family fortune. Unlocks Toll Relief and Fortune.", 150 * Coins.Gold,
+			new("Treasury", Loc.N("Treasury"), Loc.N("Vaults for the family fortune. Unlocks Toll Relief and Fortune."), 150 * Coins.Gold,
 				22, 9, true, TileID.GoldBrick, WallID.GoldBrick, TileID.RedDynastyShingles,
 				null,
 				(l, r, f, t) => {
@@ -108,7 +112,7 @@ namespace Terralayer.Common.World
 						Gen.PlaceOnFloor(x, f, x % 4 == 0 ? TileID.GoldCoinPile : TileID.SilverCoinPile);
 					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers, 0);
 				}),
-			new("Reliquary", "Reliquary", "A hall of ancestral portraits. Unlocks Ancestral Blessing (a free Boon every descent).", 220 * Coins.Gold,
+			new("Reliquary", Loc.N("Reliquary"), Loc.N("A hall of ancestral portraits. Unlocks Ancestral Blessing (a free Boon every descent)."), 220 * Coins.Gold,
 				26, 11, true, TileID.ObsidianBrick, WallID.ObsidianBrick, TileID.BlueDynastyShingles,
 				null,
 				(l, r, f, t) => {
@@ -116,7 +120,7 @@ namespace Terralayer.Common.World
 						Gen.PlaceOnFloor(x, f, TileID.Statues, 0);
 					Gen.Place((l + r) / 2, t + 1, TileID.Chandeliers, 0);
 				}),
-			new("Keep", "Grand Keep", "The seat of a great house. Unlocks Charge Mastery and Legacy of Kings.", 350 * Coins.Gold,
+			new("Keep", Loc.N("Grand Keep"), Loc.N("The seat of a great house. Unlocks Charge Mastery and Legacy of Kings."), 350 * Coins.Gold,
 				34, 14, true, TileID.GrayBrick, WallID.BlueDynasty, TileID.RedDynastyShingles,
 				null,
 				(l, r, f, t) => {
@@ -127,7 +131,7 @@ namespace Terralayer.Common.World
 					Gen.Place(r - 3, t + 1, TileID.Banners, 1);
 				}),
 			// 1.3.3. Appended, never inserted: a building's plot comes from its place in this list.
-			new("Heraldry", "Heraldry Hall", "Keepers of the family's bloodlines. On the heir screen: choose your next heir's class for a fee, and reroll the candidates once each generation.", 400 * Coins.Gold,
+			new("Heraldry", Loc.N("Heraldry Hall"), Loc.N("Keepers of the family's bloodlines. On the heir screen: choose your next heir's class for a fee, and reroll the candidates once each generation."), 400 * Coins.Gold,
 				24, 11, true, TileID.MarbleBlock, WallID.WhiteDynasty, TileID.BlueDynastyShingles,
 				null,
 				(l, r, f, t) => {

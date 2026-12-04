@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terralayer.Common.Items;
+using Terralayer.Common.Utilities;
 using Terraria;
 using Terraria.ModLoader.IO;
 
@@ -31,7 +32,8 @@ namespace Terralayer.Common.Heirs
 		public string FullName => $"{ClassDefs.Get(Class).Title} {Name}";
 
 		/// <summary>"Acolyte" or "Acolyte (Slime Tamer)".</summary>
-		public string ClassLabel => string.IsNullOrEmpty(Variant) || Variant == Kit.Name ? Kit.Name : $"{Kit.Name} ({Variant})";
+		// The variant is saved in English (Loc.T shows it in the player's language).
+		public string ClassLabel => string.IsNullOrEmpty(Variant) || Variant == Kit.NameText || Variant == Kit.Name ? Kit.Name : $"{Kit.Name} ({Loc.T(Variant)})";
 
 		public float GoldBonus => Traits.Sum(t => TraitDefs.Get(t).GoldBonus);
 
@@ -164,7 +166,7 @@ namespace Terralayer.Common.Heirs
 				var heir = new HeirData {
 					Name = name,
 					KitKey = kit.Key,
-					Variant = variant.Name,
+					Variant = variant.NameText,
 					Class = kit.Path,
 					Traits = traits,
 					WeaponType = variant.Weapon,

@@ -75,6 +75,12 @@ namespace Terralayer.Common.Players
 		/// <summary>1.3.3: unlocked classes the family has taken out of the heir pool (chosen on the Skill Tree).</summary>
 		public HashSet<string> PoolOff = new();
 		public HashSet<int> Trophies = new();
+		/// <summary>
+		/// 1.3.4: floor charts bought from the Cartographer since the last return from the Depths (their scrolls stay
+		/// rolled up until then), and whether the Atlas was pinned in that time.
+		/// </summary>
+		public HashSet<int> ChartsTaken = new();
+		public bool AtlasTaken;
 		public HashSet<string> InitializedWorlds = new();
 
 		// ---- Current descent ----
@@ -87,6 +93,16 @@ namespace Terralayer.Common.Players
 		public bool ChartActive;
 		public float BloodDebt;
 		public HashSet<int> VisitedRooms = new();
+
+		/// <summary>1.3.4, family-wide (survives every heir): rooms explored on each floor (index = floor), for the charts.</summary>
+		public int[] RoomsExplored = new int[8];
+		/// <summary>1.3.4, family-wide: room kinds set foot in, per floor (floor * 16 + kind), for the charts.</summary>
+		public HashSet<int> KindsSeen = new();
+
+		/// <summary>Distinct room kinds seen on <paramref name="floor"/> (0 = on any floor).</summary>
+		public int KindsSeenOn(int floor) => floor == 0
+			? KindsSeen.Select(k => k % 16).Distinct().Count()
+			: KindsSeen.Count(k => k / 16 == floor);
 		public HashSet<int> UsedShrines = new();
 		private int visitedSeed;
 
@@ -103,6 +119,12 @@ namespace Terralayer.Common.Players
 		public int[] RunBoons = new int[(int)BoonStat.Count];
 		public int PendingRoomRewards;
 		public bool RewardOffered;
+		/// <summary>
+		/// 1.3.4: the bell. Muted, room rewards stack quietly behind a bell widget (bottom right, with a count) instead of
+		/// popping up; clicking the widget opens the choice (RewardsOpen) until the stack is empty. Saved.
+		/// </summary>
+		public bool RewardsMuted;
+		public bool RewardsOpen;
 		/// <summary>The three cards on offer after a room clear (see LegacyPlayer.Rewards.cs).</summary>
 		public RewardCard[] OfferedCards = new RewardCard[3];
 		/// <summary>Bumped whenever a new set of cards is rolled, so the UI knows to rebuild.</summary>
@@ -125,7 +147,11 @@ namespace Terralayer.Common.Players
 		public int RunRoomsCleared;
 		/// <summary>The Runeweaver's current travelling stock (a seed) and which of its runes are sold. Saved.</summary>
 		public int RuneStockSeed;
+		/// <summary>Every purchase from the Runeweaver's stock, by entry index (an entry appears once per copy bought).</summary>
 		public List<int> RuneStockSold = new();
+
+		/// <summary>1.3.4: copies of stock entry <paramref name="i"/> still for sale.</summary>
+		public int RuneStockLeft(int i) => RuneStock.Quantity(RuneStockSeed, i) - RuneStockSold.Count(x => x == i);
 		public int RunGuardians;
 		private int riftCooldown;
 		private bool rightWasHeld;
@@ -196,10 +222,15 @@ namespace Terralayer.Common.Players
 			tag["unlockedKits"] = UnlockedKits.ToList();
 			tag["poolOff"] = PoolOff.ToList();
 			tag["trophies"] = Trophies.ToList();
+			tag["chartsTaken"] = ChartsTaken.ToList();
+			tag["atlasTaken"] = AtlasTaken;
 			tag["worlds"] = InitializedWorlds.ToList();
 			tag["revealNext"] = RevealNextFloor;
 			tag["blessings"] = PendingBlessings;
 			tag["runeStock"] = RuneStockSeed;
+			tag["rewardsMuted"] = RewardsMuted;
+			tag["roomsExplored"] = RoomsExplored.ToList();
+			tag["kindsSeen"] = KindsSeen.ToList();
 			tag["runeSold"] = RuneStockSold;
 		}
 
@@ -227,10 +258,17 @@ namespace Terralayer.Common.Players
 				? new HashSet<string>(Safe(() => tag.GetList<string>("poolOff"), (IList<string>)new List<string>()))
 				: new HashSet<string>(UnlockedKits.Where(key => ClassKits.All.Any(k => k.Parent == key && UnlockedKits.Contains(k.Key))));
 			Trophies = new HashSet<int>(Safe(() => tag.GetList<int>("trophies"), (IList<int>)new List<int>()));
+			ChartsTaken = new HashSet<int>(Safe(() => tag.GetList<int>("chartsTaken"), (IList<int>)new List<int>()));
+			AtlasTaken = Safe(() => tag.GetBool("atlasTaken"), false);
 			InitializedWorlds = new HashSet<string>(Safe(() => tag.GetList<string>("worlds"), (IList<string>)new List<string>()));
 			RevealNextFloor = Safe(() => tag.GetBool("revealNext"), false);
 			PendingBlessings = Safe(() => tag.GetInt("blessings"), 0);
 			RuneStockSeed = Safe(() => tag.GetInt("runeStock"), 0);
+			RewardsMuted = Safe(() => tag.GetBool("rewardsMuted"), false);
+			var explored = Safe(() => tag.GetList<int>("roomsExplored").ToList(), new List<int>());
+			for (int i = 0; i < RoomsExplored.Length && i < explored.Count; i++)
+				RoomsExplored[i] = explored[i];
+			KindsSeen = Safe(() => tag.GetList<int>("kindsSeen").ToHashSet(), new HashSet<int>());
 			RuneStockSold = Safe(() => tag.GetList<int>("runeSold").ToList(), new List<int>());
 			if (RuneStockSeed == 0)
 				RefreshRuneStock(quiet: true);
@@ -360,9 +398,15 @@ namespace Terralayer.Common.Players
 		/// <summary>
 		/// Empties inventory, every equipment loadout, modded accessory slots and banks; dismisses minions and pets and
 		/// clears buffs. Coins (and runes) can be kept.
+		/// 1.3.4: <paramref name="keepCosmetics"/> keeps vanity and dyes (worn, carried, in a loadout or in the safe) for
+		/// the next heir: looks are the family's, not the heir's. Only true vanity counts: real armour or accessories
+		/// parked in a vanity slot are still cleared, so those slots can't smuggle gear between heirs.
 		/// </summary>
-		public void Wipe(bool keepCoins, bool keepRunes = false, bool keepBankCoins = true)
+		public void Wipe(bool keepCoins, bool keepRunes = false, bool keepBankCoins = true, bool keepCosmetics = false)
 		{
+			// (Every TurnToAir here is a full reset: the plain one leaves the old item's headSlot/bodySlot/legSlot behind,
+			// and vanilla draws armour straight from those, so a wiped heir's successor appeared to wear the old armour.)
+			bool Keep(Item i) => keepCosmetics && IsCosmetic(i);
 			for (int i = 0; i < Player.inventory.Length; i++) {
 				Item it = Player.inventory[i];
 				if (keepCoins && Coins.ValueOf(it) > 0)
@@ -371,26 +415,28 @@ namespace Terralayer.Common.Players
 					continue; // secret-quest rewards stay with the family
 				if (keepRunes && IsRune(it))
 					continue;
-				it.TurnToAir();
+				if (Keep(it))
+					continue;
+				it.TurnToAir(fullReset: true);
 			}
-			foreach (Item[] set in new[] { Player.armor, Player.dye, Player.miscEquips, Player.miscDyes })
-				foreach (Item i in set)
-					i.TurnToAir();
-			// The safe is the family vault: coins and runes stashed there survive every heir. Anything else in it doesn't.
+			WipeEquipment(Player.armor, Player.dye, Keep);
+			foreach (Item i in Player.miscEquips)
+				i.TurnToAir(fullReset: true);
+			foreach (Item i in Player.miscDyes)
+				if (!Keep(i))
+					i.TurnToAir(fullReset: true);
+			// The safe is the family vault: coins and runes stashed there survive every heir (and vanity and dyes, with
+			// keepCosmetics). Anything else in it doesn't.
 			foreach (Item[] bank in Coins.Banks(Player))
 				foreach (Item i in bank)
-					if (!keepBankCoins || Coins.ValueOf(i) == 0 && !IsRune(i))
-						i.TurnToAir();
-			foreach (EquipmentLoadout loadout in Player.Loadouts) {
-				foreach (Item i in loadout.Armor)
-					i.TurnToAir();
-				foreach (Item i in loadout.Dye)
-					i.TurnToAir();
-			}
-			ClearModdedAccessorySlots();
-			Player.trashItem.TurnToAir();
-			if (Player.whoAmI == Main.myPlayer && !Main.mouseItem.IsAir && Coins.ValueOf(Main.mouseItem) == 0)
-				Main.mouseItem.TurnToAir();
+					if (!keepBankCoins || Coins.ValueOf(i) == 0 && !IsRune(i) && !Keep(i))
+						i.TurnToAir(fullReset: true);
+			foreach (EquipmentLoadout loadout in Player.Loadouts)
+				WipeEquipment(loadout.Armor, loadout.Dye, Keep);
+			ClearModdedAccessorySlots(keepCosmetics);
+			Player.trashItem.TurnToAir(fullReset: true);
+			if (Player.whoAmI == Main.myPlayer && !Main.mouseItem.IsAir && Coins.ValueOf(Main.mouseItem) == 0 && !Keep(Main.mouseItem))
+				Main.mouseItem.TurnToAir(fullReset: true);
 
 			// Summons and pets outlive their items unless dismissed.
 			foreach (Projectile proj in Main.ActiveProjectiles)
@@ -401,11 +447,28 @@ namespace Terralayer.Common.Players
 					Player.DelBuff(b);
 		}
 
+		/// <summary>
+		/// Armour and accessory slots 0-9 are always cleared; the vanity slots (10-19) keep true vanity when
+		/// <paramref name="keep"/> says so, and dye slots keep their dyes.
+		/// </summary>
+		private static void WipeEquipment(Item[] armor, Item[] dye, Func<Item, bool> keep)
+		{
+			for (int s = 0; s < armor.Length; s++)
+				if (s < 10 || !keep(armor[s]))
+					armor[s].TurnToAir(fullReset: true);
+			foreach (Item d in dye)
+				if (!keep(d))
+					d.TurnToAir(fullReset: true);
+		}
+
+		/// <summary>Vanity clothing, vanity accessories, dyes and hair dyes.</summary>
+		public static bool IsCosmetic(Item i) => i != null && !i.IsAir && (i.vanity || i.dye > 0 || i.hairDye >= 0);
+
 		/// <summary>Weapon runes, armour runes and sealed Rune Pouches: what the safe keeps for the family besides coins.</summary>
 		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch);
 
 		/// <summary>Extra accessory slots added by other mods live outside the vanilla arrays.</summary>
-		private void ClearModdedAccessorySlots()
+		private void ClearModdedAccessorySlots(bool keepCosmetics)
 		{
 			try {
 				Type t = typeof(ModPlayer).Assembly.GetType("Terraria.ModLoader.Default.ModAccessorySlotPlayer");
@@ -414,7 +477,8 @@ namespace Terralayer.Common.Players
 				foreach (string name in new[] { "exAccessorySlot", "exDyesAccessory" })
 					if (t.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(slots) is Item[] items)
 						foreach (Item i in items)
-							i?.TurnToAir();
+							if (!(keepCosmetics && IsCosmetic(i)))
+								i?.TurnToAir(fullReset: true);
 				// Each equipment loadout keeps its own copy of those slots; left alone, old gear came back (and kept
 				// working) after a death.
 				if (t.GetField("exLoadouts", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(slots) is Array loadouts)
@@ -422,7 +486,8 @@ namespace Terralayer.Common.Players
 						foreach (string prop in new[] { "ExAccessorySlot", "ExDyesAccessory" })
 							if (l?.GetType().GetProperty(prop)?.GetValue(l) is Item[] copy)
 								foreach (Item i in copy)
-									i?.TurnToAir();
+									if (!(keepCosmetics && IsCosmetic(i)))
+										i?.TurnToAir(fullReset: true);
 			}
 			catch (Exception e) {
 				Mod.Logger.Debug("Couldn't clear modded accessory slots: " + e.Message);
@@ -435,7 +500,7 @@ namespace Terralayer.Common.Players
 			RuneStockSeed = Main.rand.Next(1, int.MaxValue);
 			RuneStockSold.Clear();
 			if (!quiet && TerralayerWorld.Instance.HasBuilt("Sanctum"))
-				Main.NewText("The Runeweaver has new runes in stock.", new Color(200, 160, 255));
+				Main.NewText(Loc.T("The Runeweaver has new runes in stock."), new Color(200, 160, 255));
 		}
 
 		public override void PostBuyItem(NPC vendor, Item[] shopInventory, Item item)
@@ -446,9 +511,20 @@ namespace Terralayer.Common.Players
 			}
 			if (vendor.type == ModContent.GetInstance<Content.NPCs.Runeweaver>().Type && (item.ModItem is RuneItem || item.ModItem is ArmorRuneItem)) {
 				List<Item> stock = RuneStock.Generate(RuneStockSeed);
+				Content.NPCs.Runeweaver.SetShopStock(item, -1); // the copy you bought isn't on a shelf any more
 				for (int i = 0; i < stock.Count; i++)
-					if (!RuneStockSold.Contains(i) && RuneStock.Same(stock[i], item)) {
+					if (RuneStockLeft(i) > 0 && RuneStock.Same(stock[i], item)) {
 						RuneStockSold.Add(i);
+						int left = RuneStockLeft(i);
+						// Count the shelf down, and empty it when the last copy goes.
+						for (int s = 0; s < shopInventory.Length; s++)
+							if (shopInventory[s] != null && !shopInventory[s].IsAir && RuneStock.Same(shopInventory[s], stock[i])) {
+								if (left <= 0)
+									shopInventory[s].TurnToAir(fullReset: true);
+								else
+									Content.NPCs.Runeweaver.SetShopStock(shopInventory[s], left);
+								break;
+							}
 						break;
 					}
 			}
@@ -696,7 +772,7 @@ namespace Terralayer.Common.Players
 			RefinedWeapon.Of(weapon).Spare = true;
 			Give(weapon);
 			GiveAmmoFor(weapon);
-			Main.NewText($"{HeirTitle} picks up a spare {weapon.Name}.", ClassInfo.Color);
+			Main.NewText(Loc.T("{0} picks up a spare {1}.", HeirTitle, weapon.Name), ClassInfo.Color);
 		}
 
 		/// <summary>Sustained abilities drain charge. There's no passive refill: charge comes from hitting things and from restoration.</summary>
@@ -749,11 +825,11 @@ namespace Terralayer.Common.Players
 				}
 
 				RefinedWeapon.Merge(Player.inventory[target], Player.inventory[material]);
-				Player.inventory[material].TurnToAir();
+				Player.inventory[material].TurnToAir(fullReset: true);
 				seen[item.type] = target;
 				var merged = RefinedWeapon.Of(Player.inventory[target]);
 				string progress = merged.Level >= RefinedWeapon.MaxLevel ? "max" : $"{merged.Fusion}/{merged.Level}";
-				CombatText.NewText(Player.Hitbox, RarityDefs.Color(merged.Rarity), $"Fused! {Player.inventory[target].Name} +{merged.Level - 1} ({progress})", true);
+				CombatText.NewText(Player.Hitbox, RarityDefs.Color(merged.Rarity), Loc.T("Fused! {0} +{1} ({2})", Player.inventory[target].Name, merged.Level - 1, progress), true);
 				SoundEngine.PlaySound(SoundID.Item37, Player.Center);
 
 				// A coin-flip chance the merge can push the weapon to the next stage of its line - your choice.
@@ -779,15 +855,15 @@ namespace Terralayer.Common.Players
 		{
 			RefinedWeapon ra = RefinedWeapon.Of(Player.inventory[a]), rb = RefinedWeapon.Of(Player.inventory[b]);
 			if (ra.Spare && rb.Spare) {
-				Player.inventory[b].TurnToAir();
+				Player.inventory[b].TurnToAir(fullReset: true);
 				return a;
 			}
 			int spare = ra.Spare ? a : b, other = ra.Spare ? b : a;
 			Item s = Player.inventory[spare], o = Player.inventory[other];
 			if (RefinedWeapon.Of(o).TotalFusions < RefinedWeapon.Of(s).TotalFusions)
 				return other;
-			CombatText.NewText(Player.Hitbox, new Color(190, 190, 205), $"Your own {o.Name} is back: the spare is put away");
-			s.TurnToAir();
+			CombatText.NewText(Player.Hitbox, new Color(190, 190, 205), Loc.T("Your own {0} is back: the spare is put away", o.Name));
+			s.TurnToAir(fullReset: true);
 			return other;
 		}
 
@@ -815,9 +891,9 @@ namespace Terralayer.Common.Players
 				}
 				Item merged = AccessoryForge.Merge(keep.arr[keep.index], item);
 				keep.arr[keep.index] = merged;
-				item.TurnToAir();
+				item.TurnToAir(fullReset: true);
 				var f = AccessoryForge.Of(merged);
-				CombatText.NewText(Player.Hitbox, AccessoryForge.ColorFor(f.Stage), $"Forged! {merged.Name} (stage {f.Stage})", true);
+				CombatText.NewText(Player.Hitbox, AccessoryForge.ColorFor(f.Stage), Loc.T("Forged! {0} (stage {1})", merged.Name, f.Stage), true);
 				SoundEngine.PlaySound(SoundID.Item37, Player.Center);
 				return; // one merge per pass
 			}
@@ -845,18 +921,18 @@ namespace Terralayer.Common.Players
 				int best = (Player.inventory[used[0]].ModItem as RuneItem).Chance;
 				Rarity next = pair.Key.Item2 + 1;
 				foreach (int i in used)
-					Player.inventory[i].TurnToAir();
+					Player.inventory[i].TurnToAir(fullReset: true);
 				Player.inventory[used[0]] = RuneItem.Create(pair.Key.Item1, next, chance: RuneOdds.Fused(next, best));
-				CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), $"Runes fused! ({RuneOdds.Fused(next, best)}% odds)", true);
+				CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), Loc.T("Runes fused! ({0}% odds)", RuneOdds.Fused(next, best)), true);
 			}
 			foreach (var pair in armor.Where(p => p.Value.Count >= 3)) {
 				var used = pair.Value.OrderByDescending(i => (Player.inventory[i].ModItem as ArmorRuneItem).Chance).Take(3).ToList();
 				int best = (Player.inventory[used[0]].ModItem as ArmorRuneItem).Chance;
 				Rarity next = pair.Key.Item2 + 1;
 				foreach (int i in used)
-					Player.inventory[i].TurnToAir();
+					Player.inventory[i].TurnToAir(fullReset: true);
 				Player.inventory[used[0]] = ArmorRuneItem.Create(pair.Key.Item1, next, chance: RuneOdds.Fused(next, best));
-				CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), $"Runes fused! ({RuneOdds.Fused(next, best)}% odds)", true);
+				CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), Loc.T("Runes fused! ({0}% odds)", RuneOdds.Fused(next, best)), true);
 			}
 		}
 
@@ -872,11 +948,26 @@ namespace Terralayer.Common.Players
 			string from = Player.inventory[slot].Name;
 			Player.inventory[slot] = evolved;
 			SoundEngine.PlaySound(SoundID.Item119, Player.Center);
-			Main.NewText($"{from} evolves into {evolved.Name}!", RarityDefs.Color(RefinedWeapon.Of(evolved).Rarity));
+			Main.NewText(Loc.T("{0} evolves into {1}!", from, evolved.Name), RarityDefs.Color(RefinedWeapon.Of(evolved).Rarity));
 			Player.GetModPlayer<Quests.QuestPlayer>().OnEvolved();
 		}
 
 		public void DeclineEvolution() => PendingEvolutionSlot = -1;
+
+		/// <summary>The /tl evolve test: offers the evolution for the held weapon straight away (if its line has a next stage).</summary>
+		public string TestEvolution()
+		{
+			int slot = Player.selectedItem;
+			Item item = Player.inventory[slot];
+			if (RefinedWeapon.Of(item) == null)
+				return Loc.T("Hold a Terralayer weapon (one from the Depths) in your hotbar first.");
+			if (Loot.EvolutionOf(item.type) <= 0)
+				return Loc.T("{0} is the last stage of its line: nothing to evolve into.", item.Name);
+			PendingEvolutionSlot = slot;
+			PendingEvolutionType = item.type;
+			SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+			return null;
+		}
 
 		// ------------------------------------------------------------------ class ability
 
@@ -888,8 +979,7 @@ namespace Terralayer.Common.Players
 				ToggleAbility();
 			if (KeybindSystem.Estate.JustPressed)
 				ModContent.GetInstance<UISystem>().ToggleEstate();
-			if (KeybindSystem.Map.JustPressed)
-				ModContent.GetInstance<UISystem>().ToggleMap();
+			// (The map opens on vanilla's Map key: UISystem hooks Player.TryOpeningFullscreenMap.)
 		}
 
 		public void Teleport(Vector2 pos, int style)
@@ -912,7 +1002,7 @@ namespace Terralayer.Common.Players
 				Player.statLife = Math.Max(1, Player.statLifeMax2 * 3 / 10);
 				Player.immune = true;
 				Player.immuneTime = 120;
-				CombatText.NewText(Player.Hitbox, new Color(255, 120, 120), "Second Wind!", true);
+				CombatText.NewText(Player.Hitbox, new Color(255, 120, 120), Loc.T("Second Wind!"), true);
 				SoundEngine.PlaySound(SoundID.Item119, Player.Center);
 				return false;
 			}
@@ -921,7 +1011,7 @@ namespace Terralayer.Common.Players
 				stashedCoins = Coins.InPurse(Player);
 				for (int i = 0; i < Player.inventory.Length; i++)
 					if (Coins.ValueOf(Player.inventory[i]) > 0)
-						Player.inventory[i].TurnToAir();
+						Player.inventory[i].TurnToAir(fullReset: true);
 			}
 			return true;
 		}
@@ -934,6 +1024,8 @@ namespace Terralayer.Common.Players
 			// The new-heir screen comes first, so nothing below can ever skip it.
 			bool wasInRun = InRun;
 			InRun = false;
+			if (wasInRun)
+				ReopenCartographer();
 			AbilityOn = false;
 			ResetAbilityState();
 			PendingEvolutionSlot = -1;
@@ -957,13 +1049,13 @@ namespace Terralayer.Common.Players
 				};
 				Player.GetModPlayer<Quests.QuestPlayer>().OnDeath();
 				if (wasInRun)
-					fate += $" (floor {RunFloor}: {FloorDefs.Get(RunFloor).Name})";
+					fate += Loc.T(" (floor {0}: {1})", RunFloor, FloorDefs.Get(RunFloor).Name);
 				if (Heir != null) {
 					Ancestors.Insert(0, new AncestorRecord { Name = HeirTitle, Class = Class, Generation = Generation, Fate = fate });
 					if (Ancestors.Count > 15)
 						Ancestors.RemoveRange(15, Ancestors.Count - 15);
 				}
-				Wipe(keepCoins: false);
+				Wipe(keepCoins: false, keepCosmetics: true);
 			}
 			catch (Exception e) {
 				Mod.Logger.Error("Error while handling an heir's death", e);
@@ -1002,24 +1094,49 @@ namespace Terralayer.Common.Players
 		/// </summary>
 		public List<string> HeirPool()
 		{
+			EnsurePathsInPool();
 			var pool = UnlockedKits.Where(k => !PoolOff.Contains(k)).ToList();
 			return pool.Count > 0 ? pool : UnlockedKits.ToList();
 		}
 
 		public bool InPool(string key) => UnlockedKits.Contains(key) && !PoolOff.Contains(key);
 
-		/// <summary>Puts an unlocked class into the heir pool or takes it out. The pool can't be emptied.</summary>
+		/// <summary>The unlocked, non-secret classes of <paramref name="path"/> still in the heir pool.</summary>
+		private int InPoolOfPath(HeirClass path) => UnlockedKits.Select(ClassKits.Get)
+			.Count(k => k != null && k.Path == path && !ClassKits.IsSideClass(k) && !PoolOff.Contains(k.Key));
+
+		/// <summary>
+		/// 1.3.4: every class path you've unlocked keeps at least one class in the heir pool (taking them all out used to
+		/// shrink the pool to a single class). Older saves that did are mended here: the path's highest unlocked class
+		/// goes back in. Secret classes aren't held to this.
+		/// </summary>
+		private void EnsurePathsInPool()
+		{
+			foreach (var group in UnlockedKits.Select(ClassKits.Get).Where(k => k != null && !ClassKits.IsSideClass(k)).GroupBy(k => k.Path))
+				if (group.All(k => PoolOff.Contains(k.Key)))
+					PoolOff.Remove(group.OrderByDescending(k => k.Tier).First().Key);
+		}
+
+		/// <summary>
+		/// Puts an unlocked class into the heir pool or takes it out. 1.3.4: each class path keeps at least one class in
+		/// the pool; secret classes can be taken out freely.
+		/// </summary>
 		public bool TogglePool(string key, out string why)
 		{
 			why = null;
-			if (!UnlockedKits.Contains(key)) {
-				why = "Unlock that class first.";
+			ClassKit kit = ClassKits.Get(key);
+			if (kit == null || !UnlockedKits.Contains(key)) {
+				why = Loc.T("Unlock that class first.");
 				return false;
 			}
 			if (PoolOff.Remove(key))
 				return true;
+			if (!ClassKits.IsSideClass(kit) && InPoolOfPath(kit.Path) <= 1) {
+				why = Loc.T("At least one {0} class has to stay in the heir pool.", ClassDefs.Get(kit.Path).Name);
+				return false;
+			}
 			if (UnlockedKits.Count(k => !PoolOff.Contains(k)) <= 1) {
-				why = "At least one class has to stay in the heir pool.";
+				why = Loc.T("At least one class has to stay in the heir pool.");
 				return false;
 			}
 			PoolOff.Add(key);
@@ -1063,14 +1180,14 @@ namespace Terralayer.Common.Players
 			if (!HeraldryBuilt || !PendingHeirChoice || kit == null || !HeirPool().Contains(kit.Key))
 				return false;
 			if (!Player.BuyItem(ClassFee(kit))) {
-				Main.NewText("The heralds want their fee first.", Color.OrangeRed);
+				Main.NewText(Loc.T("The heralds want their fee first."), Color.OrangeRed);
 				return false;
 			}
 			int startLevel = 1 + Upgrades[(int)UpgradeType.ForgeMastery];
 			float affinity = 0.25f * Upgrades[(int)UpgradeType.RuneAffinity];
 			HeirOptions = HeirGenerator.Roll(new[] { kit.Key }, 3, startLevel, affinity);
 			SoundEngine.PlaySound(SoundID.Coins);
-			Main.NewText($"The heralds trace the bloodline: three {kit.Name}s step forward.", ClassDefs.Get(kit.Path).Color);
+			Main.NewText(Loc.T("The heralds trace the bloodline: three {0}s step forward.", kit.Name), ClassDefs.Get(kit.Path).Color);
 			return true;
 		}
 
@@ -1086,7 +1203,7 @@ namespace Terralayer.Common.Players
 			Charge = MaxCharge;
 			AbilityOn = false;
 			refill = true;
-			Main.NewText($"Generation {Generation}: {HeirTitle} the {Heir.ClassLabel} takes up the family name.", ClassInfo.Color);
+			Main.NewText(Loc.T("Generation {0}: {1} the {2} takes up the family name.", Generation, HeirTitle, Heir.ClassLabel), ClassInfo.Color);
 			GiveKit();
 			if (Player.dead)
 				Player.respawnTimer = 0; // rise at once
@@ -1211,6 +1328,21 @@ namespace Terralayer.Common.Players
 		{
 			if (item == null || item.IsAir)
 				return;
+			// 1.3.4: onto a matching stack first (potions, ammo...), then into a free slot. It used to always take a
+			// new slot, so potions from rewards and the kit lay in separate stacks.
+			if (item.maxStack > 1) {
+				item = item.Clone();
+				for (int i = 0; i < 58 && item.stack > 0; i++) {
+					Item slot = Player.inventory[i];
+					if (slot.IsAir || slot.type != item.type || slot.stack >= slot.maxStack || !ItemLoader.CanStack(slot, item))
+						continue;
+					int add = Math.Min(item.stack, slot.maxStack - slot.stack);
+					slot.stack += add;
+					item.stack -= add;
+				}
+				if (item.stack <= 0)
+					return;
+			}
 			for (int i = 0; i < 50; i++) {
 				if (Player.inventory[i].IsAir) {
 					Player.inventory[i] = item.Clone();
@@ -1226,7 +1358,7 @@ namespace Terralayer.Common.Players
 		public void RequestEnterRun(int floor = 1)
 		{
 			if (PendingHeirChoice || Heir == null) {
-				Main.NewText("Choose your heir first.", Color.OrangeRed);
+				Main.NewText(Loc.T("Choose your heir first."), Color.OrangeRed);
 				return;
 			}
 			if (InRun)
@@ -1235,10 +1367,10 @@ namespace Terralayer.Common.Players
 			long taken = Coins.TakePurseShare(Player, TollPercent);
 			long fromSafe = Coins.TakeBankShare(Player, SafeTollPercent);
 			if (taken > 0 || fromSafe > 0) {
-				string parts = (taken > 0 ? $"{Coins.Format(taken)} from your purse ({TollPercent}%)" : "")
+				string parts = (taken > 0 ? Loc.T("{0} from your purse ({1}%)", Coins.Format(taken), TollPercent) : "")
 					+ (taken > 0 && fromSafe > 0 ? " and " : "")
-					+ (fromSafe > 0 ? $"{Coins.Format(fromSafe)} from your safe ({SafeTollPercent}%)" : "");
-				Main.NewText($"The Gatekeeper takes {parts} as toll.", new Color(220, 190, 120));
+					+ (fromSafe > 0 ? Loc.T("{0} from your safe ({1}%)", Coins.Format(fromSafe), SafeTollPercent) : "");
+				Main.NewText(Loc.T("The Gatekeeper takes {0} as toll.", parts), new Color(220, 190, 120));
 			}
 
 			float goldMult = GoldFind;
@@ -1282,7 +1414,7 @@ namespace Terralayer.Common.Players
 						names.Add($"{Boons.Get(b).Name} ({Boons.Get(b).PerStack})");
 					}
 					PendingBlessings = 0;
-					Main.NewText("Blessings go with you: " + string.Join(", ", names), new Color(255, 215, 140));
+					Main.NewText(Loc.T("Blessings go with you: ") + string.Join(", ", names), new Color(255, 215, 140));
 				}
 			}
 			ChartActive = false;
@@ -1291,20 +1423,20 @@ namespace Terralayer.Common.Players
 				RiftSurge();
 
 			var info = FloorDefs.Get(floor);
-			Main.NewText($"Floor {floor}: {info.Name}. {info.Flavor}", new Color(120, 220, 255));
-			Main.NewText("New rooms stay sealed until the room you're in is cleared, but you can always fall back to rooms you've explored. Find the guardian's arena. Right-click rifts to travel.", new Color(170, 170, 190));
+			Main.NewText(Loc.T("Floor {0}: {1}. {2}", floor, info.Name, info.Flavor), new Color(120, 220, 255));
+			Main.NewText(Loc.T("New rooms stay sealed until the room you're in is cleared, but you can always fall back to rooms you've explored. Find the guardian's arena. Right-click rifts to travel."), new Color(170, 170, 190));
 
 			if (RevealNextFloor) {
 				// A chart bought before 1.3.3 (they revealed whichever floor came next).
 				RevealNextFloor = false;
 				ChartActive = true;
-				Main.NewText("The Cartographer's chart reveals this floor.", new Color(200, 230, 160));
+				Main.NewText(Loc.T("The Cartographer's chart reveals this floor."), new Color(200, 230, 160));
 			}
 			else if (UseChartFor(floor)) {
 				ChartActive = true;
-				Main.NewText($"Your chart of floor {floor} fills itself in: every room and rift.", new Color(200, 230, 160));
+				Main.NewText(Loc.T("Your chart of floor {0} fills itself in: every room and rift.", floor), new Color(200, 230, 160));
 				if (Secrets.EmpressCourt.PortalShown(this))
-					Main.NewText("One corner of the chart won't stay one colour. Somewhere on this floor, a prismatic rift waits...", Main.DiscoColor);
+					Main.NewText(Loc.T("One corner of the chart won't stay one colour. Somewhere on this floor, a prismatic rift waits..."), Main.DiscoColor);
 			}
 			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnArrive(floor, newRun);
 		}
@@ -1314,7 +1446,7 @@ namespace Terralayer.Common.Players
 		{
 			for (int i = 0; i < Player.inventory.Length; i++)
 				if (Player.inventory[i].ModItem is FloorChart c && c.Floor == floor) {
-					Player.inventory[i].TurnToAir();
+					Player.inventory[i].TurnToAir(fullReset: true);
 					return true;
 				}
 			return false;
@@ -1327,10 +1459,18 @@ namespace Terralayer.Common.Players
 				pendingEnd = how;
 		}
 
+		/// <summary>Back from the Depths (portal, death or a side trip out of the run): the Cartographer's scrolls unroll again.</summary>
+		private void ReopenCartographer()
+		{
+			ChartsTaken.Clear();
+			AtlasTaken = false;
+		}
+
 		private void FinishRun(RunEnd how)
 		{
 			if (!InRun)
 				return;
+			ReopenCartographer();
 			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnRunEnd(how);
 			long purse = Coins.InPurse(Player);
 			long bonus = how switch {
@@ -1356,9 +1496,9 @@ namespace Terralayer.Common.Players
 				Coins.PutInInventory(Player, bonus);
 
 			string msg = how switch {
-				RunEnd.Conquered => $"THE DEPTHS ARE CONQUERED! {HeirTitle} returns a legend. (+{Coins.FormatPlain(bonus)} glory bonus)",
-				RunEnd.Victory => $"{HeirTitle} returns home victorious. (+{Coins.FormatPlain(bonus)} homecoming bonus)",
-				_ => $"{HeirTitle} retreats to the homestead with everything they carry."
+				RunEnd.Conquered => Loc.T("THE DEPTHS ARE CONQUERED! {0} returns a legend. (+{1} glory bonus)", HeirTitle, Coins.FormatPlain(bonus)),
+				RunEnd.Victory => Loc.T("{0} returns home victorious. (+{1} homecoming bonus)", HeirTitle, Coins.FormatPlain(bonus)),
+				_ => Loc.T("{0} retreats to the homestead with everything they carry.", HeirTitle)
 			};
 			Main.NewText(msg, new Color(255, 215, 80));
 		}
@@ -1385,8 +1525,13 @@ namespace Terralayer.Common.Players
 			}
 			RoomPlan room = depths.RoomOf(Player);
 			if (room != null && !Player.dead) {
-				if (VisitedRooms.Add(room.Id))
+				if (VisitedRooms.Add(room.Id)) {
 					Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnRoomEntered(depths.Floor, room);
+					// 1.3.4: the family's exploration record, for the Cartographer's charts.
+					if (depths.Floor > 0 && depths.Floor < RoomsExplored.Length)
+						RoomsExplored[depths.Floor]++;
+					KindsSeen.Add(depths.Floor * 16 + (int)room.Kind);
+				}
 				if (!InRun && !pendingEnd.HasValue) {
 					InRun = true;
 					RunFloor = depths.Floor;
@@ -1559,6 +1704,7 @@ namespace Terralayer.Common.Players
 			if (InRun) {
 				pendingEnd = null;
 				InRun = false;
+				ReopenCartographer();
 				AbilityOn = false;
 				ResetAbilityState();
 				BloodDebt = 0f;
@@ -1585,6 +1731,7 @@ namespace Terralayer.Common.Players
 			if (InRun) {
 				pendingEnd = null;
 				InRun = false;
+				ReopenCartographer();
 				AbilityOn = false;
 				ResetAbilityState();
 				BloodDebt = 0f;
@@ -1603,9 +1750,9 @@ namespace Terralayer.Common.Players
 			var depths = DepthsSystem.Instance;
 			riftCooldown = 30;
 			if (!depths.RiftActive(rift)) {
-				string why = rift.Kind != RiftKind.Link ? "Defeat the guardian first"
-					: rift.Room == depths.Plan.BossRoom ? "No escape mid-fight!"
-					: "Clear this room to go somewhere new (explored rooms stay open)";
+				string why = rift.Kind != RiftKind.Link ? Loc.T("Defeat the guardian first")
+					: rift.Room == depths.Plan.BossRoom ? Loc.T("No escape mid-fight!")
+					: Loc.T("Clear this room to go somewhere new (explored rooms stay open)");
 				CombatText.NewText(Player.Hitbox, Color.Gray, why);
 				return;
 			}
@@ -1623,7 +1770,7 @@ namespace Terralayer.Common.Players
 				case RiftKind.Retreat:
 					if (retreatConfirm <= 0) {
 						retreatConfirm = 180;
-						CombatText.NewText(Player.Hitbox, Color.Orange, "Right-click again to abandon the descent", true);
+						CombatText.NewText(Player.Hitbox, Color.Orange, Loc.T("Right-click again to abandon the descent"), true);
 						return;
 					}
 					EndRun(RunEnd.Retreat);
@@ -1657,18 +1804,18 @@ namespace Terralayer.Common.Players
 					BloodDebt += 0.15f;
 					Give(Loot.RollRune(2, rng));
 					SoundEngine.PlaySound(SoundID.NPCDeath13, Player.Center);
-					Main.NewText("The Blood Altar drinks deep and grants a powerful rune.", color);
+					Main.NewText(Loc.T("The Blood Altar drinks deep and grants a powerful rune."), color);
 					break;
 
 				case ShrineType.Fortune: {
 					long price = Shrines.FortunePrice(depths.Floor);
 					if (!Player.BuyItem(price)) {
-						Main.NewText($"The Fortune Altar wants {Coins.Format(price)}.", color);
+						Main.NewText(Loc.T("The Fortune Altar wants {0}.", Coins.Format(price)), color);
 						return;
 					}
 					Give(Loot.RollMain(depths.Floor + 1, Class, 1, rng, 0.3, 0.5));
 					SoundEngine.PlaySound(SoundID.Coins, Player.Center);
-					Main.NewText("The Fortune Altar accepts your offering.", color);
+					Main.NewText(Loc.T("The Fortune Altar accepts your offering."), color);
 					break;
 				}
 
@@ -1678,7 +1825,7 @@ namespace Terralayer.Common.Players
 					AbilityOn = false;
 					Charge = MaxCharge;
 					SoundEngine.PlaySound(SoundID.Item6, Player.Center);
-					Main.NewText($"The Altar of Change reshapes you: your ability is now {AbilityInfo.AbilityName}.", AbilityInfo.Color);
+					Main.NewText(Loc.T("The Altar of Change reshapes you: your ability is now {0}.", AbilityInfo.AbilityName), AbilityInfo.Color);
 					break;
 				}
 
@@ -1688,7 +1835,7 @@ namespace Terralayer.Common.Players
 					RiftPlan landing = depths.Plan.Rifts.FirstOrDefault(r => r.Room == dest.Id);
 					Point at = landing?.Pos ?? dest.Feature;
 					Teleport(FloorPlan.StandPosition(at, Player), TeleportationStyleID.RodOfDiscord);
-					Main.NewText("The Wayward Shrine flings you elsewhere...", color);
+					Main.NewText(Loc.T("The Wayward Shrine flings you elsewhere..."), color);
 					break;
 				}
 
@@ -1698,7 +1845,7 @@ namespace Terralayer.Common.Players
 					else
 						depths.SpawnTrialChampion(Player);
 					SoundEngine.PlaySound(SoundID.Roar, Player.Center);
-					Main.NewText("The Shrine of Trials summons a champion. Prove yourself.", color);
+					Main.NewText(Loc.T("The Shrine of Trials summons a champion. Prove yourself."), color);
 					break;
 
 				case ShrineType.Spring:
@@ -1708,23 +1855,23 @@ namespace Terralayer.Common.Players
 					Player.AddBuff(BuffID.Ironskin, 60 * 180);
 					Player.AddBuff(BuffID.Endurance, 60 * 120);
 					SoundEngine.PlaySound(SoundID.Item4, Player.Center);
-					Main.NewText("The Healing Spring restores you.", color);
+					Main.NewText(Loc.T("The Healing Spring restores you."), color);
 					break;
 
 				case ShrineType.Gamble: {
 					long stake = Math.Max(Coins.Gold, Coins.InPurse(Player) / 5);
 					if (!Player.BuyItem(stake)) {
-						Main.NewText($"The Gambler's Shrine wants a stake of at least {Coins.Format(stake)}.", color);
+						Main.NewText(Loc.T("The Gambler's Shrine wants a stake of at least {0}.", Coins.Format(stake)), color);
 						return;
 					}
 					if (rng.NextDouble() < 0.5) {
 						Coins.PutInInventory(Player, stake * 5 / 2);
 						SoundEngine.PlaySound(SoundID.Coins, Player.Center);
-						Main.NewText($"Fortune smiles! You win {Coins.Format(stake * 5 / 2)}.", color);
+						Main.NewText(Loc.T("Fortune smiles! You win {0}.", Coins.Format(stake * 5 / 2)), color);
 					}
 					else {
 						SoundEngine.PlaySound(SoundID.NPCDeath6, Player.Center);
-						Main.NewText($"The shrine swallows your {Coins.Format(stake)}.", color);
+						Main.NewText(Loc.T("The shrine swallows your {0}.", Coins.Format(stake)), color);
 					}
 					break;
 				}
@@ -1732,13 +1879,13 @@ namespace Terralayer.Common.Players
 				case ShrineType.Refinement: {
 					var held = RefinedWeapon.Of(Player.HeldItem);
 					if (held == null || held.Level >= RefinedWeapon.MaxLevel) {
-						Main.NewText("Hold a weapon (below max refinement) to offer it to the shrine.", color);
+						Main.NewText(Loc.T("Hold a weapon (below max refinement) to offer it to the shrine."), color);
 						return;
 					}
 					BloodDebt += 0.10f;
 					held.AddFusions(held.Level - held.Fusion); // a full level along the curve
 					SoundEngine.PlaySound(SoundID.Item37, Player.Center);
-					Main.NewText($"{Player.HeldItem.Name} is refined to +{held.Level - 1}.", color);
+					Main.NewText(Loc.T("{0} is refined to +{1}.", Player.HeldItem.Name, held.Level - 1), color);
 					break;
 				}
 			}
@@ -1770,7 +1917,7 @@ namespace Terralayer.Common.Players
 			RunGuardians++;
 			Player.GetModPlayer<Quests.QuestPlayer>().OnGuardianSlain(floor);
 			if (Trophies.Add(floor))
-				Main.NewText($"Trophy earned: Guardian of the {FloorDefs.Get(floor).Name}! (+2% damage, +10 max life, permanently)", new Color(255, 215, 80));
+				Main.NewText(Loc.T("Trophy earned: Guardian of the {0}! (+2% damage, +10 max life, permanently)", FloorDefs.Get(floor).Name), new Color(255, 215, 80));
 		}
 	}
 }

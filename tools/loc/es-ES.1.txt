@@ -1,0 +1,225 @@
+1|Poder
+2|+4 % de daño
+3|Vigor
+4|+15 de vida máx.
+5|Piel de piedra
+6|+2 de defensa
+7|Precisión
+8|+3 % de prob. de crítico
+9|Celeridad
+10|+5 % de velocidad de movimiento
+11|Frenesí
+12|+4 % de velocidad de ataque
+13|Renovación
+14|+1 de regeneración de vida
+15|Perspicacia
+16|+20 de maná máx.
+17|Codicia
+18|+6 % de oro encontrado
+19|+{0} % daño
+20|+{0} vida
+21|+{0} def.
+22|+{0} % crít.
+23|+{0} % vel.
+24|+{0} % vel. ataque
+25|+{0} regen.
+26|+{0} maná
+27|+{0} % oro
+28|brutal
+29|acorazado
+30|vampírico
+31|regenerativo
+32|{1} kamikaze {0}
+33|{1} campeón {0}
+34|El mímico sagrado suelta una llave de luz. Algo, en algún lugar, espera ser abierto...
+35|Un descenso {0}: las Profundidades golpean más fuerte y pagan {1:0.##}x el oro.
+36|Piso {0}: {1}. ¡Racha de oro x{2:0.00}!
+37| ({0}: x{1:0.00} de oro)
+38|Algo dorado reluce en esta sala...
+39|Los últimos defensores de la sala huyen a la oscuridad.
+40|¡Emboscada! Brillan presagios azules: llegan una segunda oleada y un campeón. El camino sigue sellado hasta que caigan.
+41|¡Emboscada superada! Las grietas se reabren.
+42|¡Sala despejada!
+43|Todas las cámaras de este piso están despejadas. Solo queda el guardián.
+44|Las grietas se apagan. El guardián de {0} despierta...
+45|El guardián se retira a la oscuridad...
+46|Un cofre sagrado aparece resplandeciendo. Parece esperar una llave.
+47|Se abre un nuevo piso: {0}. El Portero ya puede enviarte allí.
+48|¡las Profundidades han sido conquistadas! Entra en la grieta dorada para volver con gloria
+49|entra en la grieta morada para descender, o en la dorada para guardar tu botín y volver a casa
+50|¡El guardián de {0} ha caído! Aparece un cofre; {1}.
+51|Experto
+52|Maestro
+53|Normal
+54|Normal: las Profundidades tal cual son.
+55|{0}: enemigos y guardianes tienen {1:0}x de vida y golpean {2:0}x más fuerte; cada moneda paga {3:0.##}x.
+56|Salones Olvidados
+57|Salones de piedra desmoronada, sótanos inundados y pasillos con trampas.
+58|Profundidades Verdes
+59|Cavernas cubiertas de maleza, estanques ocultos y jardines a cielo abierto.
+60|Fortaleza de Ceniza
+61|Una fortaleza sobre el inframundo, toda canales de lava y forjas.
+62|Aguja Prismática
+63|Torres de cristal y jardines de nubes, allá arriba donde el aire escasea.
+64|Templo Sumergido
+65|Las ruinas más profundas: trampas de lanzas, salones anegados y el corazón de la selva.
+66|Curar
+67|Recargar
+68|Recobrar el aliento
+69|Vendaje
+70|Claridad
+71|Raciones de campaña
+72|Poción de repuesto
+73|Tónico de piel de hierro
+74|Refinar
+75|Reforjar
+76|Bendición
+77|Bolsa de monedas
+78|Morral de pociones
+79|Restauración total
+80|Amuleto
+81|Arsenal
+82|Bendición doble
+83|Piedra rúnica
+84|Armería
+85|Baratija
+86|Refinamiento doble
+87|Alijo misterioso
+88|Runa ascendente
+89|Triunfo
+90|Obra maestra
+91|Arsenal dorado
+92|Ascensión
+93|Bendición del linaje
+94|Runa legendaria
+95|Afilar
+96|Exaltar
+97|Volver a casa (termina el descenso)
+98|Volver con gloria
+99|Volver a casa con tu botín (+15 % de oro)
+100|Descender al piso {0} (racha de oro +25 %)
+101|Sellada durante el combate
+102|Sellada: despeja esta sala para continuar
+103|Arena del guardián
+104|Retroceder:
+105|Volver a:
+106|Sala de trofeos
+107|Inexplorada
+108|Clic derecho
+109|Demasiado lejos
+110|Forja rúnica (inscribir runas)
+111|{0}: Volver a casa
+112|{0}: El mar oculto
+113|Forja rúnica de campaña (inscribir el equipo que llevas)
+114|{0}: La Corte de la Emperatriz (termina el descenso)
+115|Foso del Slime Rey
+116|La Hondonada Vigilante
+117|La Colmena Real
+118|La Guarida Helada
+119|La Catedral de Huesos
+120|La Fundición de Hierro
+121|La Corte de Cristal
+122|La Espesura
+123|El Altar del Sol
+124|El Santuario Prismático
+125|Arena
+126|Altar de sangre
+127|Altar de la fortuna
+128|Altar del cambio
+129|Santuario errante
+130|Santuario de las pruebas
+131|Manantial curativo
+132|Santuario del jugador
+133|Santuario del refinamiento
+134|ofrecer el 15 % de tu vida máx. (este descenso) por una runa poderosa
+135|ofrecer {0} por equipo de más abajo
+136|cambiar tu habilidad por la de otra senda (hasta que muera este heredero)
+137|ser lanzado a una sala aleatoria de este piso
+138|invocar a un campeón; derrótalo para obtener un arma fuerte
+139|recuperar vida y maná, y obtener bendiciones protectoras
+140|apostar el 20 % de tu bolsa: ganar 2,5x o perderlo
+141|+1 de refinamiento en tu arma empuñada, a cambio del 10 % de tu vida máx. (este descenso)
+142|Guardián
+143|Sir
+144|+10 % de vida máx., +4 de defensa, inmunidad al retroceso al bloquear
+145|Carga de égida
+146|Carga con el escudo hacia el cursor, intocable, derribando enemigos. Después recibes un 40 % menos de daño durante 3 segundos.
+147|Tirador
+148|Centinela
+149|+8 % de daño a distancia, +6 % de crítico a distancia
+150|Tormenta de flechas
+151|Salta hacia atrás e invoca una tormenta de flechas sobre el cursor durante 2 segundos.
+152|Arcano
+153|Mago
+154|+20 de maná máx., +8 % de daño mágico
+155|Órbita arcana
+156|Tres orbes arcanos giran a tu alrededor, quemando lo que tocan y disparando a los enemigos cercanos. Los hechizos cuestan un 40 % menos de maná.
+157|Sombra
+158|Espectro
+159|+10 % de velocidad de movimiento, +5 % de prob. de crítico
+160|Paso sombrío
+161|Teletranspórtate hasta 20 casillas hacia el cursor, intocable por un instante. Tu siguiente golpe en 2 segundos es una emboscada crítica del 150 %.
+162|Guerrero
+163|Saqueador
+164|+10 % de vida máx., +8 % de velocidad cuerpo a cuerpo
+165|Rompetierras
+166|Desplómate contra el suelo y pártelo: ondas de choque brotan a ambos lados. Después entras en furia 5 segundos (+20 % de daño, robo de vida).
+167|Señor de las bestias
+168|Cuidador
+169|+8 % de daño de invocación, +1 espacio de esbirro
+170|Jauría espiritual
+171|Aúlla para llamar a una jauría de tres lobos espectrales que cazan durante 8 segundos. Tus esbirros y látigos infligen un 25 % más mientras tanto.
+172|Caminagrietas
+173|Viajero
+174|+8 % de daño mágico y a distancia; viajar por grietas otorga un impulso de velocidad
+175|Salto de grieta
+176|Abre el mapa del piso y entra directamente en cualquier sala que ya hayas explorado. (En casa: un breve parpadeo.)
+177|Cronomante
+178|Relojero
+179|+6 % de velocidad de ataque; el malestar de pociones pasa un 25 % más rápido
+180|Rebobinar
+181|Vuelve al lugar donde estabas hace 3 segundos, con la vida y el maná que tenías entonces (si eran más), librándote de todo perjuicio.
+182|Llamamareas
+183|Señor de las mareas
+184|+8 % de daño, nada como un pez; las alas de Duque Fishron forman parte del heredero
+185|Tifón
+186|Libera seis tifones afilados que buscan enemigos cerca del cursor.
+187|Espeleólogo
+188|Buscador
+189|+25 % de oro encontrado, +25 % de daño con herramientas; las monedas vuelan hacia ti y los tesoros brillan
+190|Fiebre del oro
+191|Lanza una ráfaga de monedas de oro al cursor y dora a todos los enemigos cercanos (sueltan más monedas). Durante 8 segundos encuentras un 50 % más de oro.
+192|Corsario
+193|Capitán
+194|+8 % de daño cuerpo a cuerpo y a distancia, +8 de defensa (el atuendo pirata es ligero)
+195|Andanada
+196|Dispara una andanada de seis balas de cañón al cursor. Durante 5 segundos después, atacas un 25 % más rápido.
+197|Discordante
+198|Heraldo del caos
+199|+10 % de daño mágico y de invocación; el estado de caos de la vara de la discordia dura la mitad
+200|Discordia
+201|Desgarra el espacio hasta 25 casillas hacia el cursor, intocable durante un segundo. Estallan fragmentos de cristal donde partes y donde aterrizas, y los enemigos cerca del aterrizaje quedan confusos 3 segundos.
+202|Lunarca
+203|Hijo de la luna
+204|+8 % de daño, +4 % de prob. de crítico, +20 de maná máx., +1 espacio de esbirro
+205|Caída lunar
+206|Flechas fantasmales llueven sobre el cursor durante segundo y medio. Durante 5 segundos después, infliges un 15 % más de daño.
+207|Emperatriz
+208|Radiante
+209|+10 % de daño, +5 % de prob. de crítico, +10 % de velocidad de movimiento
+210|Lluvia prismática
+211|Una estrella prismática cae sobre cada uno de hasta diez enemigos cerca del cursor. Durante 5 segundos después, brillas: +10 % de daño y sin retroceso.
+212|Escudero
+213|Caballero
+214|Templario
+215|Campeón fundido
+216|Paladín
+217|Coloso
+218|Cazador
+219|Explorador fósil
+220|Pistolero nigromante
+221|Explorador de escarcha
+222|Francotirador de piñacolita
+223|Aprendiz
+224|Mago de meteoros
+225|Hechicero de cristal

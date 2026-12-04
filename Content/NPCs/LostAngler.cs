@@ -5,6 +5,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Content.NPCs
 {
@@ -49,17 +50,17 @@ namespace Terralayer.Content.NPCs
 			if (!sp.MetAngler) {
 				sp.MetAngler = true;
 				Main.LocalPlayer.QuickSpawnItem(Main.LocalPlayer.GetSource_GiftOrReward(), EternalItem.Make(ItemID.GoldenBugNet));
-				Main.NewText("The Angler hands you a Golden Bug Net. Golden creatures will now turn up in the Depths: catch five and bring them here. A rift home has opened behind you, and one at the homestead leads back.", new Color(255, 220, 120));
+				Main.NewText(Loc.T("The Angler hands you a Golden Bug Net. Golden creatures will now turn up in the Depths: catch five and bring them here. A rift home has opened behind you, and one at the homestead leads back."), new Color(255, 220, 120));
 				SoundEngine.PlaySound(SoundID.Item4);
-				return "I never thought someone would make it here. Prove it wasn't a fluke.";
+				return Loc.T("I never thought someone would make it here. Prove it wasn't a fluke.");
 			}
 			if (!sp.AnglerRewarded) {
 				int have = SecretPlayer.CountGoldenCreatures(Main.LocalPlayer);
-				return $"Five golden creatures. Caught with that net, down in those holes you crawl through. You've got {have}.";
+				return Loc.T("Five golden creatures. Caught with that net, down in those holes you crawl through. You've got {0}.", have);
 			}
 			return HasWorm(Main.LocalPlayer)
-				? "Put that Truffle Worm on your line and cast it out over the water. He can't resist it."
-				: "Out of Truffle Worms? I'll trade you one for a golden creature.";
+				? Loc.T("Put that Truffle Worm on your line and cast it out over the water. He can't resist it.")
+				: Loc.T("Out of Truffle Worms? I'll trade you one for a golden creature.");
 		}
 
 		private static bool HasWorm(Player p) => System.Array.Exists(p.inventory, i => i.type == ItemID.TruffleWorm && i.stack > 0);
@@ -70,9 +71,9 @@ namespace Terralayer.Content.NPCs
 			if (!sp.MetAngler)
 				return;
 			if (!sp.AnglerRewarded)
-				button = $"Hand over {SecretPlayer.GoldenCreaturesNeeded} golden creatures";
+				button = Loc.T("Hand over {0} golden creatures", SecretPlayer.GoldenCreaturesNeeded);
 			else
-				button = "Trade for a Truffle Worm (1 golden creature)";
+				button = Loc.T("Trade for a Truffle Worm (1 golden creature)");
 		}
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
@@ -83,27 +84,27 @@ namespace Terralayer.Content.NPCs
 			SecretPlayer sp = Me;
 			if (!sp.AnglerRewarded) {
 				if (!SecretPlayer.TakeGoldenCreatures(p, SecretPlayer.GoldenCreaturesNeeded)) {
-					Main.npcChatText = $"That's not five. Come back with {SecretPlayer.GoldenCreaturesNeeded} golden creatures.";
+					Main.npcChatText = Loc.T("That's not five. Come back with {0} golden creatures.", SecretPlayer.GoldenCreaturesNeeded);
 					return;
 				}
 				sp.AnglerRewarded = true;
 				p.QuickSpawnItem(p.GetSource_GiftOrReward(), EternalItem.Make(ItemID.GoldenFishingRod));
 				p.QuickSpawnItem(p.GetSource_GiftOrReward(), ItemID.TruffleWorm);
 				SoundEngine.PlaySound(SoundID.ResearchComplete);
-				Main.npcChatText = "Huh. Not a fluke. Here: a golden rod, and the one bait the Duke can't resist. Put the Truffle Worm on your line and cast it out over the sea.";
+				Main.npcChatText = Loc.T("Huh. Not a fluke. Here: a golden rod, and the one bait the Duke can't resist. Put the Truffle Worm on your line and cast it out over the sea.");
 				return;
 			}
 			if (HasWorm(p)) {
-				Main.npcChatText = "You've already got one. Go cast it!";
+				Main.npcChatText = Loc.T("You've already got one. Go cast it!");
 				return;
 			}
 			if (!SecretPlayer.TakeGoldenCreatures(p, 1)) {
-				Main.npcChatText = "No golden creature, no bait. Go catch one.";
+				Main.npcChatText = Loc.T("No golden creature, no bait. Go catch one.");
 				return;
 			}
 			p.QuickSpawnItem(p.GetSource_GiftOrReward(), ItemID.TruffleWorm);
 			SoundEngine.PlaySound(SoundID.Grab);
-			Main.npcChatText = "One Truffle Worm. Cast it out over the water and hold on tight.";
+			Main.npcChatText = Loc.T("One Truffle Worm. Cast it out over the water and hold on tight.");
 		}
 	}
 }

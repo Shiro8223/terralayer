@@ -6,6 +6,7 @@ using Terralayer.Common.World;
 using Terralayer.UI;
 using Terraria;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Depths
 {
@@ -30,34 +31,34 @@ namespace Terralayer.Common.Depths
 			bool active = depths.RiftActive(rift);
 			switch (rift.Kind) {
 				case RiftKind.Retreat:
-					return (true, new Color(255, 200, 90), "Retreat home (ends the descent)");
+					return (true, new Color(255, 200, 90), Loc.T("Retreat home (ends the descent)"));
 				case RiftKind.ReturnHome:
-					return (active, new Color(255, 215, 70), depths.Floor >= FloorDefs.Count ? "Return in glory" : "Return home with your spoils (+15% gold)");
+					return (active, new Color(255, 215, 70), depths.Floor >= FloorDefs.Count ? Loc.T("Return in glory") : Loc.T("Return home with your spoils (+15% gold)"));
 				case RiftKind.Descend:
-					return (active, new Color(190, 110, 255), depths.Floor >= FloorDefs.Count ? "Return in glory" : $"Descend to floor {depths.Floor + 1} (gold streak +25%)");
+					return (active, new Color(190, 110, 255), depths.Floor >= FloorDefs.Count ? Loc.T("Return in glory") : Loc.T("Descend to floor {0} (gold streak +25%)", depths.Floor + 1));
 			}
 
 			RiftPlan target = depths.Plan.Rifts[rift.Target];
 			RoomPlan room = depths.Plan.Rooms[target.Room];
 			if (!active) {
 				bool midFight = rift.Room == depths.Plan.BossRoom;
-				return (true, new Color(110, 110, 120), midFight ? "Sealed during the fight" : "Sealed: clear this room to go on");
+				return (true, new Color(110, 110, 120), midFight ? Loc.T("Sealed during the fight") : Loc.T("Sealed: clear this room to go on"));
 			}
 			if (room.Kind == RoomKind.Boss)
-				return (true, new Color(255, 60, 60), "Guardian's arena");
+				return (true, new Color(255, 60, 60), Loc.T("Guardian's arena"));
 			// 1.3: treasure rooms, merchants, shrines and Runeforges each have a colour of their own, explored or not.
 			if (SpecialColor(room.Kind) is Color special) {
 				string name = DepthsMap.KindName(room.Kind);
 				bool been = lp.VisitedRooms.Contains(room.Id) || depths.TargetExplored(rift);
-				return (true, special, been ? (depths.RoomSealed(depths.Plan.Rooms[rift.Room]) ? "Fall back: " : "Back to: ") + name : name);
+				return (true, special, been ? (depths.RoomSealed(depths.Plan.Rooms[rift.Room]) ? Loc.T("Fall back: ") : Loc.T("Back to: ")) + name : name);
 			}
 			// 1.3: a rift changes colour once the room behind it has been explored, so back-travel reads at a glance:
 			// blue leads somewhere new, green leads back to a room you've already been through.
 			bool explored = lp.VisitedRooms.Contains(room.Id) || depths.TargetExplored(rift);
-			string label = room.Arch == Archetype.TrophyRoom ? "Trophy Room"
-				: DepthsMap.KindRevealed(lp, room) ? DepthsMap.KindName(DepthsMap.ShownKind(lp, room)) : "Unexplored";
+			string label = room.Arch == Archetype.TrophyRoom ? Loc.T("Trophy Room")
+				: DepthsMap.KindRevealed(lp, room) ? DepthsMap.KindName(DepthsMap.ShownKind(lp, room)) : Loc.T("Unexplored");
 			if (explored)
-				label = (depths.RoomSealed(depths.Plan.Rooms[rift.Room]) ? "Fall back: " : "Back to: ") + label;
+				label = (depths.RoomSealed(depths.Plan.Rooms[rift.Room]) ? Loc.T("Fall back: ") : Loc.T("Back to: ")) + label;
 			return (true, explored ? ExploredColor : NewRoomColor, label);
 		}
 
@@ -65,7 +66,7 @@ namespace Terralayer.Common.Depths
 		public static Color? SpecialColor(RoomKind kind) => kind switch {
 			RoomKind.Treasure => new Color(255, 140, 30),  // orange
 			RoomKind.Merchant => new Color(255, 90, 200),  // magenta
-			RoomKind.Shrine => new Color(240, 240, 255),   // white
+			RoomKind.Shrine => new Color(235, 95, 135),    // rose (1.3.4: was white; matches the map's shrine colour)
 			RoomKind.Forge => new Color(40, 235, 200),     // teal
 			_ => null
 		};
@@ -120,29 +121,29 @@ namespace Terralayer.Common.Depths
 			Texture2D tex = riftTexture.Value;
 			int frame = (int)(Main.GameUpdateCount / 5 % 6);
 			float pulse = 1f + 0.05f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-			string prompt = lp.InteractInRange ? "Right-click" : "Too far away";
+			string prompt = lp.InteractInRange ? Loc.T("Right-click") : Loc.T("Too far away");
 
 			sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.TransformationMatrix);
 
 			// Homestead: the Runeforge, and (once earned) the secret portal and the Moon arena's way home.
-			DrawForge(sb, world.RuneforgePos, view, lp.HoverForge && !lp.InRun, prompt, lp.InteractInRange, "Runeforge (inscribe runes)");
+			DrawForge(sb, world.RuneforgePos, view, lp.HoverForge && !lp.InRun, prompt, lp.InteractInRange, Loc.T("Runeforge (inscribe runes)"));
 			if (world.Moon != TerralayerWorld.MoonState.Idle) {
 				Point rp = Homestead.MoonReturnPos(world);
 				if (view.Contains(rp)) {
 					Vector2 at = new Vector2(rp.X * 16 + 8, (rp.Y - 2) * 16) - Main.screenPosition;
 					sb.Draw(tex, at, new Rectangle(0, frame * 64, 48, 64), new Color(255, 215, 70) * 0.9f, 0f, new Vector2(24, 32), pulse, SpriteEffects.None, 0f);
 					if (lp.HoverMoonReturn)
-						Utils.DrawBorderString(sb, $"{prompt}: Return home", at - new Vector2(0, 48), lp.InteractInRange ? new Color(255, 215, 70) : Color.Gray, 0.9f, 0.5f, 1f);
+						Utils.DrawBorderString(sb, Loc.T("{0}: Return home", prompt), at - new Vector2(0, 48), lp.InteractInRange ? new Color(255, 215, 70) : Color.Gray, 0.9f, 0.5f, 1f);
 				}
 			}
 
 			// The hidden sea's rifts.
 			if (Main.LocalPlayer.GetModPlayer<Secrets.SecretPlayer>().MetAngler && !lp.InRun)
-				DrawPortal(sb, tex, Homestead.SeaPortalPos(world), view, frame, pulse, new Color(80, 200, 255), lp.HoverSea, $"{prompt}: The hidden sea", lp.InteractInRange);
+				DrawPortal(sb, tex, Homestead.SeaPortalPos(world), view, frame, pulse, new Color(80, 200, 255), lp.HoverSea, Loc.T("{0}: The hidden sea", prompt), lp.InteractInRange);
 			if (world.SeaBuilt)
-				DrawPortal(sb, tex, Secrets.OceanArena.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverSeaReturn, $"{prompt}: Return home", lp.InteractInRange);
+				DrawPortal(sb, tex, Secrets.OceanArena.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverSeaReturn, Loc.T("{0}: Return home", prompt), lp.InteractInRange);
 			if (Secrets.EmpressCourt.Instance.Built)
-				DrawPortal(sb, tex, Secrets.EmpressCourt.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverCourtReturn, $"{prompt}: Return home", lp.InteractInRange);
+				DrawPortal(sb, tex, Secrets.EmpressCourt.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverCourtReturn, Loc.T("{0}: Return home", prompt), lp.InteractInRange);
 
 			if (depths.Plan == null) {
 				sb.End();
@@ -153,7 +154,7 @@ namespace Terralayer.Common.Depths
 				if (!view.Contains(room.Feature))
 					continue;
 				if (room.Kind == RoomKind.Forge)
-					DrawForge(sb, room.Feature, view, lp.HoverForge && lp.InRun, prompt, lp.InteractInRange, "Field Runeforge (inscribe carried gear)");
+					DrawForge(sb, room.Feature, view, lp.HoverForge && lp.InRun, prompt, lp.InteractInRange, Loc.T("Field Runeforge (inscribe carried gear)"));
 				if (room.Kind != RoomKind.Shrine || lp.UsedShrines.Contains(room.Id))
 					continue;
 				ShrineInfo info = Shrines.Get(Shrines.TypeOf(room));
@@ -186,7 +187,7 @@ namespace Terralayer.Common.Depths
 					d.noGravity = true;
 				}
 				if (lp.HoverCourtPortal)
-					Utils.DrawBorderString(sb, $"{prompt}: The Empress's Court (ends the descent)", at - new Vector2(0, 60), lp.InteractInRange ? prism : Color.Gray, 0.9f, 0.5f, 1f);
+					Utils.DrawBorderString(sb, Loc.T("{0}: The Empress's Court (ends the descent)", prompt), at - new Vector2(0, 60), lp.InteractInRange ? prism : Color.Gray, 0.9f, 0.5f, 1f);
 			}
 
 			foreach (RiftPlan rift in depths.Plan.Rifts) {

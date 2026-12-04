@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Habilidade de classe
+	OpenEstate.DisplayName: Abrir propriedade
+}
+
+Conditions: {
+	Floor1: Depois de abrir o andar 1
+	Floor2: Depois de abrir o andar 2
+	Floor3: Depois de abrir o andar 3
+	Floor4: Depois de abrir o andar 4
+	Floor5: Depois de abrir o andar 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Configurações do Terralayer
+
+		TollPercent: {
+			Label: Pedágio do Porteiro (%)
+			Tooltip: Parte das moedas que você carrega que o Porteiro fica a cada descida. Moedas no cofre pagam metade. Alívio do pedágio reduz ambas.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Pedágio extra com o layout fixado (%)
+			Tooltip: Somado ao pedágio enquanto a cartógrafa mantém o layout da masmorra fixo.
+		}
+
+		EnemyStrength: {
+			Label: Força dos inimigos das Profundezas
+			Tooltip: Multiplica a vida e o dano dos inimigos nas Profundezas.
+		}
+
+		GoldMultiplier: {
+			Label: Multiplicador de ouro
+			Tooltip: Multiplica o ouro bônus de inimigos, baús e salas.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Configurações de speedrun
+
+		WikiAddress: {
+			Label: Endereço da wiki
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Administrador
+
+		TownNPCMood: {
+			Content: A propriedade está em ordem, e eu também.
+			NoHome: Um administrador sem propriedade? Arranje um quarto para mim, por favor.
+			FarFromHome: Estou muito longe de casa.
+			DislikeCrowded: Está ficando lotado por aqui.
+			HateCrowded: Gente demais nesta casa!
+			LoveSpace: Bastante espaço. Uma beleza.
+			LikeNPC_Princess: Gosto de {NPCName}.
+			Princess_LovesNPC: Gosto de {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Porteiro
+
+		TownNPCMood: {
+			Content: O negócio vai bem. As pessoas continuam descendo.
+			NoHome: Até um porteiro precisa de um portão. Ou pelo menos de uma porta.
+			FarFromHome: Estou muito longe de casa.
+			DislikeCrowded: Está ficando lotado por aqui.
+			HateCrowded: Gente demais nesta casa!
+			LoveSpace: Bastante espaço. Uma beleza.
+			LikeNPC_Princess: Gosto de {NPCName}.
+			Princess_LovesNPC: Gosto de {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Ferreiro
+
+		TownNPCMood: {
+			Content: A forja está quente, o martelo pesado. A vida é boa.
+			NoHome: Onde é que eu vou colocar uma bigorna?
+			FarFromHome: Estou muito longe de casa.
+			DislikeCrowded: Está ficando lotado por aqui.
+			HateCrowded: Gente demais nesta casa!
+			LoveSpace: Bastante espaço. Uma beleza.
+			LikeNPC_Princess: Gosto de {NPCName}.
+			Princess_LovesNPC: Gosto de {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Tecelã de runas
+
+		TownNPCMood: {
+			Content: Os fios estão calmos hoje.
+			NoHome: Não consigo tecer sem paredes à minha volta.
+			FarFromHome: Estou muito longe de casa.
+			DislikeCrowded: Está ficando lotado por aqui.
+			HateCrowded: Gente demais nesta casa!
+			LoveSpace: Bastante espaço. Uma beleza.
+			LikeNPC_Princess: Gosto de {NPCName}.
+			Princess_LovesNPC: Gosto de {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Curandeira
+
+		TownNPCMood: {
+			Content: Todo mundo remendado. Por enquanto.
+			NoHome: Uma curandeira sem enfermaria é só alguém com curativos.
+			FarFromHome: Estou muito longe de casa.
+			DislikeCrowded: Está ficando lotado por aqui.
+			HateCrowded: Gente demais nesta casa!
+			LoveSpace: Bastante espaço. Uma beleza.
+			LikeNPC_Princess: Gosto de {NPCName}.
+			Princess_LovesNPC: Gosto de {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Cartógrafa
+
+		TownNPCMood: {
+			Content: Tudo está exatamente onde eu desenhei.
+			NoHome: Eu desenharia uma casa para mim, mas isso não parece funcionar.
+			FarFromHome: Estou muito longe de casa.
+			DislikeCrowded: Está ficando lotado por aqui.
+			HateCrowded: Gente demais nesta casa!
+			LoveSpace: Bastante espaço. Uma beleza.
+			LikeNPC_Princess: Gosto de {NPCName}.
+			Princess_LovesNPC: Gosto de {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Mascate
+	Herald.DisplayName: Arauto
+	LostAngler.DisplayName: Pescador
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Orbe arcano
+	SpiritWolf.DisplayName: Lobo espiritual
+	WaveOmen.DisplayName: Presságio de onda
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Bolsa de runa lacrada
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Fragmento de refinamento
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Fragmento de passagem
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Alvará do espeleólogo
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Runa da firmeza
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Runa do vigor
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Runa da rapidez
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Runa da proteção
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Runa da renovação
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Runa da fúria
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Runa do zéfiro
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Runa do foco
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Runa da fortuna
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Runa dos espinhos
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Runa da ceifa
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Runa da divisão
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Runa da brasa
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Runa da geada
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Runa da tempestade
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Runa vampírica
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Runa da chuva de estrelas
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Runa da colmeia
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Runa do veneno
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Runa de Midas
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Runa do tremor
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Mapa do andar
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Documento de classe
+		Tooltip: ""
+	}
+}

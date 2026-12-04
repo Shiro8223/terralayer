@@ -1,0 +1,226 @@
+451|richiede affinamento +{0}; l'affinamento torna a +0 quando evolve
+452|Può evolvere in {0} ({1})
+453|Comprata in negozio: non può essere fusa in un'altra arma
+454|Di scorta: viene riposta quando ricompare la tua copia. Non può essere fusa né venduta.
+455|Arma iniziale: appartiene al tuo erede. Non può essere venduta.
+456|  Runa: {0} ({1}): {2}
+457|  Incastro per runa vuoto
+458|Raccogli una copia trovata per fonderla (+1 affinamento)
+459|{0}% successo : {1}% fallimento
+460|Mietitura
+461|Gli attacchi scagliano anche una falce demoniaca
+462|Scissione
+463|Gli attacchi si dividono in proiettili extra
+464|Brace
+465|I colpi incendiano i nemici e possono esplodere in palle di fuoco
+466|Gelo
+467|I colpi congelano e rallentano i nemici
+468|Tempesta
+469|I colpi possono propagare fulmini ai nemici vicini
+470|I colpi ti curano
+471|Pioggia di stelle
+472|I colpi possono far cadere stelle
+473|Alveare
+474|I colpi possono liberare api
+475|Veleno
+476|I colpi avvelenano i nemici
+477|Mida
+478|I colpi indorano i nemici: lasciano più oro
+479|Terremoto
+480|Ogni 4° colpo esplode
+481|Gli attacchi scagliano una falce demoniaca ({0}% danni)
+482|Spara {0} proiettile/i extra ({1}% danni)
+483|Incendia i nemici; {0}% di probabilità di una palla di fuoco
+484|Congela e rallenta i nemici; {0}% di probabilità di un dardo di ghiaccio
+485|{0}% di probabilità di propagarsi a {1} nemici
+486|Cura il {0:0.#}% dei danni inflitti
+487|{0}% di probabilità di far cadere una stella
+488|{0}% di probabilità di liberare api
+489|Ammorba i nemici
+490|Avvelena i nemici
+491|Indora i nemici per {0} s (più monete)
+492|Ogni 4° colpo esplode ({0}% danni)
+493|Carica insufficiente
+494|Baluardo!
+495|Imboscata!
+496|Furia!
+497|L'arena ti trattiene
+498|Ancora nessun'altra stanza esplorata
+499|Scegli una stanza sulla mappa
+500|La tua carica è già piena
+501|+{0} carica
+502|Le schegge di via funzionano solo nelle Profondità
+503|Il varco non si apre finché questa stanza è sigillata
+504|Ancora nessun'altra stanza ripulita
+505|Scegli una stanza ripulita sulla mappa
+506|Il varco si apre...
+507|Il varco crolla
+508|La stanza si sigilla: il varco crolla
+509|Quella stanza non è più raggiungibile
+510|Non porti più una scheggia di via
+511|Colpito! Il varco crolla
+512|Ancora niente da riavvolgere
+513|Qui il tempo non si piega
+514|Non c'è ancora nessun erede di cui parlare.
+515|Torna quando sarai a casa e ancora vivo.
+516|Questa è una faccenda della tenuta. Cercami a casa.
+517|{0} non è mai sceso nemmeno una volta. Ritirarsi da cosa, esattamente? Prima una discesa.
+518|{0} si è ritirato nella proprietà dopo {1} {^2:discesa;discese}
+519|{0} appende l'equipaggiamento al chiodo. Il prossimo erede tiene monete e rune, e porta {1} {^2:benedizione;benedizioni} nella sua prima discesa.
+520|Gli araldi hanno perso traccia di quell'atto. Avvisa lo sviluppatore!
+521|Gli araldi ti restituiscono la tariffa.
+522|Quell'atto è in bianco.
+523|Riaddestrarsi come {0} costa {1}.
+524|{0} si riaddestra come {1}.
+525|Il rampino scivola!
+526|arma di classe
+527|Ripristina il 35% della vita (+{0}).
+528|Ripristina 50 di carica abilità.
+529|Ripristina il 20% della vita (+{0}) e 30 di carica abilità.
+530|Ripristina subito il 10% della vita, poi rigenera per 30 secondi.
+531|Ripristina {0} di carica abilità, poi accumula carica al doppio della velocità per {1} minuti.
+532|Ben nutrito per 5 minuti (piccolo bonus alla maggior parte delle statistiche) e ripristina il 15% della vita.
+533|Una {0} per dopo.
+534|Pelle di ferro (+8 difesa) per 2 minuti e ripristina il 15% della vita.
+535|Riforgia la tua {0}: un nuovo modificatore, il migliore di tre tiri. Affinamento e rune restano.
+536|{0}: {1} per il resto di questa discesa.
+537|Due {0} e una pozione di potenziamento casuale.
+538|Ripristina tutta la vita, il mana e la carica abilità.
+539|Un accessorio: {0}.
+540|Una nuova arma per il tuo sentiero: {0}.
+541|{0} due volte: {1}, due accumuli.
+542|Una pietra runica, più spesso rara del solito.
+543|Un pezzo d'armatura dalle profondità, con una runa già incisa.
+544|Un accessorio del piano successivo: {0}.
+545|Qualcosa sferraglia all'interno. Una runa, equipaggiamento profondo, oro, una benedizione... o una trappola.
+546|Una runa di qualità rara o superiore.
+547|Tre benefici casuali per questa discesa.
+548|La tua {0} guadagna un livello di affinamento completo.
+549|Un'arma di uno stadio più profondo: {0}.
+550|La tua {0} evolve subito in {1} (l'affinamento torna a +0; rarità e rune restano).
+551|La tua {0} guadagna due livelli di affinamento.
+552|Cinque benefici casuali per questa discesa.
+553|Una runa leggendaria.
+554|{0} (piano {1})
+555|Sceglierla fa fallire: {0} (niente benefici in quella discesa).
+556|Potrebbe far fallire: {0}. La scorta a volte contiene benefici.
+557|Sceglierla fa fallire: {0} (la tua arma evolve).
+558|Combattere con quest'arma fa fallire: {0} (solo arma iniziale).
+559|Aumenta la rarità della tua arma di classe.
+560|La tua {0} sale da {1} a {2}
+561| (+{0} {^1:incastro per runa;incastri per runa}).
+562|Una copia della tua {0}. È già completamente affinata.
+563|Una copia
+564|{0} copie
+565|{0} della tua {1} da fondere (+{2} {^3:fusione;fusioni}
+566|; ora {0}/{1} verso il liv. {2}).
+567|Affinata a +{0}!
+568|Ricevi {0}.
+569| per questa discesa.
+570|Benedetto:
+571|La riforgiatura non ha trovato nulla di meglio.
+572|Riforgiata: {0}.
+573|{0} ascende in {1}!
+574|La scorta contiene: {0}!
+575|La scorta contiene {0}!
+576|La scorta riversa {0}!
+577|Era una trappola! Un campione erompe dalla scorta. Sconfiggilo per un'arma potente.
+578|La tessitrice di rune ha nuove rune in negozio.
+579|{0} raccoglie una {1} di scorta.
+580|Fusa! {0} +{1} ({2})
+581|La tua {0} è tornata: quella di scorta viene riposta
+582|Forgiato! {0} (stadio {1})
+583|Rune fuse! ({0}% di probabilità)
+584|{0} evolve in {1}!
+585|Prima tieni un'arma di Terralayer (una delle Profondità) nella barra rapida.
+586|{0} è l'ultimo stadio della sua linea: non può evolvere oltre.
+587|Secondo respiro!
+588| (piano {0}: {1})
+589|Prima sblocca quella classe.
+590|Almeno una classe del sentiero {0} deve restare nella riserva degli eredi.
+591|Almeno una classe deve restare nella riserva degli eredi.
+592|Gli araldi vogliono prima la loro tariffa.
+593|Gli araldi risalgono la stirpe: tre eredi di classe {0} si fanno avanti.
+594|Generazione {0}: {1}, {2}, prende il nome di famiglia.
+595|Prima scegli il tuo erede.
+596|{0} dalla tua borsa ({1}%)
+597|{0} dalla tua cassaforte ({1}%)
+598|Il Custode prende {0} come pedaggio.
+599|Ti accompagnano le benedizioni:
+600|Piano {0}: {1}. {2}
+601|Le nuove stanze restano sigillate finché quella in cui ti trovi non è ripulita, ma puoi sempre ripiegare nelle stanze esplorate. Trova l'arena del guardiano. Clic destro sui varchi per viaggiare.
+602|La mappa della cartografa rivela questo piano.
+603|La tua mappa del piano {0} si completa da sola: ogni stanza e ogni varco.
+604|Un angolo della mappa non vuole restare di un solo colore. Da qualche parte su questo piano attende un varco prismatico...
+605|LE PROFONDITÀ SONO CONQUISTATE! {0} ritorna leggenda. (+{1} di bonus gloria)
+606|{0} torna a casa vittorioso. (+{1} di bonus del ritorno)
+607|{0} ripiega alla tenuta con tutto ciò che porta.
+608|Prima sconfiggi il guardiano
+609|Nessuna fuga a metà combattimento!
+610|Ripulisci questa stanza per andare altrove (le stanze esplorate restano aperte)
+611|Clic destro di nuovo per abbandonare la discesa
+612|L'altare di sangue beve a fondo e concede una runa potente.
+613|L'altare della fortuna vuole {0}.
+614|L'altare della fortuna accetta la tua offerta.
+615|L'altare del cambiamento ti trasforma: ora la tua abilità è {0}.
+615|L'altare del cambiamento ti trasforma: ora la tua abilità è {0}.
+616|Il santuario errante ti scaglia altrove...
+617|Il santuario delle prove evoca un campione. Dimostra il tuo valore.
+618|La fonte curativa ti ristora.
+619|Il santuario del giocatore vuole una puntata di almeno {0}.
+620|La fortuna sorride! Vinci {0}.
+621|Il santuario inghiotte i tuoi {0}.
+622|Tieni un'arma (sotto l'affinamento massimo) per offrirla al santuario.
+623|{0} è affinata a +{1}.
+624|Trofeo ottenuto: Guardiano di {0}! (+2% danni, +10 vita max., per sempre)
+625|Vagabondo
+626|3 slot missione; missioni fino a 3 stelle.
+627|Esploratore
+628|Compaiono missioni Esperto; +10% oro dalle missioni.
+629|Apripista
+630|Un 4° slot missione, missioni a 4 stelle e un 6° avviso.
+631|Avanguardia
+632|Compaiono missioni Maestro; +30% oro dalle missioni.
+633|Campione
+634|Un 5° slot missione, missioni leggendarie e un 7° avviso.
+635|Eroe
+636|Le rune delle missioni sono di un grado migliore; +55% oro dalle missioni.
+637|Leggenda
+638|Ogni missione dà un beneficio extra; +75% oro dalle missioni.
+639|Missione unica accettata: {0}. Non occupa nessuno dei tuoi slot missione.
+640|Missione accettata: {0} ({1})
+641|Missione abbandonata: {0}.
+642|L'Araldo vuole un paio di monete d'oro per ripubblicare la bacheca.
+643|Ricompensa riscossa per {0}: {1}. [c/FFD75A:+{2} PE da avventuriero]
+644|Grado da avventuriero aumentato! Ora sei {0} (grado {1}): {2}
+645|Un avviso unico è appeso alla bacheca dell'Araldo: {0}.
+646|{0} completata: {1} ({2})! Torna dall'Araldo per riscuotere la ricompensa.
+647|Missione unica
+648|Missione
+649|l'arma iniziale del tuo erede
+650|Novizio
+651|Adepto
+652|Veterano
+653|Eroico
+654|Taglia: Guardiano di {0}
+655|Il purista
+656|Intoccabile
+657|Discesa rapida
+658|L'asceta
+659|Astemio
+660|Accumulatore
+661|Cacciatore di campioni
+662|Cartografo
+663|Sangue gravato
+664|Pellegrino
+665|Immersione profonda
+666|Il set prismatico
+667|Unica
+668|[c/78FF8C:(fatto)] {0}
+669|[c/A0A0B4:(da fare)] {0}
+670|Si dice che sul piano più profondo si apra un varco di ogni colore, per coloro a cui l'Imperatrice ha già fatto torto.
+671|Ottieni la Verga della discordia (porta la Chiave della luce allo scrigno consacrato dell'Imperatrice).
+672|Compra la mappa del piano 5 dalla cartografa e portala con te.
+673|Trova il varco prismatico che rivela; sconfiggi l'Imperatrice della luce di notte, poi di giorno.
+674| Ricompensa: le classi dell'Imperatrice.
+675|Sconfiggi l'Imperatrice diurna con ciascuna delle sue quattro classi:

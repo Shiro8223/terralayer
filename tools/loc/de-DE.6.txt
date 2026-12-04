@@ -1,0 +1,222 @@
+1126|{0} {^0:Modifikator;Modifikatoren}
+1127|[c/FFD24A:Goldfund: +{0:0} %]
+1128|{0} des Pfades {1}
+1129|Erbe {0}
+1130|DU BIST GEFALLEN
+1131|Hier ruht {0}, {1}  –  Generation {2}
+1132|Gefallen auf Ebene {0}: {1}
+1133|Außerhalb der Tiefen gefallen
+1134|{0}   |   Gesäuberte Räume: {1}   |   Erschlagene Wächter: {2}
+1135|[c/FFD75A:Jede Münze kommt heim: {0}]
+1136|   |   Tresor unangetastet: {0}
+1137|GELDBEUTEL
+1138|TRESOR
+1139|Gehen
+1140|Neu aushängen ({0})
+1141|Annehmen
+1142|Brett voll
+1143|Noch keine geschworenen Quests. Nimm einen Aushang vom Brett; er bleibt hier, über alle Erben hinweg, bis du ihn abholst oder aufgibst.
+1144|Abholen
+1145|Aufgeben
+1146|GESCHWORENE QUESTS  {0}/{1}
+1147|GESCHWORENE QUESTS
+1148|AUSHÄNGE
+1149|DAS QUESTBRETT DES HEROLDS
+1150|ABENTEURERRANG
+1151|{0} EP  |  der höchste Rang
+1152|{0} / {1} EP
+1153|Nächster: {0}  –  {1}
+1154|Abgeschlossene Quests: {0}
+1155|+{0} EP
+1156|RANGAUFSTIEG!
+1157|{0}: {1}\nAls Nächstes {2} ({3} EP): {4}
+1158|Einzigartig:
+1159|Abgeschlossen! Hol dir deine Belohnung.
+1160|Einzigartig: belegt keinen Questplatz. Fortschritt: {0}/{1}
+1161|Bester Abstieg bisher: {0}/{1}
+1162|Fortschritt: {0}/{1}
+1163|In Arbeit: wird während deiner Abstiege gewertet.
+1164|{0} Abenteurer-EP: erhöht deinen Abenteurerrang
+1165|KLASSE WECHSELN
+1166|KLASSENWECHSLER
+1167|Pfad {0}  –  geheime Klasse
+1168|Pfad {0}  –  Stufe {1}
+1169|AUSRÜSTUNG
+1170|PASSIV
+1171|FÄHIGKEIT [{0}]  {1}
+1172|STARTET MIT
+1173|GEBÜHR
+1174|Behält Name, Eigenschaften und Generation.
+1175|{0} {^1:Raumbelohnung wartet;Raumbelohnungen warten}\nKlicken zum Auswählen
+1176|Wähle eine Belohnung  –  {0} warten
+1177|Wähle eine Belohnung
+1178|WÄHLEN
+1179|Raumbelohnungen stummgeschaltet: Sie warten in der goldenen Truhe unten rechts. Klicke darauf, um zu wählen.
+1180|Raumbelohnungen aktiviert: Sie erscheinen, sobald Räume gesäubert sind.
+1181|Aktivieren: Belohnungen erscheinen, sobald Räume gesäubert sind
+1182|Stummschalten: Belohnungen warten in einer Truhe (unten rechts), bis du bereit bist
+1183|Später
+1184|GEFÄSSE
+1185|RUNEN
+1186|ALLE LÖSEN ({0})
+1187|{0} LÖSEN
+1188|EINSCHREIBEN
+1189|Alle lösen ({0})
+1190|{0} lösen
+1191|Die Runenschmiede zieht {0} heraus ({1} {^2:Wegsplitter;Wegsplitter}).
+1192|{0} {1}-Rune
+1193|Du trägst keine Waffe in der Schnellleiste und keine Rüstung.
+1194|{0}  |  {1}/{2} Sockel
+1195|[c/5AF064:{0} %] : [c/FF5A5A:{1} %]   {2}
+1196|Du trägst keine Runen für: {0}. Finde sie in den Tiefen oder kaufe sie bei der Runenweberin oder einem Hausierer.
+1197|Rüstung
+1198|Waffe
+1199|{0}: eingebrannt. ({1} % Chance gehalten)
+1200|{0}: in der Hitze gesprungen und zerschmettert. ({1} % Fehlschlagchance)
+1201|Bring eine Waffe mit oder trage Rüstung, um zu beschriften.
+1202|Keine Runen eingeschrieben
+1203|{0}: {1}/{2} Sockel
+1204|GELÖST x{0}
+1205|GELÖST
+1206|EINGESCHRIEBEN x{0}
+1207|EINGESCHRIEBEN
+1208|ZERSCHMETTERT x{0}
+1209|ZERSCHMETTERT
+1210|{0} EINGESCHRIEBEN  |  {1} ZERSCHMETTERT
+1211|Jeder Sockel ist voll. Löse Runen, um Platz zu schaffen: Sie werden zufällig herausgezogen, je ein Wegsplitter.
+1212|Wegsplitter: {0}
+1213|Lege sie auf einen leuchtenden Sockel
+1214|{0} {^1:Rune;Runen} bereitgelegt: Klicke eine in ihrem Sockel an, um sie zurückzunehmen
+1215|Ziehe Runen auf die leuchtenden Sockel, um mehrere auf einmal einzusetzen
+1216|[c/{0}:{1}] [c/5AF064:{2} %]
+1217|FELD-RUNENSCHMIEDE
+1218|DIE RUNENSCHMIEDE
+1219|BEREIT
+1220|Verbesserungen
+1221|Klassen
+1222|Geheimnisse
+1223|FAMILIEN-FÄHIGKEITENBAUM
+1224|Besiege die Kaiserin bei Tag als jede ihrer vier Klassen ({0}/4).
+1225|Geheime Quest:
+1226|Benötigt die Klasse {0}.
+1227|Benötigt die Trophäe des Wächters von Ebene {0}.
+1228|Gewinne die Trophäe des Wächters von Ebene {0}, um diese Klasse zu enthüllen.
+1229| {0} verlässt den Erbenpool (klicke im Fähigkeitenbaum darauf, um die Klasse zurückzuholen).
+1230|Die Klasse {0} ist freigeschaltet! Künftige Erben können {1} sein.{2}
+1231|Bereits gemeistert.
+1232|Baue zuerst: {0}.
+1233|Lerne zuerst {0}.
+1234|VERBESSERUNGEN
+1235|KLASSEN
+1236|Der Pfad {0}
+1237|Passiv
+1238|Fähigkeit
+1239|GEHEIMNISSE
+1240|Noch nichts entdeckt ...
+1241|HAUS {0}
+1242|Generation
+1243|Gelernt
+1244|{0} Verbesserungsstufen
+1245|Erbenpool
+1246|{0} Klassen
+1247|Alles hier teilen sich alle Erben.
+1248|GEMEISTERT
+1249|Gemeistert.
+1250|Benötigt {0} (baue es auf dem Anwesen).
+1251|Benötigt {0}.
+1252|Nächste Stufe: {0}. Klicken zum Lernen.
+1253|Wirkung
+1254|Stufe
+1255|Gebäude
+1256|Flüstern
+1257|Hinweis
+1258|Versiegelt. Kein Gold öffnet es: Es enthüllt sich, wenn seine Quest erfüllt ist.
+1259|Freischalten
+1260|Verborgen.
+1261|Pfad
+1262|{0}, geheime Klasse (Stufe {1})
+1263|{0}, Stufe {1}
+1264|Rüstung
+1265| (keine Set-Boni in Terralayer)
+1266|Accessoires
+1267|Startet mit
+1268|Im Erbenpool. Klicken, um sie herauszunehmen.
+1269|Nicht im Erbenpool. Klicken, um sie wieder aufzunehmen.
+1270|Freischalten für {0}. Klicken zum Kaufen.
+1271|Die Schmiede
+1272|Bastlerbank
+1273|Ladentheke
+1274|WAFFENSTÄNDER
+1275|Voll verfeinert
+1276|Du trägst keine Waffen.
+1277|AUF DEN AMBOSS SCHLAGEN
+1278|[c/{0}:{1} Splitter (du hast {2})]   [c/FFD75A:{3}]
+1279|REZEPTE
+1280|Bereit zum Verschmelzen
+1281|Noch nichts verschmelzbar
+1282|Du hast Teile davon
+1283|Bereit
+1284|{0}/{1} Teile
+1285|VERSCHMELZEN
+1286|Die Regale sind leer: Dein Rucksack enthält keine überzähligen Waffen, Rüstungen oder Accessoires. (Angelegte Ausrüstung, der Gegenstand in deiner Hand, favorisierte Gegenstände und deine Klassenwaffe werden nie angeboten.)
+1287|[i:{0}] [c/E6B4FF:{1} Verfeinerungssplitter]
+1288|DIE SCHMIEDE
+1289|Wähle eine Waffe vom Ständer.
+1290|VOLL VERFEINERT
+1291|Der Schmied kann dieser Klinge nichts mehr beibringen.
+1292|Verfeinerungsschaden +{0:0} %  ->  +{1:0} %
+1293|Bei +{0} kann sie sich zu {1} entwickeln (Entwickeln setzt sie auf +0 zurück).
+1294|{0} Splitter
+1295|{0}/{1} Splitter
+1296|{0} (zu teuer)
+1297|Noch nichts zu basteln: Finde Accessoires, die sich kombinieren lassen.
+1298|Kostet {0} Verfeinerungssplitter und {1}   |   die Teile werden verbraucht; das Ergebnis erhält einen neuen Modifikator
+1299|Dir fehlen die rot markierten Teile.
+1300|WIR KAUFEN ÜBERZÄHLIGE WAFFEN, RÜSTUNGEN & ACCESSOIRES
+1301|Der Schmied verschmilzt sie zu {0}.
+1302|{0} für {1} verkauft.
+1303|Frage das Wiki nach einem Code ...
+1304|Warte darauf, dass du ihn auf der Website bestätigst ...
+1305|Speedrun-Herausforderungen
+1306|Mit dem Wiki verknüpft als [c/6EE6FF:{0}].
+1307|Nicht mit einem Wiki-Konto verknüpft. Du kannst trotzdem spielen und eine Herausforderung aufzeichnen; verknüpfe, um Läufe einzureichen.
+1308|Diese Welt ist an [c/FFD750:{0}] gebunden (Seed {1}, {2}).
+1309|Deine Uhr startet bei deinem ersten Abstieg. Sprich mit dem Torwächter, wenn du bereit bist.
+1310|Der Versuch dieser Welt ist vorbei.
+1311|Versuch läuft: {0}.
+1312|Lade Herausforderungen aus dem Wiki ...
+1313|Derzeit laufen keine Herausforderungen. Sieh auf der Speedrun-Seite des Wikis nach.
+1314|beliebige Klasse
+1315|Diese Herausforderung beginnen
+1316|{0} Meinen Versuch online registrieren
+1317|Die Registrierung sendet dein verknüpftes Konto, diese Herausforderung und Kontrollpunkte während des Spiels (erreichte Ebenen, erschlagene Wächter, einen Tod, das Ziel). Sie ist für den Status „Verifiziert“ nötig. Dein Lauf wird so oder so aufgezeichnet; mehr wird erst gesendet, wenn du einreichst.
+1318|Wiki-Konto verknüpfen
+1319|Dieses Spiel trennen
+1320|{0} ist in dieser Welt festgelegt. Jede Ebene wird aus Seed {1} erzeugt. Deine Uhr startet bei deinem ersten Abstieg.
+1321|Verknüpfe dein Wiki-Konto
+1322|1. Öffne die Verknüpfungsseite des Wikis und melde dich mit Steam an.
+1323|2. Gib diesen Code ein:
+1324|Deine Steam-Identität wird von der Website geprüft und nie vom Spiel gesendet. Das Spiel erhält nur ein Verknüpfungs-Token, gespeichert in einer eigenen Datei in deinem Terraria-Ordner (in keinem Spielstand). Du kannst es jederzeit auf der Website widerrufen.
+1325|Abbrechen
+1326|Der Code ist abgelaufen. Brich ab und versuche es erneut.
+1327|Mit dem Wiki verknüpft als {0}.
+1328|Der Code ist nicht mehr gültig. Brich ab und versuche es erneut.
+1329|Kein Herausforderungslauf
+1330|HERAUSFORDERUNG ABGESCHLOSSEN
+1331|LAUF VORBEI
+1332|Zeit  [c/FFFFFF:{0}]     Gesäuberte Ebenen  [c/FFFFFF:{1}]     Tode  [c/FFFFFF:{2}]
+1333|[c/FF9A6A:Nicht für die Rangliste zugelassen: {0}.] Du kannst ihn trotzdem in deinem Profil einreichen.
+1334|Dieser Versuch wurde nicht online registriert, daher wartet ein eingereichter Lauf auf Prüfung, bevor er gewertet wird.
+1335|Beim Einreichen wird hochgeladen: dein verknüpftes Wiki-Konto, diese Herausforderung, das Laufprotokoll (Ebenen, Räume, Wächter, Segen, ggf. der Tod und Zeiten), Name und Klasse deines Erben und deine letzte Ausrüstung. Sonst nichts von deinem Computer. Du kannst so oder so normal weiterspielen.
+1336|[c/6EE66E:Eingereicht und verifiziert.] Er steht auf der Rangliste.
+1337|[c/FFD750:Eingereicht: Prüfung ausstehend.] {0}
+1338|[c/FF8080:Das Wiki hat diesen Lauf abgelehnt:] {0}
+1339|Konto zum Einreichen verknüpfen
+1340|Wird eingereicht ...
+1341|Lauf einreichen
+1342|Nicht einreichen
+1343|Wird gesendet ...
+1344|[c/6EE66E:Verifiziert!] {0}
+1345|[c/FFD750:Erhalten, Prüfung ausstehend.] {0}
+1346|[c/FF8080:Abgelehnt:] {0}
+1347|[c/FF8080:Nicht gesendet:] {0} (Nichts ging verloren: Versuche es jederzeit erneut mit /speedrun result.)

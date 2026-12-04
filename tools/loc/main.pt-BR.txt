@@ -1,0 +1,74 @@
+1|Habilidade de classe
+2|Abrir propriedade
+3|Depois de abrir o andar 1
+4|Depois de abrir o andar 2
+5|Depois de abrir o andar 3
+6|Depois de abrir o andar 4
+7|Depois de abrir o andar 5
+8|Configurações do Terralayer
+9|Pedágio do Porteiro (%)
+10|Parte das moedas que você carrega que o Porteiro fica a cada descida. Moedas no cofre pagam metade. Alívio do pedágio reduz ambas.
+11|Pedágio extra com o layout fixado (%)
+12|Somado ao pedágio enquanto a cartógrafa mantém o layout da masmorra fixo.
+13|Força dos inimigos das Profundezas
+14|Multiplica a vida e o dano dos inimigos nas Profundezas.
+15|Multiplicador de ouro
+16|Multiplica o ouro bônus de inimigos, baús e salas.
+17|Configurações de speedrun
+18|Endereço da wiki
+19|Administrador
+20|A propriedade está em ordem, e eu também.
+21|Um administrador sem propriedade? Arranje um quarto para mim, por favor.
+22|Estou muito longe de casa.
+23|Está ficando lotado por aqui.
+24|Gente demais nesta casa!
+25|Bastante espaço. Uma beleza.
+26|Gosto de {NPCName}.
+27|Porteiro
+28|O negócio vai bem. As pessoas continuam descendo.
+29|Até um porteiro precisa de um portão. Ou pelo menos de uma porta.
+30|Ferreiro
+31|A forja está quente, o martelo pesado. A vida é boa.
+32|Onde é que eu vou colocar uma bigorna?
+33|Tecelã de runas
+34|Os fios estão calmos hoje.
+35|Não consigo tecer sem paredes à minha volta.
+36|Curandeira
+37|Todo mundo remendado. Por enquanto.
+38|Uma curandeira sem enfermaria é só alguém com curativos.
+39|Cartógrafa
+40|Tudo está exatamente onde eu desenhei.
+41|Eu desenharia uma casa para mim, mas isso não parece funcionar.
+42|Mascate
+43|Arauto
+44|Pescador
+45|Orbe arcano
+46|Lobo espiritual
+47|Presságio de onda
+48|Bolsa de runa lacrada
+49|Fragmento de refinamento
+50|Fragmento de passagem
+51|Alvará do espeleólogo
+52|Runa da firmeza
+53|Runa do vigor
+54|Runa da rapidez
+55|Runa da proteção
+56|Runa da renovação
+57|Runa da fúria
+58|Runa do zéfiro
+59|Runa do foco
+60|Runa da fortuna
+61|Runa dos espinhos
+62|Runa da ceifa
+63|Runa da divisão
+64|Runa da brasa
+65|Runa da geada
+66|Runa da tempestade
+67|Runa vampírica
+68|Runa da chuva de estrelas
+69|Runa da colmeia
+70|Runa do veneno
+71|Runa de Midas
+72|Runa do tremor
+73|Mapa do andar
+74|Documento de classe

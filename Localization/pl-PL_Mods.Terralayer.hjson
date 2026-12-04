@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Zdolność klasowa
+	OpenEstate.DisplayName: Otwórz majątek
+}
+
+Conditions: {
+	Floor1: Po otwarciu piętra 1
+	Floor2: Po otwarciu piętra 2
+	Floor3: Po otwarciu piętra 3
+	Floor4: Po otwarciu piętra 4
+	Floor5: Po otwarciu piętra 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Ustawienia Terralayer
+
+		TollPercent: {
+			Label: Myto Odźwiernego (%)
+			Tooltip: Część noszonych monet, którą Odźwierny pobiera przy każdym zejściu. Monety w sejfie są obciążane o połowę mniej. Ulga w myto obniża oba.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Dodatkowe myto przy przypiętym układzie (%)
+			Tooltip: Dodawane do myta, dopóki kartografka utrzymuje stały układ lochu.
+		}
+
+		EnemyStrength: {
+			Label: Siła wrogów w Głębinach
+			Tooltip: Mnoży zdrowie i obrażenia wrogów w Głębinach.
+		}
+
+		GoldMultiplier: {
+			Label: Mnożnik złota
+			Tooltip: Mnoży dodatkowe złoto z wrogów, skrzyń i komnat.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Ustawienia speedrunu
+
+		WikiAddress: {
+			Label: Adres wiki
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Zarządca
+
+		TownNPCMood: {
+			Content: Majątek jest w porządku, i ja też.
+			NoHome: Zarządca bez majątku? Znajdź mi pokój, proszę.
+			FarFromHome: Jestem daleko od domu.
+			DislikeCrowded: Robi się tu tłoczno.
+			HateCrowded: O wiele za dużo ludzi w tym domu!
+			LoveSpace: Mnóstwo miejsca. Cudownie.
+			LikeNPC_Princess: Lubię {NPCName}.
+			Princess_LovesNPC: Lubię {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Odźwierny
+
+		TownNPCMood: {
+			Content: Interes się kręci. Ludzie wciąż schodzą w dół.
+			NoHome: Nawet odźwierny potrzebuje bramy. Albo chociaż drzwi.
+			FarFromHome: Jestem daleko od domu.
+			DislikeCrowded: Robi się tu tłoczno.
+			HateCrowded: O wiele za dużo ludzi w tym domu!
+			LoveSpace: Mnóstwo miejsca. Cudownie.
+			LikeNPC_Princess: Lubię {NPCName}.
+			Princess_LovesNPC: Lubię {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Kowal
+
+		TownNPCMood: {
+			Content: Palenisko gorące, młot ciężki. Życie jest dobre.
+			NoHome: Gdzie mam niby postawić kowadło?
+			FarFromHome: Jestem daleko od domu.
+			DislikeCrowded: Robi się tu tłoczno.
+			HateCrowded: O wiele za dużo ludzi w tym domu!
+			LoveSpace: Mnóstwo miejsca. Cudownie.
+			LikeNPC_Princess: Lubię {NPCName}.
+			Princess_LovesNPC: Lubię {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Tkaczka run
+
+		TownNPCMood: {
+			Content: Nici są dziś spokojne.
+			NoHome: Nie umiem tkać bez ścian wokół siebie.
+			FarFromHome: Jestem daleko od domu.
+			DislikeCrowded: Robi się tu tłoczno.
+			HateCrowded: O wiele za dużo ludzi w tym domu!
+			LoveSpace: Mnóstwo miejsca. Cudownie.
+			LikeNPC_Princess: Lubię {NPCName}.
+			Princess_LovesNPC: Lubię {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Uzdrowicielka
+
+		TownNPCMood: {
+			Content: Wszyscy połatani. Na razie.
+			NoHome: Uzdrowicielka bez izby chorych to tylko ktoś z bandażami.
+			FarFromHome: Jestem daleko od domu.
+			DislikeCrowded: Robi się tu tłoczno.
+			HateCrowded: O wiele za dużo ludzi w tym domu!
+			LoveSpace: Mnóstwo miejsca. Cudownie.
+			LikeNPC_Princess: Lubię {NPCName}.
+			Princess_LovesNPC: Lubię {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Kartografka
+
+		TownNPCMood: {
+			Content: Wszystko jest dokładnie tam, gdzie to narysowałam.
+			NoHome: Narysowałabym sobie dom, ale to chyba tak nie działa.
+			FarFromHome: Jestem daleko od domu.
+			DislikeCrowded: Robi się tu tłoczno.
+			HateCrowded: O wiele za dużo ludzi w tym domu!
+			LoveSpace: Mnóstwo miejsca. Cudownie.
+			LikeNPC_Princess: Lubię {NPCName}.
+			Princess_LovesNPC: Lubię {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Domokrążca
+	Herald.DisplayName: Herold
+	LostAngler.DisplayName: Wędkarz
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Arkanowa kula
+	SpiritWolf.DisplayName: Duchowy wilk
+	WaveOmen.DisplayName: Omen fali
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Zapieczętowana sakwa z runą
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Odłamek udoskonalenia
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Odłamek drogi
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Przywilej grotołaza
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Runa hartu
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Runa witalności
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Runa chyżości
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Runa osłony
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Runa odnowy
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Runa furii
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Runa zefiru
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Runa skupienia
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Runa fortuny
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Runa cierni
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Runa żniw
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Runa rozszczepienia
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Runa żaru
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Runa mrozu
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Runa burzy
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Runa wampiryczna
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Runa gwiezdnego upadku
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Runa ula
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Runa jadu
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Runa Midasa
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Runa wstrząsu
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Mapa piętra
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Pismo klasowe
+		Tooltip: ""
+	}
+}

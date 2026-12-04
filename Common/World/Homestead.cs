@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Tile_Entities;
 using Terraria.ID;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.World
 {
@@ -15,20 +16,20 @@ namespace Terralayer.Common.World
 	{
 		/// <summary>Every guardian (and the Moon Lord), with the Master Mode relic of the old Shrine of Guardians.</summary>
 		public static readonly (int boss, int relic, string name)[] Relics = {
-			(NPCID.KingSlime, ItemID.KingSlimeMasterTrophy, "King Slime"),
-			(NPCID.EyeofCthulhu, ItemID.EyeofCthulhuMasterTrophy, "Eye of Cthulhu"),
-			(NPCID.QueenBee, ItemID.QueenBeeMasterTrophy, "Queen Bee"),
-			(NPCID.Deerclops, ItemID.DeerclopsMasterTrophy, "Deerclops"),
-			(NPCID.SkeletronHead, ItemID.SkeletronMasterTrophy, "Skeletron"),
-			(NPCID.WallofFlesh, ItemID.WallofFleshMasterTrophy, "Wall of Flesh"),
-			(NPCID.MoonLordCore, ItemID.MoonLordMasterTrophy, "Moon Lord"),
-			(NPCID.TheDestroyer, ItemID.DestroyerMasterTrophy, "The Destroyer"),
-			(NPCID.SkeletronPrime, ItemID.SkeletronPrimeMasterTrophy, "Skeletron Prime"),
-			(NPCID.Retinazer, ItemID.TwinsMasterTrophy, "The Twins"),
-			(NPCID.QueenSlimeBoss, ItemID.QueenSlimeMasterTrophy, "Queen Slime"),
-			(NPCID.Plantera, ItemID.PlanteraMasterTrophy, "Plantera"),
-			(NPCID.Golem, ItemID.GolemMasterTrophy, "Golem"),
-			(NPCID.HallowBoss, ItemID.FairyQueenMasterTrophy, "Empress of Light"),
+			(NPCID.KingSlime, ItemID.KingSlimeMasterTrophy, Loc.N("King Slime")),
+			(NPCID.EyeofCthulhu, ItemID.EyeofCthulhuMasterTrophy, Loc.N("Eye of Cthulhu")),
+			(NPCID.QueenBee, ItemID.QueenBeeMasterTrophy, Loc.N("Queen Bee")),
+			(NPCID.Deerclops, ItemID.DeerclopsMasterTrophy, Loc.N("Deerclops")),
+			(NPCID.SkeletronHead, ItemID.SkeletronMasterTrophy, Loc.N("Skeletron")),
+			(NPCID.WallofFlesh, ItemID.WallofFleshMasterTrophy, Loc.N("Wall of Flesh")),
+			(NPCID.MoonLordCore, ItemID.MoonLordMasterTrophy, Loc.N("Moon Lord")),
+			(NPCID.TheDestroyer, ItemID.DestroyerMasterTrophy, Loc.N("The Destroyer")),
+			(NPCID.SkeletronPrime, ItemID.SkeletronPrimeMasterTrophy, Loc.N("Skeletron Prime")),
+			(NPCID.Retinazer, ItemID.TwinsMasterTrophy, Loc.N("The Twins")),
+			(NPCID.QueenSlimeBoss, ItemID.QueenSlimeMasterTrophy, Loc.N("Queen Slime")),
+			(NPCID.Plantera, ItemID.PlanteraMasterTrophy, Loc.N("Plantera")),
+			(NPCID.Golem, ItemID.GolemMasterTrophy, Loc.N("Golem")),
+			(NPCID.HallowBoss, ItemID.FairyQueenMasterTrophy, Loc.N("Empress of Light")),
 		};
 
 		public static int GuardianCount => Relics.Length - 1; // everyone but the Moon Lord

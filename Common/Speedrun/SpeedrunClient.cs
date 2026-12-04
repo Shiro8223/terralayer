@@ -13,6 +13,7 @@ using Newtonsoft.Json.Linq;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Speedrun
 {
@@ -117,7 +118,7 @@ namespace Terralayer.Common.Speedrun
 		private static void Send(HttpMethod method, string path, JObject body, bool auth, Action<Result> done, string idempotencyKey = null)
 		{
 			if (!Enabled) {
-				MainThread.Enqueue(() => done(new Result { Error = "Speedrun challenges are offline for now." }));
+				MainThread.Enqueue(() => done(new Result { Error = Loc.T("Speedrun challenges are offline for now.") }));
 				return;
 			}
 			string token = auth ? Linked?.Token : null;
@@ -142,10 +143,10 @@ namespace Terralayer.Common.Speedrun
 						result.Body = new JObject();
 					}
 					if (!res.IsSuccessStatusCode)
-						result.Error = (string)result.Body["error"] ?? $"The wiki answered {(int)res.StatusCode}.";
+						result.Error = (string)result.Body["error"] ?? Loc.T("The wiki answered {0}.", (int)res.StatusCode);
 				}
 				catch (Exception e) {
-					result.Error = e is TaskCanceledException ? "The wiki didn't answer in time. Check your connection." : "Couldn't reach the wiki. Check your connection.";
+					result.Error = e is TaskCanceledException ? Loc.T("The wiki didn't answer in time. Check your connection.") : Loc.T("Couldn't reach the wiki. Check your connection.");
 				}
 				MainThread.Enqueue(() => done(result));
 			});
@@ -217,12 +218,12 @@ namespace Terralayer.Common.Speedrun
 				if (r.Ok) {
 					run.ServerRunId = (string)r.Body["runId"] ?? "";
 					run.LiveCheckpoints = run.ServerRunId != "";
-					Main.NewText("Attempt registered with the wiki: live checkpoints are on.", new Microsoft.Xna.Framework.Color(110, 230, 255));
+					Main.NewText(Loc.T("Attempt registered with the wiki: live checkpoints are on."), new Microsoft.Xna.Framework.Color(110, 230, 255));
 					SendCheckpoints(run);
 				}
 				else {
 					run.LiveCheckpoints = false;
-					Main.NewText($"Couldn't register the attempt online ({r.Error}). Your run is still recorded and can be submitted at the end.", Microsoft.Xna.Framework.Color.Orange);
+					Main.NewText(Loc.T("Couldn't register the attempt online ({0}). Your run is still recorded and can be submitted at the end.", r.Error), Microsoft.Xna.Framework.Color.Orange);
 				}
 			}, idempotencyKey: "start-" + run.ClientRunId);
 		}
@@ -249,7 +250,7 @@ namespace Terralayer.Common.Speedrun
 		public static void Submit(RunState run, Action<SubmitState, string, string> done)
 		{
 			if (Linked == null) {
-				done(SubmitState.Failed, "Link your wiki account first.", null);
+				done(SubmitState.Failed, Loc.T("Link your wiki account first."), null);
 				return;
 			}
 			run.Submit = SubmitState.Sending;
@@ -285,7 +286,7 @@ namespace Terralayer.Common.Speedrun
 				}
 				else if (r.Status == HttpStatusCode.Unauthorized) {
 					run.Submit = SubmitState.Failed;
-					done(SubmitState.Failed, "The wiki didn't recognise this game's link (it may have been revoked). Link again and retry.", null);
+					done(SubmitState.Failed, Loc.T("The wiki didn't recognise this game's link (it may have been revoked). Link again and retry."), null);
 				}
 				else if (r.Status == HttpStatusCode.UnprocessableEntity) {
 					run.Submit = SubmitState.Rejected;

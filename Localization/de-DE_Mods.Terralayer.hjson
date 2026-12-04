@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Klassenfähigkeit
+	OpenEstate.DisplayName: Anwesen öffnen
+}
+
+Conditions: {
+	Floor1: Nach dem Öffnen von Ebene 1
+	Floor2: Nach dem Öffnen von Ebene 2
+	Floor3: Nach dem Öffnen von Ebene 3
+	Floor4: Nach dem Öffnen von Ebene 4
+	Floor5: Nach dem Öffnen von Ebene 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Terralayer-Einstellungen
+
+		TollPercent: {
+			Label: Wegzoll des Torwächters (%)
+			Tooltip: Anteil der getragenen Münzen, den der Torwächter bei jedem Abstieg nimmt. Münzen im Tresor werden mit der Hälfte besteuert. Zollerlass senkt beides.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Zusätzlicher Wegzoll bei festgesteckter Anordnung (%)
+			Tooltip: Wird zum Wegzoll addiert, solange die Kartografin die Anordnung des Verlieses festhält.
+		}
+
+		EnemyStrength: {
+			Label: Gegnerstärke in den Tiefen
+			Tooltip: Multipliziert Leben und Schaden der Gegner in den Tiefen.
+		}
+
+		GoldMultiplier: {
+			Label: Gold-Multiplikator
+			Tooltip: Multipliziert Bonusgold von Gegnern, Truhen und Räumen.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Speedrun-Einstellungen
+
+		WikiAddress: {
+			Label: Wiki-Adresse
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Verwalter
+
+		TownNPCMood: {
+			Content: Das Anwesen ist in Ordnung, und ich auch.
+			NoHome: Ein Verwalter ohne Anwesen? Such mir bitte ein Zimmer.
+			FarFromHome: Ich bin weit weg von zu Hause.
+			DislikeCrowded: Es wird hier ziemlich voll.
+			HateCrowded: Viel zu viele Leute in diesem Haus!
+			LoveSpace: Reichlich Platz. Herrlich.
+			LikeNPC_Princess: Ich mag {NPCName}.
+			Princess_LovesNPC: Ich mag {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Torwächter
+
+		TownNPCMood: {
+			Content: Das Geschäft läuft. Die Leute gehen weiter hinunter.
+			NoHome: Selbst ein Torwächter braucht ein Tor. Oder wenigstens eine Tür.
+			FarFromHome: Ich bin weit weg von zu Hause.
+			DislikeCrowded: Es wird hier ziemlich voll.
+			HateCrowded: Viel zu viele Leute in diesem Haus!
+			LoveSpace: Reichlich Platz. Herrlich.
+			LikeNPC_Princess: Ich mag {NPCName}.
+			Princess_LovesNPC: Ich mag {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Schmied
+
+		TownNPCMood: {
+			Content: Die Esse ist heiß, der Hammer schwer. Das Leben ist gut.
+			NoHome: Wo soll ich denn einen Amboss hinstellen?
+			FarFromHome: Ich bin weit weg von zu Hause.
+			DislikeCrowded: Es wird hier ziemlich voll.
+			HateCrowded: Viel zu viele Leute in diesem Haus!
+			LoveSpace: Reichlich Platz. Herrlich.
+			LikeNPC_Princess: Ich mag {NPCName}.
+			Princess_LovesNPC: Ich mag {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Runenweberin
+
+		TownNPCMood: {
+			Content: Die Fäden sind heute ruhig.
+			NoHome: Ohne Wände um mich herum kann ich nicht weben.
+			FarFromHome: Ich bin weit weg von zu Hause.
+			DislikeCrowded: Es wird hier ziemlich voll.
+			HateCrowded: Viel zu viele Leute in diesem Haus!
+			LoveSpace: Reichlich Platz. Herrlich.
+			LikeNPC_Princess: Ich mag {NPCName}.
+			Princess_LovesNPC: Ich mag {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Heilerin
+
+		TownNPCMood: {
+			Content: Alle sind zusammengeflickt. Fürs Erste.
+			NoHome: Eine Heilerin ohne Krankenstube ist nur jemand mit Verbänden.
+			FarFromHome: Ich bin weit weg von zu Hause.
+			DislikeCrowded: Es wird hier ziemlich voll.
+			HateCrowded: Viel zu viele Leute in diesem Haus!
+			LoveSpace: Reichlich Platz. Herrlich.
+			LikeNPC_Princess: Ich mag {NPCName}.
+			Princess_LovesNPC: Ich mag {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Kartografin
+
+		TownNPCMood: {
+			Content: Alles ist genau da, wo ich es gezeichnet habe.
+			NoHome: Ich würde mir ein Haus zeichnen, aber das scheint nicht zu funktionieren.
+			FarFromHome: Ich bin weit weg von zu Hause.
+			DislikeCrowded: Es wird hier ziemlich voll.
+			HateCrowded: Viel zu viele Leute in diesem Haus!
+			LoveSpace: Reichlich Platz. Herrlich.
+			LikeNPC_Princess: Ich mag {NPCName}.
+			Princess_LovesNPC: Ich mag {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Hausierer
+	Herald.DisplayName: Herold
+	LostAngler.DisplayName: Angler
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Arkane Kugel
+	SpiritWolf.DisplayName: Geisterwolf
+	WaveOmen.DisplayName: Wellenomen
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Versiegelter Runenbeutel
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Verfeinerungssplitter
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Wegsplitter
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Freibrief des Höhlenforschers
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Standhaftigkeitsrune
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Lebenskraftrune
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Schnelligkeitsrune
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Abwehrrune
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Erneuerungsrune
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Zornrune
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Zephyrrune
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Fokusrune
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Glücksrune
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Dornenrune
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Ernterune
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Spaltungsrune
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Glutrune
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Frostrune
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Sturmrune
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Vampirrune
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Sternenfallrune
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Stockrune
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Giftrune
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Midasrune
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Bebenrune
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Ebenenkarte
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Klassenschreiben
+		Tooltip: ""
+	}
+}

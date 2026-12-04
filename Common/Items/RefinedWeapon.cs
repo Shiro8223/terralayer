@@ -8,6 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
 {
@@ -261,27 +262,27 @@ namespace Terralayer.Common.Items
 			}
 
 			int bonus = (int)Math.Round((DamageMultiplier - 1f) * 100);
-			tooltips.Add(new TooltipLine(Mod, "Refinement", $"Refinement Lv {Level}/{MaxLevel}  (+{bonus}% damage)  -  mastery peak Lv {Math.Max(Peak, Level)}") { OverrideColor = RarityDefs.Color(Rarity) });
+			tooltips.Add(new TooltipLine(Mod, "Refinement", Loc.T("Refinement Lv {0}/{1}  (+{2}% damage)  -  mastery peak Lv {3}", Level, MaxLevel, bonus, Math.Max(Peak, Level))) { OverrideColor = RarityDefs.Color(Rarity) });
 			if (Level < MaxLevel)
-				tooltips.Add(new TooltipLine(Mod, "Fusion", $"Next refinement: {Fusion}/{Level} fusions") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 190, 230) });
+				tooltips.Add(new TooltipLine(Mod, "Fusion", Loc.T("Next refinement: {0}/{1} fusions", Fusion, Level)) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 190, 230) });
 			int next = Loot.EvolutionOf(item.type);
 			if (next > 0) {
 				int stage = Loot.StageOf(item.type);
 				int need = EvolveLevelRequired(stage);
-				string when = Level >= need ? $"{(int)(EvolveChance(stage) * 100)}% chance per merge" : $"needs refinement +{need - 1}; refinement resets to +0 when it evolves";
-				tooltips.Add(new TooltipLine(Mod, "Evolves", $"Can evolve into {Lang.GetItemNameValue(next)} ({when})") { OverrideColor = new Microsoft.Xna.Framework.Color(200, 170, 255) });
+				string when = Level >= need ? Loc.T("{0}% chance per merge", (int)(EvolveChance(stage) * 100)) : Loc.T("needs refinement +{0}; refinement resets to +0 when it evolves", need - 1);
+				tooltips.Add(new TooltipLine(Mod, "Evolves", Loc.T("Can evolve into {0} ({1})", Lang.GetItemNameValue(next), when)) { OverrideColor = new Microsoft.Xna.Framework.Color(200, 170, 255) });
 			}
 			if (Bought)
-				tooltips.Add(new TooltipLine(Mod, "Bought", "Shop-bought: can't be fused into another weapon") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
+				tooltips.Add(new TooltipLine(Mod, "Bought", Loc.T("Shop-bought: can't be fused into another weapon")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
 			if (Spare)
-				tooltips.Add(new TooltipLine(Mod, "Spare", "Spare: put away when your own copy turns up. Can't be fused or sold.") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
+				tooltips.Add(new TooltipLine(Mod, "Spare", Loc.T("Spare: put away when your own copy turns up. Can't be fused or sold.")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
 			else if (Starter)
-				tooltips.Add(new TooltipLine(Mod, "Starter", "Starter weapon: your heir's own. Can't be sold.") { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
+				tooltips.Add(new TooltipLine(Mod, "Starter", Loc.T("Starter weapon: your heir's own. Can't be sold.")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
 			foreach (RuneSocket rune in Runes)
-				tooltips.Add(new TooltipLine(Mod, "Rune", $"  {RuneDefs.Get(rune.Type).Name} Rune ({RarityDefs.Name(rune.Rarity)}): {RuneDefs.Describe(rune)}") { OverrideColor = RarityDefs.Color(rune.Rarity) });
+				tooltips.Add(new TooltipLine(Mod, "Rune", Loc.T("  {0} Rune ({1}): {2}", RuneDefs.Get(rune.Type).Name, RarityDefs.Name(rune.Rarity), RuneDefs.Describe(rune))) { OverrideColor = RarityDefs.Color(rune.Rarity) });
 			for (int i = Runes.Count; i < RuneSlots; i++)
-				tooltips.Add(new TooltipLine(Mod, "EmptySocket", "  Empty rune socket") { OverrideColor = new Microsoft.Xna.Framework.Color(140, 140, 150) });
-			tooltips.Add(new TooltipLine(Mod, "MergeHint", "Pick up a found copy to merge it (+1 refinement)") { OverrideColor = new Microsoft.Xna.Framework.Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "EmptySocket", Loc.T("  Empty rune socket")) { OverrideColor = new Microsoft.Xna.Framework.Color(140, 140, 150) });
+			tooltips.Add(new TooltipLine(Mod, "MergeHint", Loc.T("Pick up a found copy to merge it (+1 refinement)")) { OverrideColor = new Microsoft.Xna.Framework.Color(150, 150, 170) });
 		}
 
 		// ------------------------------------------------------------------ runes

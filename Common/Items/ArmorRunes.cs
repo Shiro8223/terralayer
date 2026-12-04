@@ -6,6 +6,7 @@ using Terralayer.Common.World;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
 {
@@ -40,21 +41,24 @@ namespace Terralayer.Common.Items
 		public static ArmorSocket Decode(int v) => new((ArmorRuneType)(v / 16), (Rarity)(v % 16));
 	}
 
-	public record ArmorRuneInfo(string Name, Color Color);
+	public record ArmorRuneInfo(string NameText, Color Color)
+	{
+		public string Name => Loc.T(NameText);
+	}
 
 	public static class ArmorRuneDefs
 	{
 		private static readonly ArmorRuneInfo[] Infos = {
-			new("Fortitude", new Color(170, 170, 200)),
-			new("Vigor", new Color(230, 70, 80)),
-			new("Swiftness", new Color(120, 230, 200)),
-			new("Warding", new Color(110, 160, 255)),
-			new("Renewal", new Color(120, 230, 110)),
-			new("Fury", new Color(255, 120, 60)),
-			new("Zephyr", new Color(200, 240, 255)),
-			new("Focus", new Color(160, 120, 255)),
-			new("Fortune", new Color(255, 210, 60)),
-			new("Thorns", new Color(160, 200, 90)),
+			new(Loc.N("Fortitude"), new Color(170, 170, 200)),
+			new(Loc.N("Vigor"), new Color(230, 70, 80)),
+			new(Loc.N("Swiftness"), new Color(120, 230, 200)),
+			new(Loc.N("Warding"), new Color(110, 160, 255)),
+			new(Loc.N("Renewal"), new Color(120, 230, 110)),
+			new(Loc.N("Fury"), new Color(255, 120, 60)),
+			new(Loc.N("Zephyr"), new Color(200, 240, 255)),
+			new(Loc.N("Focus"), new Color(160, 120, 255)),
+			new(Loc.N("Fortune"), new Color(255, 210, 60)),
+			new(Loc.N("Thorns"), new Color(160, 200, 90)),
 		};
 
 		public static ArmorRuneInfo Get(ArmorRuneType t) => Infos[(int)t];
@@ -63,16 +67,16 @@ namespace Terralayer.Common.Items
 		{
 			float p = RarityDefs.Potency(s.Rarity);
 			return s.Type switch {
-				ArmorRuneType.Fortitude => $"+{(int)(2 * p)} defense",
-				ArmorRuneType.Vigor => $"+{(int)(10 * p)} max life",
-				ArmorRuneType.Swiftness => $"+{(int)(5 * p)}% movement speed",
-				ArmorRuneType.Warding => $"{(int)(3 * p)}% less damage taken",
-				ArmorRuneType.Renewal => $"+{p:0.#} life regeneration",
-				ArmorRuneType.Fury => $"+{(int)(3 * p)}% crit chance",
-				ArmorRuneType.Zephyr => p >= 1.7f ? "Higher jumps, no fall damage" : "Higher jumps",
-				ArmorRuneType.Focus => $"+{(int)(15 * p)} max mana, faster mana regen",
-				ArmorRuneType.Fortune => $"+{(int)(5 * p)}% gold found",
-				ArmorRuneType.Thorns => $"Reflect {(int)(30 * p)}% of contact damage",
+				ArmorRuneType.Fortitude => Loc.T("+{0} defense", (int)(2 * p)),
+				ArmorRuneType.Vigor => Loc.T("+{0} max life", (int)(10 * p)),
+				ArmorRuneType.Swiftness => Loc.T("+{0}% movement speed", (int)(5 * p)),
+				ArmorRuneType.Warding => Loc.T("{0}% less damage taken", (int)(3 * p)),
+				ArmorRuneType.Renewal => Loc.T("+{0:0.#} life regeneration", p),
+				ArmorRuneType.Fury => Loc.T("+{0}% crit chance", (int)(3 * p)),
+				ArmorRuneType.Zephyr => p >= 1.7f ? Loc.T("Higher jumps, no fall damage") : Loc.T("Higher jumps"),
+				ArmorRuneType.Focus => Loc.T("+{0} max mana, faster mana regen", (int)(15 * p)),
+				ArmorRuneType.Fortune => Loc.T("+{0}% gold found", (int)(5 * p)),
+				ArmorRuneType.Thorns => Loc.T("Reflect {0}% of contact damage", (int)(30 * p)),
 				_ => ""
 			};
 		}
@@ -124,8 +128,8 @@ namespace Terralayer.Common.Items
 			if (!TerralayerWorld.Active)
 				return;
 			tooltips.Add(HasRune
-				? new TooltipLine(Mod, "ArmorRune", $"{ArmorRuneDefs.Get(Rune.Type).Name} Rune ({RarityDefs.Name(Rune.Rarity)}): {ArmorRuneDefs.Describe(Rune)}") { OverrideColor = RarityDefs.Color(Rune.Rarity) }
-				: new TooltipLine(Mod, "ArmorSocket", "Empty armor-rune socket") { OverrideColor = new Color(140, 140, 150) });
+				? new TooltipLine(Mod, "ArmorRune", Loc.T("{0} Rune ({1}): {2}", ArmorRuneDefs.Get(Rune.Type).Name, RarityDefs.Name(Rune.Rarity), ArmorRuneDefs.Describe(Rune))) { OverrideColor = RarityDefs.Color(Rune.Rarity) }
+				: new TooltipLine(Mod, "ArmorSocket", Loc.T("Empty armor-rune socket")) { OverrideColor = new Color(140, 140, 150) });
 		}
 
 		public override void SaveData(Item item, TagCompound tag)

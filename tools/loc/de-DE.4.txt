@@ -1,0 +1,226 @@
+676|. Belohnung: der Terraprisma-Souverän.
+677|{0} Der Abstieg muss auf {1} oder schwerer erfolgen (am Tor der Tiefen gewählt).
+678|Erschlage den Wächter von Ebene {0} ({1})
+679|{0} nur mit deiner Startwaffe ({1}). Sie darf sich unterwegs nicht entwickeln.
+680|{0} und nimm im Kampf höchstens 3 Treffer.
+680|{0} und nimm im Kampf höchstens 3 Treffer.
+681|{0} innerhalb von {1} Minuten nach Ankunft auf der Ebene.
+682|{0}, ohne auf diesem Abstieg einen einzigen Segen zu nehmen.
+683|{0}, ohne auf diesem Abstieg einen Heiltrank zu trinken.
+684|Kehre lebend mit mindestens {0} Gold heim, verdient auf einem einzigen Abstieg.
+685|Erschlage {0} Champions. Der Fortschritt bleibt zwischen Abstiegen erhalten.
+686|Betritt auf einem einzigen Abstieg jeden Raum von Ebene {0} ({1}).
+687|{0} mit einem Erben, der mindestens 2 Lasten trägt.
+688|Nutze auf einem einzigen Abstieg {0} Schreine.
+689|Erreiche von Ebene 1 aus auf einem einzigen Abstieg Ebene {0} ({1}).
+690|{0} Gold
+691|{0} Waffenrune
+692|{0} Rüstungsrune
+693|{0} Heiltränke für deinen nächsten Abstieg
+694|+{0} Verfeinerung auf die Waffe deines Erben, solange der Erbe lebt (sonst Gold, falls schon maximal)
+695|{0} {^1:zufälliger Segen;zufällige Segen} zu Beginn deines nächsten Abstiegs
+696|Das Licht bricht sich um dich. Dies ist der Hof der Kaiserin ... und die Nacht bricht herein.
+697|Das Licht der Kaiserin flackert ... kehre zu ihrem Hof zurück!
+698|Das Licht des Hofes erlischt. Die Kaiserin wartet auf deine Rückkehr.
+699|Die Kaiserin zieht sich zurück ... doch der Hof ist noch nicht fertig mit dir.
+700|Die Kaiserin des Lichts ist erwacht!
+701|Die Kaiserin des Lichts kehrt zurück, lodernd im Tageslicht!
+702|Die Kaiserin fällt ... und die Sonne reißt die Nacht auf. Sie wird sich erneut erheben, bei Tageslicht!
+703|Die Kaiserin des Lichts bei Tag ist besiegt! Ihre Schätze antworten deinem Haus. Der Riss nach Hause wartet am Westende der Halle.
+704|Die Kaiserin hinterlässt:
+705|Ewig: die Belohnung eines Geheimnisses. Deine Familie behält es über jeden Tod hinweg. Kann nicht verkauft werden.
+706|Die Kaiserin ist einem {0} unterlegen: {1}/4 auf dem Weg zum Terraprisma-Souverän.
+707|Der Schlüssel des Lichts schmilzt in die Truhe ... und hinterlässt den Stab der Zwietracht. Er gehört dir für immer.
+708|Das X auf der Karte markiert das ferne Ende einer Brücke über einem Feuersee ...
+709|Nicht, solange die Wand noch steht.
+710|Die Piraten sind schon da!
+711|Eine geisterhafte Schiffsglocke läutet über der Lava ... PIRATEN entern die Brücke! Besiege 50 von ihnen.
+712|Besiegte Piraten: {0}/{1}
+713|Die Piraten segeln zurück in den Rauch ...
+714|Der letzte Pirat fällt. Ein salziger Wind weht über die Brücke ... und trägt dich fort. Eine geheime Klasse antwortet: der Korsar.
+715|Herzog Fischron versinkt in den Wellen! Ein geheimer Rahmen im Trophäenraum füllt sich, und eine geheime Klasse antwortet der Flut: der Gezeitenrufer.
+716|Hier unten beißt nichts auf gewöhnlichen Köder. Nur ein Trüffelwurm reicht (zuerst in deinen Köderplätzen).
+717|Nur die Goldene Angelrute wirft in diesen Gewässern aus, und nur mit einem Trüffelwurm.
+718|Speedrun-Herausforderungen sind nur im Einzelspieler möglich.
+719|Diese Welt läuft bereits mit dieser Herausforderung.
+720|Diese Welt ist bereits an eine andere Herausforderung gebunden. Erstelle für diese eine neue Welt.
+721|Diese Herausforderung braucht Generierungsversion {0}; dein Terralayer hat Version {1}. Aktualisiere die Mod (oder warte auf eine Herausforderung für deine Version).
+722|Diese Herausforderung wurde für eine andere Version des Laufformats erstellt. Aktualisiere Terralayer.
+723|Diese Herausforderung braucht Terralayer {0}; du hast {1}.
+724|Diese Herausforderung hat noch nicht begonnen.
+725|Diese Herausforderung ist beendet.
+726|Wähle vor dem Start deinen ersten Erben.
+727|Beginne die Herausforderung in der Heimstatt, vor deinem ersten Abstieg.
+728|Diese Herausforderung erlaubt den Pfad {0} nicht. Erlaubt: {1}.
+729|Nur der erste Erbe deiner Familie kann diese Herausforderung annehmen. Erstelle einen neuen Charakter.
+730|Diese Herausforderung braucht eine brandneue Welt: Diese wurde bereits erkundet.
+731|Diese Herausforderung braucht eine brandneue Welt: Hier wurden bereits Gebäude errichtet.
+732|Diese Herausforderung braucht einen brandneuen Charakter: Diese Familie hat bereits Verbesserungen, Trophäen oder freigeschaltete Klassen.
+733|Diese Herausforderung braucht einen brandneuen Charakter.
+734|Speedrun-Herausforderungen sind derzeit offline.
+735|Das Wiki antwortete mit {0}.
+736|Das Wiki hat nicht rechtzeitig geantwortet. Prüfe deine Verbindung.
+737|Das Wiki ist nicht erreichbar. Prüfe deine Verbindung.
+738|Versuch beim Wiki registriert: Live-Kontrollpunkte sind aktiv.
+739|Der Versuch konnte nicht online registriert werden ({0}). Dein Lauf wird trotzdem aufgezeichnet und kann am Ende eingereicht werden.
+740|Verknüpfe zuerst dein Wiki-Konto.
+741|Das Wiki hat die Verknüpfung dieses Spiels nicht erkannt (sie wurde vielleicht widerrufen). Verknüpfe erneut und versuche es noch einmal.
+742|Speedrun-Herausforderungen laufen in Terralayer-Welten. Erstelle eine neue Welt mit aktivierter Mod.
+743|Du hast keinen abgeschlossenen Herausforderungslauf zum Einreichen.
+744|Diese Welt ist an {0} gebunden. Deine Uhr startet beim ersten Abstieg.
+745|Kein Herausforderungslauf.
+746|{0}: {1}, {2}, Ebene {3}, {4} Ereignisse,
+747|gewertet
+748|nicht gewertet ({0})
+749|, online registriert
+750|Der Herausforderungsversuch dieser Welt ist vorbei. Erstelle eine neue Welt, um es erneut zu versuchen.
+751|Der Herausforderungsversuch dieser Welt gehört einem anderen Charakter, daher wird dieser Abstieg nicht aufgezeichnet.
+752|Herausforderung gestartet: {0}. Die Uhr läuft. Ein Erbe, ein Leben.
+753|HERAUSFORDERUNG ABGESCHLOSSEN in {0}!
+754|Dein Erbe ist gefallen. Dieser Herausforderungsversuch ist vorbei.
+755|Du hast die Tiefen verlassen, bevor der letzte Wächter fiel. Dieser Herausforderungsversuch ist vorbei.
+756|Das geht nur zurück in der Heimstatt.
+757|Leben {0} / {1}
+758|Mana {0} / {1}
+759|Leben regeneriert sich hier nicht von selbst.\nStelle es mit Erholungsbelohnungen aus gesäuberten Räumen, Tränken und Regenerationseffekten wieder her.
+760|AKTIV
+761|{0} Einsätze
+762|bereit
+763|lädt
+764|Umschalten: verbraucht {0:0} Ladung pro Sekunde, solange aktiv (braucht {1:0} zum Start)
+765|Kostet {0:0} Ladung
+766|{0} (Pfad: {1})\n{2}\n{3}. Ladung baut sich auf, wenn du Gegner triffst; Erholungsbelohnungen füllen sie auf.
+767|Zeit abgelaufen
+768|Geldbeutel: {0}
+769|   Tresor: {0}
+770|König Schleim
+771|Auge von Cthulhu
+772|Bienenkönigin
+773|Hirschzyklop
+774|Skeletron
+775|Fleischwand
+776|Mondherr
+777|Der Zerstörer
+778|Skeletron Prime
+779|Die Zwillinge
+780|Schleimkönigin
+781|Plantera
+782|Golem
+783|Kaiserin des Lichts
+784|Halle des Gründers
+785|Heim des Verwalters, Hüter des Familienanwesens.
+786|Torhaus
+787|Der Posten des Torwächters und der einzige Weg hinab in die Tiefen.
+788|Schmiede
+789|Eine Esse und ein Schmied. Schaltet Schmiedemeisterschaft (stärkere Startwaffen) und Macht frei.
+790|Übungsplatz
+791|Übungsgelände für deine Erben. Schaltet Lebenskraft, Bollwerk, Leichtfuß und die Berserker-Klasse frei.
+792|Runenheiligtum
+793|Eine Runenweberin schließt sich dir an. Schaltet Runenaffinität und die Schattenklinge-Klasse frei.
+794|Krankenstube
+795|Eine Heilerin zieht ein. Schaltet Feldausrüstung (kostenlose Tränke) und Zweiter Atem frei.
+796|Turm der Kartografin
+797|Eine Kartografin trifft ein. Schaltet Kundschaften, Ebenenkarten und die Bestienrufer-Klasse frei.
+798|Schatzkammer
+799|Gewölbe für das Familienvermögen. Schaltet Zollerlass und Glück frei.
+800|Reliquienhalle
+801|Eine Halle der Ahnenporträts. Schaltet Segen der Ahnen frei (ein kostenloser Segen bei jedem Abstieg).
+802|Große Burg
+803|Der Sitz eines großen Hauses. Schaltet Lademeisterschaft und Vermächtnis der Könige frei.
+804|Heroldshalle
+805|Hüter der Blutlinien der Familie. Auf dem Erbenbildschirm: Wähle gegen eine Gebühr die Klasse deines nächsten Erben und würfle die Kandidaten einmal pro Generation neu.
+806|Eine Trophäe von {0} wird im Trophäenraum hängen.
+807|Etwas reißt im Trophäenraum auf ...
+808|Du wirst beobachtet ...
+809|Der Mondherr ist nicht mehr. Dein Haus ist Legende. Tritt durch das Portal, um heimzukehren.
+810|Der Blick des Mondherrn wankt ... kehre in die Arena zurück!
+811|{0} wurde in der Heimstatt errichtet!
+812|Alle Wächter vergessen: Die Rahmen im Trophäenraum leeren sich beim nächsten Abstieg.
+813|Alle Wächter erschlagen: Das Portal des Mondherrn öffnet sich im Trophäenraum.
+814|Grundgestein wird gelegt
+815|Die Heimstatt wird gegründet
+816|+5 % Schaden pro Stufe
+817|Schmiedemeisterschaft
+818|Erben starten mit +1 Waffenverfeinerung pro Stufe
+819|Lebenskraft
+820|+15 max. Leben pro Stufe
+821|Übungsplatz
+822|Bollwerk
+823|+2 Verteidigung pro Stufe
+824|Leichtfuß
+825|+4 % Bewegungstempo pro Stufe
+826|Runenaffinität
+827|+25 % Chance pro Stufe, dass ein Erbe mit einer Rune startet
+828|Heiligtum
+829|Arkana
+830|+20 max. Mana pro Stufe
+831|Feldausrüstung
+832|+2 Heiltränke zu Beginn jedes Abstiegs pro Stufe
+833|Zweiter Atem
+834|Einmal pro Abstieg einen tödlichen Treffer mit 30 % Leben überleben
+835|Kundschaften
+836|Die Karte zeigt, welche Art Raum hinter jedem Riss liegt
+837|Turm
+838|Zollerlass
+839|Der Torwächter nimmt pro Stufe 8 % weniger
+840|+8 % gefundenes Gold pro Stufe
+841|Segen der Ahnen
+842|Jeder Abstieg beginnt mit einem zufälligen Segen
+843|Lademeisterschaft
+844|+15 % Fähigkeitsladerate pro Stufe
+845|Burg
+846|Vermächtnis der Könige
+847|+5 % Schaden und +5 % max. Leben pro Stufe
+848|Enterhaken
+849|Haken halten pro Stufe 1 s länger und laden 0,35 s schneller nach (Basis: 3 s Halten, 2 s Abklingzeit in den Tiefen)
+850|Überleben
+851|Gewandtheit
+852|Umschulen: {0}
+853|Pfad: {0}. {1}.
+854|[F] {0}: {1}
+855|Schult dich sofort um. Name, Eigenschaften und Generation bleiben.
+856|Öffne Ebene {0}
+857|Erkunde {0} Räume auf Ebene {1}
+858|Betritt jede Art von Raum (beliebige Ebene)
+859|Gewinne die Trophäe des Wächters von Ebene 3
+860|Betritt jede Art von Raum auf Ebene 5
+861|Karte von Ebene {0}: {1}
+862|Wenn du das nächste Mal auf Ebene {0} ankommst, füllt sie sich von selbst: jeder Raum und jeder Riss auf deiner Karte.
+863|Wird dabei verbraucht. Behalte sie in deinem Inventar.
+864|Gegen das Licht gehalten schimmert eine Ecke in allen Farben ...
+865|Bring diese zum Schmied in der Heimstatt, um eine Waffe zu verfeinern
+866|Jede Verfeinerungsstufe kostet mehr Splitter als die vorige
+867|Einschreibechance: {0}  (ein Fehlschlag zerschmettert die Rune)
+868|Auf Lager: {0}
+869|Schreibe sie an der Runenschmiede der Heimstatt ein (kostet Gold)
+870|Bleibt erhalten, wenn du lebend heimkehrst; geht verloren, wenn du stirbst
+871|Trage 3 identische Runen, um sie zu höherer Seltenheit zu verschmelzen (behält die beste Chance, +6 %)
+872|Rüstungsrune:
+873|Schreibe sie an einer Runenschmiede in Rüstung ein (kostet Gold)
+874|Rechtsklick zum Öffnen: eine zufällige Rune, für Waffe oder Rüstung, jeder Seltenheit und jeder Chance
+875|Deine Familie besitzt den Freibrief des Höhlenforschers bereits.
+876|Die Höhlenforscher-Klasse ist freigeschaltet! Künftige Erben können Höhlenforscher sein: Bergbauwerkzeuge als Waffen und ein Auge für Gold.
+877|Deine Familie besitzt diesen Freibrief bereits
+878|Benutzen, um die Höhlenforscher-Klasse für deine Familie freizuschalten
+879|Höhlenforscher kämpfen mit Spitzhacken, Bohrern und Hämmern, finden 25 % mehr Gold und können einen Goldrausch auslösen
+880|Eingestimmt: stellt {0} Fähigkeitsladung wieder her (ein kostenloser Rissprung)
+881|Andere Erben kanalisieren diese, um in einen gesäuberten Raum zu reisen
+882|In den Tiefen benutzen, um einen erkundeten, gesäuberten Raum auf der Karte zu wählen, dann 1,5 Sekunden kanalisieren, um hindurchzutreten
+883|Öffnet sich nicht, solange dein Raum versiegelt ist; Schaden unterbricht das Kanalisieren (der Splitter wird nicht verbraucht)
+884|Einmalig verwendbar
+885|Heil zurück, und mit {0} {^0:Tat;Taten}, die es wert sind, bezahlt zu werden! Sehen wir uns das Brett an.
+886|Kopfgelder, Wetten, Mutproben. Nimm bis zu drei. Je härter die Tat, desto mehr Sterne daneben und desto praller der Beutel.
+887|Jeder Erbe glaubt, er schlägt die Tiefen mit einer Kupferklinge. Beweis es, und ich zahle.
+888|Die Sterne auf einem Aushang sagen dir, wie sehr es wehtun wird. Grün ist ein Spaziergang. Purpur ist ein Begräbnis.
+889|Du musst eine Quest nicht in einem Zug erledigen. Scheitere, stirb, versuch es mit dem nächsten Erben. Das Brett wartet.
+890|Erben in den Ruhestand
+891|Klasse wechseln
+892|{0} in den Ruhestand schicken
+893|Schon gut
+894|Questbrett
+895|Blutlinie
+896|Bereit abzutreten? Tritt zurück, und dein Nachfolger behält deine Münzen und jede Rune, die du trägst, und
+897|geht gesegnet in den ersten Abstieg (jetzt {0} Segnungen; mehr, je länger du gedient hast).
+898|Oder behalte deinen Namen und bezahle die Herolde, damit sie dich in einer anderen Klasse ausbilden. Billig ist das nicht.
+899|{0} hängt die Ausrüstung endgültig an den Nagel. Deine Ausrüstung und alles, was keine Münze oder Rune ist, geht mit.
+900|Dein Nachfolger erhält {0} Segnungen. Sicher?

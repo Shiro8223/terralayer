@@ -13,6 +13,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Secrets
 {
@@ -112,7 +113,7 @@ namespace Terralayer.Common.Secrets
 		{
 			var carried = Player.inventory.Where(i => i.type == type && EternalItem.Is(i)).ToList();
 			for (int k = 1; k < carried.Count; k++)
-				carried[k].TurnToAir();
+				carried[k].TurnToAir(fullReset: true);
 			if (Has(type))
 				return;
 			Player.QuickSpawnItem(Player.GetSource_Misc("TerralayerSecret"), EternalItem.Make(type));
@@ -135,7 +136,7 @@ namespace Terralayer.Common.Secrets
 			var lp = Player.GetModPlayer<LegacyPlayer>();
 			string kit = lp.Heir?.KitKey;
 			if (kit != null && Heirs.SecretClasses.EmpressKits.Contains(kit) && EmpressVictories.Add(kit))
-				Main.NewText($"The Empress has fallen to a {Heirs.ClassKits.Get(kit).Name}: {Heirs.SecretClasses.EmpressVictories(Player)}/4 toward the Terraprisma Sovereign.", Main.DiscoColor);
+				Main.NewText(Loc.T("The Empress has fallen to a {0}: {1}/4 toward the Terraprisma Sovereign.", Heirs.ClassKits.Get(kit).Name, Heirs.SecretClasses.EmpressVictories(Player)), Main.DiscoColor);
 			Heirs.SecretClasses.Grant(Player);
 		}
 
@@ -170,7 +171,7 @@ namespace Terralayer.Common.Secrets
 						NetMessage.SendData(MessageID.SyncChestItem, -1, -1, null, chest, key); // the server's chest too
 					RodOfDiscord = true;
 					SoundEngine.PlaySound(SoundID.Unlock, Player.Center);
-					Main.NewText("The Key of Light melts into the chest... and leaves behind the Rod of Discord. It is yours for good.", new Color(255, 180, 255));
+					Main.NewText(Loc.T("The Key of Light melts into the chest... and leaves behind the Rod of Discord. It is yours for good."), new Color(255, 180, 255));
 				}
 			}
 		}
@@ -213,7 +214,7 @@ namespace Terralayer.Common.Secrets
 				it.stack -= take;
 				count -= take;
 				if (it.stack <= 0)
-					it.TurnToAir();
+					it.TurnToAir(fullReset: true);
 			}
 			return true;
 		}
@@ -274,15 +275,15 @@ namespace Terralayer.Common.Secrets
 			RoomPlan room = depths.Plan != null ? depths.RoomOf(p) : null;
 			why = "";
 			if (room == null || room.Id != depths.Plan.BossRoom || room.Arch != Archetype.HellBridge) {
-				why = "The X on the map marks the far end of a bridge over a lake of fire...";
+				why = Loc.T("The X on the map marks the far end of a bridge over a lake of fire...");
 				return false;
 			}
 			if (depths.Guardian != GuardianState.Defeated) {
-				why = "Not while the Wall still stands.";
+				why = Loc.T("Not while the Wall still stands.");
 				return false;
 			}
 			if (SiegeActive) {
-				why = "The pirates are already here!";
+				why = Loc.T("The pirates are already here!");
 				return false;
 			}
 			SiegeActive = true;
@@ -290,7 +291,7 @@ namespace Terralayer.Common.Secrets
 			siegeSpawned = 0;
 			siegeTimer = 0;
 			pirates.Clear();
-			Chat.Announce("A ghostly ship's bell rings over the lava... PIRATES are boarding the bridge! Defeat 50 of them.", new Color(255, 200, 80));
+			Chat.Announce(Loc.T("A ghostly ship's bell rings over the lava... PIRATES are boarding the bridge! Defeat 50 of them."), new Color(255, 200, 80));
 			return true;
 		}
 
@@ -300,7 +301,7 @@ namespace Terralayer.Common.Secrets
 				return;
 			SiegeKills++;
 			if (SiegeKills % 10 == 0 && SiegeKills < SiegeGoal)
-				Chat.Announce($"Pirates defeated: {SiegeKills}/{SiegeGoal}", new Color(255, 200, 80));
+				Chat.Announce(Loc.T("Pirates defeated: {0}/{1}", SiegeKills, SiegeGoal), new Color(255, 200, 80));
 		}
 
 		public override void PostUpdateWorld()
@@ -357,12 +358,12 @@ namespace Terralayer.Common.Secrets
 				}
 			pirates.Clear();
 			if (!won) {
-				Chat.Announce("The pirates sail back into the smoke...", Color.Gray);
+				Chat.Announce(Loc.T("The pirates sail back into the smoke..."), Color.Gray);
 				return;
 			}
 			foreach (Player p in inside)
 				SecretPlayer.Award(p, SecretFlag.SiegeWon);
-			Chat.Announce("The last pirate falls. A salt wind blows across the bridge... and carries you away. A secret class answers: the Corsair.", new Color(120, 220, 255));
+			Chat.Announce(Loc.T("The last pirate falls. A salt wind blows across the bridge... and carries you away. A secret class answers: the Corsair."), new Color(120, 220, 255));
 			OpenSea();
 			foreach (Player p in inside)
 				TerralayerNet.SendTeleport(p, OceanArena.Arrival(p));
@@ -396,7 +397,7 @@ namespace Terralayer.Common.Secrets
 				w.DukeRelic = true; // his trophy now hangs in floor 1's Trophy Room
 				TerralayerWorld.Sync();
 			}
-			Chat.Announce("Duke Fishron sinks beneath the waves! A secret frame in the Trophy Room fills, and a secret class answers the tide: the Tidecaller.", new Color(90, 220, 255));
+			Chat.Announce(Loc.T("Duke Fishron sinks beneath the waves! A secret frame in the Trophy Room fills, and a secret class answers the tide: the Tidecaller."), new Color(90, 220, 255));
 		}
 	}
 
@@ -432,8 +433,8 @@ namespace Terralayer.Common.Secrets
 			if (player.whoAmI == Main.myPlayer && Main.GameUpdateCount - lastMessage > 90) {
 				lastMessage = Main.GameUpdateCount;
 				Main.NewText(golden
-					? "Nothing down here bites on common bait. Only a Truffle Worm will do (first in your bait slots)."
-					: "Only the Golden Fishing Rod casts in these waters, and only with a Truffle Worm.", new Color(150, 200, 230));
+					? Loc.T("Nothing down here bites on common bait. Only a Truffle Worm will do (first in your bait slots).")
+					: Loc.T("Only the Golden Fishing Rod casts in these waters, and only with a Truffle Worm."), new Color(150, 200, 230));
 			}
 			return false;
 		}
@@ -461,7 +462,7 @@ namespace Terralayer.Common.Secrets
 			if (player.whoAmI == Main.myPlayer && Main.netMode != NetmodeID.MultiplayerClient) {
 				if (SecretEvents.Instance.TryStartSiege(player, out string why)) {
 					if (--item.stack <= 0)
-						item.TurnToAir();
+						item.TurnToAir(fullReset: true);
 				}
 				else if (Main.GameUpdateCount - lastMessage > 60) {
 					lastMessage = Main.GameUpdateCount;

@@ -1,0 +1,225 @@
+1|Macht
+2|+4 % Schaden
+3|Lebenskraft
+4|+15 max. Leben
+5|Steinhaut
+6|+2 Verteidigung
+7|Präzision
+8|+3 % kritische Trefferchance
+9|Flinkheit
+10|+5 % Bewegungstempo
+11|Raserei
+12|+4 % Angriffstempo
+13|Erneuerung
+14|+1 Lebensregeneration
+15|Einsicht
+16|+20 max. Mana
+17|Gier
+18|+6 % gefundenes Gold
+19|+{0} % Schaden
+20|+{0} Leben
+21|+{0} Vert.
+22|+{0} % Krit.
+23|+{0} % Tempo
+24|+{0} % Angriffstempo
+25|+{0} Regen.
+26|+{0} Mana
+27|+{0} % Gold
+28|Brutaler
+29|Gepanzerter
+30|Vampirischer
+31|Regenerierender
+32|{0} Kamikaze-{1}
+33|{0} Champion-{1}
+34|Der Heilige Mimic lässt einen Schlüssel des Lichts fallen. Irgendwo wartet etwas darauf, aufgeschlossen zu werden ...
+35|Ein Abstieg auf {0}: Die Tiefen schlagen härter zu und zahlen das {1:0.##}-fache Gold.
+36|Ebene {0}: {1}. Goldserie x{2:0.00}!
+37| ({0}: x{1:0.00} Gold)
+38|In diesem Raum glänzt etwas Goldenes ...
+39|Die letzten Verteidiger des Raums fliehen in die Dunkelheit.
+40|Hinterhalt! Blaue Omen flammen auf: Eine zweite Welle und ein Champion brechen durch. Der Weg nach vorn bleibt versiegelt, bis sie fallen.
+41|Hinterhalt überstanden! Die Risse öffnen sich wieder.
+42|Raum gesäubert!
+43|Jede Kammer dieser Ebene ist gesäubert. Nur der Wächter bleibt.
+44|Die Risse verblassen. Der Wächter von {0} regt sich ...
+45|Der Wächter zieht sich in die Dunkelheit zurück ...
+46|Eine geheiligte Truhe schimmert hervor. Sie scheint auf einen Schlüssel zu warten.
+47|Eine neue Ebene öffnet sich: {0}. Der Torwächter kann dich jetzt dorthin schicken.
+48|die Tiefen sind bezwungen! Tritt in den goldenen Riss, um ruhmreich heimzukehren
+49|tritt in den violetten Riss, um tiefer zu steigen, oder in den goldenen, um deine Beute zu sichern und heimzukehren
+50|Der Wächter von {0} ist gefallen! Eine Truhe erscheint; {1}.
+51|Experte
+52|Meister
+53|Normal
+54|Normal: die Tiefen, wie sie sind.
+55|{0}: Gegner und Wächter haben {1:0}x Leben und schlagen {2:0}x so hart zu; jede Münze zahlt {3:0.##}x.
+56|Vergessene Hallen
+57|Bröckelnde Steinhallen, geflutete Keller und Gänge voller Fallen.
+58|Grüne Tiefen
+59|Überwucherte Höhlen, verborgene Teiche und Gärten unter freiem Himmel.
+60|Aschefeste
+61|Eine Festung über der Unterwelt, voller Lavakanäle und Schmieden.
+62|Prismaturm
+63|Kristalltürme und Wolkengärten, dort oben, wo die Luft dünn wird.
+64|Versunkener Tempel
+65|Die tiefsten Ruinen: Speerfallen, ertrunkene Hallen und das Herz des Dschungels.
+66|Flicken
+67|Aufladen
+68|Verschnaufen
+69|Verband
+70|Klarheit
+71|Feldration
+72|Ersatztrank
+73|Eisenhaut-Tonikum
+74|Verfeinern
+75|Umschmieden
+76|Segen
+77|Münzbeutel
+78|Trankranzen
+79|Volle Erholung
+80|Talisman
+81|Arsenal
+82|Doppelsegen
+83|Runenstein
+84|Rüstkammer
+85|Schmuckstück
+86|Doppelte Verfeinerung
+87|Mysteriöser Vorrat
+88|Aufgestiegene Rune
+89|Triumph
+90|Meisterwerk
+91|Vergoldetes Arsenal
+92|Aufstieg
+93|Segen der Linie
+94|Legendäre Rune
+95|Schärfen
+96|Erheben
+97|Heimkehren (beendet den Abstieg)
+98|Ruhmreich heimkehren
+99|Mit deiner Beute heimkehren (+15 % Gold)
+100|Auf Ebene {0} absteigen (Goldserie +25 %)
+101|Während des Kampfes versiegelt
+102|Versiegelt: Säubere diesen Raum, um weiterzugehen
+103|Arena des Wächters
+104|Zurückziehen:
+105|Zurück zu:
+106|Trophäenraum
+107|Unerforscht
+108|Rechtsklick
+109|Zu weit entfernt
+110|Runenschmiede (Runen einschreiben)
+111|{0}: Heimkehren
+112|{0}: Das verborgene Meer
+113|Feld-Runenschmiede (getragene Ausrüstung beschriften)
+114|{0}: Der Hof der Kaiserin (beendet den Abstieg)
+115|Grube des Königsschleims
+116|Die wachende Senke
+117|Der königliche Stock
+118|Der gefrorene Bau
+119|Die Knochenkathedrale
+120|Die Eisengießerei
+121|Der Kristallhof
+122|Das Dickicht
+123|Der Sonnenaltar
+124|Das Prismaheiligtum
+125|Arena
+126|Blutaltar
+127|Altar des Glücks
+128|Altar des Wandels
+129|Irrender Schrein
+130|Schrein der Prüfungen
+131|Heilquelle
+132|Schrein des Spielers
+133|Schrein der Verfeinerung
+134|15 % max. Leben (dieser Abstieg) für eine mächtige Rune opfern
+135|{0} für Ausrüstung aus größerer Tiefe bieten
+136|deine Fähigkeit gegen die eines anderen Pfades tauschen (bis dieser Erbe stirbt)
+137|in einen zufälligen Raum dieser Ebene geschleudert werden
+138|einen Champion beschwören; besiege ihn für eine starke Waffe
+139|Leben und Mana wiederherstellen und schützende Segnungen erhalten
+140|20 % deines Geldbeutels setzen: das 2,5-fache gewinnen oder alles verlieren
+141|+1 Verfeinerung auf deine gehaltene Waffe, für 10 % max. Leben (dieser Abstieg)
+142|Wächter
+143|Herr
+144|+10 % max. Leben, +4 Verteidigung, Rückstoßimmunität beim Blocken
+145|Aegis-Sturm
+146|Mit dem Schild auf den Cursor zustürmen, unberührbar, Gegner umwerfend. Danach 3 Sekunden lang 40 % weniger Schaden erleiden.
+147|Schütze
+148|Wacht
+149|+8 % Fernkampfschaden, +6 % Fernkampf-Krit.
+150|Pfeilsturm
+151|Rückwärts springen und 2 Sekunden lang einen Pfeilhagel auf den Cursor herabrufen.
+152|Arkan
+153|Magus
+154|+20 max. Mana, +8 % Magieschaden
+155|Arkane Umlaufbahn
+156|Drei arkane Kugeln umkreisen dich, verbrennen, was sie berühren, und feuern auf nahe Feinde. Zauber kosten 40 % weniger Mana.
+157|Schatten
+158|Schemen
+159|+10 % Bewegungstempo, +5 % kritische Trefferchance
+160|Schattenschritt
+161|Bis zu 20 Felder in Richtung Cursor blinzeln, kurz unberührbar. Dein nächster Treffer innerhalb von 2 Sekunden ist ein kritischer Hinterhalt mit 150 %.
+162|Krieger
+163|Plünderer
+164|+10 % max. Leben, +8 % Nahkampftempo
+165|Erdspalter
+166|Auf den Boden stürzen und ihn spalten: Schockwellen brechen zu beiden Seiten hervor. Danach 5 Sekunden lang Raserei (+20 % Schaden, Lebensraub).
+167|Bestienmeister
+168|Hüter
+169|+8 % Beschwörungsschaden, +1 Dienerplatz
+170|Geisterrudel
+171|Ein Rudel aus drei geisterhaften Wölfen herbeiheulen, das 8 Sekunden lang jagt. Deine Diener und Peitschen verursachen währenddessen 25 % mehr Schaden.
+172|Risswandler
+173|Wanderer
+174|+8 % Magie- und Fernkampfschaden; Reisen durch Risse gewährt einen Tempostoß
+175|Rissprung
+176|Öffne die Ebenenkarte und tritt direkt in einen bereits erkundeten Raum. (Zuhause: ein kurzes Blinzeln.)
+177|Chronomant
+178|Horologe
+179|+6 % Angriffstempo; Trankkrankheit vergeht 25 % schneller
+180|Zurückspulen
+181|Springe dorthin zurück, wo du vor 3 Sekunden standest, mit dem Leben und Mana von damals (falls es mehr war), und wirf alle Schwächungen ab.
+182|Gezeitenrufer
+183|Gezeitenherr
+184|+8 % Schaden, schwimmt wie ein Fisch; Fischron-Flügel gehören zum Erben
+185|Taifun
+186|Entfessle sechs messerscharfe Taifune, die Feinde nahe dem Cursor aufspüren.
+187|Höhlenforscher
+188|Schürfer
+189|+25 % gefundenes Gold, +25 % Werkzeugschaden; Münzen fliegen zu dir und Schätze leuchten
+190|Goldrausch
+191|Schleudere einen Schwall Goldmünzen auf den Cursor und vergolde jeden Feind in der Nähe (sie lassen mehr Münzen fallen). 8 Sekunden lang findest du 50 % mehr Gold.
+192|Korsar
+193|Kapitän
+194|+8 % Nah- und Fernkampfschaden, +8 Verteidigung (Piratenkleidung ist leicht)
+195|Breitseite
+196|Feuere eine Breitseite aus sechs Kanonenkugeln auf den Cursor. Danach greifst du 5 Sekunden lang 25 % schneller an.
+197|Zwieträchtiger
+198|Vorbote
+199|+10 % Magie- und Beschwörungsschaden; der Chaoszustand des Stabs der Zwietracht vergeht doppelt so schnell
+200|Zwietracht
+201|Reiße bis zu 25 Felder in Richtung Cursor durch den Raum, eine Sekunde lang unberührbar. Kristallsplitter bersten am Start- und Landepunkt, und Feinde nahe der Landung sind 3 Sekunden lang verwirrt.
+202|Lunarch
+203|Mondgeborener
+204|+8 % Schaden, +4 % kritische Trefferchance, +20 max. Mana, +1 Dienerplatz
+205|Mondfall
+206|Phantasmale Pfeile regnen anderthalb Sekunden lang auf den Cursor. Danach verursachst du 5 Sekunden lang 15 % mehr Schaden.
+207|Kaiserin
+208|Strahlende
+209|+10 % Schaden, +5 % kritische Trefferchance, +10 % Bewegungstempo
+210|Prismatischer Regen
+211|Ein prismatischer Stern stürzt auf bis zu zehn Feinde nahe dem Cursor herab. Danach leuchtest du 5 Sekunden lang: +10 % Schaden und kein Rückstoß.
+212|Knappe
+213|Ritter
+214|Templer
+215|Geschmolzener Champion
+216|Paladin
+217|Koloss
+218|Jäger
+219|Fossil-Waldläufer
+220|Nekro-Schütze
+221|Frost-Waldläufer
+222|Pilzit-Scharfschütze
+223|Lehrling
+224|Meteormagier
+225|Kristallzauberer

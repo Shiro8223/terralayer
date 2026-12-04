@@ -38,6 +38,9 @@ namespace Terralayer.Common.Depths
 		public int LastProgress; // tick of the last kill (or entry), for the softlock failsafe
 		public bool Occupied;    // someone is inside right now (server-side only)
 		public bool Sprung;      // an ambush's second wave has arrived
+		/// <summary>An ambush's second wave, announced by blue omens and waiting to step through (server-side only).</summary>
+		public readonly List<(int type, bool champion, Vector2 at)> Incoming = new();
+		public int IncomingAt;
 		public readonly List<int> Alive = new();
 	}
 
@@ -268,7 +271,7 @@ namespace Terralayer.Common.Depths
 				RunLifeMult = Math.Max(1f, lifeMult);
 				Difficulty = Speedrun.ChallengeWorld.Active || difficulty >= DungeonDifficulty.Count ? DungeonDifficulty.Normal : difficulty;
 				if (Difficulty != DungeonDifficulty.Normal)
-					Chat.Announce($"A {DifficultyDefs.Name(Difficulty)} descent: the Depths hit harder and pay {DifficultyDefs.Gold(Difficulty):0.##}x the gold.", DifficultyDefs.Color(Difficulty));
+					Chat.Announce(Loc.T("A {0} descent: the Depths hit harder and pay {1:0.##}x the gold.", DifficultyDefs.Name(Difficulty), DifficultyDefs.Gold(Difficulty)), DifficultyDefs.Color(Difficulty));
 				var world = TerralayerWorld.Instance;
 				int seed;
 				if (Speedrun.ChallengeWorld.Active)
@@ -313,7 +316,7 @@ namespace Terralayer.Common.Depths
 			var travellers = PlayersInDepths();
 			Streak++;
 			BuildFloor(Floor + 1, Speedrun.ChallengeWorld.Active ? Speedrun.ChallengeWorld.Instance.FloorSeed(Floor + 1) : Main.rand.Next(1, int.MaxValue));
-			Chat.Announce($"Floor {Floor}: {Plan.Info.Name}. Gold streak x{StreakMultiplier:0.00}!" + (Difficulty != DungeonDifficulty.Normal ? $" ({DifficultyDefs.Name(Difficulty)}: x{GoldBonus:0.00} gold)" : ""), new Color(120, 220, 255));
+			Chat.Announce(Loc.T("Floor {0}: {1}. Gold streak x{2:0.00}!", Floor, Plan.Info.Name, StreakMultiplier) + (Difficulty != DungeonDifficulty.Normal ? Loc.T(" ({0}: x{1:0.00} gold)", DifficultyDefs.Name(Difficulty), GoldBonus) : ""), new Color(120, 220, 255));
 			foreach (Player p in travellers)
 				TerralayerNet.SendArrive(p, FloorPlan.StandPosition(Plan.Rooms[Plan.StartRoom].Feature, p), Floor);
 		}
@@ -421,7 +424,7 @@ namespace Terralayer.Common.Depths
 				return;
 			int type = Secrets.SecretPlayer.GoldenCritters[Main.rand.Next(Secrets.SecretPlayer.GoldenCritters.Length)];
 			SpawnGate(() => NPC.NewNPC(Entity.GetSource_NaturalSpawn(), spot.X * 16 + 8, spot.Y * 16, type));
-			Chat.Announce("Something golden glints in this room...", new Color(255, 220, 90));
+			Chat.Announce(Loc.T("Something golden glints in this room..."), new Color(255, 220, 90));
 		}
 
 		private static int EnemyCount(RoomPlan room) => Math.Clamp(room.Area / 1100, 4, 12);
@@ -438,6 +441,31 @@ namespace Terralayer.Common.Depths
 					continue;
 				Spawn(room, type, (int)at.X, (int)at.Y, champion: champ);
 			}
+		}
+
+		/// <summary>
+		/// Picks where an ambush's second wave will appear and marks each spot with a blue <see cref="WaveOmen"/> aura
+		/// (sized to the enemy coming). The enemies arrive there when the omens run out (see UpdateClears).
+		/// </summary>
+		private void OmenWave(RoomPlan room, RoomState s, Player trigger, int count, bool withChampion)
+		{
+			var rng = new Random(Main.rand.Next());
+			List<Vector2> players = PlayerTilesIn(room, trigger);
+			s.Incoming.Clear();
+			for (int i = 0; i < count + (withChampion ? 1 : 0); i++) {
+				int[] pool = EnemiesFor(room);
+				int type = pool[rng.Next(pool.Length)];
+				bool champ = withChampion && i == count;
+				if (!SafeSpawnSpot(room, rng, players, type, champ, out Vector2 at))
+					continue;
+				s.Incoming.Add((type, champ, at));
+				float height = ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample) ? sample.height : 24;
+				if (champ)
+					height *= DepthsNPC.ChampionScale;
+				Projectile.NewProjectile(new Terraria.DataStructures.EntitySource_Misc("TerralayerAmbush"), at - new Vector2(0f, height / 2f), Vector2.Zero,
+					ModContent.ProjectileType<Content.Projectiles.WaveOmen>(), 0, 0f, Main.myPlayer, height, champ ? 1f : 0f);
+			}
+			s.IncomingAt = tick + Content.Projectiles.WaveOmen.Duration;
 		}
 
 		/// <summary>1.3: no enemy spawns closer than this (in tiles) to a player in the room, if the room has the space.</summary>
@@ -559,6 +587,9 @@ namespace Terralayer.Common.Depths
 				// 1.3: every room enemy is rescaled into its floor's band (see FloorBalance).
 				g.DamageRatio = FloorBalance.Apply(npc, Floor, FloorLifeMult, strength);
 			}
+			// 1.3.4: casters stand their ground: no knockback juggling them away from their spells.
+			if (npc.aiStyle == NPCAIStyleID.Caster)
+				npc.knockBackResist = 0f;
 			npc.value = f.EnemyValue * (0.8f + Main.rand.NextFloat() * 0.4f) * DifficultyDefs.Gold(Difficulty);
 			if (champion)
 				MakeChampion(npc, trial: false);
@@ -740,17 +771,25 @@ namespace Terralayer.Common.Depths
 
 				// Failsafe 1: an enemy that drifts out of the room (through walls, say). With someone fighting in the
 				// room it's written off; with nobody there it's put back, so leaving can't clear a room for you.
+				// 1.3.4 fix: a few tiles of leeway first (flyers like Cursed Skulls pass through walls chasing you), and a
+				// champion is never written off: it's always put back. A champion skull used to drift out of an ambush and
+				// vanish, clearing the room with no champion drop.
 				var rng = new Random(Main.rand.Next());
+				Rectangle leash = room.Bounds;
+				leash.Inflate(5, 5);
 				foreach (int n in s.Alive.ToArray()) {
 					NPC npc = Main.npc[n];
-					if (room.Bounds.Contains(npc.Center.ToTileCoordinates()))
+					if (leash.Contains(npc.Center.ToTileCoordinates()))
 						continue;
-					if (!s.Occupied && FindSpotFor(room, rng, npc.width, npc.height, false, out Vector2 back)) {
+					bool champion = npc.GetGlobalNPC<DepthsNPC>().Champion;
+					if ((champion || !s.Occupied) && FindSpotFor(room, rng, npc.width, npc.height, false, out Vector2 back)) {
 						npc.Bottom = back;
 						npc.velocity = Vector2.Zero;
 						npc.netUpdate = true;
 						continue;
 					}
+					if (champion)
+						continue; // no spot this time: try again on the next sweep
 					npc.active = false;
 					if (Main.netMode == NetmodeID.Server)
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
@@ -762,14 +801,40 @@ namespace Terralayer.Common.Depths
 				if (s.Locked && !s.Occupied)
 					s.LastProgress += 20; // UpdateClears runs every 20 ticks: this holds the clock still
 				if (s.Locked && s.Occupied && s.Alive.Count > 0 && tick - s.LastProgress > 75 * 60) {
-					foreach (int n in s.Alive) {
-						Main.npc[n].active = false;
+					// 1.3.4: a champion never flees (its drop is the room's prize): it's brought back into the fight instead.
+					int fled = 0;
+					foreach (int n in s.Alive.ToArray()) {
+						NPC npc = Main.npc[n];
+						if (npc.GetGlobalNPC<DepthsNPC>().Champion) {
+							if (FindSpotFor(room, rng, npc.width, npc.height, false, out Vector2 spot)) {
+								npc.Bottom = spot;
+								npc.velocity = Vector2.Zero;
+								npc.netUpdate = true;
+							}
+							continue;
+						}
+						npc.active = false;
 						if (Main.netMode == NetmodeID.Server)
 							NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+						s.Alive.Remove(n);
+						fled++;
 					}
-					s.Killed += s.Alive.Count;
-					s.Alive.Clear();
-					Chat.Announce("The last of the room's defenders flee into the dark.", Color.Gray);
+					s.Killed += fled;
+					s.LastProgress = tick;
+					if (fled > 0)
+						Chat.Announce(Loc.T("The last of the room's defenders flee into the dark."), Color.Gray);
+				}
+
+				// An ambush's second wave is showing its omens: it steps through on those spots when they run out.
+				if (s.Incoming.Count > 0) {
+					if (tick >= s.IncomingAt) {
+						foreach (var (type, champion, at) in s.Incoming)
+							Spawn(room, type, (int)at.X, (int)at.Y, champion: champion);
+						s.Incoming.Clear();
+						s.LastProgress = tick;
+						Sync();
+					}
+					continue;
 				}
 
 				if (s.Alive.Count > 0)
@@ -786,8 +851,8 @@ namespace Terralayer.Common.Depths
 					s.Wave = 2;
 					s.Sprung = true;
 					s.LastProgress = tick;
-					SpawnWave(room, trigger, (int)(EnemyCount(room) * 0.5f), withChampion: true);
-					Chat.Announce("Ambush! A second wave and a champion pour in. The way forward stays sealed until they fall.", new Color(255, 120, 80));
+					OmenWave(room, s, trigger, (int)(EnemyCount(room) * 0.5f), withChampion: true);
+					Chat.Announce(Loc.T("Ambush!"), new Color(255, 120, 80));
 					Sync();
 					continue;
 				}
@@ -796,12 +861,12 @@ namespace Terralayer.Common.Depths
 				s.Locked = false;
 				if (room.Kind == RoomKind.Ambush) {
 					// The champion's own drop is the prize: no chest on top of it.
-					Chat.Announce("Ambush cleared! The rifts reopen.", new Color(120, 255, 140));
+					Chat.Announce(Loc.T("Ambush Cleared!"), new Color(120, 255, 140));
 				}
 				else if (trigger != null) {
 					long bonus = (long)(Plan.Info.EnemyValue * 2 * GoldBonus * TerralayerConfig.Instance.GoldMultiplier);
 					Coins.Drop(trigger.GetSource_Misc("Terralayer"), trigger.Hitbox, bonus);
-					CombatText.NewText(trigger.Hitbox, new Color(255, 215, 80), "Room cleared!", true);
+					CombatText.NewText(trigger.Hitbox, new Color(255, 215, 80), Loc.T("Room cleared!"), true);
 				}
 				// Everyone who fought here picks a reward: refine, boon, or the mystery cache.
 				foreach (var (p, r) in inside)
@@ -809,7 +874,7 @@ namespace Terralayer.Common.Depths
 						TerralayerNet.SendRoomReward(p);
 
 				if (ChambersRemaining() == 0 && Guardian != GuardianState.Defeated)
-					Chat.Announce("Every chamber on this floor is cleared. Only the guardian remains.", new Color(255, 120, 80));
+					Chat.Announce(Loc.T("Every chamber on this floor is cleared. Only the guardian remains."), new Color(255, 120, 80));
 				Sync();
 			}
 		}
@@ -825,7 +890,7 @@ namespace Terralayer.Common.Depths
 						Guardian = GuardianState.Awakening;
 						guardianTimer = 180;
 						StartForcedNight();
-						Chat.Announce($"The rifts dim. The guardian of the {Plan.Info.Name} stirs...", new Color(255, 120, 80));
+						Chat.Announce(Loc.T("The rifts dim. The guardian of the {0} stirs...", Plan.Info.Name), new Color(255, 120, 80));
 						Sync();
 					}
 					break;
@@ -846,7 +911,7 @@ namespace Terralayer.Common.Depths
 							DefeatGuardian(arena, inArena);
 						}
 						else {
-							Chat.Announce("The guardian retreats into the dark...", Color.Gray);
+							Chat.Announce(Loc.T("The guardian retreats into the dark..."), Color.Gray);
 							ResetGuardian();
 						}
 					}
@@ -917,7 +982,7 @@ namespace Terralayer.Common.Depths
 				int lc = DungeonBuilder.PlaceChest(arena.Feature.X, floorY, DungeonBuilder.ChestStyle(ItemID.HallowedChest), arena.Interior);
 				Secrets.SecretEvents.Instance.LightChest = lc;
 				if (lc >= 0)
-					Chat.Announce("A hallowed chest shimmers into being. It looks like it's waiting for a key.", new Color(255, 180, 255));
+					Chat.Announce(Loc.T("A hallowed chest shimmers into being. It looks like it's waiting for a key."), new Color(255, 180, 255));
 			}
 
 			Speedrun.SpeedrunPlayer.NotifyGuardianDefeated(Floor, lastGuardian);
@@ -926,11 +991,11 @@ namespace Terralayer.Common.Depths
 			if (Floor == world.MaxFloorUnlocked && Floor < FloorDefs.Count) {
 				world.MaxFloorUnlocked++;
 				TerralayerWorld.Sync();
-				Chat.Announce($"A new floor opens: {FloorDefs.Get(world.MaxFloorUnlocked).Name}. The Gatekeeper can now send you there.", new Color(120, 220, 255));
+				Chat.Announce(Loc.T("A new floor opens: {0}. The Gatekeeper can now send you there.", FloorDefs.Get(world.MaxFloorUnlocked).Name), new Color(120, 220, 255));
 			}
 
-			string next = Floor >= FloorDefs.Count ? "the Depths are conquered! Step into the gold rift to return in glory" : "step into the purple rift to descend, or the gold rift to bank your spoils and go home";
-			Chat.Announce($"The guardian of the {Plan.Info.Name} has fallen! A chest appears; {next}.", new Color(255, 215, 80));
+			string next = Floor >= FloorDefs.Count ? Loc.T("the Depths are conquered! Step into the gold rift to return in glory") : Loc.T("step into the purple rift to descend, or the gold rift to bank your spoils and go home");
+			Chat.Announce(Loc.T("The guardian of the {0} has fallen! A chest appears; {1}.", Plan.Info.Name, next), new Color(255, 215, 80));
 			foreach (Player p in inArena)
 				TerralayerNet.SendGuardianSlain(p, Floor);
 			Sync();

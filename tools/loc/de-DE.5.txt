@@ -1,0 +1,225 @@
+901|Umschulungen brauchen die Herolde einer Heroldshalle. Lass den Verwalter eine bauen.
+902|In deinem Erbenpool gibt es keine andere Klasse zum Umschulen.
+903|Dann eben noch ein Tag in den Tiefen.
+904|Der Angler reicht dir ein Goldenes Käfernetz. Goldene Geschöpfe tauchen nun in den Tiefen auf: Fang fünf und bring sie her. Hinter dir hat sich ein Riss nach Hause geöffnet, und einer in der Heimstatt führt zurück.
+905|Ich hätte nie gedacht, dass es jemand hierher schafft. Beweis, dass es kein Glückstreffer war.
+906|Fünf goldene Geschöpfe. Mit diesem Netz gefangen, unten in den Löchern, durch die du kriechst. Du hast {0}.
+907|Häng den Trüffelwurm an deine Schnur und wirf ihn über dem Wasser aus. Dem kann er nicht widerstehen.
+908|Keine Trüffelwürmer mehr? Ich tausche dir einen gegen ein goldenes Geschöpf.
+909|{0} goldene Geschöpfe übergeben
+910|Gegen einen Trüffelwurm tauschen (1 goldenes Geschöpf)
+911|Das sind keine fünf. Komm mit {0} goldenen Geschöpfen wieder.
+912|Hm. Kein Glückstreffer. Hier: eine goldene Rute und der eine Köder, dem der Herzog nicht widerstehen kann. Häng den Trüffelwurm an deine Schnur und wirf ihn über dem Meer aus.
+913|Du hast schon einen. Wirf ihn aus!
+914|Kein goldenes Geschöpf, kein Köder. Fang eins.
+915|Ein Trüffelwurm. Wirf ihn über dem Wasser aus und halt dich gut fest.
+916| Als Nächstes auf meiner Liste: {0}, für {1}.
+917|Willkommen daheim, {0}. Du hast kein Werkzeug, keine Spitzhacke, keine Axt – aber du hast Münzen, und Münzen bauen.{1}
+918|Jede hier ausgegebene Münze überdauert den, der sie verdient hat. Der Wegzoll des Torwächters nicht.{0}
+919|Generation {0}. Die Porträts werden immer mehr.{1}
+920|Anwesen
+921|Fähigkeitenbaum
+922|Das Familienbuch ist noch leer.
+923|Jüngste Ahnen:
+924|Gen. {0} {1} – {2}
+925|{0} % deines Geldbeutels ({1}) und {2} % dessen, was im Tresor liegt ({3})
+926|Hinunter ist leicht. Hinauf ist das Schwere. Wegzoll heute: {0}. Im Tresor ist es günstiger aufgehoben.
+927|Münzen in deiner Tasche zahlen mir {0} %. Münzen im Tresor die Hälfte. Was du da unten findest, behältst du – wenn du lebst.
+928|Die Tiefen formen sich nach jedem Abstieg neu. Risse verbinden die Räume. Finde den Wächter. Wegzoll: {0}.
+929| Schwierigkeit: {0}.
+930|Normal (Herausforderung)
+931|Absteigen
+932|Speedrun
+933|Bring mir Splitter aus den Tiefen, und ich hämmere dieser Klinge eine weitere Schneide an. Jede kostet mehr als die letzte.
+934|Zwei Schmuckstücke, die eins sein sollten? Ich kann sie zusammenfügen. Gegen eine Gebühr.
+935|Ausrüstung, die du nicht trägst? Ich kaufe sie. Besser Münzen im Beutel als Rost im Rucksack.
+936|Ich verkaufe keine Waffen. Die guten werden gefunden, verschmolzen und verdient.
+937|Schmiede
+938|Mein Bestand reist mit den Fäden: sechs Runen, nie zweimal dieselben. Komm nach deinem nächsten Abstieg wieder, dann hat sich alles geändert.
+939|Glück im Spiel? Ein versiegelter Beutel enthält eine Rune. Könnte ein gewöhnlicher Fetzen sein, könnte eine Legende mit perfekter Chance sein.
+940|Trag drei Runen einer Art und einer Seltenheit, und sie verschmelzen zu etwas Seltenerem und Stetigerem: Die verschmolzene Rune behält die beste Chance der drei.
+941|Laden
+942|Tränke, Verbände, eine Standpauke. Die ersten beiden kosten Geld.
+943|Dank der Feldausrüstung packe ich jedem Erben kostenlos Tränke ein. Gern geschehen.
+944|Ich habe drei Generationen deiner Familie zusammengeflickt. Meist dieselben Wunden.
+945|Deine Anordnung ist festgesteckt: dieselben Räume, dieselben Risse, jeden Abstieg. Der Torwächter verlangt dafür extra.
+946|Die Tiefen formen sich nach jedem Abstieg neu. Ich kann sie festhalten, gegen einen Preis am Tor.
+947|Eine Karte für jede Ebene, die du geöffnet hast. Je tiefer die Ebene, desto schwerer war sie zu zeichnen. Jeder Raum, jeder Riss.
+948|Die Karte der fünften Ebene hat mir Ärger gemacht. Manche Ecken wollten nicht bei einer Farbe bleiben.
+949|Karten & Atlas
+950|Ah, ein Kunde! Die Preise hier unten sind hoch. Angebot und Nachfrage, und niemand bietet irgendetwas an.
+951|Flügel, Stiefel, Haken – Dinge, die deine Füße von den Stacheln fernhalten. Interesse?
+952|Ich habe viele Erben vorbeikommen sehen. Manche sogar zweimal. Andere Gesichter, dieselbe Familiennase.
+953|Karte kaufen
+954|Nadel ziehen
+955|Atlas feststecken
+956|Die Kartografin hat dir diese bereits gezeichnet. Komm nach deinem nächsten Abstieg wieder.
+957|Die Kartografin schüttelt den Kopf: „Erst {0}, dann zeichne ich sie.“
+958|Das kannst du dir nicht leisten.
+959|Die Kartografin rollt die Karte von Ebene {0} zusammen: {1}. Sie füllt sich, wenn du ankommst.
+960|Den Atlas kannst du dir nicht leisten.
+961|Die Nadel kommt heraus. Die Tiefen werden sich wieder verschieben.
+962|Der Atlas ist festgesteckt: Deine nächsten Abstiege behalten diese Anordnung (der Wegzoll des Torwächters steigt, solange er festgesteckt ist).
+963|DER TISCH DER KARTOGRAFIN
+964|Ebene {0} kartiert
+965|Eine frische Kopie nach deinem nächsten Abstieg.
+966|EBENE {0}
+967|Unkartiert
+968|Der Atlas ist festgesteckt
+969|Jeder Abstieg behält dieselben Räume und Risse. Er rollt sich wieder auf, wenn du aus den Tiefen zurück bist, falls du die Nadel ziehen willst.
+970|ATLAS DER FESTEN WEGE
+971|Der Atlas ist festgesteckt: Jeder Abstieg behält dieselben Räume und Risse. Der Wegzoll des Torwächters bleibt höher, solange er festgesteckt ist. Zieh die Nadel, damit sich die Tiefen wieder verschieben.
+972|Eine Karte der Tiefen, gezeichnet, um sie stillzuhalten. Steck sie fest, und jeder Abstieg behält dieselben Räume und Risse, damit du den Weg lernen kannst. Sie kostet mehr als jede Karte, und der Wegzoll des Torwächters steigt, solange sie festgesteckt ist.
+973|FESTGESTECKT
+974|Eingang
+975|Hinterhalt
+976|Schatz
+977|Schrein
+978|Händler
+979|Runenschmiede
+980|Kammer
+981|Hof der Kaiserin
+982|Ebene {0}: {1}
+983|[c/FF7850:Der Wächter erwacht!]
+984|[c/FF5050:WÄCHTERKAMPF]
+985|[c/FFD75A:Wächter erschlagen]
+986|Gesäubert {0}/{1}  [c/FF7070:Raum versiegelt]
+987|Gesäubert {0}/{1}
+988|[{0}] Karte
+989|Wegsplitter: Wähle einen gesäuberten Raum
+990|Rissprung: Wähle einen erkundeten Raum
+991|Die Heimstatt
+992|Klicke auf einen leuchtenden Raum und halte dann still: Ein Treffer bricht das Kanalisieren ab   |   [{0}] zum Abbrechen
+993|Klicke auf einen leuchtenden Raum   |   [{0}] oder [{1}] zum Abbrechen
+994|[{0}] oder Esc zum Schließen
+995|Du bist zu Hause. Die Ebenenkarte füllt sich, während du die Tiefen erkundest.
+996|Tiefste geöffnete Ebene: {0}
+997|{0} nach: {1}
+998|Wegsplitter
+999|erkundeter Raum
+1000|Du bist hier
+1001|Noch nicht gesäubert
+1002|Noch nicht erkundet
+1003|{0}: Hier wartet ein prismatischer Riss zum Hof der Kaiserin
+1004|Gesäubert
+1005|Versiegelt   (Regenbogenstern: der Hof der Kaiserin)
+1006|Versiegelt
+1007|{0}  |  Generation {1}
+1008| (+{0:0} % Gold)
+1009|Gefundenes Gold +{0:0} %
+1010|{0} % Ladung
+1011|Werte
+1012|Dieser Abstieg
+1013|Gesäuberte Kammern: {0}/{1}
+1014|Gold x{0:0.00}
+1015|   Feinde x{0:0.00} Leben
+1016|Quests  {0}/{1}  |  {2}
+1017|Keine angenommen. Besuche den Herold auf dem Platz.
+1018|  [c/78FF8C:erledigt – abholen]
+1019|Belohnungen:
+1020|{0} Rüstungsrune
+1021|{0} Tränke
+1022|+{0} Härtung
+1023|{0} Segen
+1024|[c/78FF8C:+{0:0} %]
+1025|[c/FF6E6E:{0:0} %]
+1026|[c/8C8C9B:+0 %]
+1027|Leben
+1028|Mana
+1029|Verteidigung
+1030|Krit.
+1031|Angr.-Tempo
+1032|Tempo
+1033|Regen.
+1034|{0:0.#}/s
+1035|[c/78FF8C:+{0}/s]
+1036|[c/8C8C9B:+0/s]
+1037|Gold
+1038|Eine Herausforderungswelt läuft immer auf Normal. Klicke, um abzusteigen.
+1039| Zuletzt gewählt: {0}.
+1040|Wähle deinen Abstieg
+1041|{0:0.##}x Gold
+1042|Schließen
+1043|Heimstatt
+1044|Familienchronik
+1045|Nächster Bau
+1046|Die Heimstatt ist vollendet
+1047|Bauplan   {0}/{1}
+1048|Familien-Fähigkeitenbaum
+1049|{0} {^1:Stufe;Stufen} erlernt, geteilt von jedem Erben. Neue Zweige öffnen sich, wenn du Gebäude errichtest. Dort werden auch Klassen freigeschaltet: Jede Stufe braucht ihre Elternklasse und die Wächtertrophäe jener Ebene.
+1050|Fähigkeitenbaum öffnen
+1051|Das Haus {0}
+1052|Generation {0}   |   Wächtertrophäen: {1} (+{2} % Schaden, +{3} max. Leben)   |   Tiefste geöffnete Ebene: {4}
+1053|Trägt den Namen jetzt: [c/{0}:{1}], {2} des Pfades {3}.
+1054|Die vor uns kamen
+1055|Das Familienbuch ist noch leer. Seine erste Seite wird geschrieben, wenn ein Erbe in den Tiefen fällt oder sich auf das Anwesen zurückzieht.
+1056|DIE FAMILIENCHRONIK
+1057|DAS ANWESEN
+1058|{0} Felder
+1059|Dein Anwesen ist legendär!
+1060|In Auftrag geben
+1061|Errichten
+1062|VOLLENDET
+1063|Die Heimstatt ist vollendet
+1064|Alle {0} Gebäude stehen, von der Halle des Gründers bis zur Heroldshalle.
+1065|AUFRISS
+1066|Kosten: {0}
+1067|Kosten: nichts
+1068|Bewohner:
+1069|[c/{0}:{1}]   Pfad: {2}
+1070|Dies ist eine Terralayer-Welt
+1071|Terralayer ist ein eigenes Spiel. Um hier zu spielen, wird diesem Charakter ALLES abgenommen, was er trägt:\n
+1072|– jeder Gegenstand, jede Münze, jedes Rüstungsteil, Accessoire, Färbemittel, Haustier, Reittier und jeder Haken\n
+1073|– der Inhalt seines Sparschweins, Tresors, seiner Schmiede und seines Leerentresors\n
+1074|– verzehrte Lebenskristalle, Lebensfrüchte und Manakristalle\n
+1075|Außerdem wird er auf Softcore gesetzt. Das lässt sich nicht rückgängig machen. Nimm einen frischen Charakter, wenn du diesen unversehrt behalten willst.
+1076|Diesen Charakter entkleiden und eintreten
+1077|Diese Welt verlassen
+1078|Seltenheit und Runen bleiben.  Verfeinerung wird auf +0 zurückgesetzt.
+1079|ENTWICKELT SICH ZU
+1080|JETZT
+1081|ENTWICKELN
+1082|BEHALTEN
+1083|Die Blutlinie währt. Wähle, wer aufsteigt.
+1084|Wähle deinen Erben
+1085|Das Haus {0} beginnt seinen Abstieg. Wähle den ersten Erben, der die Klinge aufnimmt.
+1086|Generation {0} des Hauses {1}. Die Blutlinie muss wieder hinab.
+1087|Letzter Erbe:
+1088|Erben neu gewürfelt
+1089|Erben neu würfeln (kostenlos)
+1090|Zurück zu den Erben
+1091|Eine Klasse wählen ...
+1092|Führe die Blutlinie auf eine Klasse zurück: Zahle ihre Gebühr, und alle drei Erben gehören dieser Klasse an. Eigenschaften und Waffen werden weiter ausgewürfelt.
+1093|Erstgeborener
+1094|Zweitgeborener
+1095|Drittgeborener
+1096|Viertgeborener
+1097|Fünftgeborener
+1098|Erneut erheben
+1099|Die Blutlinie beanspruchen
+1100|Pfadmeisterschaft
+1101|[F] umschalten, {0:0}/s
+1102|[F] {0:0} Ladung
+1103|Kampfkunst
+1104|[c/{0}:{1}]
+1105|Eigenschaften der Blutlinie
+1106|{0} {^0:Eigenschaft;Eigenschaften}
+1107|[c/{0}:Segen]
+1108|[c/{0}:Fluch]  [c/FFD24A:+{1:0} % Gold]
+1109|[c/{0}:{1}]   {2}
+1110|{0} Verteidigung
+1111|Helm
+1112|Brust
+1113|Beine
+1114|leerer Runensockel
+1115|{0}  |  +{1} Verteidigung  |  {2}
+1116|Accessoire  |  an die Blutlinie gebunden: unverkäuflich
+1117|Accessoire  |  Klassenausrüstung
+1118|Angeboren  |  damit geboren ({0})
+1119|Waffe
+1120|{0} ({1})  |  Tempo: {2}  |  
+1121|{0} % Krit.  |  Rückstoß: {1}
+1122|  |  {0} Mana
+1123|[c/{0}:Rune: {1}] ({2}): {3}
+1124|{0} {^1:leerer Runensockel;leere Runensockel}: an der Runenschmiede beschriften
+1125|Attribute

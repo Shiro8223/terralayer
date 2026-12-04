@@ -1,0 +1,225 @@
+226|Mage sacré
+227|Archimage spectral
+228|Détrousseur
+229|Duelliste
+230|Assassin de cristal
+231|Maître ninja
+232|Bagarreur
+233|Gladiateur
+234|Berserker
+235|Seigneur de guerre
+236|Acolyte
+237|Apiculteur
+238|Maître du fouet
+239|Reine araignée
+240|Chaman tiki
+241|Initié des failles
+242|Arpenteur
+243|Marcheur du néant
+244|Seigneur des failles
+245|Gardien du temps
+246|Veilleur des heures
+247|Chronarque
+248|Chevalière de lumière stellaire
+249|Archère du crépuscule
+250|Danseuse kaléidoscopique
+251|Sage de la lueur nocturne
+252|Souveraine du Terraprisma
+253|l'Intemporel
+254|Chevalier cactus
+255|Lame-liée
+256|Fusilier
+257|Pistolier
+258|Arquebusier
+259|Mage des épines
+260|Pyromancien
+261|Hydromancien
+262|Maître d'armes
+263|Toupilleur
+264|Adepte du yo-yo
+265|Manieur de fléau
+266|Boomerangier
+267|Lancier
+268|Dompteur de slimes
+269|Fouetteur
+270|Invocateur de diablotins
+271|Zappeur
+272|Mandetempête
+273|Lame-sort
+274|Aiguille
+275|Lame horaire
+276|Lieur de givre
+277|Harponneur
+278|Lance-marée
+279|Tunnelier
+280|Brise-roche
+281|Artilleur
+282|Main-chaîne
+283|Gardien de phase
+284|Xéno-invocateur
+285|Arc céleste
+286|Nébuliste
+287|{0:+0;-0} défense
+288|{0:+0;-0} mana max.
+289|Dégâts
+290|Dégâts de mêlée
+291|Dégâts à distance
+292|Dégâts magiques
+293|Dégâts d'invocation
+294|{0:+0;-0} % de chances de critique
+295|{0:+0;-0} % de critique à distance
+296|Vitesse d'attaque
+297|Vitesse de mêlée
+298|Vitesse de déplacement
+299|{0:+0;-0} emplacement de sbire
+300|{0:+0.##;-0.##} chance
+301|Renvoie {0:0} % des dégâts de contact
+302|Sauts plus bas
+303|Sauts plus hauts
+304|Tombe plus vite
+305|{0} mal des potions
+306|Les trésors brillent à travers les murs
+307|Les pièges brillent à travers les murs
+308|Les pièces volent vers vous
+309|Nage comme un poisson
+310|L'obscurité trouble votre vue
+311|Voie : {0}
+312|{0} vie max.
+313|{0} d'or trouvé
+314|{0} dégâts des outils
+315|{0} mana max.
+316|Né avec {0}
+317|Soigne 5 PV par ennemi tué
+318|Émet une douce lumière
+319|+25 % de dégâts subis
+320|Pas de régénération, soins -20 %
+321| (fléau)
+322|Rune : {0}
+323|+{0} défense
+324|Armure
+325|{0} dégâts de l'arme
+326|Qualité : {0}
+327|+{0} % de critique de l'arme
+328|Affinage +{0}
+329|+{0:0.#} % de critique de l'arme
+330|+{0} % de vitesse de l'arme
+331|Incroyablement rapide
+332|Très rapide
+333|Rapide
+334|Moyenne
+335|Lente
+336|Très lente
+337|Extrêmement lente
+338|Escargot
+339|Aucun
+340|Extrêmement faible
+341|Très faible
+342|Faible
+343|Fort
+344|Très fort
+345|Extrêmement fort
+346|Démentiel
+347|Vif
+348|+25 % de vitesse de déplacement
+349|Robuste
+350|+8 défense
+351|Chanceux
+352|+0,3 chance : meilleurs butins et critiques
+353|Poids plume
+354|Fer à cheval porte-bonheur inné : aucun dégât de chute
+355|Sanguinaire
+356|Soigne 5 PV chaque fois que vous tuez un ennemi
+357|Yeux de nuit
+358|Vous émettez une douce lumière
+359|Mains agiles
+360|+12 % de vitesse d'attaque
+361|Œil d'aigle
+362|+10 % de chances de critique
+363|Flair aux trésors
+364|Voyez trésors et coffres à travers les murs
+365|Sens du danger
+366|Voyez pièges et dangers à travers les murs
+367|Branchies
+368|Équipement de plongée inné : respirer et nager sous l'eau
+369|Pas de nuage
+370|Nuage en bouteille inné : un double saut
+371|Grimpe-murs
+372|Équipement d'escalade du tigre inné : s'agripper et grimper aux murs
+373|Magnétique
+374|Aimant à trésor inné : les objets volent vers vous de loin
+375|Peau épaisse
+376|Renvoie 50 % des dégâts de contact
+377|Os de verre
+378|-35 % vie max., +20 % de dégâts
+379|Myope
+380|L'obscurité trouble votre vision
+381|Hémophile
+382|Les effets de régénération ne marchent pas ; les soins sont 20 % plus faibles
+383|Fragile
+384|Subissez 25 % de dégâts en plus
+385|Bras faibles
+386|-15 % de dégâts
+387|Maladroit
+388|-15 % de vitesse d'attaque
+389|Lourd
+390|Vous tombez plus vite et sautez moins haut
+391|Esprit fragile
+392|-50 % mana max.
+393|Bourse maudite
+394|-15 % vie max.
+395|Lent
+396|-15 % de vitesse de déplacement
+397|La charte du spéléologue
+398|Achetez une charte du spéléologue au colporteur (salles de marchand dès l'étage 2 ; elle apparaît rarement) et utilisez-la.
+399|Le siège pirate
+400|Trouvez la carte pirate dans le coffre cramoisi au bout du pont infernal du Mur de chair, utilisez-la sur le pont une fois le Mur mort et vainquez 50 pirates.
+401|La mer cachée
+402|Remportez le siège pirate, aidez le pêcheur à la mer cachée, pêchez Duc Dracosson avec un ver truffe et terrassez-le.
+403|La clé de lumière
+404|Apportez la clé de lumière d'un Mimic sacré (salles au trésor, étages 4-5) au coffre sacré qui apparaît quand l'Impératrice de lumière tombe.
+405|Le Seigneur de la lune
+406|Terrassez le gardien de chaque étage pour ouvrir le portail du Seigneur de la lune dans la salle des trophées, puis terrassez-le.
+407|La Cour de l'Impératrice
+408|Obtenez le Bâton de discorde, achetez la carte de l'étage 5 à la cartographe, franchissez la faille prismatique qu'elle révèle et vainquez l'Impératrice de lumière de nuit, puis de jour.
+409|L'Impératrice de lumière cède ses trésors à votre maison : {0} (Secrets, rang {1}). (Arbre de compétences > Améliorations)
+410|Une classe secrète répond à votre maison : {0} (Secrets, rang {1}). Les futurs héritiers pourront être {2}. (Arbre de compétences > Améliorations)
+411|Le dernier trésor de l'Impératrice répond : la Souveraine du Terraprisma rejoint son ensemble. (Arbre de compétences > Améliorations)
+412|défense
+413|dégâts
+414|vitesse
+415|vitesse de mêlée
+416|Inné : fait partie de votre héritier (un trait). Équipez-le ou retirez-le librement ; il ne peut être ni fusionné ni vendu.
+417|Entièrement forgé.
+418|Ramassez une autre copie pour les fusionner un palier plus haut.
+419|Palier de forge {0}/{1}
+420|Fermeté
+421|Rapidité
+422|Protection
+423|Fureur
+424|Zéphyr
+425|Concentration
+426|Fortune
+427|Épines
+428|+{0} défense
+429|+{0} vie max.
+430|+{0} % de vitesse de déplacement
+431|{0} % de dégâts subis en moins
+432|+{0:0.#} régénération de vie
+433|+{0} % de chances de critique
+434|Sauts plus hauts, aucun dégât de chute
+435|+{0} mana max., régénération de mana plus rapide
+436|+{0} % d'or trouvé
+437|Renvoie {0} % des dégâts de contact
+438|Rune : {0} ({1}) : {2}
+439|Emplacement de rune d'armure vide
+440|Une pièce d'apparence ({0}) tombe de {1} : {2} !
+441|{0} {1} tués... pas de teinture cette fois.
+442|{0} {1} tués ! Une teinture {2} tombe : {3}
+443|Commun
+444|Peu commun
+445|Rare
+446|Épique
+447|Légendaire
+448|Affinage niv. {0}/{1}  (+{2} % de dégâts)  -  sommet de maîtrise niv. {3}
+449|Prochain affinage : {0}/{1} fusions
+450|{0} % de chances par fusion

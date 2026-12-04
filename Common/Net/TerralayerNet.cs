@@ -152,7 +152,7 @@ namespace Terralayer.Common.Net
 					for (int i = 0; i < me.inventory.Length; i++)
 						if (me.inventory[i].type == ItemID.PirateMap) {
 							if (--me.inventory[i].stack <= 0)
-								me.inventory[i].TurnToAir();
+								me.inventory[i].TurnToAir(fullReset: true);
 							break;
 						}
 					break;

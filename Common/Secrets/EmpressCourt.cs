@@ -15,6 +15,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Secrets
 {
@@ -169,7 +170,7 @@ namespace Terralayer.Common.Secrets
 				away = 0;
 				current = -1;
 				ForceTime(day: false);
-				Chat.Announce("The light bends around you. This is the Empress's Court... and night is falling.", new Color(255, 175, 235));
+				Chat.Announce(Loc.T("The light bends around you. This is the Empress's Court... and night is falling."), new Color(255, 175, 235));
 				Sync();
 			}
 			return Arrival(p);
@@ -189,10 +190,10 @@ namespace Terralayer.Common.Secrets
 			if (inside.Count == 0) {
 				if (Main.player.Any(pl => pl.active && !pl.dead) && away++ < 5 * 60) {
 					if (away == 1)
-						Chat.Announce("The Empress's light wavers... return to her Court!", new Color(255, 175, 235));
+						Chat.Announce(Loc.T("The Empress's light wavers... return to her Court!"), new Color(255, 175, 235));
 					return;
 				}
-				Reset("The Court's light fades. The Empress will wait for you to return.");
+				Reset(Loc.T("The Court's light fades. The Empress will wait for you to return."));
 				return;
 			}
 			away = 0;
@@ -201,7 +202,7 @@ namespace Terralayer.Common.Secrets
 			if (current >= 0 && (!Main.npc[current].active || Main.npc[current].type != NPCID.HallowBoss)) {
 				current = -1;
 				timer = 4 * 60;
-				Chat.Announce("The Empress withdraws... but the Court is not finished with you.", new Color(255, 175, 235));
+				Chat.Announce(Loc.T("The Empress withdraws... but the Court is not finished with you."), new Color(255, 175, 235));
 			}
 			if (current < 0 && --timer <= 0)
 				SpawnEmpress(inside[Main.rand.Next(inside.Count)], Daytime ? (byte)2 : (byte)1);
@@ -225,7 +226,7 @@ namespace Terralayer.Common.Secrets
 			npc.life = npc.lifeMax;
 			npc.netUpdate = true;
 			current = index;
-			Chat.Announce(phase == 1 ? "The Empress of Light has awoken!" : "The Empress of Light returns, blazing with daylight!", phase == 1 ? new Color(175, 75, 255) : new Color(255, 230, 120));
+			Chat.Announce(phase == 1 ? Loc.T("The Empress of Light has awoken!") : Loc.T("The Empress of Light returns, blazing with daylight!"), phase == 1 ? new Color(175, 75, 255) : new Color(255, 230, 120));
 		}
 
 		/// <summary>From DepthsNPC.OnKill (server or singleplayer).</summary>
@@ -238,14 +239,14 @@ namespace Terralayer.Common.Secrets
 				timer = 6 * 60;
 				ForceTime(day: true);
 				Drop(npc, rng, NightDyeChance, NightMaskChance, 0f, 0f, daytime: false);
-				Chat.Announce("The Empress falls... and the sun tears through the night. She will rise again, in daylight!", new Color(255, 230, 120));
+				Chat.Announce(Loc.T("The Empress falls... and the sun tears through the night. She will rise again, in daylight!"), new Color(255, 230, 120));
 				Sync();
 				return;
 			}
 			State = CourtState.Won;
 			EndForcedTime();
 			Drop(npc, rng, 1f, DayMaskChance, DayWingsChance, DayPetChance, daytime: true);
-			Chat.Announce("The daytime Empress of Light is defeated! Her treasures answer your house. The rift home waits at the hall's west end.", Main.DiscoColor);
+			Chat.Announce(Loc.T("The daytime Empress of Light is defeated! Her treasures answer your house. The rift home waits at the hall's west end."), Main.DiscoColor);
 			foreach (Player p in Main.player.Where(pl => pl.active && InCourt(pl.Center))) {
 				if (Main.netMode == NetmodeID.Server)
 					TerralayerNet.SendCourtWon(p);
@@ -282,7 +283,7 @@ namespace Terralayer.Common.Secrets
 			if (rng.NextDouble() < petChance)
 				Give(ItemID.FairyQueenPetItem);
 			if (got.Count > 0)
-				Chat.Announce("The Empress leaves behind: " + string.Join(", ", got) + ".", new Color(255, 175, 235));
+				Chat.Announce(Loc.T("The Empress leaves behind: ") + string.Join(", ", got) + ".", new Color(255, 175, 235));
 		}
 
 		// ------------------------------------------------------------------ housekeeping

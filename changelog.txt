@@ -1,84 +1,106 @@
-Terralayer 1.3.3 (in development)
+Terralayer v1.3.4
 
-New
-- New room rewards: Hone (Epic) raises your class weapon's rarity by one step; Exalt (Legendary) by two. Higher rarity means more damage and crit, and more rune slots. Hone needs a weapon below Legendary; Exalt one at Rare or lower.
-- Card families: one offer never holds two cards of the same kind. No Refine beside a Double Refine, Masterwork or Ascension; no Hone beside an Exalt; one card each at most from boons, runes, new weapons, accessories and potions.
-- DPS readout at the homestead (testing): vanilla's DPS Meter info line is always on while you're home, so you can test damage on the target dummies by spawn.
-- Dungeon difficulty (Gatekeeper > Difficulty): a picker with Normal, Expert and Master icons; click one to choose it. Expert: every enemy and guardian has 2x life and deals 2x damage (their shots too), and one hit may take 1.4x the usual share of your life; 1.5x gold. Master: 4x life and damage, 1.8x the hit share (never more than 90% of your life, outside champions); 2.25x gold. The gold bonus covers enemy drops, room-clear bonuses, chests and guardian hoards. Your choice is saved; whoever starts a descent sets it for everyone on it. Speedrun challenges always run on Normal.
-- Harder quests: about 1 in 4 floor quests asks for an Expert descent and 1 in 10 for Master, marked [Expert]/[Master]. They're worth one or two more stars, with gold scaled like the difficulty's. They only count on a descent of that difficulty or harder.
-- Quest timers: a countdown for timed quests (Swift Descent) shows under your purse while you're on its floor. It turns orange in the last minute and red when time's up.
-- Quest warnings on room rewards: a card that would fail an accepted quest (a Boon during The Ascetic, an evolving Ascension or a new weapon during The Purist) shows a red chest. Hover it to see which quests. Cards are never taken out of the pool.
-- Bloodline (talk to the Herald): retire your heir at home instead of dying. The successor keeps your coin and every rune you carry, and gets 2 blessings for their first descent (+1 per two descents the heir made, up to 5). Takes at least one descent.
-- Bloodline: change class. With a Heraldry Hall built, the Herald opens a retraining shop: every class in your heir pool as a Writ of Retraining (shown as its helmet; hover for the class details). Buy one to retrain your heir on the spot (50 gold per class tier, starter classes counting as tier 1; secret classes 1.5 platinum). You keep your name, traits and generation; the new weapon starts at the best refinement you carry, and your old armor goes to your inventory.
-- The Depths map now opens with Tab (rebindable: Controls > Terralayer). The skill tree's heir pool count moved to the bottom right.
-- Spelunker: a new side class. Fights with mining tools: three evolution lines of picks (Copper Pickaxe to Shroomite Digging Claw), drills (Deathbringer Pickaxe to Laser Drill) and hammers (Lead Hammer to The Axe). The terrain stays protected, so they only ever hit monsters.
-- Spelunker passive: +25% gold found, +25% tool damage, coins fly to you (Gold Ring) and treasure glows (Spelunker sight). Wears Mining armor; variants Tunneler (drills) and Rockbreaker (hammers).
-- Spelunker ability, Gold Rush (40 charge): fling a spray of gold coins at the cursor and gild every enemy nearby (Midas: they drop more coins); for 8 seconds you find 50% more gold.
-- Spelunker's Charter: the only way to unlock the class. The Peddler sells it now and then from floor 2 (roughly one merchant room in seven) for 20g + 5g per floor, until your family has the class.
-- Tools in the Spelunker's lines hit 75% harder in Terralayer worlds (vanilla tools deal about half a sword's damage).
-- Dyes: every 50th kill of an enemy type has a 50% chance to drop a random dye. Dyes come in five rarities (common 55%, uncommon 27%, rare 12%, epic 5%, legendary 1%), from the plain dyes up to the lunar, Prismatic, Void and developer dyes.
-- Vanity: Depths enemies now rarely drop a random vanity piece (0.3% a kill; champions 8%, mimics 10%, guardians 20% and one rarity higher). Same five rarities, from Top Hats to the developer sets.
-- Every dye and vanity piece in those pools shows its rarity in its tooltip.
-- Secret classes: a new Secrets branch on the skill tree's Upgrades page. Its five tiers are the secret classes, each unlocked by finishing its secret quest (no gold): T1 Spelunker (Spelunker's Charter), T2 Corsair (win the pirate siege), T3 Tidecaller (slay Duke Fishron), T4 Discordant (claim the Rod of Discord), T5 Lunarch (slay the Moon Lord). The Classes page now shows only the eight main paths.
-- Corsair (new, T2): Broadside (40 charge) fires six cannonballs at the cursor, then 5s of +25% attack speed. +8% melee and ranged damage, +8 defense, Lucky Coin. Pirate garb, Falcon Blade (variants: Quad-Barrel Shotgun, Mace). Lines: Gold Broadsword to Flying Dragon, Red Ryder to S.D.M.G., Chain Knife to Chain Guillotines.
-- Discordant (new, T4): Discord (35 charge) tears up to 25 tiles toward the cursor; crystal shards burst where you left and where you land, and nearby enemies are confused. +10% magic and summon damage; Chaos State wears off twice as fast. Ancient Hallowed armor, Unholy Trident (variants: Arkhalis, Cool Whip). Lines: Emerald Staff to Nightglow, Flinx Staff to Kaleidoscope, Purple Phaseblade to Starlight.
-- Lunarch (new, T5): Moonfall (45 charge) rains phantasmal arrows on the cursor, then 5s of +15% damage. +8% damage, +4% crit, +20 max mana, +1 minion slot. Stardust armor, Celestial Stone, Star Wrath (variants: Eventide, Nebula Blaze). Lines: Platinum Broadsword to Meowmere, Platinum Bow to Phantasm, Topaz Staff to Last Prism.
-- The Empress's Court (secret): with the Rod of Discord claimed, the Cartographer's chart of floor 5 reveals a prismatic rift in one of that floor's rooms (ringed in rainbow on the map). It leads to the Court, a huge hallowed hall, where the Empress of Light is fought by night and then, the sun forced up, by day (vanilla's enraged Empress; in the Court her hits take at most 55% of your life by night, 75% by day).
-- The Empress (new secret class, tier 6): Prismatic Rain (40 charge) brings a prismatic star down on each of up to ten enemies near the cursor, then 5s of +10% damage and no knockback. +10% damage, +5% crit, +10% movement speed. Her Court unlocks four classes, each starting with a stage-4 weapon that evolves into one of her treasures: Starlight Knight (Starlight), Eventide Archer (Eventide), Kaleidoscope Dancer (Kaleidoscope), Nightglow Sage (Nightglow). Beat the daytime Empress as each of the four to unlock the Terraprisma Sovereign (Empress Wings, Terraprisma).
-- The daytime Empress drops themed cosmetics: always a dye (35% Prismatic Dye, otherwise a rainbow dye), 40% Empress of Light Mask, 15% Empress Wings, 25% Jewel of Light. By night: 35% a rainbow dye, 15% the mask.
-- Unique quests: rainbow five-star notices pinned to the Herald's board. Accept one like any notice; it never takes one of your three quest slots. The first, The Prismatic Set, only appears after you beat the daytime Empress for the first time: beat her by day as each of her four classes (unlocks the Terraprisma Sovereign; 500g, a Legendary rune, +3 tempering, 5 blessings).
-- Heraldry Hall (new estate building, after the Grand Keep, 400g): on the heir screen, reroll the three candidates once per generation for free, and choose your next heir's class for a fee (all three candidates become that class; traits and weapons still roll). Fees: 8g + 12g per tier (8g to 68g); secret classes 20g per Secrets tier.
-- Charts per floor: the Cartographer sells a chart for each opened floor (3, 6, 11, 18, 27 gold). Each reveals its floor the next time you arrive there, then is used up.
-- Discordant and Lunarch lines adjusted so the Empress's weapons are hers alone: Discordant gets Inferno Fork, Nebula Arcanum, summon staves up to Rainbow Crystal Staff and Daybreak (variant Xenocaller); Lunarch gets Aerial Bane (variant Skybow).
-- Family Skill Tree overhaul: three tabs (Upgrades, Classes, Secrets), all condensed, with styled tooltips in each class's colour. The Secrets tab shows the six secret classes as tiers, every Empress class included, with their quests.
-- Choose your heir pool: click any unlocked class on the Classes or Secrets tab to put it in or take it out of the heir pool (a green corner marks the ones in). Unlocking a successor still takes the older class out by default, but it can be put back; the pool can't be emptied. Existing families keep the pool they had.
-- Signs: every homestead building has a sign by its west door saying what it does and which skill-tree upgrades it opens (existing worlds get theirs on load).
-- /tl court: straight into the Empress's Court (testing).
-- /tl empress: the Empress's secret, for testing. Shows her progress; setup (Rod of Discord, floor 5 opened, a floor-5 chart), win (a daytime victory with your current heir), all (all four victories, Terraprisma Sovereign), reset.
-- /tl secret: lists the secret classes; /tl secret all (or a tier 1-5, or a name) unlocks them without their quests; /tl secret lock ... locks them again. Testing command, like the rest of /tl (off in speedrun challenge worlds).
-- The Tidecaller no longer costs 150g: it unlocks the moment Duke Fishron falls (existing families get it on load).
-- Rift arrows: arrows at the edge of the screen point to every rift in your room that's out of sight, in the rift's colour, with its distance.
-- No fall damage at the homestead (or anywhere outside a descent).
-- Kamikaze bees: a champion bee is now a rare kamikaze. Only players can hurt it, it has half a champion's life, and its sting hits 2.5x as hard as a champion's but spends it (no prize). Shoot it down first: 25% chance of a Garland (flower crown). A friendly bee that becomes a champion turns hostile.
-
-Balance
-- Spirit Pack (Beastmaster): wolves last 8s (was 10) and bite twice a second (was three times) for 0.8x ability damage (was 1.1x). Casting again replaces the pack instead of adding to it.
-- Ability charge now comes only from your own weapons and minions. Projectiles an ability spawns (wolves, arrows, quakes, typhoons, coins, orb bolts) and Aegis Charge's hits no longer build charge. Spirit Pack used to earn back more than it cost, so it could stay up forever.
-- Ability charge from hits halved (2% of damage dealt, at most 1.5 a hit; was 4% and 3): abilities take twice as long to build.
-- Clarity (room reward) is about ability charge now: restore 25 charge, then build charge twice as fast for 2 minutes. (It refilled mana, which now regenerates steadily.)
-- Magic: mana regen no longer slows down as your mana runs low. The pause after casting is always half a second (it used to grow to over 3 seconds near empty), and refill speed no longer drops to as little as 20% at low mana. Standing still, the Mana Regeneration Band and potion, the Focus rune and the Arcane Crystal all still help.
+New look
+- Heir select: royal-fantasy cards
+- Quest board: wooden tavern style that drops in from ropes, with swinging lanterns
+- Adventurer ranks: earn XP from quests to unlock more slots, harder quests and better rewards
+- Estate UI
+- Skill tree + classes combined
+- Smithy UI
+- Runeforge UI + unbind runes with Wayshards
+- Cartographer UI + floor charts with unlock conditions
+- Class Changer
+- Room rewards UI + rewards can be muted
+- Weapon evolution: shows both weapons side by side
+- HUD: themed bars, ability icon, grapple ring and purse
+- Map: custom for each floor, room icons and a stats sidebar
 
 Fixes
-- Guardians on Expert and Master descents fight with their Expert / Master attacks (the Eye of Cthulhu's extra phase and so on). They used to follow the world's Normal rules whatever the descent's difficulty.
-- The Herald is on the plaza as soon as the world loads. He used to take a few seconds to appear, so the board looked missing until you wandered off and back.
-- Your starter weapon can't be sold (to the Smith or any shop). The mark stays through merges and evolutions, and a class change's new weapon gets it too (the old class's starter becomes sellable).
-- Spiky ball and spear traps fire sideways as built. They were set with the dart trap's facings, which for them mean straight down, so some fired into the floor.
-- Fishing is only for Duke Fishron now: only the Golden Fishing Rod casts, and only with a Truffle Worm as bait, and nothing else is ever caught (no fish, crates or quest fish).
-- No more free drops from the scenery or vanilla zone rules: cutting grass, mushrooms, herbs, vines and cobwebs drops nothing (pots still break open), slimes no longer carry items, and vanilla keys (the Dungeon's Golden Key, Shadow Key, biome keys and molds) never drop in Terralayer worlds.
-- No more floating blocks in caves: every block in a cavern (and the Granite Cave's stalactites) must join the room's walls side to side; islands left hanging by the carving are cleared.
-- Enemies no longer spawn in floor gaps or cave crevices: spawn spots now fit each enemy's body (champions' bigger one too), with a tile of room either side.
-- Enemies wedged inside walls (slimes jumping into them, champions growing against them) are moved back to open floor after a second.
-- The Shrine of Trials' champion no longer appears inside walls.
-- Shrine decorations (Hellforge, crystal balls) could sit on a rift, drawing the portal inside a block. Rift spots are cleared after decorating.
-- Multiplayer: heirs now sync class, ability state, run state and gold find whenever they change; the server used to recompute gold find without your traits and upgrades.
-- Speedrun challenges never track or submit in multiplayer.
-- Choosing an heir now always closes the heir screen. If you left to the menu with it open and came back, the old screen stayed up and choosing did nothing.
-- Vanilla's map is fully off in Terralayer worlds. The overlay style (F9 cycles minimap, overlay and off) still drew the whole world over the screen, Depths rooms included. Terralayer's own map replaces it.
-- The minimap, purse and Terralayer screens no longer draw over the settings menu or its pages (keybinds, mod config), and can't be clicked through it.
-- Enemies no longer follow you home. Leftover Depths enemies are cleared when a descent ends and when a new floor is built, and any that leave the dungeon mid-descent are put back in their room.
-- Secret rewards (Golden Bug Net, Rod of Discord, Golden Fishing Rod) can't be sold any more. Each one came back after a sale, so selling paid out forever. They're also no longer duplicated when kept in the safe or another bank.
-- The spare weapon you get when you have none never fuses with anything, so you can't drop your weapon, take the spare and merge them for free levels. When your own copy turns up, the spare is put away. Spares can't be sold, and rejoining without a weapon now gives just the spare, not a whole new kit.
-- Chests never spawn within 4 tiles of a rift or portal (room chests, treasure vaults, guardian chests, the Moon Lord's and the Empress's portals), so a chest can't block the way on any more.
-- Champions that change form keep everything. A Lihzahrd champion dropping to all fours used to stop being a champion (and lose its life pool and prize). This also covers creepers climbing walls.
-- Champions can no longer be hurt by other monsters (vanilla bees sting everything they touch).
+- Monsters teleporting around rooms
+- Ghost equipment showing on heirs
+- Champion skulls vanishing
+- Library casters getting stun-locked
+- Wall of Flesh brick box appearing
+- Startup error
+- Esc flashing the inventory open
+- Errors when NPC chat buttons opened a screen
+- Stray Hellforge and Recall Potion drops
 
-Terralayer 1.3.2 (in development)
+Gameplay
+- Pick a difficulty before every descent
+- Blue glows warn where a second ambush wave will appear
+- Rune shop stock is limited (1-6 of each)
+- No limit on how many Wayshards you can carry
+- Your vanity items and dyes carry over to new heirs
+- The Smith and Steward open their screens straight away
+- Every class type keeps at least one class in the heir pool
+- Potions stack automatically
+- Rod of Discord works in Lihzahrd temple rooms
+- Homestead NPCs can't be killed
 
-New
-- Wayshard: a rare splinter of a rift. Use it in the Depths to pick an explored, cleared room on the map, then channel for 1.5s to step through. A hit breaks the channel (the shard isn't spent), it won't open from a sealed room, and it's single use (carry up to 3).
-- Riftwalkers are attuned to Wayshards: for anyone with Rift Jump, a Wayshard restores 50 ability charge instead (a free jump). Rift Jump stays instant, reusable, usable from sealed rooms, able to reach any explored room, and the only rift travel with the speed surge.
-- Where to find them: wooden chests 5%, treasure (gold) chests 12%, champion caches 20%, and the Peddler from floor 2 (6g + 2g per floor).
-- Speedrun challenges: seeded challenges from the wiki, recorded in game, submitted only if you choose to. Talk to the Gatekeeper or type /speedrun.
+Languages
+- Fully translated into German, Spanish, French, Italian, Polish, Portuguese (BR), Russian and Chinese
+
+1.3.3: adventures and secrets update
+
+Classes
+- Spelunker: fights with picks, drills and hammers, finds more gold, and uses Gold Rush. Unlock it with the Charter from the Peddler.
+- Secret classes, each unlocked by a secret quest: Corsair, Tidecaller, Discordant, Lunarch, Empress.
+- Empress's Court: a secret arena reached through a rainbow rift on floor 5. Fight her by night, then by day.
+- Skill tree redesign: 3 tabs, and you choose which classes are in the heir pool.
+
+Heirs and home
+- Retire your heir: the next heir keeps your coin and runes and gets bonus blessings.
+- Class change shop: buy a new class for your heir. 50g per tier, 1.5p for secret classes.
+- Heraldry Hall: one free heir reroll per generation, or pay to pick your heir's class.
+- Signs on every building explain what it does.
+- DPS readout at home, for testing on the target dummies.
+- No fall damage at home.
+
+Difficulty
+- Normal / Expert / Master picker at the Gatekeeper. Click an icon to choose.
+- Expert: enemies have 2x life and damage, and you get 1.5x gold.
+- Master: enemies have 4x life and damage, and you get 2.25x gold.
+- Bosses use their real Expert/Master attacks, like the Eye's extra phase.
+
+Quests
+- On-screen timer for timed quests.
+- Red chest warning on any reward card that would fail one of your quests. Hover it to see which.
+- Unique quests: rainbow notices that don't use a quest slot.
+
+Rewards and loot
+- Hone (Epic): +1 weapon rarity. Exalt (Legendary): +2.
+- No duplicate card types in one offer, like Refine next to Double Refine.
+- Rare dye and vanity drops from enemies, in 5 rarity tiers.
+- Floor charts: reveal a floor before you get there.
+
+Quality of life
+- Map opens with Tab.
+- Rift arrows at the screen edge point to rifts you can't see.
+- Wayshard: a one-use teleport to a room you've cleared. Riftwalkers get 50 ability charge from it instead to keep class usable.
+
+Balance
+- Abilities charge half as fast, and only your own weapons and minions build charge.
+- Spirit Pack nerfed.
+- Mana regen is steady, with no slowdown when you're low.
+- Clarity restores ability charge now, not mana.
+- Kamikaze bees: a rare champion bee that dies on its hit. Shoot it first.
+
+Fixes
+- Enemies don't spawn in floor gaps or get stuck in walls.
+- No floating blocks in caves.
+- Spike ball traps fire sideways instead of into the floor.
+- Portals and chests don't end up inside walls or blocking rifts.
+- The Herald appears as soon as the world loads.
+- Vanilla map is off, and the UI no longer draws over the settings menu.
+- Multiplayer sync fixed.
+
+1.3.2
+
+- No free drops from grass, mushrooms, slimes or dungeon keys.
+- Fishing is only for Duke Fishron: the Golden Rod with a Truffle Worm.
+- Exploits closed: you can't sell your starter weapon or secret items, and spare weapons can't be merged for free levels.
+- Champions keep their status when they change form, and other monsters can't hurt them.
 
 Terralayer 1.3
 

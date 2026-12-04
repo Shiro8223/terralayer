@@ -1,0 +1,225 @@
+226|Uświęcony mag
+227|Widmowy arcymag
+228|Rzezimieszek
+229|Pojedynkowicz
+230|Kryształowy zabójca
+231|Mistrz ninja
+232|Zabijaka
+233|Gladiator
+234|Berserker
+235|Watażka
+236|Akolita
+237|Pszczelarz
+238|Mistrz bicza
+239|Pajęcza królowa
+240|Szaman tiki
+241|Adept szczelin
+242|Wędrowiec dróg
+243|Kroczący w pustce
+244|Władca szczelin
+245|Strażnik czasu
+246|Strażnik godzin
+247|Chronarcha
+248|Rycerka gwiezdnego światła
+249|Łuczniczka zmierzchu
+250|Kalejdoskopowa tancerka
+251|Mędrczyni nocnego blasku
+252|Władczyni Terrapryzmatu
+253|Ponadczasowy
+254|Kaktusowy rycerz
+255|Zaprzysiężony ostrzu
+256|Strzelec ze strzelby
+257|Pistolier
+258|Łuczarz
+259|Cierniowy mag
+260|Piromanta
+261|Hydromanta
+262|Mistrz ostrza
+263|Wirownik
+264|Adept jojo
+265|Cepownik
+266|Bumerangista
+267|Lansjer
+268|Poskramiacz szlamu
+269|Biczownik
+270|Przywoływacz chochlików
+271|Porażacz
+272|Przywoływacz burz
+273|Czaronóż
+274|Wskazówka
+275|Godzinne ostrze
+276|Wiązacz mrozu
+277|Harpunnik
+278|Miotacz pływów
+279|Kopacz tuneli
+280|Łamacz skał
+281|Kanonier
+282|Łańcuchoręki
+283|Strażnik faz
+284|Ksenoprzywoływacz
+285|Niebiański łuk
+286|Mgławicowiec
+287|{0:+0;-0} obrony
+288|{0:+0;-0} maks. many
+289|Obrażenia
+290|Obrażenia w walce wręcz
+291|Obrażenia dystansowe
+292|Obrażenia magiczne
+293|Obrażenia przywołańców
+294|{0:+0;-0}% szansy na krytyk
+295|{0:+0;-0}% krytyka dystansowego
+296|Szybkość ataku
+297|Szybkość walki wręcz
+298|Szybkość ruchu
+299|{0:+0;-0} miejsce na sługę
+300|{0:+0.##;-0.##} szczęścia
+301|Odbija {0:0}% obrażeń od kontaktu
+302|Niższe skoki
+303|Wyższe skoki
+304|Spada szybciej
+305|{0} choroby mikstur
+306|Skarby lśnią przez ściany
+307|Pułapki lśnią przez ściany
+308|Monety lecą do ciebie
+309|Pływa jak ryba
+310|Ciemność przesłania ci wzrok
+311|Ścieżka: {0}
+312|{0} maks. zdrowia
+313|{0} znalezionego złota
+314|{0} obrażeń narzędziami
+315|{0} maks. many
+316|Urodzony z: {0}
+317|Leczy 5 zdrowia za zabójstwo
+318|Wydziela łagodne światło
+319|+25% otrzymywanych obrażeń
+320|Brak regeneracji, leczenie -20%
+321| (przekleństwo)
+322|Runa: {0}
+323|+{0} obrony
+324|Pancerz
+325|{0} obrażeń broni
+326|Jakość: {0}
+327|+{0}% krytyka broni
+328|Udoskonalenie +{0}
+329|+{0:0.#}% krytyka broni
+330|+{0}% szybkości broni
+331|Szaleńczo szybka
+332|Bardzo szybka
+333|Szybka
+334|Przeciętna
+335|Wolna
+336|Bardzo wolna
+337|Skrajnie wolna
+338|Ślimak
+339|Brak
+340|Skrajnie słaby
+341|Bardzo słaby
+342|Słaby
+343|Silny
+344|Bardzo silny
+345|Skrajnie silny
+346|Szalony
+347|Zwinny
+348|+25% szybkości ruchu
+349|Krzepki
+350|+8 obrony
+351|Szczęściarz
+352|+0,3 szczęścia: lepsze łupy i krytyki
+353|Piórkowy
+354|Wrodzona szczęśliwa podkowa: brak obrażeń od upadku
+355|Krwiożerczy
+356|Lecz 5 zdrowia za każdym razem, gdy zabijesz wroga
+357|Nocne oczy
+358|Wydzielasz łagodne światło
+359|Szybkie ręce
+360|+12% szybkości ataku
+361|Sokole oko
+362|+10% szansy na krytyk
+363|Węch do skarbów
+364|Widzisz skarby i skrzynie przez ściany
+365|Wyczucie niebezpieczeństwa
+366|Widzisz pułapki i zagrożenia przez ściany
+367|Skrzela
+368|Wrodzony sprzęt do nurkowania: oddychaj i pływaj pod wodą
+369|Krok chmury
+370|Wrodzona chmura w butelce: podwójny skok
+371|Łażący po ścianach
+372|Wrodzony tygrysi sprzęt wspinaczkowy: czepiaj się ścian i wspinaj
+373|Magnetyczny
+374|Wrodzony magnes na skarby: przedmioty lecą do ciebie z daleka
+375|Gruba skóra
+376|Odbijaj 50% obrażeń od kontaktu
+377|Szklane kości
+378|-35% maks. zdrowia, +20% obrażeń
+379|Krótkowzroczny
+380|Ciemność przesłania ci wzrok
+381|Hemofilik
+382|Efekty regeneracji nie działają; leczenie jest o 20% słabsze
+383|Kruchy
+384|Otrzymujesz o 25% więcej obrażeń
+385|Słabe ręce
+386|-15% obrażeń
+387|Niezdarny
+388|-15% szybkości ataku
+389|Ciężki
+390|Spadasz szybciej i skaczesz niżej
+391|Słaby umysł
+392|-50% maks. many
+393|Przeklęta sakiewka
+394|-15% maks. zdrowia
+395|Ospały
+396|-15% szybkości ruchu
+397|Przywilej grotołaza
+398|Kup Przywilej grotołaza u domokrążcy (komnaty kupców od piętra 2; pojawia się rzadko) i użyj go.
+399|Pirackie oblężenie
+400|Znajdź mapę piratów w karmazynowej skrzyni na końcu piekielnego mostu Ściany Mięcha, użyj jej na moście po śmierci Ściany i pokonaj 50 piratów.
+401|Ukryte morze
+402|Wygraj pirackie oblężenie, pomóż wędkarzowi nad ukrytym morzem, wyłów Księcia Rybrona na Trufliowego robaka i zabij go.
+403|Klucz światła
+404|Zanieś Klucz światła z Uświęconego mimika (komnaty skarbów, piętra 4–5) do uświęconej skrzyni, która pojawia się po upadku Cesarzowej Światła.
+405|Władca Księżyca
+406|Zabij strażnika każdego piętra, by otworzyć portal Władcy Księżyca w Sali trofeów, a potem zabij Władcę Księżyca.
+407|Dwór Cesarzowej
+408|Zdobądź Laskę Niezgody, kup u kartografki mapę piętra 5, przejdź przez ujawnioną pryzmatyczną szczelinę i pokonaj Cesarzową Światła nocą, a potem za dnia.
+409|Cesarzowa Światła oddaje swoje skarby twojemu rodowi: {0} (Sekrety, poziom {1}). (Drzewko umiejętności > Ulepszenia)
+410|Tajna klasa odpowiada twojemu rodowi: {0} (Sekrety, poziom {1}). Przyszli dziedzice mogą nimi zostać: {2}. (Drzewko umiejętności > Ulepszenia)
+411|Ostatni skarb Cesarzowej odpowiada: Władczyni Terrapryzmatu dołącza do jej zestawu. (Drzewko umiejętności > Ulepszenia)
+412|obrona
+413|obrażenia
+414|szybkość
+415|szybkość walki wręcz
+416|Wrodzone: część twojego dziedzica (cecha). Zakładaj i zdejmuj dowolnie; nie można tego łączyć ani sprzedać.
+417|W pełni wykute.
+418|Podnieś kolejną kopię, by połączyć je o etap wyżej.
+419|Etap kucia {0}/{1}
+420|Hart
+421|Chyżość
+422|Osłona
+423|Furia
+424|Zefir
+425|Skupienie
+426|Fortuna
+427|Ciernie
+428|+{0} obrony
+429|+{0} maks. zdrowia
+430|+{0}% szybkości ruchu
+431|{0}% mniej otrzymywanych obrażeń
+432|+{0:0.#} regeneracji zdrowia
+433|+{0}% szansy na krytyk
+434|Wyższe skoki, brak obrażeń od upadku
+435|+{0} maks. many, szybsza regeneracja many
+436|+{0}% znalezionego złota
+437|Odbijaj {0}% obrażeń od kontaktu
+438|Runa: {0} ({1}): {2}
+439|Puste gniazdo runy pancerza
+440|Element wyglądu ({0}) wypada z: {1}: {2}!
+441|{0} zabitych ({1})... tym razem bez barwnika.
+442|{0} zabitych ({1})! Wypada barwnik ({2}): {3}
+443|Pospolity
+444|Niepospolity
+445|Rzadki
+446|Epicki
+447|Legendarny
+448|Udoskonalenie poz. {0}/{1}  (+{2}% obrażeń)  -  szczyt mistrzostwa poz. {3}
+449|Następne udoskonalenie: {0}/{1} połączeń
+450|{0}% szansy na połączenie

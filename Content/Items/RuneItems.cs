@@ -7,6 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Content.Items
 {
@@ -22,6 +23,9 @@ namespace Terralayer.Content.Items
 
 		/// <summary>Odds (1-99%) that this rune takes when inscribed. A failure shatters it.</summary>
 		public int Chance = -1;
+
+		/// <summary>1.3.4: how many the Runeweaver has left, while it sits in her shop (-1 elsewhere). Not saved.</summary>
+		public int ShopStock = -1;
 
 		public override string Texture => $"Terralayer/Assets/Runes/{Kind}";
 
@@ -73,11 +77,13 @@ namespace Terralayer.Content.Items
 				name.OverrideColor = RarityDefs.Color(Rarity);
 			}
 			tooltips.Add(new TooltipLine(Mod, "Effect", RuneDefs.Describe(Socket)) { OverrideColor = RuneDefs.Get(Kind).Color });
-			tooltips.Add(new TooltipLine(Mod, "Odds", $"Inscription odds: {RuneOdds.Tag(Chance)}  (a failure shatters the rune)"));
-			tooltips.Add(new TooltipLine(Mod, "How", "Inscribe it at the Runeforge on the homestead (costs gold)"));
-			tooltips.Add(new TooltipLine(Mod, "Keep", "Kept if you return home alive; lost if you die") { OverrideColor = new Color(150, 150, 170) });
+			tooltips.Add(new TooltipLine(Mod, "Odds", Loc.T("Inscription odds: {0}  (a failure shatters the rune)", RuneOdds.Tag(Chance))));
+			if (ShopStock >= 0)
+				tooltips.Add(new TooltipLine(Mod, "Stock", Loc.T("In stock: {0}", ShopStock)) { OverrideColor = ShopStock <= 1 ? new Color(255, 150, 90) : new Color(200, 190, 230) });
+			tooltips.Add(new TooltipLine(Mod, "How", Loc.T("Inscribe it at the Runeforge on the homestead (costs gold)")));
+			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die")) { OverrideColor = new Color(150, 150, 170) });
 			if (Rarity < Rarity.Legendary)
-				tooltips.Add(new TooltipLine(Mod, "Fuse", "Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)") { OverrideColor = new Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
 		}
 
 		public override void SaveData(TagCompound tag)
@@ -130,6 +136,9 @@ namespace Terralayer.Content.Items
 		/// <summary>Odds (1-99%) that this rune takes when inscribed. A failure shatters it.</summary>
 		public int Chance = -1;
 
+		/// <summary>1.3.4: how many the Runeweaver has left, while it sits in her shop (-1 elsewhere). Not saved.</summary>
+		public int ShopStock = -1;
+
 		public override string Texture => $"Terralayer/Assets/ArmorRunes/{Kind}";
 
 		public ArmorSocket Socket => new(Kind, Rarity);
@@ -178,12 +187,14 @@ namespace Terralayer.Content.Items
 				name.Text = $"{RarityDefs.Name(Rarity)} {name.Text}";
 				name.OverrideColor = RarityDefs.Color(Rarity);
 			}
-			tooltips.Add(new TooltipLine(Mod, "Effect", "Armor rune: " + ArmorRuneDefs.Describe(Socket)) { OverrideColor = ArmorRuneDefs.Get(Kind).Color });
-			tooltips.Add(new TooltipLine(Mod, "Odds", $"Inscription odds: {RuneOdds.Tag(Chance)}  (a failure shatters the rune)"));
-			tooltips.Add(new TooltipLine(Mod, "How", "Inscribe it onto armor at a Runeforge (costs gold)"));
-			tooltips.Add(new TooltipLine(Mod, "Keep", "Kept if you return home alive; lost if you die") { OverrideColor = new Color(150, 150, 170) });
+			tooltips.Add(new TooltipLine(Mod, "Effect", Loc.T("Armor rune: ") + ArmorRuneDefs.Describe(Socket)) { OverrideColor = ArmorRuneDefs.Get(Kind).Color });
+			tooltips.Add(new TooltipLine(Mod, "Odds", Loc.T("Inscription odds: {0}  (a failure shatters the rune)", RuneOdds.Tag(Chance))));
+			if (ShopStock >= 0)
+				tooltips.Add(new TooltipLine(Mod, "Stock", Loc.T("In stock: {0}", ShopStock)) { OverrideColor = ShopStock <= 1 ? new Color(255, 150, 90) : new Color(200, 190, 230) });
+			tooltips.Add(new TooltipLine(Mod, "How", Loc.T("Inscribe it onto armor at a Runeforge (costs gold)")));
+			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die")) { OverrideColor = new Color(150, 150, 170) });
 			if (Rarity < Rarity.Legendary)
-				tooltips.Add(new TooltipLine(Mod, "Fuse", "Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)") { OverrideColor = new Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
 		}
 
 		public override void SaveData(TagCompound tag)

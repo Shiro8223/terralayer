@@ -7,6 +7,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Content.Items
 {
@@ -44,7 +45,7 @@ namespace Terralayer.Content.Items
 			var lp = player.GetModPlayer<LegacyPlayer>();
 			if (lp.UnlockedKits.Contains(KitKey)) {
 				if (player.whoAmI == Main.myPlayer)
-					Main.NewText("Your family already holds the Spelunker's charter.", Color.Gray);
+					Main.NewText(Loc.T("Your family already holds the Spelunker's charter."), Color.Gray);
 				return false;
 			}
 			return true;
@@ -58,7 +59,7 @@ namespace Terralayer.Content.Items
 			lp.UnlockedKits.Add(KitKey);
 			SoundEngine.PlaySound(SoundID.Item37, player.Center);
 			SoundEngine.PlaySound(SoundID.Coins, player.Center);
-			Main.NewText("The Spelunker class is unlocked! Future heirs may be Spelunkers: mining tools as weapons, and an eye for gold.", ClassDefs.Get(HeirClass.Spelunker).Color);
+			Main.NewText(Loc.T("The Spelunker class is unlocked! Future heirs may be Spelunkers: mining tools as weapons, and an eye for gold."), ClassDefs.Get(HeirClass.Spelunker).Color);
 			return true;
 		}
 
@@ -67,8 +68,8 @@ namespace Terralayer.Content.Items
 			tooltips.RemoveAll(t => t.Mod == "Terraria" && t.Name.StartsWith("Tooltip"));
 			bool have = Main.LocalPlayer?.GetModPlayer<LegacyPlayer>().UnlockedKits.Contains(KitKey) == true;
 			var gold = ClassDefs.Get(HeirClass.Spelunker).Color;
-			tooltips.Add(new TooltipLine(Mod, "Use", have ? "Your family already holds this charter" : "Use to unlock the Spelunker class for your family") { OverrideColor = have ? Color.Gray : gold });
-			tooltips.Add(new TooltipLine(Mod, "What", "Spelunkers fight with picks, drills and hammers, find 25% more gold, and can call a Gold Rush") { OverrideColor = new Color(190, 190, 205) });
+			tooltips.Add(new TooltipLine(Mod, "Use", have ? Loc.T("Your family already holds this charter") : Loc.T("Use to unlock the Spelunker class for your family")) { OverrideColor = have ? Color.Gray : gold });
+			tooltips.Add(new TooltipLine(Mod, "What", Loc.T("Spelunkers fight with picks, drills and hammers, find 25% more gold, and can call a Gold Rush")) { OverrideColor = new Color(190, 190, 205) });
 		}
 	}
 }

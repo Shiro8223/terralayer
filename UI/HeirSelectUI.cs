@@ -6,8 +6,10 @@ using Microsoft.Xna.Framework.Graphics;
 using Terralayer.Common.Heirs;
 using Terralayer.Common.Items;
 using Terralayer.Common.Players;
+using Terralayer.Common.Systems;
 using Terralayer.Common.Utilities;
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
@@ -17,13 +19,17 @@ using Terraria.UI.Chat;
 namespace Terralayer.UI
 {
 	/// <summary>
-	/// Pick one of three heirs. After a death this is the death screen itself: the fallen heir's epitaph over a dark,
-	/// ember-lit crypt, with the candidates below. The heir you pick rises at once.
+	/// Choose your heir (test theme: dark-fantasy royalty). The curtains part on a stage, each heir stands in a
+	/// gold-framed card in their armour before an arcane sigil, with their path mastery, battle art, traits, armour,
+	/// weapon and an Attributes sheet of every stat modifier and where it comes from. After a death this is the death screen itself: the
+	/// fallen heir's epitaph over the crypt, the heirs below between gathered curtains.
 	/// </summary>
 	public class HeirSelectUI : UIState
 	{
-		private UIPanel root;
 		private DeathBackdrop backdrop;
+		private RoyalStage stage;
+		private UIElement root;
+		private CurtainOverlay curtains;
 		public bool DeathMode { get; private set; }
 
 		// 1.3.3: who and which candidates the cards were built for. The screen used to outlive the character it was built
@@ -35,6 +41,7 @@ namespace Terralayer.UI
 		private bool pickerOpen;
 		private bool lastDeath;
 		private bool builtReroll, builtHeraldry;
+		private int builtW, builtH;
 
 		/// <summary>Do the cards on screen belong to someone else, or to candidates that have since changed?</summary>
 		public bool IsStale(LegacyPlayer lp) => builtFor != lp || !builtOptions.SequenceEqual(lp.HeirOptions)
@@ -42,14 +49,23 @@ namespace Terralayer.UI
 
 		public override void OnInitialize()
 		{
-			backdrop = new DeathBackdrop();
-			backdrop.Width.Set(0, 1f);
-			backdrop.Height.Set(0, 1f);
-			Append(backdrop);
-
-			root = UIFactory.Panel(1020, 540);
-			Append(root);
+			backdrop = Full(new DeathBackdrop());
+			stage = Full(new RoyalStage());
+			root = Full(new UIElement());
+			curtains = Full(new CurtainOverlay());
+			stage.Opened = () => curtains.Opened;
 		}
+
+		private T Full<T>(T e) where T : UIElement
+		{
+			e.Width.Set(0, 1f);
+			e.Height.Set(0, 1f);
+			Append(e);
+			return e;
+		}
+
+		// The curtains part each time the screen opens (not on a reroll or a trip to the heralds).
+		public override void OnActivate() => curtains?.Reset();
 
 		public void Rebuild(LegacyPlayer lp, bool deathMode)
 		{
@@ -64,208 +80,444 @@ namespace Terralayer.UI
 			builtHeraldry = LegacyPlayer.HeraldryBuilt;
 			lastDeath = deathMode;
 
-			if (DeathMode) {
-				root.Width.Set(1080, 0);
-				root.Height.Set(400, 0);
-				root.VAlign = 1f;
-				root.Top.Set(-28, 0);
-				root.BackgroundColor = new Color(22, 13, 18) * 0.94f;
-				root.BorderColor = new Color(140, 40, 50);
+			int W = builtW = UISystem.UIWidth;
+			int H = builtH = UISystem.UIHeight;
 
-				var title = new UIText("Choose who carries the name", 0.48f, large: true) { HAlign = 0.5f };
-				title.TextColor = new Color(235, 220, 200);
-				root.Append(title);
-				if (!pickerOpen)
-					for (int i = 0; i < lp.HeirOptions.Count; i++)
-						root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 44, true));
-				HeraldryButtons(lp, 4, 44);
+			stage.Visible = !DeathMode;
+			curtains.Visible = true;
+			curtains.Valance = !DeathMode;
+			curtains.Animate = !DeathMode;
+			curtains.Shade = DeathMode ? 0.6f : 1f;
+			curtains.RestFraction = DeathMode ? 0.05f : 0.075f;
+			float side = W * curtains.RestFraction + 20;
+
+			int cardsTop, cardsH;
+			if (DeathMode) {
+				int areaTop = DeathBackdrop.ContentBottom(H) + 8;
+				cardsTop = areaTop + 50;
+				cardsH = H - 20 - cardsTop;
+				var heading = new RoyalHeading(Loc.T("The Bloodline Endures. Choose Who Rises."), 0.52f);
+				heading.Top.Set(areaTop, 0);
+				heading.Width.Set(0, 1f);
+				heading.Height.Set(40, 0);
+				root.Append(heading);
 			}
 			else {
-				root.Width.Set(1020, 0);
-				root.Height.Set(540, 0);
-				root.VAlign = 0.5f;
-				root.Top.Set(0, 0);
-				root.BackgroundColor = new Color(33, 30, 52) * 0.96f;
-				root.BorderColor = Color.Black;
-
-				var title = new UIText("Choose Your Heir", 0.7f, large: true) { HAlign = 0.5f };
-				title.Top.Set(2, 0);
-				root.Append(title);
-
-				string sub = lp.Generation == 0
-					? $"The house of {lp.Player.name} begins. Pick who carries the name into the Depths."
-					: $"Generation {lp.Generation + 1} of the house of {lp.Player.name}.";
-				var subText = UIFactory.Text(sub, 0.82f, new Color(200, 200, 220), wrapped: false);
-				subText.Top.Set(42, 0);
-				subText.HAlign = 0.5f;
-				root.Append(subText);
-				// The last heir's fate gets a line of its own, so a long one can't spill over the cards.
-				if (lp.Ancestors.Count > 0) {
-					var fate = UIFactory.Text("Last heir: " + lp.Ancestors[0].Fate, 0.74f, new Color(170, 170, 190), wrapped: false);
-					fate.Top.Set(64, 0);
-					fate.HAlign = 0.5f;
-					root.Append(fate);
-				}
-
-				if (!pickerOpen)
-					for (int i = 0; i < lp.HeirOptions.Count; i++)
-						root.Append(Card(lp, lp.HeirOptions[i], i, lp.HeirOptions.Count, 92, false));
-				HeraldryButtons(lp, 4, 92);
+				cardsTop = 190;
+				cardsH = H - cardsTop - RoyalStage.FloorHeight - 4;
+				stage.Title = Loc.T("Choose Your Heir");
+				stage.Subtitle = lp.Generation == 0
+					? Loc.T("House {0} begins its descent. Choose the first heir to take up the blade.", lp.Player.name)
+					: Loc.T("Generation {0} of House {1}. The bloodline must descend again.", lp.Generation + 1, lp.Player.name);
+				stage.Fate = lp.Ancestors.Count > 0 ? Loc.T("Last heir: ") + lp.Ancestors[0].Fate : "";
 			}
+
+			int count = Math.Max(1, lp.HeirOptions.Count);
+			const int gap = 22;
+			float cardW = Math.Min(410f, (W - 2 * side - gap * (count - 1)) / count);
+			float totalW = count * cardW + (count - 1) * gap;
+			bool compact = cardsH < 480;
+
+			stage.Spots.Clear();
+			if (!pickerOpen) {
+				for (int i = 0; i < lp.HeirOptions.Count; i++) {
+					float left = -totalW / 2f + i * (cardW + gap);
+					var card = new RoyalCard(lp.HeirOptions[i], i, count, DeathMode, compact);
+					card.Left.Set(left, 0.5f);
+					card.Top.Set(cardsTop, 0);
+					card.Width.Set(cardW, 0);
+					card.Height.Set(cardsH, 0);
+					root.Append(card);
+					stage.Spots.Add(new Rectangle((int)(W / 2f + left), cardsTop, (int)cardW, cardsH));
+				}
+			}
+			HeraldryButtons(lp, W, H, side, cardsTop, cardsH);
 			Recalculate();
 		}
 
 		/// <summary>
-		/// 1.3.3, Heraldry Hall: a free reroll of the candidates (once per generation) and a class picker (for a fee),
-		/// top right. The picker replaces the cards until a class is chosen or it's closed.
+		/// 1.3.4, Heraldry Hall: a free reroll of the candidates (once per generation) and a class picker (for a fee).
+		/// The picker replaces the cards until a class is chosen or it's closed.
 		/// </summary>
-		private void HeraldryButtons(LegacyPlayer lp, int buttonsTop, int contentTop)
+		private void HeraldryButtons(LegacyPlayer lp, int W, int H, float side, int cardsTop, int cardsH)
 		{
 			if (!LegacyPlayer.HeraldryBuilt)
 				return;
-			var reroll = new TextButton(lp.HeirRerollUsed ? "Rerolled" : "Reroll (free)", () => {
+			var reroll = new RoyalButton(lp.HeirRerollUsed ? Loc.T("Heirs Rerolled") : Loc.T("Reroll Heirs (free)"), () => {
 				LegacyPlayer current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 				if (current.RerollHeirs())
 					Rebuild(current, lastDeath);
 			}, 0.8f).WithEnabled(!lp.HeirRerollUsed);
-			reroll.Width.Set(130, 0);
-			reroll.Height.Set(32, 0);
-			reroll.Left.Set(-282, 1f);
-			reroll.Top.Set(buttonsTop, 0);
-			root.Append(reroll);
-
-			var pick = new TextButton(pickerOpen ? "Back to heirs" : "Choose a class...", () => {
+			var pick = new RoyalButton(pickerOpen ? Loc.T("Back to Heirs") : Loc.T("Choose a Class..."), () => {
 				pickerOpen = !pickerOpen;
 				Rebuild(Main.LocalPlayer.GetModPlayer<LegacyPlayer>(), lastDeath);
 			}, 0.8f);
-			pick.Width.Set(146, 0);
-			pick.Height.Set(32, 0);
-			pick.Left.Set(-146, 1f);
-			pick.Top.Set(buttonsTop, 0);
-			root.Append(pick);
+			const int bw = 230, bh = 32;
+			foreach (RoyalButton b in new[] { reroll, pick }) {
+				b.Width.Set(bw, 0);
+				b.Height.Set(bh, 0);
+				root.Append(b);
+			}
+			if (DeathMode) {
+				// Either side of the heading.
+				reroll.Left.Set(side, 0);
+				pick.Left.Set(-side - bw, 1f);
+				reroll.Top.Set(cardsTop - 46, 0);
+				pick.Top.Set(cardsTop - 46, 0);
+			}
+			else {
+				// On the stage boards, under the cards.
+				reroll.Left.Set(-bw - 8, 0.5f);
+				pick.Left.Set(8, 0.5f);
+				reroll.Top.Set(H - RoyalStage.FloorHeight + 9, 0);
+				pick.Top.Set(H - RoyalStage.FloorHeight + 9, 0);
+			}
 
 			if (!pickerOpen)
 				return;
 
-			// The picker: every class heirs can roll, with its fee. Paying makes all three candidates that class.
-			var panel = new UIPanel();
-			panel.Top.Set(contentTop, 0);
-			panel.Width.Set(0, 1f);
-			panel.Height.Set(-contentTop - 4, 1f);
-			panel.BackgroundColor = new Color(30, 28, 50) * 0.97f;
+			// The heralds' roll: every class heirs can roll, with its fee. Paying makes all three candidates that class.
+			float panelW = W - 2 * side;
+			var panel = new RoyalFrame();
+			panel.Left.Set(-panelW / 2f, 0.5f);
+			panel.Top.Set(cardsTop, 0);
+			panel.Width.Set(panelW, 0);
+			panel.Height.Set(cardsH, 0);
 			root.Append(panel);
-			var hint = UIFactory.Text("The Heraldry Hall traces your bloodline: pay a class's fee and all three candidates are of that class (their traits and weapons still roll).", 0.78f, new Color(210, 205, 230));
-			hint.Width.Set(0, 1f);
+
+			var heading = new RoyalHeading(Loc.T("Heraldry Hall"), 0.5f);
+			heading.Top.Set(14, 0);
+			heading.Width.Set(0, 1f);
+			heading.Height.Set(34, 0);
+			panel.Append(heading);
+			var hint = UIFactory.Text(Loc.T("Trace the bloodline to a class: pay its fee and all three heirs will be of that class. Their traits and weapons still roll."), 0.8f, Royal.Parchment);
+			hint.Left.Set(24, 0);
+			hint.Top.Set(54, 0);
+			hint.Width.Set(-48, 1f);
 			panel.Append(hint);
 
 			var list = new UIList();
-			list.Top.Set(46, 0);
-			list.Width.Set(-24, 1f);
-			list.Height.Set(-46, 1f);
-			list.ListPadding = 4f;
+			list.Left.Set(24, 0);
+			list.Top.Set(96, 0);
+			list.Width.Set(-60, 1f);
+			list.Height.Set(-112, 1f);
+			list.ListPadding = 6f;
 			list.ManualSortMethod = _ => { };
 			panel.Append(list);
-			var bar = new UIScrollbar { HAlign = 1f };
-			bar.Top.Set(50, 0);
-			bar.Height.Set(-54, 1f);
+			var bar = new RoyalScrollbar(list);
+			bar.Left.Set(-26, 1f);
+			bar.Top.Set(100, 0);
+			bar.Height.Set(-120, 1f);
 			panel.Append(bar);
 			list.SetScrollbar(bar);
 
-			const int perRow = 4;
+			int perRow = panelW > 900 ? 4 : 3;
 			var kits = lp.PickableClasses();
 			for (int i = 0; i < kits.Count; i += perRow) {
 				var row = new UIElement();
 				row.Width.Set(0, 1f);
-				row.Height.Set(34, 0);
+				row.Height.Set(36, 0);
 				for (int j = 0; j < perRow && i + j < kits.Count; j++) {
 					ClassKit kit = kits[i + j];
 					string label = $"{kit.Name} ({Coins.FormatPlain(LegacyPlayer.ClassFee(kit))})";
-					var b = new TextButton(label, () => {
+					var b = new RoyalButton(label, () => {
 						LegacyPlayer current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 						if (current.ChooseClassForFee(kit)) {
 							pickerOpen = false;
 							Rebuild(current, lastDeath);
 						}
-					}, 0.72f);
+					}, 0.74f) { Accent = ClassDefs.Get(kit.Path).Color };
 					b.Left.Set(0, j / (float)perRow);
-					b.Width.Set(-6, 1f / perRow);
-					b.Height.Set(32, 0);
+					b.Width.Set(-8, 1f / perRow);
+					b.Height.Set(34, 0);
 					row.Append(b);
 				}
 				list.Add(row);
 			}
 		}
 
-		private static UIElement Card(LegacyPlayer lp, HeirData heir, int index, int count, int top, bool death)
-		{
-			ClassInfo info = ClassDefs.Get(heir.Class);
-			var card = new UIPanel();
-			float pct = 1f / count;
-			card.Left.Set(4, pct * index);
-			card.Width.Set(-8, pct);
-			card.Top.Set(top, 0);
-			card.Height.Set(-top - 4, 1f);
-			card.BackgroundColor = death
-				? Color.Lerp(new Color(30, 20, 28), info.Color, 0.12f) * 0.97f
-				: Color.Lerp(new Color(40, 44, 80), info.Color, 0.14f) * 0.96f;
-			card.BorderColor = death ? info.Color * 0.6f : Color.Black;
-
-			const int buttons = -46;
-			var list = new UIList();
-			list.Width.Set(-22, 1f);
-			list.Height.Set(buttons, 1f);
-			list.ListPadding = 5f;
-			list.ManualSortMethod = _ => { };
-			card.Append(list);
-
-			// Long cards scroll (mouse wheel or drag the bar).
-			var scrollbar = new UIScrollbar { HAlign = 1f };
-			scrollbar.Top.Set(4, 0);
-			scrollbar.Height.Set(buttons - 8, 1f);
-			card.Append(scrollbar);
-			list.SetScrollbar(scrollbar);
-
-			ClassKit kit = heir.Kit;
-			// Everything on a card wraps to the card's width (the name used not to, and long names ran past the edge).
-			list.Add(UIFactory.Text(heir.FullName, 1.05f, info.Color));
-			list.Add(UIFactory.Text($"{heir.ClassLabel} ({info.Name} path): {info.Passive}", 0.78f, new Color(215, 215, 215)));
-			string armor = string.Join(", ", kit.Armor.Where(a => a > 0).Select(a => Lang.GetItemNameValue(a)));
-			list.Add(UIFactory.Text($"Armor: {armor}" + (kit.Accessories.Length > 0 ? "  +  " + string.Join(", ", kit.Accessories.Select(a => Lang.GetItemNameValue(a))) : ""), 0.75f, new Color(190, 200, 230)));
-			string kind = info.Kind == AbilityKind.Sustained ? $"toggle, drains {info.Cost:0}/s" : $"costs {info.Cost:0} charge";
-			list.Add(UIFactory.Text($"[F] {info.AbilityName} ({kind}): {info.AbilityDescription}", 0.78f, new Color(180, 220, 255)));
-
-			foreach (HeirTrait t in heir.Traits) {
-				TraitInfo ti = TraitDefs.Get(t);
-				string gold = ti.GoldBonus > 0 ? $" [c/FFD24A:(+{ti.GoldBonus * 100:0}% gold)]" : "";
-				list.Add(UIFactory.Text($"{ti.Name}: {ti.Description}{gold}", 0.78f, ti.Positive ? new Color(140, 230, 140) : new Color(240, 140, 120)));
-			}
-
-			if (heir.GoldBonus > 0)
-				list.Add(UIFactory.Text($"Gold found: +{heir.GoldBonus * 100:0}%", 0.85f, new Color(255, 210, 74)));
-
-			string weapon = Lang.GetItemNameValue(heir.WeaponType) + (heir.WeaponLevel > 1 ? $" +{heir.WeaponLevel - 1}" : "");
-			list.Add(UIFactory.Text("Starts with: " + RarityDefs.Tag(heir.WeaponRarity, $"{RarityDefs.Name(heir.WeaponRarity)} {weapon}"), 0.8f));
-			foreach (RuneSocket rune in heir.Runes)
-				list.Add(UIFactory.Text("Socketed rune: " + RarityDefs.Tag(rune.Rarity, RuneDefs.Get(rune.Type).Name), 0.8f));
-
-			// Always the local player as they are now, and only a candidate they're actually being offered.
-			var choose = new TextButton(death ? "Take up the name" : "Choose", () => {
-				var current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
-				if (current.PendingHeirChoice && current.HeirOptions.Contains(heir))
-					current.ChooseHeir(heir);
-			});
-			choose.Width.Set(0, 1f);
-			choose.Height.Set(38, 0);
-			choose.VAlign = 1f;
-			card.Append(choose);
-
-			return card;
-		}
-
 		public override void Update(GameTime gameTime)
 		{
 			base.Update(gameTime);
-			UIFactory.CaptureMouse(root);
+			// The screen is modal: the world can't be clicked through it.
+			Main.LocalPlayer.mouseInterface = true;
+			if ((UISystem.UIWidth != builtW || UISystem.UIHeight != builtH) && builtFor != null)
+				Rebuild(Main.LocalPlayer.GetModPlayer<LegacyPlayer>(), lastDeath);
+		}
+	}
+
+	/// <summary>Big gold heading with a soft glow and a flourish beneath.</summary>
+	public class RoyalHeading : UIElement
+	{
+		private readonly string textRaw;
+		/// <summary>1.3.4: read in the current language each time (labels made while the mod loads, or before a language change).</summary>
+		private string text => Loc.T(textRaw);
+		private readonly float scale;
+
+		public RoyalHeading(string text, float scale)
+		{
+			this.textRaw = text;
+			this.scale = scale;
+		}
+
+		public override bool ContainsPoint(Vector2 point) => false;
+
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			CalculatedStyle d = GetDimensions();
+			float cx = d.X + d.Width / 2f;
+			Vector2 size = Royal.Measure(text, scale, big: true);
+			Royal.Glow(sb, new Rectangle((int)(cx - size.X * 0.7f), (int)d.Y - 10, (int)(size.X * 1.4f), (int)size.Y + 20), Royal.Gold, 0.2f);
+			Royal.Text(sb, text, new Vector2(cx, d.Y), Royal.Gold, scale, 0.5f, d.Width * 0.6f, big: true);
+			Royal.Flourish(sb, cx, d.Y + Math.Min(size.Y, 44) + 2, Math.Min(size.X * 0.45f, 200));
+		}
+	}
+
+	/// <summary>
+	/// One heir: a crimson card in a gold frame. The header shows the heir in their armour inside a velvet niche,
+	/// their armour pieces down one side and their weapon on the other; the body lists everything about them.
+	/// </summary>
+	public class RoyalCard : UIElement
+	{
+		private static readonly string[] BirthOrder = { Loc.T("Firstborn"), Loc.T("Second-born"), Loc.T("Third-born"), Loc.T("Fourth-born"), Loc.T("Fifth-born") };
+
+		private readonly HeirData heir;
+		private readonly ClassInfo info;
+		private readonly int index;
+		private readonly bool compact;
+		private readonly int header;
+		private readonly Item weapon;
+		private readonly Rectangle niche; // relative to the card
+
+		public RoyalCard(HeirData heir, int index, int count, bool death, bool compact)
+		{
+			this.heir = heir;
+			this.index = index;
+			this.compact = compact;
+			info = ClassDefs.Get(heir.Class);
+			weapon = heir.CreateWeapon();
+			header = compact ? 120 : 210;
+			var weaponRef = RefinedWeapon.Of(weapon);
+			Color grade = RarityDefs.Color(weaponRef?.Rarity ?? heir.WeaponRarity);
+			var pieces = Enumerable.Range(0, 3).Select(heir.CreateArmor).ToArray();
+
+			// The heir in their armour, facing the middle of the stage.
+			int dir = count > 1 && index >= (count + 1) / 2 ? -1 : 1;
+			var portrait = new UICharacter(HeirPortraitPlayer.Mannequin(heir, dir), false, false, compact ? 1.1f : 1.45f);
+			if (compact) {
+				niche = new Rectangle(14, 20, 70, 90);
+				portrait.Left.Set(niche.X, 0);
+			}
+			else {
+				niche = new Rectangle(-46, 86, 92, 110); // X is from the card's centre
+				portrait.Left.Set(niche.X, 0.5f);
+			}
+			portrait.Top.Set(niche.Y, 0);
+			portrait.Width.Set(niche.Width, 0);
+			portrait.Height.Set(niche.Height - 6, 0);
+			Append(portrait);
+
+			// Armour on one side, the weapon on the other (hover any of them for the full tooltip).
+			for (int s = 0; s < 3; s++) {
+				Item piece = pieces[s];
+				var icon = new RoyalItemIcon(piece, compact ? 30 : 32, null, piece != null && piece.defense > 0 ? piece.defense.ToString() : null);
+				if (compact) {
+					icon.Left.Set(96 + s * 34, 0);
+					icon.Top.Set(72, 0);
+				}
+				else {
+					icon.Left.Set(niche.X - 14 - 32, 0.5f);
+					icon.Top.Set(niche.Y + 2 + s * 37, 0);
+				}
+				Append(icon);
+			}
+			string level = weaponRef != null && weaponRef.Level > 1 ? $"+{weaponRef.Level - 1}" : null;
+			var weaponIcon = new RoyalItemIcon(weapon, compact ? 30 : 54, grade, level);
+			if (compact) {
+				weaponIcon.Left.Set(96 + 3 * 34 + 8, 0);
+				weaponIcon.Top.Set(72, 0);
+			}
+			else {
+				weaponIcon.Left.Set(-niche.X + 14, 0.5f);
+				weaponIcon.Top.Set(niche.Y + 10, 0);
+			}
+			Append(weaponIcon);
+
+			// The body scrolls.
+			var list = new UIList();
+			list.Left.Set(16, 0);
+			list.Top.Set(header, 0);
+			list.Width.Set(-40, 1f);
+			list.Height.Set(-header - 58, 1f);
+			list.ListPadding = 3f;
+			list.ManualSortMethod = _ => { };
+			Append(list);
+			var bar = new RoyalScrollbar(list);
+			bar.Left.Set(-20, 1f);
+			bar.Top.Set(header + 4, 0);
+			bar.Height.Set(-header - 66, 1f);
+			Append(bar);
+			list.SetScrollbar(bar);
+			Fill(list, pieces, weaponRef);
+
+			var choose = new RoyalButton(death ? Loc.T("Rise Again") : Loc.T("Play!"), () => {
+				var current = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+				if (current.PendingHeirChoice && current.HeirOptions.Contains(heir)) {
+					SoundEngine.PlaySound(SoundID.ResearchComplete);
+					current.ChooseHeir(heir);
+				}
+			}, 0.44f, primary: true);
+			choose.Left.Set(12, 0);
+			choose.Width.Set(-24, 1f);
+			choose.Height.Set(42, 0);
+			choose.Top.Set(-52, 1f);
+			Append(choose);
+		}
+
+		private static string Hex(Color c) => c.Hex3();
+
+		private void Fill(UIList list, Item[] pieces, RefinedWeapon weaponRef)
+		{
+			RichText Line(string text, float scale, Color color)
+			{
+				var t = UIFactory.Text(text, scale, color);
+				list.Add(t);
+				return t;
+			}
+
+			// Path Mastery: the path's passive.
+			list.Add(new RoyalSection(Loc.T("Path Mastery"), Loc.T("{0} path", info.Name)));
+			Line(info.Passive, 0.76f, Royal.Parchment);
+
+			// The ability.
+			string kind = info.Kind == AbilityKind.Sustained ? Loc.T("[F] toggle, {0:0}/s", info.Cost) : Loc.T("[F] {0:0} charge", info.Cost);
+			list.Add(new RoyalSection(Loc.T("Battle Art"), kind));
+			Line(Loc.T("[c/{0}:{1}]", Hex(new Color(150, 210, 255)), info.AbilityName), 0.84f, Royal.Parchment);
+			Line(info.AbilityDescription, 0.74f, Royal.Parchment * 0.9f);
+
+			// Traits: gifts and curses (curses pay a gold tithe).
+			list.Add(new RoyalSection(Loc.T("Bloodline Traits"), Loc.T("{0} {^0:trait;traits}", heir.Traits.Count)));
+			foreach (HeirTrait t in heir.Traits) {
+				TraitInfo ti = TraitDefs.Get(t);
+				string tag = ti.Positive ? Loc.T("[c/{0}:Boon]", Hex(Royal.Boon * 0.8f)) : Loc.T("[c/{0}:Bane]  [c/FFD24A:+{1:0}% gold]", Hex(Royal.Bane * 0.85f), ti.GoldBonus * 100);
+				Line(Loc.T("[c/{0}:{1}]   {2}", Hex(ti.Positive ? Royal.Boon : Royal.Bane), ti.Name, tag), 0.8f, Royal.Parchment);
+				Line(ti.Description, 0.72f, Royal.Parchment * 0.85f);
+			}
+
+			// Armour: armour (with runes), the class's accessories, and anything the heir was born with.
+			int defense = pieces.Where(p => p != null).Sum(p => p.defense);
+			list.Add(new RoyalSection(Loc.T("Armour"), Loc.T("{0} defense", defense)));
+			string[] slotName = { Loc.T("Helm"), Loc.T("Chest"), Loc.T("Legs") };
+			for (int s = 0; s < 3; s++) {
+				Item piece = pieces[s];
+				if (piece == null)
+					continue;
+				string rune = Loc.T("empty rune socket");
+				if (heir.ArmorRunes[s] >= 0) {
+					ArmorSocket sock = ArmorSocket.Decode(heir.ArmorRunes[s]);
+					rune = RarityDefs.Tag(sock.Rarity, Loc.T("{0} rune", ArmorRuneDefs.Get(sock.Type).Name)) + ": " + ArmorRuneDefs.Describe(sock);
+				}
+				list.Add(new RoyalItemRow(piece, Loc.T("[c/{0}:{1}]", Hex(Royal.GoldPale), piece.Name), Loc.T("{0}  |  +{1} defense  |  {2}", slotName[s], piece.defense, rune)));
+			}
+			foreach (int acc in heir.Kit.Accessories) {
+				var item = new Item(acc);
+				string note = SecretClasses.IsSecret(heir.Class) ? Loc.T("Accessory  |  bound to the bloodline: can't be sold") : Loc.T("Accessory  |  class gear");
+				list.Add(new RoyalItemRow(item, Loc.T("[c/{0}:{1}]", Hex(Royal.GoldPale), item.Name), note));
+			}
+			foreach (HeirTrait t in heir.Traits) {
+				int innate = TraitDefs.InnateItem(t);
+				if (innate > 0) {
+					var item = new Item(innate);
+					list.Add(new RoyalItemRow(item, Loc.T("[c/{0}:{1}]", Hex(Royal.GoldPale), item.Name), Loc.T("Innate  |  born with it ({0})", TraitDefs.Get(t).Name)));
+				}
+			}
+
+			// Weapon: the weapon, its numbers, its runes.
+			Rarity grade = weaponRef?.Rarity ?? heir.WeaponRarity;
+			list.Add(new RoyalSection(Loc.T("Weapon"), $"{RarityDefs.Name(grade)}"));
+			string lvl = weaponRef != null && weaponRef.Level > 1 ? $" +{weaponRef.Level - 1}" : "";
+			string stats = Loc.T("{0} {1} damage  |  {2} speed  |  ", HeirLedger.WeaponDamage(weapon), HeirLedger.DamageKind(weapon), HeirLedger.SpeedWord(weapon))
+				+ Loc.T("{0}% crit  |  {1} knockback", HeirLedger.WeaponCrit(weapon), HeirLedger.KnockbackWord(weapon)) + (weapon.mana > 0 ? Loc.T("  |  {0} mana", weapon.mana) : "");
+			list.Add(new RoyalItemRow(weapon, RarityDefs.Tag(grade, weapon.Name + lvl), stats, RarityDefs.Color(grade)));
+			foreach (RuneSocket rune in heir.Runes) {
+				RuneInfo ri = RuneDefs.Get(rune.Type);
+				Line(Loc.T("[c/{0}:Rune of {1}] ({2}): {3}", Hex(ri.Color), ri.Name, RarityDefs.Tag(rune.Rarity, RarityDefs.Name(rune.Rarity)), RuneDefs.Describe(rune)), 0.74f, Royal.Parchment);
+			}
+			int empty = (weaponRef?.RuneSlots ?? 1) - heir.Runes.Count;
+			if (empty > 0)
+				Line(Loc.T("{0} empty rune {^1:socket;sockets}: inscribe at the Runeforge", empty, empty), 0.7f, Royal.Muted);
+
+			// Attributes: every modifier, with its source.
+			List<LedgerEntry> ledger = HeirLedger.Build(heir, weapon);
+			list.Add(new RoyalSection(Loc.T("Attributes"), Loc.T("{0} {^0:modifier;modifiers}", ledger.Count)));
+			foreach (LedgerEntry e in ledger.OrderByDescending(e => e.Good))
+				list.Add(new LedgerRow(e.Effect, e.Good, e.Source));
+			float gold = HeirLedger.GoldFound(heir);
+			if (gold > 0)
+				Line(Loc.T("[c/FFD24A:Gold find: +{0:0}%]", gold * 100), 0.84f, Royal.Parchment);
+		}
+
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			CalculatedStyle d = GetDimensions();
+			var r = new Rectangle((int)d.X, (int)d.Y, (int)d.Width, (int)d.Height);
+			bool hover = ContainsPoint(Main.MouseScreen);
+			float cx = r.Center.X;
+
+			// Shadow, hover glow, body.
+			Royal.Rect(sb, new Rectangle(r.X + 8, r.Y + 10, r.Width, r.Height), Color.Black * 0.5f);
+			if (hover)
+				Royal.Glow(sb, new Rectangle(r.X - 40, r.Y - 40, r.Width + 80, r.Height + 80), Color.Lerp(Royal.Gold, info.Color, 0.35f), 0.35f);
+			Royal.VGradient(sb, r, Color.Lerp(new Color(78, 10, 28), info.Color, 0.1f), new Color(18, 4, 10), 24);
+			Royal.Rect(sb, new Rectangle(r.X + 6, r.Y + 6, r.Width - 12, header - 12), Color.Black * 0.2f);
+
+			// The niche: a plain dark backdrop, a class-coloured glow, a gold frame and a plinth.
+			Rectangle n = compact ? new Rectangle(r.X + niche.X, r.Y + niche.Y, niche.Width, niche.Height)
+				: new Rectangle((int)cx + niche.X, r.Y + niche.Y, niche.Width, niche.Height);
+			// 1.3.4: no arcane sigil behind the heir any more.
+			Royal.VGradient(sb, n, Color.Lerp(new Color(30, 8, 16), info.Color, 0.14f), new Color(10, 3, 6), 10);
+			Royal.Glow(sb, new Rectangle(n.X - 30, n.Y - 20, n.Width + 60, n.Height + 40), info.Color, 0.5f);
+			Royal.Rect(sb, new Rectangle(n.X + 6, n.Bottom - 10, n.Width - 12, 6), Royal.GoldDark);
+			Royal.Rect(sb, new Rectangle(n.X + 6, n.Bottom - 10, n.Width - 12, 1), Royal.GoldPale * 0.6f);
+			global::Terralayer.UI.Draw.Border(sb, n, Royal.GoldDeep, 2);
+			Royal.Diamond(sb, new Vector2(n.Center.X, n.Y), 10f, Royal.GoldDark);
+			Royal.Diamond(sb, new Vector2(n.Center.X, n.Y), 6f, Royal.Gold);
+
+			// Name and calling.
+			string calling = Loc.T("{0} of the {1} Path", heir.ClassLabel, info.Name);
+			if (compact) {
+				Royal.Text(sb, heir.FullName, new Vector2(r.X + 96, r.Y + 18), Royal.GoldPale, 0.4f, 0f, r.Width - 110, big: true);
+				Royal.Text(sb, calling, new Vector2(r.X + 96, r.Y + 46), info.Color, 0.72f, 0f, r.Width - 110);
+			}
+			else {
+				Royal.Text(sb, heir.FullName, new Vector2(cx, r.Y + 22), Royal.GoldPale, 0.52f, 0.5f, r.Width - 30, big: true);
+				Royal.Text(sb, calling, new Vector2(cx, r.Y + 58), info.Color, 0.8f, 0.5f, r.Width - 30);
+				// The weapon's headline numbers under it.
+				float wx = cx - niche.X + 14 + 27;
+				Royal.Text(sb, $"{HeirLedger.WeaponDamage(weapon)} {HeirLedger.DamageKind(weapon)}", new Vector2(wx, r.Y + niche.Y + 72), Royal.Parchment, 0.7f, 0.5f, 110);
+				Royal.Text(sb, HeirLedger.SpeedWord(weapon), new Vector2(wx, r.Y + niche.Y + 90), Royal.Muted, 0.64f, 0.5f, 110);
+			}
+			Royal.Flourish(sb, cx, r.Y + header - 8, r.Width * 0.38f);
+
+			Royal.GoldFrame(sb, r, 1f, hover);
+
+			// The birth-order ribbon across the top edge, crowned.
+			string ribbon = (index < BirthOrder.Length ? BirthOrder[index] : Loc.T("Heir {0}", index + 1)).ToUpperInvariant();
+			float rw = Royal.Measure(ribbon, 0.7f).X + 44;
+			var band = new Rectangle((int)(cx - rw / 2f), r.Y - 11, (int)rw, 22);
+			Royal.VGradient(sb, band, new Color(150, 20, 38), new Color(70, 8, 20), 4);
+			global::Terralayer.UI.Draw.Border(sb, band, Royal.Gold, 1);
+			Royal.Diamond(sb, new Vector2(band.X, band.Center.Y), 10f, Royal.GoldDeep);
+			Royal.Diamond(sb, new Vector2(band.Right, band.Center.Y), 10f, Royal.GoldDeep);
+			Royal.Text(sb, ribbon, new Vector2(cx, band.Y + 3), Royal.GoldPale, 0.7f, 0.5f);
+			// A class-coloured gem set above the ribbon.
+			var gem = new Vector2(cx, band.Y - 6);
+			float shine = 0.8f + 0.2f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 2.4f + index);
+			Royal.Glow(sb, new Rectangle((int)gem.X - 22, (int)gem.Y - 22, 44, 44), info.Color, 0.7f * shine);
+			Royal.Diamond(sb, gem, 15f, Royal.GoldDark);
+			Royal.Diamond(sb, gem, 12f, Royal.GoldDeep);
+			Royal.Diamond(sb, gem, 8f, info.Color);
+			Royal.Diamond(sb, gem + new Vector2(-1.5f, -1.5f), 3f, Color.White * 0.8f);
 		}
 	}
 
@@ -305,39 +557,42 @@ namespace Terralayer.UI
 			DrawEmbers(sb, screen, fade);
 
 			float cx = screen.Center.X;
-			float y = screen.Y + Math.Max(40, screen.Height * 0.07f);
+			float y = screen.Y + Top(screen.Height);
 
 			// Title with a slow blood-red pulse behind it.
 			Texture2D glow = GenTextures.Glow;
 			float pulse = 0.75f + 0.25f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 2.2f);
-			sb.Draw(glow, new Rectangle((int)cx - 360, (int)y - 30, 720, 110), new Color(160, 10, 20, 0) * (0.55f * pulse * textFade));
-			Utils.DrawBorderStringBig(sb, "YOU HAVE FALLEN", new Vector2(cx, y), Blood * textFade, 1.05f, 0.5f, 0f);
-			y += 76;
+			sb.Draw(glow, new Rectangle((int)cx - 340, (int)y - 26, 680, 96), new Color(160, 10, 20, 0) * (0.55f * pulse * textFade));
+			Utils.DrawBorderStringBig(sb, Loc.T("YOU HAVE FALLEN"), new Vector2(cx, y), Blood * textFade, 0.9f, 0.5f, 0f);
+			y += 66;
+			// The ornament with a small tombstone at its heart; the epitaph below, flanked by candles. (Kept tight so
+			// the heirs underneath get the room.)
 			Ornament(sb, cx, y, 300, textFade);
-			y += 22;
-
-			// The epitaph, flanked by candles.
-			Candle(sb, new Vector2(cx - 330, y + 70), textFade, 0f);
-			Candle(sb, new Vector2(cx + 330, y + 70), textFade, 1.7f);
 			Main.instance.LoadItem(ItemID.Tombstone);
 			Texture2D stone = TextureAssets.Item[ItemID.Tombstone].Value;
-			sb.Draw(stone, new Vector2(cx, y + 16), null, Color.White * textFade, 0f, stone.Size() / 2f, 1.4f, SpriteEffects.None, 0f);
-			y += 40;
+			sb.Draw(stone, new Vector2(cx, y), null, Color.White * textFade, 0f, stone.Size() / 2f, 0.85f, SpriteEffects.None, 0f);
+			y += 22;
+			Candle(sb, new Vector2(cx - 340, y + 40), textFade, 0f);
+			Candle(sb, new Vector2(cx + 340, y + 40), textFade, 1.7f);
 
 			ClassInfo info = ClassDefs.Get(Record.Class);
-			Centered(sb, $"Here lies {Record.Name}, {Record.ClassName}  -  generation {Record.Generation}", cx, y, info.Color, 1.0f, textFade);
-			y += 28;
-			Centered(sb, Record.Fate, cx, y, new Color(205, 180, 180), 0.85f, textFade);
-			y += 24;
-			string where = Record.Floor > 0 ? $"Fell on floor {Record.Floor}: {Record.FloorName}" : "Fell outside the Depths";
-			Centered(sb, $"{where}   |   Rooms cleared: {Record.RoomsCleared}   |   Guardians slain: {Record.Guardians}", cx, y, Bone * 0.9f, 0.8f, textFade);
-			y += 24;
+			Centered(sb, Loc.T("Here lies {0}, {1}  -  generation {2}", Record.Name, Record.ClassName, Record.Generation), cx, y, info.Color, 0.95f, textFade);
+			y += 26;
+			Centered(sb, Record.Fate, cx, y, new Color(205, 180, 180), 0.82f, textFade);
+			y += 22;
+			string where = Record.Floor > 0 ? Loc.T("Fell on floor {0}: {1}", Record.Floor, Record.FloorName) : Loc.T("Fell outside the Depths");
+			Centered(sb, Loc.T("{0}   |   Rooms cleared: {1}   |   Guardians slain: {2}", where, Record.RoomsCleared, Record.Guardians), cx, y, Bone * 0.9f, 0.78f, textFade);
+			y += 22;
 			long safe = Coins.InBanks(Main.LocalPlayer);
-			string coins = $"[c/FFD75A:Every coin comes home: {Coins.FormatPlain(Record.CoinsKept)}]"
-				+ (safe > 0 ? $"   |   Safe untouched: {Coins.FormatPlain(safe)}" : "");
-			Centered(sb, coins, cx, y, Bone, 0.8f, textFade);
-			y += 24;
+			string coins = Loc.T("[c/FFD75A:Every coin comes home: {0}]", Coins.FormatPlain(Record.CoinsKept))
+				+ (safe > 0 ? Loc.T("   |   Safe untouched: {0}", Coins.FormatPlain(safe)) : "");
+			Centered(sb, coins, cx, y, Bone, 0.78f, textFade);
 		}
+
+		private static float Top(int screenHeight) => Math.Max(22, screenHeight * 0.035f);
+
+		/// <summary>Where the epitaph ends (UI pixels from the top): the heir cards start under it.</summary>
+		public static int ContentBottom(int screenHeight) => (int)(Top(screenHeight) + 66 + 22 + 26 + 22 + 22 + 24);
 
 		private void DrawEmbers(SpriteBatch sb, Rectangle screen, float fade)
 		{
@@ -399,7 +654,7 @@ namespace Terralayer.UI
 				s.Color *= alpha;
 			Vector2 size = ChatManager.GetStringSize(FontAssets.MouseText.Value, snippets, new Vector2(scale));
 			// Long epitaphs shrink to fit the screen instead of running off both edges.
-			float maxWidth = Common.Systems.UISystem.UIWidth - 80;
+			float maxWidth = UISystem.UIWidth * 0.84f; // clear of the gathered curtains
 			if (size.X > maxWidth) {
 				scale *= maxWidth / size.X;
 				size = ChatManager.GetStringSize(FontAssets.MouseText.Value, snippets, new Vector2(scale));
