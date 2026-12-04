@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Habilidad de clase
+	OpenEstate.DisplayName: Abrir finca
+}
+
+Conditions: {
+	Floor1: Tras abrir el piso 1
+	Floor2: Tras abrir el piso 2
+	Floor3: Tras abrir el piso 3
+	Floor4: Tras abrir el piso 4
+	Floor5: Tras abrir el piso 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Ajustes de Terralayer
+
+		TollPercent: {
+			Label: Peaje del Portero (%)
+			Tooltip: Parte de las monedas que llevas que el Portero se queda cada vez que desciendes. Las monedas de tu caja fuerte pagan la mitad. Alivio del peaje reduce ambas.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Peaje extra con la distribución fijada (%)
+			Tooltip: Se suma al peaje mientras la cartógrafa mantiene fija la distribución de la mazmorra.
+		}
+
+		EnemyStrength: {
+			Label: Fuerza de los enemigos de las Profundidades
+			Tooltip: Multiplica la vida y el daño de los enemigos de las Profundidades.
+		}
+
+		GoldMultiplier: {
+			Label: Multiplicador de oro
+			Tooltip: Multiplica el oro extra de enemigos, cofres y salas.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Ajustes de speedrun
+
+		WikiAddress: {
+			Label: Dirección de la wiki
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Administrador
+
+		TownNPCMood: {
+			Content: La finca está en orden, y yo también.
+			NoHome: ¿Un administrador sin finca? Búscame una habitación, por favor.
+			FarFromHome: Estoy muy lejos de casa.
+			DislikeCrowded: Esto se está llenando de gente.
+			HateCrowded: ¡Demasiada gente en esta casa!
+			LoveSpace: Mucho espacio. Precioso.
+			LikeNPC_Princess: Me cae bien {NPCName}.
+			Princess_LovesNPC: Me cae bien {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Portero
+
+		TownNPCMood: {
+			Content: El negocio va bien. La gente sigue bajando.
+			NoHome: Hasta un portero necesita una puerta. O al menos un portal.
+			FarFromHome: Estoy muy lejos de casa.
+			DislikeCrowded: Esto se está llenando de gente.
+			HateCrowded: ¡Demasiada gente en esta casa!
+			LoveSpace: Mucho espacio. Precioso.
+			LikeNPC_Princess: Me cae bien {NPCName}.
+			Princess_LovesNPC: Me cae bien {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Herrero
+
+		TownNPCMood: {
+			Content: La forja está caliente y el martillo pesa. La vida es buena.
+			NoHome: ¿Dónde se supone que pongo un yunque?
+			FarFromHome: Estoy muy lejos de casa.
+			DislikeCrowded: Esto se está llenando de gente.
+			HateCrowded: ¡Demasiada gente en esta casa!
+			LoveSpace: Mucho espacio. Precioso.
+			LikeNPC_Princess: Me cae bien {NPCName}.
+			Princess_LovesNPC: Me cae bien {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Tejedora de runas
+
+		TownNPCMood: {
+			Content: Los hilos están tranquilos hoy.
+			NoHome: No puedo tejer sin paredes a mi alrededor.
+			FarFromHome: Estoy muy lejos de casa.
+			DislikeCrowded: Esto se está llenando de gente.
+			HateCrowded: ¡Demasiada gente en esta casa!
+			LoveSpace: Mucho espacio. Precioso.
+			LikeNPC_Princess: Me cae bien {NPCName}.
+			Princess_LovesNPC: Me cae bien {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Sanadora
+
+		TownNPCMood: {
+			Content: Todos están remendados. Por ahora.
+			NoHome: Una sanadora sin enfermería es solo alguien con vendas.
+			FarFromHome: Estoy muy lejos de casa.
+			DislikeCrowded: Esto se está llenando de gente.
+			HateCrowded: ¡Demasiada gente en esta casa!
+			LoveSpace: Mucho espacio. Precioso.
+			LikeNPC_Princess: Me cae bien {NPCName}.
+			Princess_LovesNPC: Me cae bien {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Cartógrafa
+
+		TownNPCMood: {
+			Content: Todo está exactamente donde lo dibujé.
+			NoHome: Me dibujaría una casa, pero eso no parece funcionar.
+			FarFromHome: Estoy muy lejos de casa.
+			DislikeCrowded: Esto se está llenando de gente.
+			HateCrowded: ¡Demasiada gente en esta casa!
+			LoveSpace: Mucho espacio. Precioso.
+			LikeNPC_Princess: Me cae bien {NPCName}.
+			Princess_LovesNPC: Me cae bien {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Buhonero
+	Herald.DisplayName: Heraldo
+	LostAngler.DisplayName: Pescador
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Orbe arcano
+	SpiritWolf.DisplayName: Lobo espiritual
+	WaveOmen.DisplayName: Presagio de oleada
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Bolsa de runas sellada
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Fragmento de refinamiento
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Fragmento de senda
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Cédula del espeleólogo
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Runa de fortaleza
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Runa de vigor
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Runa de rapidez
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Runa de protección
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Runa de renovación
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Runa de furia
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Runa de céfiro
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Runa de concentración
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Runa de fortuna
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Runa de espinas
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Runa de siega
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Runa de división
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Runa de ascua
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Runa de escarcha
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Runa de tormenta
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Runa vampírica
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Runa de lluvia de estrellas
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Runa de colmena
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Runa de veneno
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Runa de Midas
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Runa de temblor
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Mapa de piso
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Escrito de clase
+		Tooltip: ""
+	}
+}

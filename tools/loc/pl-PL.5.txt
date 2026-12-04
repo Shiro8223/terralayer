@@ -1,0 +1,226 @@
+901|Przeszkolenie wymaga heroldów z Sali heraldycznej. Poproś zarządcę, by ją zbudował.
+902|W twojej puli dziedziców nie ma innej klasy, na którą można się przeszkolić.
+903|W takim razie kolejny dzień w Głębinach.
+904|Wędkarz wręcza ci Złotą siatkę na owady. Złote stworzenia będą się teraz pojawiać w Głębinach: złap pięć i przynieś je tutaj. Za tobą otworzyła się szczelina do domu, a ta w posiadłości prowadzi z powrotem.
+905|Nie sądziłem, że ktoś tu dotrze. Udowodnij, że to nie był fart.
+906|Pięć złotych stworzeń. Złapanych tą siatką, tam w dziurach, przez które się czołgasz. Masz {0}.
+907|Załóż tego Trufliowego robaka na żyłkę i zarzuć nad wodą. Nie oprze się.
+908|Skończyły ci się Trufliowe robaki? Wymienię jednego za złote stworzenie.
+909|Oddaj złote stworzenia: {0}
+910|Wymień na Trufliowego robaka (1 złote stworzenie)
+911|To nie jest pięć. Wróć ze złotymi stworzeniami: {0}.
+912|No proszę. Jednak nie fart. Masz: złotą wędkę i jedyną przynętę, której Książę się nie oprze. Załóż Trufliowego robaka na żyłkę i zarzuć nad morzem.
+913|Już jednego masz. Idź zarzucić!
+914|Nie ma złotego stworzenia, nie ma przynęty. Idź jakieś złapać.
+915|Jeden Trufliowy robak. Zarzuć nad wodą i trzymaj mocno.
+916| Następne na mojej liście: {0}, za {1}.
+917|Witaj w domu, {0}. Nie masz narzędzi, kilofa ani siekiery – ale masz monety, a monety budują.{1}
+918|Każda wydana tu moneta przeżyje tego, kto ją zarobił. Myto Odźwiernego nie.{0}
+919|Pokolenie {0}. Portretów wciąż przybywa.{1}
+920|Majątek
+921|Drzewko umiejętności
+922|Księga rodu jest wciąż pusta.
+923|Ostatni przodkowie:
+924|Pok. {0} {1} – {2}
+925|{0}% twojej sakiewki ({1}) i {2}% tego, co w sejfie ({3})
+926|W dół jest łatwo. W górę jest trudniej. Dzisiejsze myto: {0}. W sejfie trzymać taniej.
+927|Monety w kieszeni płacą mi {0}%. Monety w sejfie połowę tego. Co znajdziesz na dole, to twoje – jeśli przeżyjesz.
+928|Głębiny przekształcają się po każdym zejściu. Szczeliny łączą komnaty. Znajdź strażnika. Myto: {0}.
+929| Poziom trudności: {0}.
+930|Normalny (wyzwanie)
+931|Zejdź
+932|Speedrun
+933|Przynieś mi odłamki z Głębin, a wykuję temu ostrzu kolejną krawędź. Każda kosztuje więcej od poprzedniej.
+934|Dwie błyskotki, które powinny być jedną? Mogę je połączyć. Za opłatą.
+935|Masz sprzęt, którego nie nosisz? Kupię go. Lepiej monety w sakiewce niż rdza w plecaku.
+936|Nie sprzedaję broni. Dobre się znajduje, łączy i na nie zarabia.
+937|Kuźnia
+938|Mój towar wędruje z nićmi: sześć run, nigdy dwa razy tych samych. Wróć po następnym zejściu, a wszystko się zmieni.
+939|Czujesz, że masz szczęście? Zapieczętowana sakwa zawiera jedną runę. Może pospolity ochłap, a może legenda z idealną szansą.
+940|Noś trzy runy jednego rodzaju i rzadkości, a połączą się w coś rzadszego i pewniejszego: połączona runa zachowuje najlepszą szansę z trzech.
+941|Sklep
+942|Mikstury, bandaże, porządna reprymenda. Pierwsze dwa kosztują.
+943|Dzięki ulepszeniu Zestaw polowy pakuję mikstury dla każdego dziedzica, za darmo. Nie ma za co.
+944|Zszywałam trzy pokolenia twojego rodu. Przeważnie te same rany.
+945|Twój układ jest przypięty: te same komnaty, te same szczeliny, przy każdym zejściu. Odźwierny pobiera za to dopłatę.
+946|Głębiny przekształcają się po każdym zejściu. Mogę je przypiąć na miejscu, za opłatą przy bramie.
+947|Mapa każdego piętra, które otworzyłeś. Im głębsze piętro, tym trudniej było je narysować. Każda komnata, każda szczelina.
+948|Mapa piątego piętra sprawiła mi kłopot. Niektóre rogi nie chciały zostać w jednym kolorze.
+949|Mapy i atlas
+950|Ach, klient! Ceny tu na dole są wysokie. Podaż i popyt, a nikt nic nie podaje.
+951|Skrzydła, buty, haki – rzeczy, które trzymają stopy z dala od kolców. Zainteresowany?
+952|Widziałem wielu dziedziców. Niektórych nawet dwa razy. Inne twarze, ten sam rodowy nos.
+953|Kup mapę
+954|Wyjmij szpilkę
+955|Przypnij atlas
+956|Kartografka już ci tę narysowała. Wróć po następnym zejściu.
+956|Kartografka już ci tę narysowała. Wróć po następnym zejściu.
+957|Kartografka kręci głową: „Najpierw {0}, wtedy ją narysuję”.
+958|Nie stać cię na to.
+959|Kartografka zwija mapę piętra {0}: {1}. Wypełni się sama, gdy dotrzesz.
+960|Nie stać cię na atlas.
+961|Szpilka wychodzi. Głębiny znów będą się zmieniać.
+962|Atlas jest przypięty: twoje następne zejścia zachowają ten układ (myto Odźwiernego rośnie, dopóki jest przypięty).
+963|STÓŁ KARTOGRAFKI
+964|Piętro {0} zmapowane
+965|Świeża kopia po następnym zejściu.
+966|PIĘTRO {0}
+967|Niezmapowane
+968|Atlas jest przypięty
+969|Każde zejście zachowuje te same komnaty i szczeliny. Rozwinie się ponownie po powrocie z Głębin, jeśli zechcesz wyjąć szpilkę.
+970|ATLAS STAŁYCH DRÓG
+971|Atlas jest przypięty: każde zejście zachowuje te same komnaty i szczeliny. Myto Odźwiernego pozostaje wyższe, dopóki jest przypięty. Wyjmij szpilkę, by Głębiny znów się zmieniały.
+972|Mapa Głębin narysowana, by je unieruchomić. Przypnij ją, a każde zejście zachowa te same komnaty i szczeliny, byś mógł nauczyć się drogi. Kosztuje więcej niż jakakolwiek mapa, a myto Odźwiernego rośnie, dopóki jest przypięta.
+973|PRZYPIĘTY
+974|Wejście
+975|Zasadzka
+976|Skarb
+977|Kapliczka
+978|Kupiec
+979|Kuźnia run
+980|Komnata
+981|Dwór Cesarzowej
+982|Piętro {0}: {1}
+983|[c/FF7850:Strażnik się budzi!]
+984|[c/FF5050:WALKA ZE STRAŻNIKIEM]
+985|[c/FFD75A:Strażnik pokonany]
+986|Oczyszczone {0}/{1}  [c/FF7070:komnata zapieczętowana]
+987|Oczyszczone {0}/{1}
+988|[{0}] mapa
+989|Odłamek drogi: wybierz oczyszczoną komnatę
+990|Skok przez szczelinę: wybierz zbadaną komnatę
+991|Posiadłość
+992|Kliknij świecącą komnatę, a potem stój spokojnie: trafienie przerywa skupienie   |   [{0}], by anulować
+993|Kliknij świecącą komnatę   |   [{0}] lub [{1}], by anulować
+994|[{0}] lub Esc, by zamknąć
+995|Jesteś w domu. Mapa piętra wypełnia się w miarę eksplorowania Głębin.
+996|Najgłębsze otwarte piętro: {0}
+997|{0} do: {1}
+998|Odłamek drogi
+999|zbadana komnata
+1000|Jesteś tutaj
+1001|Jeszcze nieoczyszczona
+1002|Jeszcze niezbadana
+1003|{0}: tu czeka pryzmatyczna szczelina do Dworu Cesarzowej
+1004|Oczyszczona
+1005|Zapieczętowana   (tęczowa gwiazda: Dwór Cesarzowej)
+1006|Zapieczętowana
+1007|{0}  |  pokolenie {1}
+1008| (+{0:0}% złota)
+1009|Znalezione złoto +{0:0}%
+1010|{0}% ładunku
+1011|Statystyki
+1012|To zejście
+1013|Oczyszczone komnaty: {0}/{1}
+1014|Złoto x{0:0.00}
+1015|   Wrogowie x{0:0.00} zdrowia
+1016|Zadania  {0}/{1}  |  {2}
+1017|Brak przyjętych. Odwiedź Herolda na placu.
+1018|  [c/78FF8C:zrobione – odbierz]
+1019|Nagrody:
+1020|Runa pancerza: {0}
+1021|Mikstury: {0}
+1022|+{0} hartowania
+1023|Błogosławieństwa: {0}
+1024|[c/78FF8C:+{0:0}%]
+1025|[c/FF6E6E:{0:0}%]
+1026|[c/8C8C9B:+0%]
+1027|Zdrowie
+1028|Mana
+1029|Obrona
+1030|Kryt.
+1031|Szybk. ataku
+1032|Ruch
+1033|Regen.
+1034|{0:0.#}/s
+1035|[c/78FF8C:+{0}/s]
+1036|[c/8C8C9B:+0/s]
+1037|Złoto
+1038|Świat wyzwania zawsze ma normalny poziom trudności. Kliknij, by zejść.
+1039| Ostatni wybór: {0}.
+1040|Wybierz swoje zejście
+1041|{0:0.##}x złota
+1042|Zamknij
+1043|Posiadłość
+1044|Kronika rodu
+1045|Następna budowa
+1046|Posiadłość jest ukończona
+1047|Plan budowy   {0}/{1}
+1048|Rodowe drzewko umiejętności
+1049|{0} {^1:poziom poznany;poziomy poznane;poziomów poznanych}, wspólne dla każdego dziedzica. Nowe gałęzie otwierają się, gdy wznosisz budynki. Tam też odblokowuje się klasy: każdy poziom wymaga klasy nadrzędnej i trofeum strażnika z tego piętra.
+1050|Otwórz drzewko umiejętności
+1051|Ród {0}
+1052|Pokolenie {0}   |   Trofea strażników: {1} (+{2}% obrażeń, +{3} maks. zdrowia)   |   Najgłębsze otwarte piętro: {4}
+1053|Imię nosi teraz: [c/{0}:{1}], {2} ścieżki {3}.
+1054|Ci, którzy byli przed nami
+1055|Księga rodu jest wciąż pusta. Jej pierwsza strona zostanie zapisana, gdy dziedzic polegnie w Głębinach albo osiądzie w majątku.
+1056|KRONIKA RODU
+1057|MAJĄTEK
+1058|Pola: {0}
+1059|Twój majątek jest legendarny!
+1060|Zleć budowę
+1061|Wznieś
+1062|UKOŃCZONO
+1063|Posiadłość jest ukończona
+1064|Wszystkie budynki ({0}) stoją, od Sali Założyciela po Salę heraldyczną.
+1065|ELEWACJA
+1066|Koszt: {0}
+1067|Koszt: nic
+1068|Mieszkaniec:
+1069|[c/{0}:{1}]   ścieżka: {2}
+1070|To jest świat Terralayer
+1071|Terralayer to osobna gra. Aby tu grać, ta postać zostanie pozbawiona WSZYSTKIEGO, co ma:\n
+1072|- każdego przedmiotu, monety, elementu pancerza, akcesorium, barwnika, zwierzaka, wierzchowca i haka\n
+1073|- zawartości skarbonki, sejfu, kuźni obronnej i skarbca pustki\n
+1074|- spożytych kryształów życia, owoców życia i kryształów many\n
+1075|Zostanie też przełączona na Softcore. Tego nie da się cofnąć. Użyj nowej postaci, jeśli chcesz zachować tę nietkniętą.
+1076|Ogołoć tę postać i wejdź
+1077|Opuść ten świat
+1078|Rzadkość i runy zostają.  Udoskonalenie wraca do +0.
+1079|EWOLUUJE W
+1080|TERAZ
+1081|EWOLUUJ
+1082|ZACHOWAJ
+1083|Ród trwa. Wybierz, kto powstanie.
+1084|Wybierz dziedzica
+1085|Ród {0} zaczyna swoje zejście. Wybierz pierwszego dziedzica, który chwyci ostrze.
+1086|Pokolenie {0} rodu {1}. Ród musi znów zejść.
+1087|Ostatni dziedzic:
+1088|Dziedzice wylosowani ponownie
+1089|Wylosuj dziedziców ponownie (za darmo)
+1090|Wróć do dziedziców
+1091|Wybierz klasę...
+1092|Poprowadź ród ku klasie: zapłać jej opłatę, a wszyscy trzej dziedzice będą tej klasy. Ich cechy i broń nadal są losowe.
+1093|Pierworodny
+1094|Drugi z rodu
+1095|Trzeci z rodu
+1096|Czwarty z rodu
+1097|Piąty z rodu
+1098|Powstań ponownie
+1099|Przejmij ród
+1100|Mistrzostwo ścieżki
+1101|[F] przełącz, {0:0}/s
+1102|[F] {0:0} ładunku
+1103|Sztuka walki
+1104|[c/{0}:{1}]
+1105|Cechy rodu
+1106|{0} {^0:cecha;cechy;cech}
+1107|[c/{0}:Zaleta]
+1108|[c/{0}:Wada]  [c/FFD24A:+{1:0}% złota]
+1109|[c/{0}:{1}]   {2}
+1110|{0} obrony
+1111|Hełm
+1112|Tors
+1113|Nogi
+1114|puste gniazdo runy
+1115|{0}  |  +{1} obrony  |  {2}
+1116|Akcesorium  |  związane z rodem: nie do sprzedania
+1117|Akcesorium  |  sprzęt klasowy
+1118|Wrodzone  |  od urodzenia ({0})
+1119|Broń
+1120|{0} ({1})  |  szybkość: {2}  |
+1121|{0}% kryt.  |  odrzut: {1}
+1122|  |  {0} many
+1123|[c/{0}:Runa: {1}] ({2}): {3}
+1124|{0} {^1:puste gniazdo runy;puste gniazda run;pustych gniazd run}: wpisz w kuźni run
+1125|Atrybuty

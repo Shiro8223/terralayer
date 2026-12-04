@@ -1,5 +1,6 @@
 using System;
 using Microsoft.Xna.Framework;
+using Terralayer.Common.Utilities;
 using Terraria;
 using Terraria.ID;
 
@@ -16,7 +17,13 @@ namespace Terralayer.Common.Items
 
 	public static class RarityDefs
 	{
-		public static string Name(Rarity r) => r.ToString();
+		public static string Name(Rarity r) => r switch {
+			Rarity.Common => Loc.T("Common"),
+			Rarity.Uncommon => Loc.T("Uncommon"),
+			Rarity.Rare => Loc.T("Rare"),
+			Rarity.Epic => Loc.T("Epic"),
+			_ => Loc.T("Legendary"),
+		};
 
 		public static Color Color(Rarity r) => r switch {
 			Rarity.Common => new Color(210, 210, 210),

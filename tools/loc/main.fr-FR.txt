@@ -1,0 +1,74 @@
+1|Capacité de classe
+2|Ouvrir la propriété
+3|Après l'ouverture de l'étage 1
+4|Après l'ouverture de l'étage 2
+5|Après l'ouverture de l'étage 3
+6|Après l'ouverture de l'étage 4
+7|Après l'ouverture de l'étage 5
+8|Paramètres de Terralayer
+9|Péage du Portier (%)
+10|Part des pièces que vous portez prise par le Portier à chaque descente. Les pièces du coffre-fort sont taxées à moitié. Allègement du péage réduit les deux.
+11|Péage supplémentaire quand l'agencement est épinglé (%)
+12|S'ajoute au péage tant que la cartographe garde l'agencement du donjon fixe.
+13|Force des ennemis des Profondeurs
+14|Multiplie la vie et les dégâts des ennemis des Profondeurs.
+15|Multiplicateur d'or
+16|Multiplie l'or bonus des ennemis, coffres et salles.
+17|Paramètres de speedrun
+18|Adresse du wiki
+19|Intendant
+20|La propriété est en ordre, et moi aussi.
+21|Un intendant sans propriété ? Trouvez-moi une chambre, s'il vous plaît.
+22|Je suis bien loin de chez moi.
+23|Ça devient bondé par ici.
+24|Bien trop de monde dans cette maison !
+25|Beaucoup de place. Charmant.
+26|J'aime bien {NPCName}.
+27|Portier
+28|Les affaires tournent. Les gens continuent de descendre.
+29|Même un portier a besoin d'une porte. Ou au moins d'un portail.
+30|Forgeron
+31|La forge est chaude, le marteau lourd. La vie est belle.
+32|Où suis-je censé mettre une enclume ?
+33|Tisseuse de runes
+34|Les fils sont calmes aujourd'hui.
+35|Je ne peux pas tisser sans murs autour de moi.
+36|Guérisseuse
+37|Tout le monde est rafistolé. Pour l'instant.
+38|Une guérisseuse sans infirmerie, ce n'est qu'une personne avec des bandages.
+39|Cartographe
+40|Tout est exactement là où je l'ai dessiné.
+41|Je me dessinerais bien une maison, mais ça ne semble pas marcher.
+42|Colporteur
+43|Héraut
+44|Pêcheur
+45|Orbe arcanique
+46|Loup spirituel
+47|Présage de vague
+48|Bourse à rune scellée
+49|Éclat d'affinage
+50|Éclat de voie
+51|Charte du spéléologue
+52|Rune de fermeté
+53|Rune de vigueur
+54|Rune de rapidité
+55|Rune de protection
+56|Rune de renouveau
+57|Rune de fureur
+58|Rune de zéphyr
+59|Rune de concentration
+60|Rune de fortune
+61|Rune d'épines
+62|Rune de moisson
+63|Rune de division
+64|Rune de braise
+65|Rune de givre
+66|Rune de tempête
+67|Rune vampirique
+68|Rune de pluie d'étoiles
+69|Rune de ruche
+70|Rune de venin
+71|Rune de Midas
+72|Rune de séisme
+73|Carte d'étage
+74|Acte de classe

@@ -1,8 +1,14 @@
 Terralayer turns Terraria into its own lineage roguelite. WARNING: it replaces world generation and strips any character that enters one of its worlds (a confirmation screen is shown first). Use a fresh character and a new world, and disable other content mods for Terralayer worlds.
 
-- Start with nothing on a homestead with a Steward and a Gatekeeper. Spend gold to raise new buildings, bringing new townsfolk and upgrades.
+Available in English, German, Spanish, French, Italian, Polish, Portuguese (BR), Russian and Simplified Chinese.
+
+- Start with nothing on a homestead with a Steward and a Gatekeeper. Spend gold at the Estate to raise new buildings, bringing new townsfolk, services and upgrades.
 - Every death passes the torch to a new heir: pick one of three, each with a class, traits (burdens pay out bonus gold) and starting gear.
-- Descend into the Depths: five floors of spacious, procedurally generated rooms carved across the whole world (sky gardens, themed monster halls, lava forges, trap gauntlets, natural caves), joined by rifts and ending in a randomly chosen guardian.
-- Weapons have rarities and refinement levels; duplicates merge. Socket runes for special effects, and fuse three identical runes into a rarer one.
-- Every coin survives death. Gear doesn't, except the coins and runes you lock in the Gatehouse safe.
+- Grow the family on the Skill Tree: permanent upgrades, new classes unlocked by beating each floor's guardian, and secret classes hidden behind secret quests.
+- Descend into the Depths at Normal, Expert or Master difficulty: five floors of procedurally generated rooms (sky gardens, themed monster halls, lava forges, trap gauntlets, natural caves, ambushes, shrines and merchants), joined by rifts and ending in a randomly chosen guardian.
+- Pick a reward from every room you clear, or mute them and choose later.
+- Weapons have rarities and refinement levels; duplicates merge and can evolve. Refine and merge gear at the Smithy, and inscribe runes at the Runeforge.
+- Take quests from the Herald's board to earn gold, runes and Adventurer Rank, which unlocks more quest slots, harder quests and richer rewards.
+- Buy floor charts from the Cartographer, or pin the Atlas of Fixed Ways to keep the same layout every descent.
+- Every coin survives death. Gear doesn't, except the coins and runes you lock in the safe.
 - Every descent starts in the family's Trophy Room, where each guardian you fell is mounted on the wall.

@@ -1,0 +1,225 @@
+1|Poder
+2|+4% de dano
+3|Vigor
+4|+15 de vida máx.
+5|Pele de pedra
+6|+2 de defesa
+7|Precisão
+8|+3% de chance de crítico
+9|Ligeireza
+10|+5% de velocidade de movimento
+11|Frenesi
+12|+4% de velocidade de ataque
+13|Renovação
+14|+1 de regeneração de vida
+15|Discernimento
+16|+20 de mana máx.
+17|Ganância
+18|+6% de ouro encontrado
+19|+{0}% dano
+20|+{0} vida
+21|+{0} def.
+22|+{0}% crít.
+23|+{0}% veloc.
+24|+{0}% veloc. ataque
+25|+{0} regen.
+26|+{0} mana
+27|+{0}% ouro
+28|brutal
+29|blindado
+30|vampírico
+31|regenerativo
+32|{1} kamikaze {0}
+33|{1} campeão {0}
+34|O Mímico Consagrado deixa cair uma Chave da Luz. Algo, em algum lugar, espera ser destrancado...
+35|Uma descida {0}: as Profundezas batem mais forte e pagam {1:0.##}x o ouro.
+36|Andar {0}: {1}. Sequência de ouro x{2:0.00}!
+37| ({0}: x{1:0.00} de ouro)
+38|Algo dourado reluz nesta sala...
+39|Os últimos defensores da sala fogem para a escuridão.
+40|Emboscada! Presságios azuis se acendem: uma segunda onda e um campeão estão chegando. O caminho continua selado até que caiam.
+41|Emboscada vencida! As fendas se reabrem.
+42|Sala limpa!
+43|Todas as câmaras deste andar estão limpas. Só resta o guardião.
+44|As fendas se apagam. O guardião de {0} desperta...
+45|O guardião recua para a escuridão...
+46|Um baú consagrado surge cintilando. Parece estar esperando uma chave.
+47|Um novo andar se abre: {0}. O Porteiro já pode mandar você para lá.
+48|as Profundezas foram conquistadas! Entre na fenda dourada para voltar em glória
+49|entre na fenda roxa para descer, ou na dourada para guardar seu espólio e voltar para casa
+50|O guardião de {0} caiu! Um baú aparece; {1}.
+51|Especialista
+52|Mestre
+53|Normal
+54|Normal: as Profundezas como elas são.
+55|{0}: inimigos e guardiões têm {1:0}x a vida e batem {2:0}x mais forte; cada moeda vale {3:0.##}x.
+56|Salões Esquecidos
+57|Salões de pedra em ruínas, porões alagados e corredores cheios de armadilhas.
+58|Profundezas Verdejantes
+59|Cavernas tomadas pela vegetação, lagos ocultos e jardins a céu aberto.
+60|Fortaleza das Cinzas
+61|Uma fortaleza acima do submundo, cheia de canais de lava e forjas.
+62|Pináculo Prismático
+63|Torres de cristal e jardins de nuvens, lá no alto onde o ar fica rarefeito.
+64|Templo Submerso
+65|As ruínas mais profundas: armadilhas de lança, salões alagados e o coração da selva.
+66|Remendar
+67|Recarregar
+68|Recuperar o fôlego
+69|Curativo
+70|Clareza
+71|Rações de campanha
+72|Poção reserva
+73|Tônico de pele de ferro
+74|Refinar
+75|Reforjar
+76|Bênção
+77|Bolsa de moedas
+78|Bolsa de poções
+79|Restauração total
+80|Amuleto
+81|Arsenal
+82|Bênção dupla
+83|Pedra rúnica
+84|Armaria
+85|Bugiganga
+86|Refinamento duplo
+87|Esconderijo misterioso
+88|Runa ascendente
+89|Triunfo
+90|Obra-prima
+91|Arsenal dourado
+92|Ascensão
+93|Bênção da linhagem
+94|Runa lendária
+95|Afiar
+96|Exaltar
+97|Voltar para casa (encerra a descida)
+98|Voltar em glória
+99|Voltar para casa com o espólio (+15% de ouro)
+100|Descer para o andar {0} (sequência de ouro +25%)
+101|Selada durante a luta
+102|Selada: limpe esta sala para seguir
+103|Arena do guardião
+104|Recuar:
+105|Voltar para:
+106|Sala dos troféus
+107|Inexplorada
+108|Clique direito
+109|Longe demais
+110|Forja rúnica (inscrever runas)
+111|{0}: Voltar para casa
+112|{0}: O mar oculto
+113|Forja rúnica de campanha (inscrever o equipamento que você carrega)
+114|{0}: A Corte da Imperatriz (encerra a descida)
+115|Fosso do Slime Rei
+116|A Depressão Vigilante
+117|A Colmeia Real
+118|A Toca Congelada
+119|A Catedral de Ossos
+120|A Fundição de Ferro
+121|A Corte de Cristal
+122|A Mata Fechada
+123|O Altar do Sol
+124|O Santuário Prismático
+125|Arena
+126|Altar de sangue
+127|Altar da fortuna
+128|Altar da mudança
+129|Santuário errante
+130|Santuário das provações
+131|Fonte de cura
+132|Santuário do apostador
+133|Santuário do refinamento
+134|dar 15% da vida máx. (nesta descida) por uma runa poderosa
+135|oferecer {0} por equipamento de mais fundo
+136|trocar sua habilidade pela de outra senda (até este herdeiro morrer)
+137|ser lançado em uma sala aleatória deste andar
+138|invocar um campeão; derrote-o para ganhar uma arma forte
+139|restaurar vida e mana, e receber bênçãos protetoras
+140|apostar 20% da sua bolsa: ganhar 2,5x ou perder tudo
+141|+1 de refinamento na arma empunhada, por 10% da vida máx. (nesta descida)
+142|Guardião
+143|Sir
+144|+10% de vida máx., +4 de defesa, imunidade a repulsão ao bloquear
+145|Investida da égide
+146|Avance com o escudo em direção ao cursor, intocável, derrubando inimigos. Depois receba 40% menos dano por 3 segundos.
+147|Atirador
+148|Sentinela
+149|+8% de dano à distância, +6% de crítico à distância
+150|Tempestade de flechas
+151|Salte para trás e faça chover flechas sobre o cursor por 2 segundos.
+152|Arcano
+153|Mago
+154|+20 de mana máx., +8% de dano mágico
+155|Órbita arcana
+156|Três orbes arcanos giram ao seu redor, queimando o que tocam e atirando em inimigos próximos. Feitiços custam 40% menos mana.
+157|Sombra
+158|Espectro
+159|+10% de velocidade de movimento, +5% de chance de crítico
+160|Passo sombrio
+161|Teleporte-se até 20 blocos em direção ao cursor, intocável por um instante. Seu próximo golpe em até 2 segundos é uma emboscada crítica de 150%.
+162|Guerreiro
+163|Saqueador
+164|+10% de vida máx., +8% de velocidade corpo a corpo
+165|Racha-terra
+166|Mergulhe contra o chão e rache-o: ondas de choque irrompem para os dois lados. Depois entre em fúria por 5 segundos (+20% de dano, roubo de vida).
+167|Mestre das feras
+168|Tratador
+169|+8% de dano de invocação, +1 espaço de lacaio
+170|Matilha espiritual
+171|Uive para chamar uma matilha de três lobos espectrais que caçam por 8 segundos. Seus lacaios e chicotes causam 25% a mais nesse tempo.
+172|Andarilho das fendas
+173|Viajante
+174|+8% de dano mágico e à distância; viajar pelas fendas dá um impulso de velocidade
+175|Salto de fenda
+176|Abra o mapa do andar e entre direto em qualquer sala já explorada. (Em casa: um teleporte curto.)
+177|Cronomante
+178|Relojoeiro
+179|+6% de velocidade de ataque; o enjoo de poção passa 25% mais rápido
+180|Rebobinar
+181|Volte para onde você estava 3 segundos atrás, com a vida e a mana que tinha então (se eram maiores), livrando-se de todos os efeitos negativos.
+182|Chamador das marés
+183|Senhor das marés
+184|+8% de dano, nada como um peixe; as Asas do Duque Peixe-dragão fazem parte do herdeiro
+185|Tufão
+186|Solte seis tufões cortantes que buscam inimigos perto do cursor.
+187|Espeleólogo
+188|Garimpeiro
+189|+25% de ouro encontrado, +25% de dano com ferramentas; moedas voam até você e tesouros brilham
+190|Corrida do ouro
+191|Lance uma rajada de moedas de ouro no cursor e doure todos os inimigos próximos (eles soltam mais moedas). Por 8 segundos você encontra 50% mais ouro.
+192|Corsário
+193|Capitão
+194|+8% de dano corpo a corpo e à distância, +8 de defesa (o traje pirata é leve)
+195|Bordada
+196|Dispare uma bordada de seis balas de canhão no cursor. Nos 5 segundos seguintes, você ataca 25% mais rápido.
+197|Discordante
+198|Arauto do caos
+199|+10% de dano mágico e de invocação; o Estado de Caos do Cetro da Discórdia passa duas vezes mais rápido
+200|Discórdia
+201|Rasgue o espaço até 25 blocos em direção ao cursor, intocável por um segundo. Fragmentos de cristal explodem onde você sai e onde aterrissa, e inimigos perto do pouso ficam confusos por 3 segundos.
+202|Lunarca
+203|Filho da lua
+204|+8% de dano, +4% de chance de crítico, +20 de mana máx., +1 espaço de lacaio
+205|Queda lunar
+206|Flechas fantasmagóricas chovem sobre o cursor por um segundo e meio. Nos 5 segundos seguintes, você causa 15% mais dano.
+207|Imperatriz
+208|Radiante
+209|+10% de dano, +5% de chance de crítico, +10% de velocidade de movimento
+210|Chuva prismática
+211|Uma estrela prismática cai sobre cada um de até dez inimigos perto do cursor. Nos 5 segundos seguintes, você brilha: +10% de dano e sem repulsão.
+212|Escudeiro
+213|Cavaleiro
+214|Templário
+215|Campeão derretido
+216|Paladino
+217|Colosso
+218|Caçador
+219|Patrulheiro fóssil
+220|Pistoleiro necro
+221|Patrulheiro do gelo
+222|Atirador de elite de cogumelita
+223|Aprendiz
+224|Mago meteórico
+225|Feiticeiro de cristal

@@ -49,12 +49,12 @@ namespace Terralayer.Content.NPCs
 			var qp = Main.LocalPlayer.GetModPlayer<QuestPlayer>();
 			int ready = qp.Active.FindAll(q => q.Complete).Count;
 			if (ready > 0)
-				return $"Back in one piece, and with {ready} deed{(ready > 1 ? "s" : "")} worth paying for! Let's see the board.";
+				return Loc.T("Back in one piece, and with {0} {^0:deed;deeds} worth paying for! Let's see the board.", ready);
 			return Main.rand.Next(4) switch {
-				0 => "Bounties, wagers, dares. Take up to three. The harder the deed, the more stars beside it, and the fatter the purse.",
-				1 => "Every heir thinks they'll be the one to beat the Depths with a copper blade. Prove it, and I'll pay.",
-				2 => "The stars on a notice tell you how much it'll hurt. Green's a stroll. Crimson's a funeral.",
-				_ => "You don't have to finish a quest in one go. Fail it, die, try again with the next heir. The board waits.",
+				0 => Loc.T("Bounties, wagers, dares. Take up to three. The harder the deed, the more stars beside it, and the fatter the purse."),
+				1 => Loc.T("Every heir thinks they'll be the one to beat the Depths with a copper blade. Prove it, and I'll pay."),
+				2 => Loc.T("The stars on a notice tell you how much it'll hurt. Green's a stroll. Crimson's a funeral."),
+				_ => Loc.T("You don't have to finish a quest in one go. Fail it, die, try again with the next heir. The board waits."),
 			};
 		}
 
@@ -85,16 +85,16 @@ namespace Terralayer.Content.NPCs
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 			switch (menu) {
 				case Menu.Bloodline:
-					button = "Retire heir";
-					button2 = "Change class";
+					button = Loc.T("Retire heir");
+					button2 = Loc.T("Change class");
 					break;
 				case Menu.ConfirmRetire:
-					button = $"Retire {lp.HeirTitle}";
-					button2 = "Never mind";
+					button = Loc.T("Retire {0}", lp.HeirTitle);
+					button2 = Loc.T("Never mind");
 					break;
 				default:
-					button = "Quest Board";
-					button2 = "Bloodline";
+					button = Loc.T("Quest Board");
+					button2 = Loc.T("Bloodline");
 					break;
 			}
 		}
@@ -105,8 +105,7 @@ namespace Terralayer.Content.NPCs
 			switch (menu) {
 				case Menu.Main:
 					if (firstButton) {
-						Main.npcChatText = "";
-						Main.LocalPlayer.SetTalkNPC(-1);
+						LegacyTownNPC.CloseChat();
 						ModContent.GetInstance<UISystem>().OpenQuestBoard();
 						return;
 					}
@@ -115,9 +114,9 @@ namespace Terralayer.Content.NPCs
 						return;
 					}
 					menu = Menu.Bloodline;
-					Main.npcChatText = "Ready to step down? Retire, and your successor keeps your coin and every rune you carry, and "
-						+ $"goes into their first descent blessed ({lp.RetirementBlessings} blessings now; more the longer you've served). "
-						+ "Or keep your name and pay the heralds to retrain you in another class. It doesn't come cheap.";
+					Main.npcChatText = Loc.T("Ready to step down? Retire, and your successor keeps your coin and every rune you carry, and ")
+						+ Loc.T("goes into their first descent blessed ({0} blessings now; more the longer you've served). ", lp.RetirementBlessings)
+						+ Loc.T("Or keep your name and pay the heralds to retrain you in another class. It doesn't come cheap.");
 					return;
 
 				case Menu.Bloodline:
@@ -127,30 +126,31 @@ namespace Terralayer.Content.NPCs
 							return;
 						}
 						menu = Menu.ConfirmRetire;
-						Main.npcChatText = $"{lp.HeirTitle} hangs up their gear for good. Your equipment and anything that isn't coin or a rune goes with them. "
-							+ $"Your successor gets {lp.RetirementBlessings} blessings. Sure?";
+						Main.npcChatText = Loc.T("{0} hangs up their gear for good. Your equipment and anything that isn't coin or a rune goes with them. ", lp.HeirTitle)
+							+ Loc.T("Your successor gets {0} blessings. Sure?", lp.RetirementBlessings);
 						return;
 					}
 					if (!LegacyPlayer.HeraldryBuilt) {
-						Main.npcChatText = "Retraining takes the heralds of a Heraldry Hall. Have the Steward build one.";
+						Main.npcChatText = Loc.T("Retraining takes the heralds of a Heraldry Hall. Have the Steward build one.");
 						return;
 					}
 					if (lp.ClassChangeOptions().Count == 0) {
-						Main.npcChatText = "There's no other class in your heir pool to retrain as.";
+						Main.npcChatText = Loc.T("There's no other class in your heir pool to retrain as.");
 						return;
 					}
 					menu = Menu.Main;
-					shopName = RetrainShop; // a shop window: every class at a glance, hover for details, buy to retrain
+					// 1.3.4: the Class Changer (a wall of class banners) instead of a shop window of writs.
+					LegacyTownNPC.CloseChat();
+					ModContent.GetInstance<UISystem>().OpenRetrain();
 					return;
 
 				case Menu.ConfirmRetire:
 					menu = Menu.Main;
 					if (firstButton && lp.Retire()) {
-						Main.npcChatText = "";
-						Main.LocalPlayer.SetTalkNPC(-1);
+						LegacyTownNPC.CloseChat();
 					}
 					else
-						Main.npcChatText = "Another day in the Depths, then.";
+						Main.npcChatText = Loc.T("Another day in the Depths, then.");
 					return;
 
 			}

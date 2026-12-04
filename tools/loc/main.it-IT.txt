@@ -1,0 +1,74 @@
+1|Abilità di classe
+2|Apri la proprietà
+3|Dopo l'apertura del piano 1
+4|Dopo l'apertura del piano 2
+5|Dopo l'apertura del piano 3
+6|Dopo l'apertura del piano 4
+7|Dopo l'apertura del piano 5
+8|Impostazioni di Terralayer
+9|Pedaggio del Custode (%)
+10|Quota delle monete che porti che il Custode prende a ogni discesa. Le monete in cassaforte pagano la metà. Sgravio del pedaggio riduce entrambe.
+11|Pedaggio extra con disposizione fissata (%)
+12|Si aggiunge al pedaggio finché la cartografa mantiene fissa la disposizione del dungeon.
+13|Forza dei nemici delle Profondità
+14|Moltiplica vita e danni dei nemici nelle Profondità.
+15|Moltiplicatore d'oro
+16|Moltiplica l'oro bonus da nemici, scrigni e stanze.
+17|Impostazioni speedrun
+18|Indirizzo della wiki
+19|Amministratore
+20|La proprietà è in ordine, e anch'io.
+21|Un amministratore senza proprietà? Trovami una stanza, per favore.
+22|Sono molto lontano da casa.
+23|Qui comincia a esserci troppa gente.
+24|Davvero troppa gente in questa casa!
+25|Tanto spazio. Delizioso.
+26|Mi piace {NPCName}.
+27|Custode
+28|Gli affari vanno. La gente continua a scendere.
+29|Anche un custode ha bisogno di un cancello. O almeno di una porta.
+30|Fabbro
+31|La forgia è calda, il martello pesante. La vita è bella.
+32|Dove dovrei mettere un'incudine?
+33|Tessitrice di rune
+34|I fili sono calmi oggi.
+35|Non posso tessere senza muri intorno.
+36|Guaritrice
+37|Tutti rattoppati. Per ora.
+38|Una guaritrice senza infermeria è solo una persona con delle bende.
+39|Cartografa
+40|Tutto è esattamente dove l'ho disegnato.
+41|Mi disegnerei una casa, ma non sembra funzionare.
+42|Venditore ambulante
+43|Araldo
+44|Pescatore
+45|Sfera arcana
+46|Lupo spirituale
+47|Presagio dell'ondata
+48|Sacchetto di rune sigillato
+49|Scheggia di affinamento
+50|Scheggia di via
+51|Licenza dello speleologo
+52|Runa della tenacia
+53|Runa del vigore
+54|Runa della rapidità
+55|Runa della protezione
+56|Runa del rinnovamento
+57|Runa della furia
+58|Runa dello zefiro
+59|Runa della concentrazione
+60|Runa della fortuna
+61|Runa delle spine
+62|Runa della mietitura
+63|Runa della scissione
+64|Runa della brace
+65|Runa del gelo
+66|Runa della tempesta
+67|Runa vampirica
+68|Runa della pioggia di stelle
+69|Runa dell'alveare
+70|Runa del veleno
+71|Runa di Mida
+72|Runa del terremoto
+73|Mappa del piano
+74|Atto di classe

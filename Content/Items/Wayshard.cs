@@ -6,6 +6,7 @@ using Terralayer.Common.World;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Content.Items
 {
@@ -17,7 +18,6 @@ namespace Terralayer.Content.Items
 	/// </summary>
 	public class Wayshard : ModItem
 	{
-		public const int MaxCarried = 3;
 		public const int ChannelTicks = 90;
 		public const float AttunedCharge = 50f;
 
@@ -29,7 +29,7 @@ namespace Terralayer.Content.Items
 		{
 			Item.width = 20;
 			Item.height = 26;
-			Item.maxStack = MaxCarried;
+			Item.maxStack = Item.CommonMaxStack; // 1.3.4: no carry limit (it was 3)
 			Item.useStyle = ItemUseStyleID.HoldUp;
 			Item.useTime = Item.useAnimation = 30;
 			Item.UseSound = SoundID.Item8;
@@ -48,14 +48,14 @@ namespace Terralayer.Content.Items
 			bool attuned = lp != null && lp.AbilityClass == HeirClass.Riftwalker;
 			var riftColor = ClassDefs.Get(HeirClass.Riftwalker).Color;
 			if (attuned) {
-				tooltips.Add(new TooltipLine(Mod, "Attuned", $"Attuned: restores {(int)AttunedCharge} ability charge (a free Rift Jump)") { OverrideColor = riftColor });
-				tooltips.Add(new TooltipLine(Mod, "Other", "Other heirs channel these to travel to a cleared room") { OverrideColor = new Color(160, 160, 180) });
+				tooltips.Add(new TooltipLine(Mod, "Attuned", Loc.T("Attuned: restores {0} ability charge (a free Rift Jump)", (int)AttunedCharge)) { OverrideColor = riftColor });
+				tooltips.Add(new TooltipLine(Mod, "Other", Loc.T("Other heirs channel these to travel to a cleared room")) { OverrideColor = new Color(160, 160, 180) });
 			}
 			else {
-				tooltips.Add(new TooltipLine(Mod, "Use", "Use in the Depths to choose an explored, cleared room on the map, then channel for 1.5 seconds to step through") { OverrideColor = riftColor });
-				tooltips.Add(new TooltipLine(Mod, "Limits", "Won't open while your room is sealed; taking damage breaks the channel (the shard isn't spent)") { OverrideColor = new Color(170, 170, 190) });
+				tooltips.Add(new TooltipLine(Mod, "Use", Loc.T("Use in the Depths to choose an explored, cleared room on the map, then channel for 1.5 seconds to step through")) { OverrideColor = riftColor });
+				tooltips.Add(new TooltipLine(Mod, "Limits", Loc.T("Won't open while your room is sealed; taking damage breaks the channel (the shard isn't spent)")) { OverrideColor = new Color(170, 170, 190) });
 			}
-			tooltips.Add(new TooltipLine(Mod, "Single", $"Single use. Carry up to {MaxCarried}") { OverrideColor = new Color(140, 140, 160) });
+			tooltips.Add(new TooltipLine(Mod, "Single", Loc.T("Single use")) { OverrideColor = new Color(140, 140, 160) });
 		}
 	}
 }

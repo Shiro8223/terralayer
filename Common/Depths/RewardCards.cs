@@ -5,6 +5,7 @@ using Terralayer.Common.Items;
 using Terralayer.Content.Items;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Depths
 {
@@ -30,7 +31,10 @@ namespace Terralayer.Common.Depths
 		Count
 	}
 
-	public record CardInfo(string Name, Rarity Rarity, Func<int> Icon);
+	public record CardInfo(string NameText, Rarity Rarity, Func<int> Icon)
+	{
+		public string Name => Loc.T(NameText);
+	}
 
 	/// <summary>One rolled card. Item and Boon hold whatever the card was rolled with (a weapon, an accessory, a boon).</summary>
 	public struct RewardCard
@@ -44,42 +48,42 @@ namespace Terralayer.Common.Depths
 	public static class RewardCards
 	{
 		private static readonly CardInfo[] Infos = {
-			new("Mend", Rarity.Common, () => ItemID.Heart),
-			new("Recharge", Rarity.Common, () => ItemID.FallenStar),
-			new("Catch Your Breath", Rarity.Common, () => ItemID.BottledWater),
-			new("Bandage", Rarity.Common, () => ItemID.AdhesiveBandage),
-			new("Clarity", Rarity.Common, () => ItemID.Star),
-			new("Field Rations", Rarity.Common, () => ItemID.CookedFish),
-			new("Spare Potion", Rarity.Common, () => ItemID.LesserHealingPotion),
-			new("Ironskin Tonic", Rarity.Common, () => ItemID.IronskinPotion),
+			new(Loc.N("Mend"), Rarity.Common, () => ItemID.Heart),
+			new(Loc.N("Recharge"), Rarity.Common, () => ItemID.FallenStar),
+			new(Loc.N("Catch Your Breath"), Rarity.Common, () => ItemID.BottledWater),
+			new(Loc.N("Bandage"), Rarity.Common, () => ItemID.AdhesiveBandage),
+			new(Loc.N("Clarity"), Rarity.Common, () => ItemID.Star),
+			new(Loc.N("Field Rations"), Rarity.Common, () => ItemID.CookedFish),
+			new(Loc.N("Spare Potion"), Rarity.Common, () => ItemID.LesserHealingPotion),
+			new(Loc.N("Ironskin Tonic"), Rarity.Common, () => ItemID.IronskinPotion),
 
-			new("Refine", Rarity.Uncommon, () => ItemID.IronAnvil),
-			new("Reforge", Rarity.Uncommon, () => ItemID.IronHammer),
-			new("Boon", Rarity.Uncommon, () => ItemID.StarinaBottle),
-			new("Coin Purse", Rarity.Uncommon, () => ItemID.GoldCoin),
-			new("Potion Satchel", Rarity.Uncommon, () => ItemID.RegenerationPotion),
-			new("Full Restore", Rarity.Uncommon, () => ItemID.LifeFruit),
-			new("Charm", Rarity.Uncommon, () => ItemID.Aglet),
+			new(Loc.N("Refine"), Rarity.Uncommon, () => ItemID.IronAnvil),
+			new(Loc.N("Reforge"), Rarity.Uncommon, () => ItemID.IronHammer),
+			new(Loc.N("Boon"), Rarity.Uncommon, () => ItemID.StarinaBottle),
+			new(Loc.N("Coin Purse"), Rarity.Uncommon, () => ItemID.GoldCoin),
+			new(Loc.N("Potion Satchel"), Rarity.Uncommon, () => ItemID.RegenerationPotion),
+			new(Loc.N("Full Restore"), Rarity.Uncommon, () => ItemID.LifeFruit),
+			new(Loc.N("Charm"), Rarity.Uncommon, () => ItemID.Aglet),
 
-			new("Arsenal", Rarity.Rare, () => ItemID.WeaponRack),
-			new("Twin Boon", Rarity.Rare, () => ItemID.StarinaBottle),
-			new("Rune Stone", Rarity.Rare, () => ModContent.ItemType<EmberRune>()),
-			new("Armory", Rarity.Rare, () => ItemID.IronChainmail),
-			new("Trinket", Rarity.Rare, () => ItemID.HermesBoots),
-			new("Double Refine", Rarity.Rare, () => ItemID.MythrilAnvil),
+			new(Loc.N("Arsenal"), Rarity.Rare, () => ItemID.WeaponRack),
+			new(Loc.N("Twin Boon"), Rarity.Rare, () => ItemID.StarinaBottle),
+			new(Loc.N("Rune Stone"), Rarity.Rare, () => ModContent.ItemType<EmberRune>()),
+			new(Loc.N("Armory"), Rarity.Rare, () => ItemID.IronChainmail),
+			new(Loc.N("Trinket"), Rarity.Rare, () => ItemID.HermesBoots),
+			new(Loc.N("Double Refine"), Rarity.Rare, () => ItemID.MythrilAnvil),
 
-			new("Mystery Cache", Rarity.Epic, () => ItemID.WoodenCrate),
-			new("Ascendant Rune", Rarity.Epic, () => ModContent.ItemType<StarfallRune>()),
-			new("Triumph", Rarity.Epic, () => ItemID.FallenStar),
-			new("Masterwork", Rarity.Epic, () => ItemID.AdamantiteForge),
-			new("Gilded Arsenal", Rarity.Epic, () => ItemID.GoldBar),
+			new(Loc.N("Mystery Cache"), Rarity.Epic, () => ItemID.WoodenCrate),
+			new(Loc.N("Ascendant Rune"), Rarity.Epic, () => ModContent.ItemType<StarfallRune>()),
+			new(Loc.N("Triumph"), Rarity.Epic, () => ItemID.FallenStar),
+			new(Loc.N("Masterwork"), Rarity.Epic, () => ItemID.AdamantiteForge),
+			new(Loc.N("Gilded Arsenal"), Rarity.Epic, () => ItemID.GoldBar),
 
-			new("Ascension", Rarity.Legendary, () => ItemID.LifeCrystal),
-			new("Blessing of the Line", Rarity.Legendary, () => ItemID.SoulofLight),
-			new("Legendary Rune", Rarity.Legendary, () => ModContent.ItemType<QuakeRune>()),
+			new(Loc.N("Ascension"), Rarity.Legendary, () => ItemID.LifeCrystal),
+			new(Loc.N("Blessing of the Line"), Rarity.Legendary, () => ItemID.SoulofLight),
+			new(Loc.N("Legendary Rune"), Rarity.Legendary, () => ModContent.ItemType<QuakeRune>()),
 
-			new("Hone", Rarity.Epic, () => ItemID.SharpeningStation),
-			new("Exalt", Rarity.Legendary, () => ItemID.LunarBar),
+			new(Loc.N("Hone"), Rarity.Epic, () => ItemID.SharpeningStation),
+			new(Loc.N("Exalt"), Rarity.Legendary, () => ItemID.LunarBar),
 		};
 
 		/// <summary>

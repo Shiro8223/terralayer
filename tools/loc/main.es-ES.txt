@@ -1,0 +1,74 @@
+1|Habilidad de clase
+2|Abrir finca
+3|Tras abrir el piso 1
+4|Tras abrir el piso 2
+5|Tras abrir el piso 3
+6|Tras abrir el piso 4
+7|Tras abrir el piso 5
+8|Ajustes de Terralayer
+9|Peaje del Portero (%)
+10|Parte de las monedas que llevas que el Portero se queda cada vez que desciendes. Las monedas de tu caja fuerte pagan la mitad. Alivio del peaje reduce ambas.
+11|Peaje extra con la distribución fijada (%)
+12|Se suma al peaje mientras la cartógrafa mantiene fija la distribución de la mazmorra.
+13|Fuerza de los enemigos de las Profundidades
+14|Multiplica la vida y el daño de los enemigos de las Profundidades.
+15|Multiplicador de oro
+16|Multiplica el oro extra de enemigos, cofres y salas.
+17|Ajustes de speedrun
+18|Dirección de la wiki
+19|Administrador
+20|La finca está en orden, y yo también.
+21|¿Un administrador sin finca? Búscame una habitación, por favor.
+22|Estoy muy lejos de casa.
+23|Esto se está llenando de gente.
+24|¡Demasiada gente en esta casa!
+25|Mucho espacio. Precioso.
+26|Me cae bien {NPCName}.
+27|Portero
+28|El negocio va bien. La gente sigue bajando.
+29|Hasta un portero necesita una puerta. O al menos un portal.
+30|Herrero
+31|La forja está caliente y el martillo pesa. La vida es buena.
+32|¿Dónde se supone que pongo un yunque?
+33|Tejedora de runas
+34|Los hilos están tranquilos hoy.
+35|No puedo tejer sin paredes a mi alrededor.
+36|Sanadora
+37|Todos están remendados. Por ahora.
+38|Una sanadora sin enfermería es solo alguien con vendas.
+39|Cartógrafa
+40|Todo está exactamente donde lo dibujé.
+41|Me dibujaría una casa, pero eso no parece funcionar.
+42|Buhonero
+43|Heraldo
+44|Pescador
+45|Orbe arcano
+46|Lobo espiritual
+47|Presagio de oleada
+48|Bolsa de runas sellada
+49|Fragmento de refinamiento
+50|Fragmento de senda
+51|Cédula del espeleólogo
+52|Runa de fortaleza
+53|Runa de vigor
+54|Runa de rapidez
+55|Runa de protección
+56|Runa de renovación
+57|Runa de furia
+58|Runa de céfiro
+59|Runa de concentración
+60|Runa de fortuna
+61|Runa de espinas
+62|Runa de siega
+63|Runa de división
+64|Runa de ascua
+65|Runa de escarcha
+66|Runa de tormenta
+67|Runa vampírica
+68|Runa de lluvia de estrellas
+69|Runa de colmena
+70|Runa de veneno
+71|Runa de Midas
+72|Runa de temblor
+73|Mapa de piso
+74|Escrito de clase

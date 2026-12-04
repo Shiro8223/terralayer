@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Speedrun
 {
@@ -79,43 +80,43 @@ namespace Terralayer.Common.Speedrun
 		public string Ineligible(ChallengeDef def, Player player)
 		{
 			if (Main.netMode != NetmodeID.SinglePlayer)
-				return "Speedrun challenges are singleplayer only.";
+				return Loc.T("Speedrun challenges are singleplayer only.");
 			if (Challenge != null)
-				return Challenge.Id == def.Id ? "This world is already running that challenge." : "This world is already bound to another challenge. Create a new world for this one.";
+				return Challenge.Id == def.Id ? Loc.T("This world is already running that challenge.") : Loc.T("This world is already bound to another challenge. Create a new world for this one.");
 			if (def.GenVersion != ChallengeGen.Version)
-				return $"This challenge needs generation version {def.GenVersion}; your Terralayer has version {ChallengeGen.Version}. Update the mod (or wait for a challenge for your version).";
+				return Loc.T("This challenge needs generation version {0}; your Terralayer has version {1}. Update the mod (or wait for a challenge for your version).", def.GenVersion, ChallengeGen.Version);
 			if (def.ContractVersion != ChallengeGen.ContractVersion)
-				return "This challenge was made for a different version of the run format. Update Terralayer.";
+				return Loc.T("This challenge was made for a different version of the run format. Update Terralayer.");
 			string mine = Mod.Version.ToString();
 			if (def.ModVersion != mine)
-				return $"This challenge needs Terralayer {def.ModVersion}; you have {mine}.";
+				return Loc.T("This challenge needs Terralayer {0}; you have {1}.", def.ModVersion, mine);
 			var now = System.DateTime.UtcNow;
 			if (now < def.StartsAt)
-				return "This challenge hasn't started yet.";
+				return Loc.T("This challenge hasn't started yet.");
 			if (now > def.EndsAt)
-				return "This challenge has ended.";
+				return Loc.T("This challenge has ended.");
 
 			var lp = player.GetModPlayer<LegacyPlayer>();
 			if (lp.PendingHeirChoice || lp.Heir == null)
-				return "Choose your first heir before beginning.";
+				return Loc.T("Choose your first heir before beginning.");
 			if (lp.InRun)
-				return "Begin the challenge from the homestead, before your first descent.";
+				return Loc.T("Begin the challenge from the homestead, before your first descent.");
 			if (!def.PathAllowed(ClassDefs.Get(lp.Class).Name))
-				return $"This challenge doesn't allow the {ClassDefs.Get(lp.Class).Name} path. Allowed: {string.Join(", ", def.EligiblePaths)}.";
+				return Loc.T("This challenge doesn't allow the {0} path. Allowed: {1}.", ClassDefs.Get(lp.Class).Name, string.Join(", ", def.EligiblePaths));
 			if (def.FirstHeirOnly && lp.Generation > 1)
-				return "Only your family's first heir can take this challenge. Start a new character.";
+				return Loc.T("Only your family's first heir can take this challenge. Start a new character.");
 
 			if (def.FreshFamily) {
 				var world = TerralayerWorld.Instance;
 				var starters = ClassKits.All.Where(ClassKits.IsStarter).Select(k => k.Key).ToHashSet();
 				if (world.MaxFloorUnlocked > 1 || world.BossesSlain.Count > 0)
-					return "This challenge needs a brand-new world: this one has already been explored.";
+					return Loc.T("This challenge needs a brand-new world: this one has already been explored.");
 				if (world.Built.Any(b => b != "Hall" && b != "Gatehouse"))
-					return "This challenge needs a brand-new world: buildings have already been raised here.";
+					return Loc.T("This challenge needs a brand-new world: buildings have already been raised here.");
 				if (lp.Upgrades.Any(u => u > 0) || lp.Trophies.Count > 0 || lp.UnlockedKits.Any(k => !starters.Contains(k)))
-					return "This challenge needs a brand-new character: this family already has upgrades, trophies or unlocked classes.";
+					return Loc.T("This challenge needs a brand-new character: this family already has upgrades, trophies or unlocked classes.");
 				if (lp.Ancestors.Count > 0)
-					return "This challenge needs a brand-new character.";
+					return Loc.T("This challenge needs a brand-new character.");
 			}
 			return null;
 		}

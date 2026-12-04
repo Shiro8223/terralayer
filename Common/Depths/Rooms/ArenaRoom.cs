@@ -3,11 +3,15 @@ using Microsoft.Xna.Framework;
 using Terralayer.Common.World;
 using Terraria;
 using Terraria.ID;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Depths.Rooms
 {
 	/// <summary>How a guardian's arena is dressed: floor, the rock its ceiling and crags are made of, walls, light.</summary>
-	public record ArenaTheme(string Name, ushort Floor, ushort Rock, ushort Accent, ushort Wall, ushort Wall2, int Torch, ushort Grass = 0, int Platform = -1);
+	public record ArenaTheme(string NameText, ushort Floor, ushort Rock, ushort Accent, ushort Wall, ushort Wall2, int Torch, ushort Grass = 0, int Platform = -1)
+	{
+		public string Name => Loc.T(NameText);
+	}
 
 	public static class ArenaThemes
 	{
@@ -16,18 +20,18 @@ namespace Terralayer.Common.Depths.Rooms
 		/// Golem in front of lihzahrd brick walls.
 		/// </summary>
 		public static ArenaTheme For(int guardian, FloorInfo f) => guardian switch {
-			NPCID.KingSlime => new("Royal Slime Pit", TileID.SlimeBlock, TileID.Stone, TileID.SlimeBlock, WallID.Slime, WallID.CaveUnsafe, 1, Platform: 20),
-			NPCID.EyeofCthulhu => new("The Watching Hollow", TileID.Crimstone, TileID.Crimstone, TileID.FleshBlock, WallID.CrimstoneUnsafe, WallID.Flesh, 19, Platform: 34),
-			NPCID.QueenBee => new("The Royal Hive", TileID.Hive, TileID.Hive, TileID.Hive, WallID.HiveUnsafe, WallID.Hive, 6, Platform: 24),
-			NPCID.Deerclops => new("The Frozen Den", TileID.SnowBlock, TileID.SnowBlock, TileID.IceBlock, WallID.SnowWallUnsafe, WallID.IceUnsafe, 9, Platform: 35),
-			NPCID.SkeletronHead => new("The Bone Cathedral", TileID.BlueDungeonBrick, TileID.BlueDungeonBrick, TileID.BoneBlock, WallID.BlueDungeonUnsafe, WallID.BlueDungeonSlabUnsafe, 13, Platform: 4),
+			NPCID.KingSlime => new(Loc.N("Royal Slime Pit"), TileID.SlimeBlock, TileID.Stone, TileID.SlimeBlock, WallID.Slime, WallID.CaveUnsafe, 1, Platform: 20),
+			NPCID.EyeofCthulhu => new(Loc.N("The Watching Hollow"), TileID.Crimstone, TileID.Crimstone, TileID.FleshBlock, WallID.CrimstoneUnsafe, WallID.Flesh, 19, Platform: 34),
+			NPCID.QueenBee => new(Loc.N("The Royal Hive"), TileID.Hive, TileID.Hive, TileID.Hive, WallID.HiveUnsafe, WallID.Hive, 6, Platform: 24),
+			NPCID.Deerclops => new(Loc.N("The Frozen Den"), TileID.SnowBlock, TileID.SnowBlock, TileID.IceBlock, WallID.SnowWallUnsafe, WallID.IceUnsafe, 9, Platform: 35),
+			NPCID.SkeletronHead => new(Loc.N("The Bone Cathedral"), TileID.BlueDungeonBrick, TileID.BlueDungeonBrick, TileID.BoneBlock, WallID.BlueDungeonUnsafe, WallID.BlueDungeonSlabUnsafe, 13, Platform: 4),
 			NPCID.TheDestroyer or NPCID.SkeletronPrime or NPCID.Retinazer =>
-				new("The Iron Foundry", TileID.TinPlating, TileID.CopperPlating, TileID.MartianConduitPlating, WallID.TinPlating, WallID.MartianConduit, 12, Platform: 26),
-			NPCID.QueenSlimeBoss => new("The Crystal Court", TileID.Pearlstone, TileID.Pearlstone, TileID.CrystalBlock, WallID.PearlstoneBrickUnsafe, WallID.Crystal, 20, Platform: 30),
-			NPCID.Plantera => new("The Overgrowth", TileID.Mud, TileID.Mud, TileID.Mud, WallID.JungleUnsafe, WallID.LivingLeaf, 21, TileID.JungleGrass, 23),
-			NPCID.Golem => new("The Sun Altar", TileID.LihzahrdBrick, TileID.LihzahrdBrick, TileID.LihzahrdBrick, WallID.LihzahrdBrickUnsafe, WallID.LihzahrdBrickUnsafe, 10, Platform: 33),
-			NPCID.HallowBoss => new("The Prism Sanctum", TileID.PearlstoneBrick, TileID.Pearlstone, TileID.CrystalBlock, WallID.PearlstoneBrick, WallID.HallowUnsafe1, 20, Platform: 30),
-			_ => new("Arena", f.ArenaFloor, f.ArenaFloor, f.Accent, f.ArenaWall, f.ArenaWall, f.TorchStyle, f.ArenaFloor == TileID.Mud ? TileID.JungleGrass : (ushort)0),
+				new(Loc.N("The Iron Foundry"), TileID.TinPlating, TileID.CopperPlating, TileID.MartianConduitPlating, WallID.TinPlating, WallID.MartianConduit, 12, Platform: 26),
+			NPCID.QueenSlimeBoss => new(Loc.N("The Crystal Court"), TileID.Pearlstone, TileID.Pearlstone, TileID.CrystalBlock, WallID.PearlstoneBrickUnsafe, WallID.Crystal, 20, Platform: 30),
+			NPCID.Plantera => new(Loc.N("The Overgrowth"), TileID.Mud, TileID.Mud, TileID.Mud, WallID.JungleUnsafe, WallID.LivingLeaf, 21, TileID.JungleGrass, 23),
+			NPCID.Golem => new(Loc.N("The Sun Altar"), TileID.LihzahrdBrick, TileID.LihzahrdBrick, TileID.LihzahrdBrick, WallID.LihzahrdBrickUnsafe, WallID.LihzahrdBrickUnsafe, 10, Platform: 33),
+			NPCID.HallowBoss => new(Loc.N("The Prism Sanctum"), TileID.PearlstoneBrick, TileID.Pearlstone, TileID.CrystalBlock, WallID.PearlstoneBrick, WallID.HallowUnsafe1, 20, Platform: 30),
+			_ => new(Loc.N("Arena"), f.ArenaFloor, f.ArenaFloor, f.Accent, f.ArenaWall, f.ArenaWall, f.TorchStyle, f.ArenaFloor == TileID.Mud ? TileID.JungleGrass : (ushort)0),
 		};
 	}
 

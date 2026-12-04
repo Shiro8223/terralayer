@@ -75,7 +75,11 @@ namespace Terralayer.Common.Players
 			}
 			OfferSerial++;
 			RewardOffered = true;
-			SoundEngine.PlaySound(SoundID.Item4, Player.Center);
+			// Muted, a quiet chime instead: the reward waits behind the bell widget.
+			if (RewardsMuted && !RewardsOpen)
+				SoundEngine.PlaySound(SoundID.Item35 with { Volume = 0.35f, Pitch = 0.4f }, Player.Center);
+			else
+				SoundEngine.PlaySound(SoundID.Item4, Player.Center);
 		}
 
 		private RewardCard RollCard(Rarity rarity, Random rng, HashSet<CardType> used)
@@ -126,44 +130,44 @@ namespace Terralayer.Common.Players
 		{
 			int heal(float f) => (int)(Player.statLifeMax2 * f * HealScale);
 			Item w = CarriedClassWeapon();
-			string weapon = w != null ? w.Name : "class weapon";
+			string weapon = w != null ? w.Name : Loc.T("class weapon");
 			BoonInfo b = Boons.Get(c.Boon);
 			return c.Type switch {
-				CardType.Mend => $"Restore 35% of your life (+{heal(0.35f)}).",
-				CardType.Recharge => "Restore 50 ability charge.",
-				CardType.CatchBreath => $"Restore 20% life (+{heal(0.2f)}) and 30 ability charge.",
-				CardType.Bandage => $"Restore 10% life now, then regenerate for 30 seconds.",
-				CardType.Clarity => $"Restore {ClarityCharge} ability charge, then build charge twice as fast for {ClarityDuration / 3600} minutes.",
-				CardType.Rations => $"Well Fed for 5 minutes (small boost to most stats) and restore 15% life.",
-				CardType.SparePotion => $"A {Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)} for later.",
-				CardType.Tonic => "Ironskin (+8 defense) for 2 minutes and restore 15% life.",
+				CardType.Mend => Loc.T("Restore 35% of your life (+{0}).", heal(0.35f)),
+				CardType.Recharge => Loc.T("Restore 50 ability charge."),
+				CardType.CatchBreath => Loc.T("Restore 20% life (+{0}) and 30 ability charge.", heal(0.2f)),
+				CardType.Bandage => Loc.T("Restore 10% life now, then regenerate for 30 seconds."),
+				CardType.Clarity => Loc.T("Restore {0} ability charge, then build charge twice as fast for {1} minutes.", ClarityCharge, ClarityDuration / 3600),
+				CardType.Rations => Loc.T("Well Fed for 5 minutes (small boost to most stats) and restore 15% life."),
+				CardType.SparePotion => Loc.T("A {0} for later.", Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)),
+				CardType.Tonic => Loc.T("Ironskin (+8 defense) for 2 minutes and restore 15% life."),
 
 				CardType.Refine => RefineText(1),
-				CardType.Reforge => $"Reforge your {ReforgeTarget()?.Name ?? weapon}: a new modifier, the best of three rolls. Refinement and runes stay.",
-				CardType.Boon => $"{b.Name}: {b.PerStack} for the rest of this descent.",
+				CardType.Reforge => Loc.T("Reforge your {0}: a new modifier, the best of three rolls. Refinement and runes stay.", ReforgeTarget()?.Name ?? weapon),
+				CardType.Boon => Loc.T("{0}: {1} for the rest of this descent.", b.Name, b.PerStack),
 				CardType.CoinPurse => $"{Coins.Format(PurseGold())}.",
-				CardType.Satchel => $"Two {Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)}s and a random buff potion.",
-				CardType.FullRestore => "Restore all of your life, mana and ability charge.",
-				CardType.Charm => $"An accessory: {Lang.GetItemNameValue(c.Item)}.",
+				CardType.Satchel => Loc.T("Two {0}s and a random buff potion.", Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)),
+				CardType.FullRestore => Loc.T("Restore all of your life, mana and ability charge."),
+				CardType.Charm => Loc.T("An accessory: {0}.", Lang.GetItemNameValue(c.Item)),
 
-				CardType.Arsenal => $"A new weapon for your path: {RarityDefs.Tag(c.ItemRarity, $"{RarityDefs.Name(c.ItemRarity)} {Lang.GetItemNameValue(c.Item)}")}.",
-				CardType.TwinBoon => $"{b.Name} twice: {b.PerStack}, two stacks.",
-				CardType.RuneStone => "A rune stone, likelier than usual to be rare.",
-				CardType.Armory => "An armor piece from deeper down, with a rune already inscribed.",
-				CardType.Trinket => $"An accessory from the next floor: {Lang.GetItemNameValue(c.Item)}.",
+				CardType.Arsenal => Loc.T("A new weapon for your path: {0}.", RarityDefs.Tag(c.ItemRarity, $"{RarityDefs.Name(c.ItemRarity)} {Lang.GetItemNameValue(c.Item)}")),
+				CardType.TwinBoon => Loc.T("{0} twice: {1}, two stacks.", b.Name, b.PerStack),
+				CardType.RuneStone => Loc.T("A rune stone, likelier than usual to be rare."),
+				CardType.Armory => Loc.T("An armor piece from deeper down, with a rune already inscribed."),
+				CardType.Trinket => Loc.T("An accessory from the next floor: {0}.", Lang.GetItemNameValue(c.Item)),
 				CardType.DoubleRefine => RefineText(2),
 
-				CardType.Mystery => "Something rattles inside. A rune, deeper gear, gold, a blessing... or a trap.",
-				CardType.AscendantRune => "A rune of Rare quality or better.",
-				CardType.Triumph => "Three random Boons for this descent.",
-				CardType.Masterwork => $"Your {weapon} gains a full refinement level.",
-				CardType.GildedArsenal => $"A weapon from a stage deeper: {RarityDefs.Tag(c.ItemRarity, $"{RarityDefs.Name(c.ItemRarity)} {Lang.GetItemNameValue(c.Item)}")}.",
+				CardType.Mystery => Loc.T("Something rattles inside. A rune, deeper gear, gold, a blessing... or a trap."),
+				CardType.AscendantRune => Loc.T("A rune of Rare quality or better."),
+				CardType.Triumph => Loc.T("Three random Boons for this descent."),
+				CardType.Masterwork => Loc.T("Your {0} gains a full refinement level.", weapon),
+				CardType.GildedArsenal => Loc.T("A weapon from a stage deeper: {0}.", RarityDefs.Tag(c.ItemRarity, $"{RarityDefs.Name(c.ItemRarity)} {Lang.GetItemNameValue(c.Item)}")),
 
 				CardType.Ascension => w != null && Loot.EvolutionOf(w.type) > 0
-					? $"Your {weapon} evolves into {Lang.GetItemNameValue(Loot.EvolutionOf(w.type))} right now (refinement resets to +0; rarity and runes stay)."
-					: $"Your {weapon} gains two refinement levels.",
-				CardType.LineBlessing => "Five random Boons for this descent.",
-				CardType.LegendaryRune => "A Legendary rune.",
+					? Loc.T("Your {0} evolves into {1} right now (refinement resets to +0; rarity and runes stay).", weapon, Lang.GetItemNameValue(Loot.EvolutionOf(w.type)))
+					: Loc.T("Your {0} gains two refinement levels.", weapon),
+				CardType.LineBlessing => Loc.T("Five random Boons for this descent."),
+				CardType.LegendaryRune => Loc.T("A Legendary rune."),
 				CardType.Hone => RarityUpText(1),
 				CardType.Exalt => RarityUpText(2),
 				_ => ""
@@ -177,7 +181,7 @@ namespace Terralayer.Common.Players
 		public string QuestWarning(RewardCard c)
 		{
 			var qp = Player.GetModPlayer<Quests.QuestPlayer>();
-			string Names(List<Quests.Quest> qs) => string.Join(", ", qs.Select(q => $"{Quests.QuestDefs.Title(q)} (floor {q.Param})"));
+			string Names(List<Quests.Quest> qs) => string.Join(", ", qs.Select(q => Loc.T("{0} (floor {1})", Quests.QuestDefs.Title(q), q.Param)));
 			List<Quests.Quest> hit;
 			switch (c.Type) {
 				case CardType.Boon:
@@ -185,17 +189,17 @@ namespace Terralayer.Common.Players
 				case CardType.Triumph:
 				case CardType.LineBlessing:
 					hit = qp.FailedByBoon();
-					return hit.Count > 0 ? $"Taking this fails: {Names(hit)} (no Boons on that descent)." : null;
+					return hit.Count > 0 ? Loc.T("Taking this fails: {0} (no Boons on that descent).", Names(hit)) : null;
 				case CardType.Mystery:
 					hit = qp.FailedByBoon();
-					return hit.Count > 0 ? $"Might fail: {Names(hit)}. The cache sometimes holds Boons." : null;
+					return hit.Count > 0 ? Loc.T("Might fail: {0}. The cache sometimes holds Boons.", Names(hit)) : null;
 				case CardType.Ascension:
 					hit = CarriedClassWeapon() is Item w && Loot.EvolutionOf(w.type) > 0 ? qp.FailedByEvolving() : new List<Quests.Quest>();
-					return hit.Count > 0 ? $"Taking this fails: {Names(hit)} (your weapon evolves)." : null;
+					return hit.Count > 0 ? Loc.T("Taking this fails: {0} (your weapon evolves).", Names(hit)) : null;
 				case CardType.Arsenal:
 				case CardType.GildedArsenal:
 					hit = qp.FailedByOtherWeapon();
-					return hit.Count > 0 ? $"Fighting with this weapon fails: {Names(hit)} (starting weapon only)." : null;
+					return hit.Count > 0 ? Loc.T("Fighting with this weapon fails: {0} (starting weapon only).", Names(hit)) : null;
 				default:
 					return null;
 			}
@@ -215,11 +219,11 @@ namespace Terralayer.Common.Players
 			Item w = CarriedClassWeapon();
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
-				return "Raises your class weapon's rarity.";
+				return Loc.T("Raises your class weapon's rarity.");
 			var to = (Rarity)Math.Min((int)Rarity.Legendary, (int)r.Rarity + steps);
 			int slots = RarityDefs.RuneSlots(to) - RarityDefs.RuneSlots(r.Rarity);
-			return $"Your {w.Name} rises from {RarityDefs.Tag(r.Rarity, RarityDefs.Name(r.Rarity))} to {RarityDefs.Tag(to, RarityDefs.Name(to))}"
-				+ (slots > 0 ? $" (+{slots} rune slot{(slots > 1 ? "s" : "")})." : ".");
+			return Loc.T("Your {0} rises from {1} to {2}", w.Name, RarityDefs.Tag(r.Rarity, RarityDefs.Name(r.Rarity)), RarityDefs.Tag(to, RarityDefs.Name(to)))
+				+ (slots > 0 ? Loc.T(" (+{0} rune {^1:slot;slots}).", slots, slots) : ".");
 		}
 
 		private void RaiseRarity(int steps)
@@ -239,9 +243,9 @@ namespace Terralayer.Common.Players
 			var r = RefinedWeapon.Of(carried);
 			string name = carried?.Name ?? Lang.GetItemNameValue(RefineWeaponType());
 			if (r != null && r.Level >= RefinedWeapon.MaxLevel)
-				return $"A copy of your {name}. It is already fully refined.";
-			string what = copies == 1 ? "A copy" : $"{copies} copies";
-			return $"{what} of your {name} to fuse in (+{copies} fusion{(copies > 1 ? "s" : "")}" + (r != null ? $"; now {r.Fusion}/{r.Level} toward Lv {r.Level + 1})." : ").");
+				return Loc.T("A copy of your {0}. It is already fully refined.", name);
+			string what = copies == 1 ? Loc.T("A copy") : Loc.T("{0} copies", copies);
+			return Loc.T("{0} of your {1} to fuse in (+{2} {^3:fusion;fusions}", what, name, copies, copies) + (r != null ? Loc.T("; now {0}/{1} toward Lv {2}).", r.Fusion, r.Level, r.Level + 1) : ").");
 		}
 
 		private long PurseGold() => (long)(Coins.Gold * (1 + Depth * 1.5f) * GoldFind);
@@ -319,7 +323,7 @@ namespace Terralayer.Common.Players
 					var r = RefinedWeapon.Of(CarriedClassWeapon());
 					if (r != null) {
 						r.AddFusions(r.Level - r.Fusion);
-						CombatText.NewText(Player.Hitbox, RarityDefs.Color(Rarity.Epic), $"Refined to +{r.Level - 1}!", true);
+						CombatText.NewText(Player.Hitbox, RarityDefs.Color(Rarity.Epic), Loc.T("Refined to +{0}!", r.Level - 1), true);
 					}
 					break;
 				}
@@ -345,7 +349,7 @@ namespace Terralayer.Common.Players
 				Player.Heal(heal);
 			if (charge > 0) {
 				Charge = Math.Min(MaxCharge, Charge + charge);
-				CombatText.NewText(Player.Hitbox, new Color(230, 190, 60), $"+{(int)charge} charge");
+				CombatText.NewText(Player.Hitbox, new Color(230, 190, 60), Loc.T("+{0} charge", (int)charge));
 			}
 		}
 
@@ -359,7 +363,7 @@ namespace Terralayer.Common.Players
 		private void GiveAnnounced(Item item)
 		{
 			Give(item);
-			Main.NewText($"You receive {item.Name}.", RarityDefs.Color(RewardCards.Get(CardType.RuneStone).Rarity));
+			Main.NewText(Loc.T("You receive {0}.", item.Name), RarityDefs.Color(RewardCards.Get(CardType.RuneStone).Rarity));
 		}
 
 		private void AddBoons(BoonStat stat, int stacks)
@@ -368,7 +372,7 @@ namespace Terralayer.Common.Players
 			Player.GetModPlayer<Quests.QuestPlayer>().OnBoonTaken();
 			Player.GetModPlayer<Speedrun.SpeedrunPlayer>().OnBoonTaken(stat, stacks);
 			BoonInfo b = Boons.Get(stat);
-			Main.NewText($"{b.Name}: {b.PerStack}" + (stacks > 1 ? $" x{stacks}" : "") + " for this descent.", b.Color);
+			Main.NewText($"{b.Name}: {b.PerStack}" + (stacks > 1 ? $" x{stacks}" : "") + Loc.T(" for this descent."), b.Color);
 		}
 
 		private void RandomBoons(int count, Random rng)
@@ -381,7 +385,7 @@ namespace Terralayer.Common.Players
 				names.Add($"{Boons.Get(s).Name} ({Boons.Get(s).PerStack})");
 			}
 			Player.GetModPlayer<Quests.QuestPlayer>().OnBoonTaken();
-			Main.NewText("Blessed: " + string.Join(", ", names), new Color(255, 215, 140));
+			Main.NewText(Loc.T("Blessed: ") + string.Join(", ", names), new Color(255, 215, 140));
 		}
 
 		private void Reforge()
@@ -392,11 +396,11 @@ namespace Terralayer.Common.Players
 			int slot = Array.IndexOf(Player.inventory, target);
 			Item reforged = RefinedWeapon.Reforged(target);
 			if (slot < 0 || reforged == null) {
-				Main.NewText("The reforge found nothing better.", Color.Gray);
+				Main.NewText(Loc.T("The reforge found nothing better."), Color.Gray);
 				return;
 			}
 			Player.inventory[slot] = reforged;
-			Main.NewText($"Reforged: {reforged.Name}.", RarityDefs.Color(Rarity.Uncommon));
+			Main.NewText(Loc.T("Reforged: {0}.", reforged.Name), RarityDefs.Color(Rarity.Uncommon));
 		}
 
 		private void Ascend()
@@ -411,7 +415,7 @@ namespace Terralayer.Common.Players
 				string from = w.Name;
 				Player.inventory[slot] = evolved;
 				SoundEngine.PlaySound(SoundID.Item119, Player.Center);
-				Main.NewText($"{from} ascends into {evolved.Name}!", RarityDefs.Color(Rarity.Legendary));
+				Main.NewText(Loc.T("{0} ascends into {1}!", from, evolved.Name), RarityDefs.Color(Rarity.Legendary));
 				Player.GetModPlayer<Quests.QuestPlayer>().OnEvolved();
 			}
 			else {
@@ -429,18 +433,18 @@ namespace Terralayer.Common.Players
 			if (roll < 0.28) {
 				Item rune = Loot.RollRune(1, rng);
 				Give(rune);
-				Main.NewText($"The cache holds a {rune.Name}!", c);
+				Main.NewText(Loc.T("The cache holds a {0}!", rune.Name), c);
 			}
 			else if (roll < 0.50) {
 				Item acc = Loot.RollAccessory(Depth + 1, rng);
 				Give(acc);
-				Main.NewText($"The cache holds {acc.Name}!", c);
+				Main.NewText(Loc.T("The cache holds {0}!", acc.Name), c);
 			}
 			else if (roll < 0.72) {
 				long gold = Coins.Gold * Depth * (1 + rng.Next(3));
 				Coins.PutInInventory(Player, gold);
 				SoundEngine.PlaySound(SoundID.Coins, Player.Center);
-				Main.NewText($"The cache spills {Coins.Format(gold)}!", c);
+				Main.NewText(Loc.T("The cache spills {0}!", Coins.Format(gold)), c);
 			}
 			else if (roll < 0.92) {
 				RandomBoons(2, rng);
@@ -451,7 +455,7 @@ namespace Terralayer.Common.Players
 				else
 					depths.SpawnTrialChampion(Player);
 				SoundEngine.PlaySound(SoundID.Roar, Player.Center);
-				Main.NewText("It was a trap! A champion bursts from the cache. Defeat it for a strong weapon.", new Color(255, 140, 60));
+				Main.NewText(Loc.T("It was a trap! A champion bursts from the cache. Defeat it for a strong weapon."), new Color(255, 140, 60));
 			}
 		}
 	}

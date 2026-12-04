@@ -1,0 +1,225 @@
+451|nécessite un affinage +{0} ; l'affinage revient à +0 lors de l'évolution
+452|Peut évoluer en {0} ({1})
+453|Achetée en boutique : ne peut pas être fusionnée dans une autre arme
+454|De réserve : rangée quand votre propre exemplaire réapparaît. Ne peut être ni fusionnée ni vendue.
+455|Arme de départ : celle de votre héritier. Ne peut pas être vendue.
+456|  Rune : {0} ({1}) : {2}
+457|  Emplacement de rune vide
+458|Ramassez un exemplaire trouvé pour le fusionner (+1 affinage)
+459|{0} % de réussite : {1} % d'échec
+460|Moisson
+461|Les attaques lancent aussi une faux démoniaque
+462|Division
+463|Les attaques se divisent en projectiles supplémentaires
+464|Braise
+465|Les coups embrasent les ennemis et peuvent exploser en boules de feu
+466|Givre
+467|Les coups gèlent et ralentissent les ennemis
+468|Tempête
+469|Les coups peuvent propager la foudre aux ennemis proches
+470|Les coups vous soignent
+471|Pluie d'étoiles
+472|Les coups peuvent faire tomber des étoiles
+473|Ruche
+474|Les coups peuvent libérer des abeilles
+475|Venin
+476|Les coups empoisonnent les ennemis
+477|Midas
+478|Les coups dorent les ennemis : ils lâchent plus d'or
+479|Séisme
+480|Chaque 4e coup déclenche une explosion
+481|Les attaques lancent une faux démoniaque ({0} % des dégâts)
+482|Tire {0} projectile(s) supplémentaire(s) ({1} % des dégâts)
+483|Enflamme les ennemis ; {0} % de chances de lancer une boule de feu
+484|Gèle et ralentit les ennemis ; {0} % de chances d'un éclair de glace
+485|{0} % de chances de se propager à {1} ennemis
+486|Soigne {0:0.#} % des dégâts infligés
+487|{0} % de chances de faire tomber une étoile
+488|{0} % de chances de libérer des abeilles
+489|Envenime les ennemis
+490|Empoisonne les ennemis
+491|Dore les ennemis pendant {0} s (plus de pièces)
+492|Chaque 4e coup explose ({0} % des dégâts)
+493|Pas assez de charge
+494|Rempart !
+495|Embuscade !
+496|Rage !
+497|L'arène vous retient
+498|Aucune autre salle explorée pour l'instant
+499|Choisissez une salle sur la carte
+500|Votre charge est déjà pleine
+501|+{0} charge
+502|Les éclats de voie ne fonctionnent que dans les Profondeurs
+503|La faille ne s'ouvrira pas tant que cette salle est scellée
+504|Aucune autre salle nettoyée pour l'instant
+505|Choisissez une salle nettoyée sur la carte
+506|La faille s'ouvre...
+507|La faille s'effondre
+508|La salle se scelle : la faille s'effondre
+509|Cette salle n'est plus accessible
+510|Vous ne portez plus d'éclat de voie
+511|Touché ! La faille s'effondre
+512|Rien à rembobiner pour l'instant
+513|Le temps refuse de plier ici
+514|Il n'y a encore aucun héritier digne de ce nom.
+515|Revenez quand vous serez au domaine et en vie.
+516|C'est une affaire du domaine. Retrouvez-moi à la maison.
+517|{0} n'est jamais descendu une seule fois. Prendre sa retraite de quoi, au juste ? D'abord une descente.
+518|{0} s'est retiré sur la propriété après {1} {^2:descente;descentes}
+519|{0} raccroche son équipement. Le prochain héritier garde les pièces et les runes, et emporte {1} {^2:bénédiction;bénédictions} dans sa première descente.
+520|Les hérauts ont égaré cet acte. Prévenez le développeur !
+521|Les hérauts vous rendent vos frais.
+522|Cet acte est vierge.
+523|Se reconvertir en {0} coûte {1}.
+524|{0} se reconvertit en {1}.
+525|Le grappin glisse !
+526|arme de classe
+527|Restaure 35 % de votre vie (+{0}).
+528|Restaure 50 de charge de capacité.
+529|Restaure 20 % de vie (+{0}) et 30 de charge de capacité.
+530|Restaure 10 % de vie maintenant, puis régénère pendant 30 secondes.
+531|Restaure {0} de charge de capacité, puis accumule la charge deux fois plus vite pendant {1} minutes.
+532|Bien nourri pendant 5 minutes (petit bonus à la plupart des stats) et restaure 15 % de vie.
+533|Une {0} pour plus tard.
+534|Peau de fer (+8 défense) pendant 2 minutes et restaure 15 % de vie.
+535|Reforgez votre {0} : un nouveau modificateur, le meilleur de trois tirages. L'affinage et les runes restent.
+536|{0} : {1} pour le reste de cette descente.
+537|Deux {0} et une potion de bonus aléatoire.
+538|Restaure toute votre vie, votre mana et votre charge de capacité.
+539|Un accessoire : {0}.
+540|Une nouvelle arme pour votre voie : {0}.
+541|{0} en double : {1}, deux cumuls.
+542|Une pierre runique, plus souvent rare que d'habitude.
+543|Une pièce d'armure venue de plus bas, avec une rune déjà inscrite.
+544|Un accessoire de l'étage suivant : {0}.
+545|Quelque chose cliquette à l'intérieur. Une rune, de l'équipement profond, de l'or, une bénédiction... ou un piège.
+546|Une rune de qualité rare ou mieux.
+547|Trois bienfaits aléatoires pour cette descente.
+548|Votre {0} gagne un niveau d'affinage complet.
+549|Une arme d'un palier plus profond : {0}.
+550|Votre {0} évolue immédiatement en {1} (l'affinage revient à +0 ; rareté et runes restent).
+551|Votre {0} gagne deux niveaux d'affinage.
+552|Cinq bienfaits aléatoires pour cette descente.
+553|Une rune légendaire.
+554|{0} (étage {1})
+555|Prendre ceci fait échouer : {0} (aucun bienfait pendant cette descente).
+556|Pourrait faire échouer : {0}. La cache contient parfois des bienfaits.
+557|Prendre ceci fait échouer : {0} (votre arme évolue).
+558|Combattre avec cette arme fait échouer : {0} (arme de départ uniquement).
+559|Augmente la rareté de votre arme de classe.
+560|Votre {0} passe de {1} à {2}
+561| (+{0} {^1:emplacement de rune;emplacements de rune}).
+562|Une copie de votre {0}. Elle est déjà entièrement affinée.
+563|Une copie
+564|{0} copies
+565|{0} de votre {1} à fusionner (+{2} {^3:fusion;fusions}
+566|; maintenant {0}/{1} vers le niv. {2}).
+567|Affinée à +{0} !
+568|Vous recevez {0}.
+569| pour cette descente.
+570|Béni :
+571|La reforge n'a rien trouvé de mieux.
+572|Reforgée : {0}.
+573|{0} s'élève en {1} !
+574|La cache contient : {0} !
+575|La cache contient {0} !
+576|La cache déverse {0} !
+577|C'était un piège ! Un champion jaillit de la cache. Vainquez-le pour une arme puissante.
+578|La tisseuse de runes a de nouvelles runes en stock.
+579|{0} ramasse une {1} de réserve.
+580|Fusionnée ! {0} +{1} ({2})
+581|Votre propre {0} est de retour : celle de réserve est rangée
+582|Forgé ! {0} (palier {1})
+583|Runes fusionnées ! ({0} % de chances)
+584|{0} évolue en {1} !
+585|Tenez d'abord une arme de Terralayer (une des Profondeurs) dans votre barre d'accès rapide.
+586|{0} est le dernier palier de sa lignée : rien vers quoi évoluer.
+587|Second souffle !
+588| (étage {0} : {1})
+589|Débloquez d'abord cette classe.
+590|Au moins une classe de la voie {0} doit rester dans la réserve d'héritiers.
+591|Au moins une classe doit rester dans la réserve d'héritiers.
+592|Les hérauts veulent d'abord leurs frais.
+593|Les hérauts remontent la lignée : trois héritiers de classe {0} s'avancent.
+594|Génération {0} : {1}, {2}, reprend le nom de la famille.
+595|Choisissez d'abord votre héritier.
+596|{0} de votre bourse ({1} %)
+597|{0} de votre coffre-fort ({1} %)
+598|Le Portier prend {0} de péage.
+599|Des bénédictions vous accompagnent :
+600|Étage {0} : {1}. {2}
+601|Les nouvelles salles restent scellées tant que celle où vous êtes n'est pas nettoyée, mais vous pouvez toujours vous replier vers les salles explorées. Trouvez l'arène du gardien. Clic droit sur les failles pour voyager.
+602|La carte de la cartographe révèle cet étage.
+603|Votre carte de l'étage {0} se remplit d'elle-même : chaque salle et chaque faille.
+604|Un coin de la carte refuse de garder une seule couleur. Quelque part sur cet étage, une faille prismatique attend...
+605|LES PROFONDEURS SONT CONQUISES ! {0} revient en légende. (+{1} de prime de gloire)
+606|{0} rentre victorieux. (+{1} de prime de retour)
+607|{0} se replie au domaine avec tout ce qu'il porte.
+608|Vainquez d'abord le gardien
+609|Pas de fuite en plein combat !
+610|Nettoyez cette salle pour aller ailleurs (les salles explorées restent ouvertes)
+611|Clic droit à nouveau pour abandonner la descente
+612|L'autel de sang boit à longs traits et accorde une rune puissante.
+613|L'autel de fortune réclame {0}.
+614|L'autel de fortune accepte votre offrande.
+615|L'autel du changement vous transforme : votre capacité est désormais {0}.
+616|Le sanctuaire vagabond vous projette ailleurs...
+617|Le sanctuaire des épreuves invoque un champion. Faites vos preuves.
+618|La source de guérison vous restaure.
+619|Le sanctuaire du joueur réclame une mise d'au moins {0}.
+620|La fortune sourit ! Vous gagnez {0}.
+621|Le sanctuaire engloutit vos {0}.
+622|Tenez une arme (sous l'affinage maximal) pour l'offrir au sanctuaire.
+623|{0} est affinée à +{1}.
+624|Trophée obtenu : Gardien de {0} ! (+2 % de dégâts, +10 vie max., de façon permanente)
+625|Vagabond
+626|3 emplacements de quête ; quêtes jusqu'à 3 étoiles.
+627|Éclaireur
+628|Les quêtes Expert apparaissent ; +10 % d'or de quête.
+629|Pisteur
+630|Un 4e emplacement de quête, des quêtes à 4 étoiles et un 6e avis.
+631|Avant-garde
+632|Les quêtes Maître apparaissent ; +30 % d'or de quête.
+633|Champion
+634|Un 5e emplacement de quête, des quêtes légendaires et un 7e avis.
+635|Héros
+636|Les runes de quête sont d'une qualité supérieure ; +55 % d'or de quête.
+637|Légende
+638|Chaque quête rapporte un bienfait de plus ; +75 % d'or de quête.
+639|Quête unique acceptée : {0}. Elle n'occupe aucun de vos emplacements de quête.
+640|Quête acceptée : {0} ({1})
+641|Quête abandonnée : {0}.
+642|Le Héraut veut quelques pièces d'or pour renouveler le tableau.
+643|Récompense obtenue pour {0} : {1}. [c/FFD75A:+{2} XP d'aventurier]
+644|Rang d'aventurier supérieur ! Vous êtes désormais {0} (rang {1}) : {2}
+645|Un avis unique est épinglé au tableau du Héraut : {0}.
+646|{0} terminée : {1} ({2}) ! Retournez voir le Héraut pour toucher votre récompense.
+647|Quête unique
+648|Quête
+649|l'arme de départ de votre héritier
+650|Novice
+651|Adepte
+652|Vétéran
+653|Héroïque
+654|Prime : Gardien de {0}
+655|Le puriste
+656|Intouchable
+657|Descente éclair
+658|L'ascète
+659|Sobre
+660|Thésauriseur
+661|Chasseur de champions
+662|Cartographe
+663|Sang alourdi
+664|Pèlerin
+665|Plongée profonde
+666|L'ensemble prismatique
+667|Unique
+668|[c/78FF8C:(fait)] {0}
+669|[c/A0A0B4:(à faire)] {0}
+670|On dit qu'une faille de toutes les couleurs s'ouvre au plus profond étage, pour ceux que l'Impératrice a déjà offensés.
+671|Obtenez le Bâton de discorde (apportez la Clé de lumière au coffre sacré de l'Impératrice).
+672|Achetez la carte de l'étage 5 à la cartographe et emportez-la.
+673|Trouvez la faille prismatique qu'elle révèle ; vainquez l'Impératrice de lumière de nuit, puis de jour.
+674| Récompense : les classes de l'Impératrice.
+675|Vainquez l'Impératrice diurne avec chacune de ses quatre classes :

@@ -1,0 +1,74 @@
+1|Zdolność klasowa
+2|Otwórz majątek
+3|Po otwarciu piętra 1
+4|Po otwarciu piętra 2
+5|Po otwarciu piętra 3
+6|Po otwarciu piętra 4
+7|Po otwarciu piętra 5
+8|Ustawienia Terralayer
+9|Myto Odźwiernego (%)
+10|Część noszonych monet, którą Odźwierny pobiera przy każdym zejściu. Monety w sejfie są obciążane o połowę mniej. Ulga w myto obniża oba.
+11|Dodatkowe myto przy przypiętym układzie (%)
+12|Dodawane do myta, dopóki kartografka utrzymuje stały układ lochu.
+13|Siła wrogów w Głębinach
+14|Mnoży zdrowie i obrażenia wrogów w Głębinach.
+15|Mnożnik złota
+16|Mnoży dodatkowe złoto z wrogów, skrzyń i komnat.
+17|Ustawienia speedrunu
+18|Adres wiki
+19|Zarządca
+20|Majątek jest w porządku, i ja też.
+21|Zarządca bez majątku? Znajdź mi pokój, proszę.
+22|Jestem daleko od domu.
+23|Robi się tu tłoczno.
+24|O wiele za dużo ludzi w tym domu!
+25|Mnóstwo miejsca. Cudownie.
+26|Lubię {NPCName}.
+27|Odźwierny
+28|Interes się kręci. Ludzie wciąż schodzą w dół.
+29|Nawet odźwierny potrzebuje bramy. Albo chociaż drzwi.
+30|Kowal
+31|Palenisko gorące, młot ciężki. Życie jest dobre.
+32|Gdzie mam niby postawić kowadło?
+33|Tkaczka run
+34|Nici są dziś spokojne.
+35|Nie umiem tkać bez ścian wokół siebie.
+36|Uzdrowicielka
+37|Wszyscy połatani. Na razie.
+38|Uzdrowicielka bez izby chorych to tylko ktoś z bandażami.
+39|Kartografka
+40|Wszystko jest dokładnie tam, gdzie to narysowałam.
+41|Narysowałabym sobie dom, ale to chyba tak nie działa.
+42|Domokrążca
+43|Herold
+44|Wędkarz
+45|Arkanowa kula
+46|Duchowy wilk
+47|Omen fali
+48|Zapieczętowana sakwa z runą
+49|Odłamek udoskonalenia
+50|Odłamek drogi
+51|Przywilej grotołaza
+52|Runa hartu
+53|Runa witalności
+54|Runa chyżości
+55|Runa osłony
+56|Runa odnowy
+57|Runa furii
+58|Runa zefiru
+59|Runa skupienia
+60|Runa fortuny
+61|Runa cierni
+62|Runa żniw
+63|Runa rozszczepienia
+64|Runa żaru
+65|Runa mrozu
+66|Runa burzy
+67|Runa wampiryczna
+68|Runa gwiezdnego upadku
+69|Runa ula
+70|Runa jadu
+71|Runa Midasa
+72|Runa wstrząsu
+73|Mapa piętra
+74|Pismo klasowe

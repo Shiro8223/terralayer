@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Quests
 {
@@ -123,31 +124,35 @@ namespace Terralayer.Common.Quests
 		};
 
 		public static string Tier(int stars) => stars switch {
-			1 => "Novice",
-			2 => "Adept",
-			3 => "Veteran",
-			4 => "Heroic",
-			_ => "Legendary"
+			1 => Loc.T("Novice"),
+			2 => Loc.T("Adept"),
+			3 => Loc.T("Veteran"),
+			4 => Loc.T("Heroic"),
+			_ => Loc.T("Legendary")
 		};
 
-		/// <summary>The quest's name, with its difficulty in front when it needs a harder descent.</summary>
-		public static string Title(Quest q) => (q.Difficulty != DungeonDifficulty.Normal ? $"[{DifficultyDefs.Name(q.Difficulty)}] " : "") + BaseTitle(q);
+		/// <summary>
+		/// The quest's name. 1.3.4: a quest that needs a harder descent has its whole title in that difficulty's colour
+		/// (yellow Expert, red Master) instead of an "[Expert]" prefix; the description names the difficulty in the same
+		/// colour, so the two read as linked.
+		/// </summary>
+		public static string Title(Quest q) => q.Difficulty != DungeonDifficulty.Normal ? $"[c/{DifficultyDefs.Color(q.Difficulty).Hex3()}:{BaseTitle(q)}]" : BaseTitle(q);
 
 		private static string BaseTitle(Quest q) => q.Type switch {
-			QuestType.Guardian => $"Bounty: Guardian of the {FloorDefs.Get(q.Param).Name}",
-			QuestType.Purist => "The Purist",
-			QuestType.Flawless => "Untouchable",
-			QuestType.Swift => "Swift Descent",
-			QuestType.Ascetic => "The Ascetic",
-			QuestType.Sober => "Teetotal",
-			QuestType.Hoarder => "Hoarder",
-			QuestType.Slayer => "Champion Hunter",
-			QuestType.Cartographer => "Cartographer",
-			QuestType.Burdened => "Burdened Blood",
-			QuestType.Pilgrim => "Pilgrim",
-			QuestType.DeepDive => "Deep Dive",
-			QuestType.EmpressCourt => "The Empress's Court",
-			QuestType.PrismaticSet => "The Prismatic Set",
+			QuestType.Guardian => Loc.T("Bounty: Guardian of the {0}", FloorDefs.Get(q.Param).Name),
+			QuestType.Purist => Loc.T("The Purist"),
+			QuestType.Flawless => Loc.T("Untouchable"),
+			QuestType.Swift => Loc.T("Swift Descent"),
+			QuestType.Ascetic => Loc.T("The Ascetic"),
+			QuestType.Sober => Loc.T("Teetotal"),
+			QuestType.Hoarder => Loc.T("Hoarder"),
+			QuestType.Slayer => Loc.T("Champion Hunter"),
+			QuestType.Cartographer => Loc.T("Cartographer"),
+			QuestType.Burdened => Loc.T("Burdened Blood"),
+			QuestType.Pilgrim => Loc.T("Pilgrim"),
+			QuestType.DeepDive => Loc.T("Deep Dive"),
+			QuestType.EmpressCourt => Loc.T("The Empress's Court"),
+			QuestType.PrismaticSet => Loc.T("The Prismatic Set"),
 			_ => "?"
 		};
 
@@ -156,7 +161,7 @@ namespace Terralayer.Common.Quests
 		/// <summary>Unique quests: posted once each, tracked without accepting, shown with rainbow stars.</summary>
 		public static bool IsUnique(Quest q) => q.Type is QuestType.EmpressCourt or QuestType.PrismaticSet;
 
-		public static string TierOf(Quest q) => IsUnique(q) ? "Unique" : Tier(q.Stars);
+		public static string TierOf(Quest q) => IsUnique(q) ? Loc.T("Unique") : Tier(q.Stars);
 
 		public static Color ColorOf(Quest q) => IsUnique(q) ? Main.DiscoColor : StarColor(q.Stars);
 
@@ -175,7 +180,7 @@ namespace Terralayer.Common.Quests
 			return sb.ToString();
 		}
 
-		private static string Step(bool done, string text) => done ? $"[c/78FF8C:(done)] {text}" : $"[c/A0A0B4:(to do)] {text}";
+		private static string Step(bool done, string text) => done ? Loc.T("[c/78FF8C:(done)] {0}", text) : Loc.T("[c/A0A0B4:(to do)] {0}", text);
 
 		/// <summary>A unique quest's steps, ticked off from what the family has done so far.</summary>
 		public static string DescribeUnique(Quest q, Player p)
@@ -183,14 +188,14 @@ namespace Terralayer.Common.Quests
 			var sp = p.GetModPlayer<Secrets.SecretPlayer>();
 			if (q.Type == QuestType.EmpressCourt) {
 				bool chart = p.inventory.Any(i => i.ModItem is FloorChart c && c.Floor == FloorDefs.Count);
-				return "A rift of every colour is said to open on the deepest floor, for those the Empress has already wronged. "
-					+ Step(sp.RodOfDiscord, "Claim the Rod of Discord (take the Key of Light to the Empress's hallowed chest).") + " "
-					+ Step(chart || sp.EmpressSlain, "Buy the Cartographer's chart of floor 5 and carry it down.") + " "
-					+ Step(sp.EmpressSlain, "Find the prismatic rift it reveals; defeat the Empress of Light by night, then by day.")
-					+ " Reward: the Empress's classes.";
+				return Loc.T("A rift of every colour is said to open on the deepest floor, for those the Empress has already wronged. ")
+					+ Step(sp.RodOfDiscord, Loc.T("Claim the Rod of Discord (take the Key of Light to the Empress's hallowed chest).")) + " "
+					+ Step(chart || sp.EmpressSlain, Loc.T("Buy the Cartographer's chart of floor 5 and carry it down.")) + " "
+					+ Step(sp.EmpressSlain, Loc.T("Find the prismatic rift it reveals; defeat the Empress of Light by night, then by day."))
+					+ Loc.T(" Reward: the Empress's classes.");
 			}
 			var names = Heirs.SecretClasses.EmpressKits.Select(k => Step(sp.EmpressVictories.Contains(k), Heirs.ClassKits.Get(k).Name));
-			return "Defeat the daytime Empress as each of her four classes: " + string.Join("  ", names) + ". Reward: the Terraprisma Sovereign.";
+			return Loc.T("Defeat the daytime Empress as each of her four classes: ") + string.Join("  ", names) + Loc.T(". Reward: the Terraprisma Sovereign.");
 		}
 
 		public static List<QuestReward> UniqueRewards(QuestType type) => type == QuestType.EmpressCourt
@@ -202,7 +207,7 @@ namespace Terralayer.Common.Quests
 		{
 			string text = BaseDescribe(q, weapon);
 			return q.Difficulty == DungeonDifficulty.Normal ? text
-				: $"{text} The descent must be on {DifficultyDefs.Name(q.Difficulty)} difficulty or harder (set it at the Gatekeeper).";
+				: Loc.T("{0} The descent must be on {1} difficulty or harder (chosen at the Gate of the Depths).", text, DifficultyDefs.Tag(q.Difficulty));
 		}
 
 		/// <summary>Quests that can ask for a harder descent: the ones judged on one floor or one descent.</summary>
@@ -215,20 +220,20 @@ namespace Terralayer.Common.Quests
 		private static string BaseDescribe(Quest q, string weapon)
 		{
 			int f = q.Param;
-			string guardian = $"Slay floor {f}'s guardian ({FloorDefs.Get(f).Name})";
+			string guardian = Loc.T("Slay floor {0}'s guardian ({1})", f, FloorDefs.Get(f).Name);
 			return q.Type switch {
 				QuestType.Guardian => $"{guardian}.",
-				QuestType.Purist => $"{guardian} using only your starting weapon ({weapon}). It may not evolve on the way.",
-				QuestType.Flawless => $"{guardian}, taking no more than 3 hits during the fight.",
-				QuestType.Swift => $"{guardian} within {SwiftMinutes(f)} minutes of arriving on the floor.",
-				QuestType.Ascetic => $"{guardian} without taking a single Boon on that descent.",
-				QuestType.Sober => $"{guardian} without drinking a healing potion on that descent.",
-				QuestType.Hoarder => $"Come home alive with at least {q.Param} gold earned in a single descent.",
-				QuestType.Slayer => $"Slay {q.Param} champions. Progress carries over between descents.",
-				QuestType.Cartographer => $"Set foot in every room of floor {f} ({FloorDefs.Get(f).Name}) in a single descent.",
-				QuestType.Burdened => $"{guardian} with an heir who carries at least 2 burdens.",
-				QuestType.Pilgrim => $"Use {q.Param} shrines in a single descent.",
-				QuestType.DeepDive => $"Starting from floor 1, reach floor {f} ({FloorDefs.Get(f).Name}) in a single descent.",
+				QuestType.Purist => Loc.T("{0} using only your starting weapon ({1}). It may not evolve on the way.", guardian, weapon),
+				QuestType.Flawless => Loc.T("{0}, taking no more than 3 hits during the fight.", guardian),
+				QuestType.Swift => Loc.T("{0} within {1} minutes of arriving on the floor.", guardian, SwiftMinutes(f)),
+				QuestType.Ascetic => Loc.T("{0} without taking a single Boon on that descent.", guardian),
+				QuestType.Sober => Loc.T("{0} without drinking a healing potion on that descent.", guardian),
+				QuestType.Hoarder => Loc.T("Come home alive with at least {0} gold earned in a single descent.", q.Param),
+				QuestType.Slayer => Loc.T("Slay {0} champions. Progress carries over between descents.", q.Param),
+				QuestType.Cartographer => Loc.T("Set foot in every room of floor {0} ({1}) in a single descent.", f, FloorDefs.Get(f).Name),
+				QuestType.Burdened => Loc.T("{0} with an heir who carries at least 2 burdens.", guardian),
+				QuestType.Pilgrim => Loc.T("Use {0} shrines in a single descent.", q.Param),
+				QuestType.DeepDive => Loc.T("Starting from floor 1, reach floor {0} ({1}) in a single descent.", f, FloorDefs.Get(f).Name),
 				_ => ""
 			};
 		}
@@ -244,8 +249,10 @@ namespace Terralayer.Common.Quests
 		// ------------------------------------------------------------------ generation
 
 		/// <summary>Rolls a quest that isn't already on the board or accepted. Floors stay within reach: up to one past the deepest opened.</summary>
-		public static Quest Generate(Random rng, int maxFloor, IEnumerable<Quest> avoid)
+		public static Quest Generate(Random rng, int maxFloor, IEnumerable<Quest> avoid, int rank = 0)
 		{
+			// 1.3.4: the adventurer rank caps the stars and decides whether Expert / Master quests appear.
+			RankInfo ri = AdventurerRanks.Get(rank);
 			int top = Math.Clamp(maxFloor + 1, 1, FloorDefs.Count);
 			var taken = avoid.Where(a => a != null).ToList();
 			for (int attempt = 0; attempt < 60; attempt++) {
@@ -300,12 +307,12 @@ namespace Terralayer.Common.Quests
 				// (two for Master, up to five) and their gold scaled like the difficulty's.
 				if (CanBeHarder(q.Type)) {
 					double roll = rng.NextDouble();
-					q.Difficulty = roll < 0.10 ? DungeonDifficulty.Master : roll < 0.35 ? DungeonDifficulty.Expert : DungeonDifficulty.Normal;
+					q.Difficulty = roll < 0.10 && ri.Master ? DungeonDifficulty.Master : roll < 0.35 && ri.Expert ? DungeonDifficulty.Expert : DungeonDifficulty.Normal;
 					q.Stars = Math.Min(5, q.Stars + (int)q.Difficulty);
 				}
-				if (taken.Any(t => t.Same(q)))
+				if (q.Stars > ri.MaxStars || taken.Any(t => t.Same(q)))
 					continue;
-				q.Rewards = RollRewards(q.Stars, rng);
+				q.Rewards = RollRewards(q.Stars, rng, rank);
 				if (q.Difficulty != DungeonDifficulty.Normal)
 					for (int i = 0; i < q.Rewards.Count; i++)
 						if (q.Rewards[i].Kind == RewardKind.Gold)
@@ -314,25 +321,27 @@ namespace Terralayer.Common.Quests
 			}
 			// Fallback: a plain bounty.
 			var bounty = new Quest { Type = QuestType.Guardian, Param = 1, Stars = 1 };
-			bounty.Rewards = RollRewards(1, rng);
+			bounty.Rewards = RollRewards(1, rng, rank);
 			return bounty;
 		}
 
-		/// <summary>An array of rewards that grows with the star rating.</summary>
-		public static List<QuestReward> RollRewards(int stars, Random rng)
+		/// <summary>An array of rewards that grows with the star rating (and, 1.3.4, with the adventurer rank).</summary>
+		public static List<QuestReward> RollRewards(int stars, Random rng, int rank = 0)
 		{
+			RankInfo ri = AdventurerRanks.Get(rank);
 			int[] goldBase = { 0, 6, 15, 35, 70, 140 };
 			var list = new List<QuestReward> {
-				new(RewardKind.Gold, Math.Max(1, (int)Math.Round(goldBase[stars] * (0.85 + rng.NextDouble() * 0.3))))
+				new(RewardKind.Gold, Math.Max(1, (int)Math.Round(goldBase[stars] * ri.Gold * (0.85 + rng.NextDouble() * 0.3))))
 			};
 			if (stars >= 2 || rng.NextDouble() < 0.6)
-				list.Add(new(rng.Next(2) == 0 ? RewardKind.WeaponRune : RewardKind.ArmorRune, 1, (Rarity)Math.Clamp(stars - 1, 0, (int)Rarity.Legendary)));
+				list.Add(new(rng.Next(2) == 0 ? RewardKind.WeaponRune : RewardKind.ArmorRune, 1, (Rarity)Math.Clamp(stars - 1 + ri.RuneBonus, 0, (int)Rarity.Legendary)));
 			if (stars >= 2 && rng.NextDouble() < 0.6)
 				list.Add(new(RewardKind.Potions, 1 + stars));
 			if (stars >= 3)
 				list.Add(new(RewardKind.Tempering, stars - 2));
-			if (stars >= 4)
-				list.Add(new(RewardKind.Blessing, stars - 3));
+			int boons = Math.Max(0, stars - 3) + ri.ExtraBoons;
+			if (boons > 0)
+				list.Add(new(RewardKind.Blessing, boons));
 			return list;
 		}
 
@@ -369,12 +378,12 @@ namespace Terralayer.Common.Quests
 
 		/// <summary>Full description, for hover text.</summary>
 		public static string RewardText(QuestReward r) => r.Kind switch {
-			RewardKind.Gold => $"{r.Amount} gold",
-			RewardKind.WeaponRune => $"{Article(RarityDefs.Name(r.Rarity))} {RarityDefs.Name(r.Rarity)} weapon rune",
-			RewardKind.ArmorRune => $"{Article(RarityDefs.Name(r.Rarity))} {RarityDefs.Name(r.Rarity)} armor rune",
-			RewardKind.Potions => $"{r.Amount} healing potions for your next descent",
-			RewardKind.Tempering => $"+{r.Amount} refinement on your heir's weapon, kept while the heir lives (gold instead if it's maxed)",
-			RewardKind.Blessing => $"{r.Amount} random Boon(s) at the start of your next descent",
+			RewardKind.Gold => Loc.T("{0} gold", r.Amount),
+			RewardKind.WeaponRune => Loc.T("{0} weapon rune", RarityDefs.Name(r.Rarity)),
+			RewardKind.ArmorRune => Loc.T("{0} armor rune", RarityDefs.Name(r.Rarity)),
+			RewardKind.Potions => Loc.T("{0} healing potions for your next descent", r.Amount),
+			RewardKind.Tempering => Loc.T("+{0} refinement on your heir's weapon, kept while the heir lives (gold instead if it's maxed)", r.Amount),
+			RewardKind.Blessing => Loc.T("{0} random {^1:Boon;Boons} at the start of your next descent", r.Amount, r.Amount),
 			_ => ""
 		};
 	}

@@ -30,7 +30,7 @@ namespace Terralayer.Content.Items
 
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
-			tooltips.Add(new TooltipLine(Mod, "Open", "Right-click to open: one random rune, weapon or armor, of any rarity and any odds") { OverrideColor = new Color(220, 180, 255) });
+			tooltips.Add(new TooltipLine(Mod, "Open", Loc.T("Right-click to open: one random rune, weapon or armor, of any rarity and any odds")) { OverrideColor = new Color(220, 180, 255) });
 		}
 
 		public override bool CanRightClick() => true;
@@ -48,8 +48,9 @@ namespace Terralayer.Content.Items
 	}
 
 	/// <summary>
-	/// The Runeweaver's travelling stock: six random runes, each of a random rarity with random odds, sold once each.
-	/// The stock changes every time you come back from a descent (or an heir falls).
+	/// The Runeweaver's travelling stock: six random runes, each of a random rarity with random odds. 1.3.4: each comes
+	/// in a limited quantity of 1-6 (see Quantity). The stock changes every time you come back from a descent (or an
+	/// heir falls).
 	/// </summary>
 	public static class RuneStock
 	{
@@ -69,6 +70,9 @@ namespace Terralayer.Content.Items
 			}
 			return list;
 		}
+
+		/// <summary>How many of stock entry <paramref name="index"/> the Runeweaver has: 1-6, fixed for this stock.</summary>
+		public static int Quantity(int seed, int index) => new Random(unchecked(seed * 31 + index * 7919 + 17)).Next(1, 7);
 
 		public static long PriceFor(Rarity r) => r switch {
 			Rarity.Common => 3 * Coins.Gold,

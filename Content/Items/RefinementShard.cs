@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Content.Items
 {
@@ -34,8 +35,8 @@ namespace Terralayer.Content.Items
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			tooltips.RemoveAll(t => t.Mod == "Terraria" && t.Name.StartsWith("Tooltip"));
-			tooltips.Add(new TooltipLine(Mod, "Use", "Bring these to the Smith at the homestead to refine a weapon") { OverrideColor = new Color(255, 170, 90) });
-			tooltips.Add(new TooltipLine(Mod, "Cost", "Each refinement level costs more shards than the last") { OverrideColor = new Color(170, 170, 190) });
+			tooltips.Add(new TooltipLine(Mod, "Use", Loc.T("Bring these to the Smith at the homestead to refine a weapon")) { OverrideColor = new Color(255, 170, 90) });
+			tooltips.Add(new TooltipLine(Mod, "Cost", Loc.T("Each refinement level costs more shards than the last")) { OverrideColor = new Color(170, 170, 190) });
 		}
 
 		/// <summary>Shards to go from refinement level <paramref name="level"/> to the next: 2, 4, 6 ... 18.</summary>

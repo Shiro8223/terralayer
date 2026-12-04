@@ -26,6 +26,13 @@ namespace Terralayer.Common.Quests
 		public List<Quest> Board = new();
 		public List<Quest> Active = new();
 		public int Completed;
+		/// <summary>1.3.4: adventurer XP from claimed quests; it sets the adventurer rank (see AdventurerRanks).</summary>
+		public int AdventurerXp;
+
+		public int Rank => AdventurerRanks.RankOf(AdventurerXp);
+		public RankInfo RankInfo => AdventurerRanks.Get(Rank);
+		/// <summary>How many ordinary quests can be accepted at once (unique quests never count).</summary>
+		public int Slots => RankInfo.Slots;
 		/// <summary>1.3.3: unique quests on the board (tracked without accepting) and the ones already claimed.</summary>
 		public List<Quest> Unique = new();
 		public HashSet<QuestType> UniqueClaimed = new();
@@ -53,6 +60,7 @@ namespace Terralayer.Common.Quests
 			tag["questBoard"] = Board.Select(q => q.Save()).ToList();
 			tag["questActive"] = Active.Select(q => q.Save()).ToList();
 			tag["questsDone"] = Completed;
+			tag["adventurerXp"] = AdventurerXp;
 			tag["questUnique"] = Unique.Select(q => q.Save()).ToList();
 			tag["questUniqueClaimed"] = UniqueClaimed.Select(t => (int)t).ToArray();
 		}
@@ -63,8 +71,10 @@ namespace Terralayer.Common.Quests
 				Board = tag.GetList<TagCompound>("questBoard").Select(Quest.Load).Where(q => q != null).ToList();
 				var active = tag.GetList<TagCompound>("questActive").Select(Quest.Load).Where(q => q != null).ToList();
 				// Up to three ordinary quests, plus any accepted unique quest (they don't take a slot).
-				Active = active.Where(q => !QuestDefs.IsUnique(q)).Take(QuestDefs.MaxActive).Concat(active.Where(QuestDefs.IsUnique)).ToList();
 				Completed = tag.GetInt("questsDone");
+				// Saves from before ranks: 40 XP for each quest already completed.
+				AdventurerXp = tag.ContainsKey("adventurerXp") ? tag.GetInt("adventurerXp") : Completed * 40;
+				Active = active.Where(q => !QuestDefs.IsUnique(q)).Take(Slots).Concat(active.Where(QuestDefs.IsUnique)).ToList();
 				Unique = tag.GetList<TagCompound>("questUnique").Select(Quest.Load).Where(q => q != null && QuestDefs.IsUnique(q)).ToList();
 				UniqueClaimed = new HashSet<QuestType>(tag.GetIntArray("questUniqueClaimed").Select(i => (QuestType)i));
 			}
@@ -82,8 +92,8 @@ namespace Terralayer.Common.Quests
 		public void EnsureBoard()
 		{
 			var rng = new Random(Main.rand.Next());
-			while (Board.Count < QuestDefs.BoardSize)
-				Board.Add(QuestDefs.Generate(rng, MaxFloor, Board.Concat(Active)));
+			while (Board.Count < RankInfo.Board)
+				Board.Add(QuestDefs.Generate(rng, MaxFloor, Board.Concat(Active), Rank));
 		}
 
 		/// <summary>Accepted ordinary quests: the ones that count toward the three-quest limit (unique quests don't).</summary>
@@ -97,16 +107,16 @@ namespace Terralayer.Common.Quests
 					return false;
 				Active.Add(q);
 				SoundEngine.PlaySound(SoundID.Unlock);
-				Main.NewText($"Unique quest accepted: {QuestDefs.Title(q)}. It doesn't take one of your quest slots.", Main.DiscoColor);
+				Main.NewText(Loc.T("Unique quest accepted: {0}. It doesn't take one of your quest slots.", QuestDefs.Title(q)), Main.DiscoColor);
 				UpdateUnique();
 				return true;
 			}
-			if (SlotsUsed >= QuestDefs.MaxActive || !Board.Remove(q))
+			if (SlotsUsed >= Slots || !Board.Remove(q))
 				return false;
 			Active.Add(q);
 			EnsureBoard();
 			SoundEngine.PlaySound(SoundID.Unlock);
-			Main.NewText($"Quest accepted: {QuestDefs.Title(q)} ({new string('*', q.Stars)} {QuestDefs.Tier(q.Stars)})", QuestDefs.StarColor(q.Stars));
+			Main.NewText(Loc.T("Quest accepted: {0} ({1})", QuestDefs.Title(q), new string('*', q.Stars)), QuestDefs.StarColor(q.Stars));
 			return true;
 		}
 
@@ -119,13 +129,13 @@ namespace Terralayer.Common.Quests
 				q.Complete = false;
 				Unique.Add(q);
 			}
-			Main.NewText($"Quest abandoned: {QuestDefs.Title(q)}.", Color.Gray);
+			Main.NewText(Loc.T("Quest abandoned: {0}.", QuestDefs.Title(q)), Color.Gray);
 		}
 
 		public bool Reroll()
 		{
 			if (!Player.BuyItem(QuestDefs.RerollCost)) {
-				Main.NewText("The Herald wants a couple of gold to repost the board.", Color.OrangeRed);
+				Main.NewText(Loc.T("The Herald wants a couple of gold to repost the board."), Color.OrangeRed);
 				return false;
 			}
 			SoundEngine.PlaySound(SoundID.Coins);
@@ -142,9 +152,17 @@ namespace Terralayer.Common.Quests
 			if (QuestDefs.IsUnique(q))
 				UniqueClaimed.Add(q.Type);
 			Completed++;
+			int before = Rank;
+			int xp = AdventurerRanks.XpFor(q);
+			AdventurerXp += xp;
 			EnsureBoard();
 			SoundEngine.PlaySound(SoundID.ResearchComplete);
-			Main.NewText($"Reward claimed for {QuestDefs.Title(q)}: {string.Join(", ", got)}.", QuestDefs.ColorOf(q));
+			Main.NewText(Loc.T("Reward claimed for {0}: {1}. [c/FFD75A:+{2} adventurer XP]", QuestDefs.Title(q), string.Join(", ", got), xp), QuestDefs.ColorOf(q));
+			if (Rank > before) {
+				RankInfo r = RankInfo;
+				SoundEngine.PlaySound(SoundID.Item4);
+				Main.NewText(Loc.T("Adventurer rank up! You are now a {0} (rank {1}): {2}", r.Name, AdventurerRanks.Roman(Rank), r.Perk), r.Color);
+			}
 		}
 
 		// ------------------------------------------------------------------ unique quests (1.3.3)
@@ -175,7 +193,7 @@ namespace Terralayer.Common.Quests
 		private void Post(QuestType t)
 		{
 			Unique.Add(new Quest { Type = t, Stars = 5, Rewards = QuestDefs.UniqueRewards(t) });
-			Main.NewText($"A unique notice is pinned to the Herald's board: {QuestDefs.Title(Unique[^1])}.", Main.DiscoColor);
+			Main.NewText(Loc.T("A unique notice is pinned to the Herald's board: {0}.", QuestDefs.Title(Unique[^1])), Main.DiscoColor);
 		}
 
 		private List<string> GiveRewards(List<QuestReward> rewards)
@@ -231,7 +249,7 @@ namespace Terralayer.Common.Quests
 			q.Complete = true;
 			q.Progress = QuestDefs.Target(q);
 			SoundEngine.PlaySound(SoundID.AchievementComplete);
-			Main.NewText($"{(QuestDefs.IsUnique(q) ? "Unique quest" : "Quest")} complete: {QuestDefs.Title(q)} ({new string('*', q.Stars)})! Return to the Herald to claim your reward.", QuestDefs.ColorOf(q));
+			Main.NewText(Loc.T("{0} complete: {1} ({2})! Return to the Herald to claim your reward.", (QuestDefs.IsUnique(q) ? Loc.T("Unique quest") : Loc.T("Quest")), QuestDefs.Title(q), new string('*', q.Stars)), QuestDefs.ColorOf(q));
 		}
 
 		private IEnumerable<Quest> Open => Active.Where(q => !q.Complete).ToList();
@@ -241,7 +259,7 @@ namespace Terralayer.Common.Quests
 		{
 			var lp = Legacy;
 			if (lp.Heir == null || lp.PendingHeirChoice)
-				return "your heir's starting weapon";
+				return Loc.T("your heir's starting weapon");
 			return Lang.GetItemNameValue(lp.Heir.WeaponType);
 		}
 

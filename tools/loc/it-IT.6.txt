@@ -1,0 +1,222 @@
+1126|{0} {^0:modificatore;modificatori}
+1127|[c/FFD24A:Oro trovato: +{0:0}%]
+1128|{0} del sentiero {1}
+1129|Erede {0}
+1130|SEI CADUTO
+1131|Qui giace {0}, {1}  -  generazione {2}
+1132|Caduto al piano {0}: {1}
+1133|Caduto fuori dalle Profondità
+1134|{0}   |   Stanze ripulite: {1}   |   Guardiani uccisi: {2}
+1135|[c/FFD75A:Ogni moneta torna a casa: {0}]
+1136|   |   Cassaforte intatta: {0}
+1137|BORSA
+1138|CASSAFORTE
+1139|Esci
+1140|Ripubblica ({0})
+1141|Accetta
+1142|Bacheca piena
+1143|Ancora nessuna missione giurata. Prendi un avviso dalla bacheca; resta qui, tra un erede e l'altro, finché non lo riscuoti o lo abbandoni.
+1144|Riscuoti
+1145|Abbandona
+1146|MISSIONI GIURATE  {0}/{1}
+1147|MISSIONI GIURATE
+1148|AVVISI AFFISSI
+1149|LA BACHECA DELL'ARALDO
+1150|GRADO DA AVVENTURIERO
+1151|{0} PE  |  il grado più alto
+1152|{0} / {1} PE
+1153|Prossimo: {0}  -  {1}
+1154|Missioni completate: {0}
+1155|+{0} PE
+1156|NUOVO GRADO!
+1157|{0}: {1}\nPoi, {2} ({3} PE): {4}
+1158|Unica:
+1159|Completata! Riscuoti la ricompensa.
+1160|Unica: non occupa uno slot missione. Progresso: {0}/{1}
+1161|Miglior discesa finora: {0}/{1}
+1162|Progresso: {0}/{1}
+1163|In corso: valutata durante le tue discese.
+1164|{0} PE da avventuriero: alzano il tuo grado da avventuriero
+1165|CAMBIA CLASSE
+1166|CAMBIO DI CLASSE
+1167|Sentiero {0}  -  classe segreta
+1168|Sentiero {0}  -  livello {1}
+1169|EQUIPAGGIAMENTO
+1170|PASSIVA
+1171|ABILITÀ [{0}]  {1}
+1172|INIZIA CON
+1173|TARIFFA
+1174|Mantieni nome, tratti e generazione.
+1175|{0} {^1:ricompensa della stanza in attesa;ricompense della stanza in attesa}\nClicca per scegliere
+1176|Scegli una ricompensa  -  {0} in attesa
+1177|Scegli una ricompensa
+1178|SCEGLI
+1179|Ricompense delle stanze silenziate: attenderanno nello scrigno d'oro, in basso a destra. Cliccalo per scegliere.
+1180|Ricompense delle stanze riattivate: compariranno man mano che ripulisci le stanze.
+1181|Riattiva: le ricompense compaiono man mano che ripulisci le stanze
+1182|Silenzia: le ricompense attendono in uno scrigno (in basso a destra) finché non sei pronto
+1183|Dopo
+1184|RECIPIENTI
+1185|RUNE
+1186|SLEGA TUTTE ({0})
+1187|SLEGA {0}
+1188|INCIDI
+1189|Slega tutte ({0})
+1190|Slega {0}
+1191|La forgia runica estrae {0} ({1} {^2:scheggia di via;schegge di via}).
+1192|Runa {1} {0}
+1193|Non hai armi nella barra rapida e non indossi armature.
+1194|{0}  |  {1}/{2} incastri
+1195|[c/5AF064:{0}%] : [c/FF5A5A:{1}%]   {2}
+1196|Non porti rune per: {0}. Trovale nelle Profondità o comprale dalla tessitrice di rune o da un venditore ambulante.
+1197|armatura
+1198|arma
+1199|{0}: impressa a fuoco. ({1}% di probabilità mantenuta)
+1200|{0}: crepata dal calore e frantumata. ({1}% di probabilità di fallimento)
+1201|Porta un'arma o indossa un'armatura per incidere.
+1202|Nessuna runa incisa
+1203|{0}: {1}/{2} incastri
+1204|SLEGATE x{0}
+1205|SLEGATA
+1206|INCISE x{0}
+1207|INCISA
+1208|FRANTUMATE x{0}
+1209|FRANTUMATA
+1210|{0} INCISE  |  {1} FRANTUMATE
+1211|Tutti gli incastri sono pieni. Slega le rune per fare spazio: vengono estratte a caso, una scheggia di via ciascuna.
+1212|Schegge di via: {0}
+1213|Rilasciala su un incastro luminoso
+1214|{0} {^1:runa preparata;rune preparate}: cliccane una nel suo incastro per riprenderla
+1215|Trascina le rune sugli incastri luminosi per inserirne diverse insieme
+1216|[c/{0}:{1}] [c/5AF064:{2}%]
+1217|FORGIA RUNICA DA CAMPO
+1218|LA FORGIA RUNICA
+1219|PREPARATA
+1220|Potenziamenti
+1221|Classi
+1222|Segreti
+1223|ALBERO DELLE ABILITÀ DI FAMIGLIA
+1224|Sconfiggi l'Imperatrice diurna con ciascuna delle sue quattro classi ({0}/4).
+1225|Missione segreta:
+1226|Richiede la classe {0}.
+1227|Richiede il trofeo del guardiano del piano {0}.
+1228|Vinci il trofeo del guardiano del piano {0} per rivelare questa classe.
+1229| {0} lascia la riserva degli eredi (cliccala nell'albero delle abilità per riportarla indietro).
+1230|La classe {0} è sbloccata! I futuri eredi potranno essere {1}.{2}
+1231|Già padroneggiato.
+1232|Prima costruisci: {0}.
+1233|Prima impara {0}.
+1234|POTENZIAMENTI
+1235|CLASSI
+1236|Il sentiero {0}
+1237|Passiva
+1238|Abilità
+1239|SEGRETI
+1240|Ancora nulla di scoperto...
+1241|CASATA {0}
+1242|Generazione
+1243|Appreso
+1244|{0} livelli di potenziamento
+1245|Riserva degli eredi
+1246|{0} classi
+1247|Tutto ciò che è qui è condiviso da ogni erede.
+1248|PADRONEGGIATO
+1249|Padroneggiato.
+1250|Richiede {0} (costruiscilo nella proprietà).
+1251|Richiede {0}.
+1252|Livello successivo: {0}. Clicca per imparare.
+1253|Effetto
+1254|Livello
+1255|Edificio
+1256|Sussurro
+1257|Indizio
+1258|Sigillata. Nessun oro la apre: si rivela quando la sua missione è compiuta.
+1259|Sblocca
+1260|Nascosta.
+1261|Sentiero
+1262|{0}, classe segreta (livello {1})
+1263|{0}, livello {1}
+1264|Armatura
+1265| (nessun bonus set in Terralayer)
+1266|Accessori
+1267|Inizia con
+1268|Nella riserva degli eredi. Clicca per toglierla.
+1269|Fuori dalla riserva degli eredi. Clicca per rimetterla.
+1270|Sblocca per {0}. Clicca per comprare.
+1271|La forgia
+1272|Banco del riparatore
+1273|Bancone
+1274|RASTRELLIERA
+1275|Completamente affinata
+1276|Non porti armi.
+1277|COLPISCI L'INCUDINE
+1278|[c/{0}:{1} schegge (ne hai {2})]   [c/FFD75A:{3}]
+1279|RICETTE
+1280|Pronto da fondere
+1281|Ancora niente da fondere
+1282|Ne hai una parte
+1283|Pronto
+1284|{0}/{1} parti
+1285|FONDI
+1286|Gli scaffali sono vuoti: il tuo zaino non contiene armi, armature o accessori in più. (Equipaggiamento indossato, oggetto in mano, preferiti e arma di classe non vengono mai offerti.)
+1287|[i:{0}] [c/E6B4FF:{1} schegge di affinamento]
+1288|LA FUCINA
+1289|Scegli un'arma dalla rastrelliera.
+1290|COMPLETAMENTE AFFINATA
+1291|Il fabbro non ha più nulla da insegnare a questa lama.
+1292|Danni da affinamento +{0:0}%  ->  +{1:0}%
+1293|A +{0} può evolvere in {1} (evolvere la riporta a +0).
+1294|{0} schegge
+1295|{0}/{1} schegge
+1296|{0} (non puoi permettertelo)
+1297|Ancora niente da riparare: trova accessori che si combinano.
+1298|Costa {0} schegge di affinamento e {1}   |   le parti vengono consumate; il risultato riceve un nuovo modificatore
+1299|Ti mancano le parti segnate in rosso.
+1300|COMPRIAMO ARMI, ARMATURE E ACCESSORI IN PIÙ
+1301|Il fabbro li fonde in {0}.
+1302|{0} venduto per {1}.
+1303|Richiesta di un codice alla wiki...
+1304|In attesa della tua approvazione sul sito...
+1305|Sfide speedrun
+1306|Collegato alla wiki come [c/6EE6FF:{0}].
+1307|Non collegato a un account della wiki. Puoi comunque giocare e registrare una sfida; collegalo per inviare le partite.
+1308|Questo mondo è legato a [c/FFD750:{0}] (seme {1}, {2}).
+1309|Il cronometro parte alla tua prima discesa. Parla con il Custode quando sei pronto.
+1310|Il tentativo di questo mondo è terminato.
+1311|Tentativo in corso: {0}.
+1312|Caricamento delle sfide dalla wiki...
+1313|Al momento non ci sono sfide in corso. Controlla la pagina Speedrun della wiki.
+1314|qualsiasi classe
+1315|Inizia questa sfida
+1316|{0} Registra il mio tentativo online
+1317|La registrazione invia il tuo account collegato, questa sfida e i checkpoint mentre giochi (piani raggiunti, guardiani uccisi, una morte, il traguardo). È necessaria per lo stato Verificato. La partita viene registrata comunque; nient'altro viene inviato finché non scegli di inviarla.
+1318|Collega account della wiki
+1319|Scollega questo gioco
+1320|{0} è bloccata in questo mondo. Ogni piano sarà generato dal seme {1}. Il cronometro parte alla tua prima discesa.
+1321|Collega il tuo account della wiki
+1322|1. Apri la pagina di collegamento della wiki e accedi con Steam.
+1323|2. Inserisci questo codice:
+1324|La tua identità Steam viene verificata dal sito, mai inviata dal gioco. Il gioco riceve solo un token di collegamento, salvato in un file a parte nella cartella di Terraria (non in un salvataggio). Puoi revocarlo sul sito in qualsiasi momento.
+1325|Annulla
+1326|Il codice è scaduto. Annulla e riprova.
+1327|Collegato alla wiki come {0}.
+1328|Il codice non è più valido. Annulla e riprova.
+1329|Nessuna partita di sfida
+1330|SFIDA COMPLETATA
+1331|PARTITA FINITA
+1332|Tempo  [c/FFFFFF:{0}]     Piani ripuliti  [c/FFFFFF:{1}]     Morti  [c/FFFFFF:{2}]
+1333|[c/FF9A6A:Non idonea alla classifica: {0}.] Puoi comunque inviarla al tuo profilo.
+1334|Questo tentativo non è stato registrato online, quindi una partita inviata attende una revisione prima di entrare in classifica.
+1335|L'invio carica: il tuo account della wiki collegato, questa sfida, il registro della partita (piani, stanze, guardiani, benefici, l'eventuale morte e i tempi), nome e classe del tuo erede e il tuo equipaggiamento finale. Nient'altro dal tuo computer. Puoi continuare a giocare normalmente in ogni caso.
+1336|[c/6EE66E:Inviata e verificata.] È in classifica.
+1337|[c/FFD750:Inviata: in attesa di revisione.] {0}
+1338|[c/FF8080:La wiki ha rifiutato questa partita:] {0}
+1339|Collega l'account per inviare
+1340|Invio in corso...
+1341|Invia partita
+1342|Non inviare
+1343|Invio...
+1344|[c/6EE66E:Verificata!] {0}
+1345|[c/FFD750:Ricevuta, in attesa di revisione.] {0}
+1346|[c/FF8080:Rifiutata:] {0}
+1347|[c/FF8080:Non inviata:] {0} (Non è andato perso nulla: riprova quando vuoi con /speedrun result.)

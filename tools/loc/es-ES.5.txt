@@ -1,0 +1,225 @@
+901|Reentrenar requiere a los heraldos de un salón heráldico. Pide al administrador que construya uno.
+902|No hay otra clase en tu reserva de herederos a la que reentrenarte.
+903|Otro día en las Profundidades, entonces.
+904|El pescador te da una red atrapabichos dorada. Ahora aparecerán criaturas doradas en las Profundidades: atrapa cinco y tráelas aquí. Se ha abierto una grieta a casa detrás de ti, y otra en la hacienda te trae de vuelta.
+905|Nunca pensé que alguien llegaría hasta aquí. Demuestra que no fue suerte.
+906|Cinco criaturas doradas. Atrapadas con esa red, ahí abajo en esos agujeros por los que te arrastras. Tienes {0}.
+907|Pon ese gusano de trufa en tu sedal y lánzalo sobre el agua. No podrá resistirse.
+908|¿Sin gusanos de trufa? Te cambio uno por una criatura dorada.
+909|Entregar {0} criaturas doradas
+910|Cambiar por un gusano de trufa (1 criatura dorada)
+911|Eso no son cinco. Vuelve con {0} criaturas doradas.
+912|Vaya. No fue suerte. Toma: una caña dorada y el único cebo al que el Duque no se resiste. Pon el gusano de trufa en el sedal y lánzalo sobre el mar.
+913|Ya tienes uno. ¡Ve a lanzarlo!
+914|Sin criatura dorada no hay cebo. Ve a atrapar una.
+915|Un gusano de trufa. Lánzalo sobre el agua y agárrate fuerte.
+916| Lo próximo en mi lista: {0}, por {1}.
+917|Bienvenido a casa, {0}. No tienes herramientas, ni pico, ni hacha, pero tienes monedas, y las monedas construyen.{1}
+918|Cada moneda gastada aquí sobrevive a quien la ganó. El peaje del Portero, no.{0}
+919|Generación {0}. Los retratos no paran de multiplicarse.{1}
+920|Finca
+921|Árbol de habilidades
+922|El libro familiar aún está en blanco.
+923|Ancestros recientes:
+924|Gen. {0} {1} - {2}
+925|el {0} % de tu bolsa ({1}) y el {2} % de lo que hay en la caja fuerte ({3})
+926|Bajar es fácil. Subir es lo difícil. Peaje de hoy: {0}. La caja fuerte es el sitio más barato para guardarlo.
+927|Las monedas en tu bolsillo me pagan un {0} %. Las de la caja fuerte, la mitad. Lo que encuentres ahí abajo es tuyo... si vives.
+928|Las Profundidades se rehacen tras cada descenso. Las grietas unen las salas. Encuentra al guardián. Peaje: {0}.
+929| Dificultad: {0}.
+930|Normal (desafío)
+931|Descender
+932|Speedrun
+933|Tráeme fragmentos de las Profundidades y le martillearé otro filo a esa hoja. Cada uno cuesta más que el anterior.
+934|¿Dos baratijas que deberían ser una? Puedo unirlas. Por una tarifa.
+935|¿Tienes equipo que no usas? Te lo compro. Mejor monedas en la bolsa que óxido en la mochila.
+936|No vendo armas. Las buenas se encuentran, se fusionan y se ganan.
+937|Forja
+938|Mis existencias viajan con los hilos: seis runas, nunca las mismas dos veces. Vuelve tras tu próximo descenso y todo habrá cambiado.
+939|¿Te sientes con suerte? Una bolsa sellada contiene una runa. Puede ser un retal común o una leyenda con probabilidad perfecta.
+940|Lleva tres runas de un mismo tipo y rareza y se fusionarán en algo más raro y más estable: la runa fusionada conserva la mejor probabilidad de las tres.
+941|Tienda
+942|Pociones, vendas y un buen sermón. Las dos primeras cuestan dinero.
+943|Gracias a la mejora Kit de campaña, preparo pociones para cada heredero, gratis. De nada.
+944|He cosido a tres generaciones de tu familia. Casi siempre las mismas heridas.
+945|Tu distribución está fijada: mismas salas, mismas grietas, en cada descenso. El Portero cobra extra por ello.
+946|Las Profundidades se rehacen tras cada descenso. Puedo fijarlas en su sitio, a cambio de un precio en la puerta.
+947|Un mapa por cada piso que has abierto. Cuanto más profundo el piso, más difícil fue dibujarlo. Cada sala, cada grieta.
+948|El mapa del quinto piso me dio problemas. Algunas esquinas no se quedaban de un solo color.
+949|Mapas y atlas
+950|¡Ah, un cliente! Aquí abajo los precios son altos. Oferta y demanda, y nadie ofrece nada.
+951|Alas, botas, ganchos... cosas que mantienen tus pies lejos de los pinchos. ¿Te interesa?
+952|He visto pasar a muchos herederos. Algunos, incluso dos veces. Caras distintas, la misma nariz familiar.
+953|Comprar mapa
+954|Quitar la aguja
+955|Fijar el atlas
+956|La cartógrafa ya te dibujó ese. Vuelve tras tu próximo descenso.
+957|La cartógrafa niega con la cabeza: «Primero {0}, y luego lo dibujo».
+958|No puedes permitírtelo.
+959|La cartógrafa enrolla el mapa del piso {0}: {1}. Se completa solo cuando llegas.
+960|No puedes permitirte el atlas.
+961|La aguja sale. Las Profundidades volverán a cambiar.
+962|El atlas está fijado: tus próximos descensos mantendrán esta distribución (el peaje del Portero sube mientras esté fijado).
+963|LA MESA DE LA CARTÓGRAFA
+964|Piso {0} cartografiado
+965|Una copia nueva tras tu próximo descenso.
+966|PISO {0}
+967|Sin cartografiar
+968|El atlas está fijado
+969|Cada descenso mantiene las mismas salas y grietas. Se vuelve a desenrollar cuando vuelvas de las Profundidades, por si quieres quitar la aguja.
+970|ATLAS DE LOS CAMINOS FIJOS
+971|El atlas está fijado: cada descenso mantiene las mismas salas y grietas. El peaje del Portero sigue más alto mientras esté fijado. Quita la aguja para que las Profundidades vuelvan a cambiar.
+972|Un mapa de las Profundidades dibujado para mantenerlas quietas. Fíjalo y cada descenso mantendrá las mismas salas y grietas, para que puedas aprender el camino. Cuesta más que cualquier mapa, y el peaje del Portero sube mientras esté fijado.
+973|FIJADO
+974|Entrada
+975|Emboscada
+976|Tesoro
+977|Santuario
+978|Mercader
+979|Forja rúnica
+980|Cámara
+981|Corte de la Emperatriz
+982|Piso {0}: {1}
+983|[c/FF7850:¡El guardián despierta!]
+984|[c/FF5050:COMBATE CONTRA EL GUARDIÁN]
+985|[c/FFD75A:Guardián abatido]
+986|Despejadas {0}/{1}  [c/FF7070:sala sellada]
+987|Despejadas {0}/{1}
+988|[{0}] mapa
+989|Fragmento de senda: elige una sala despejada
+990|Salto de grieta: elige una sala explorada
+991|La hacienda
+992|Haz clic en una sala brillante y quédate quieto: un golpe rompe la canalización   |   [{0}] para cancelar
+993|Haz clic en una sala brillante   |   [{0}] o [{1}] para cancelar
+994|[{0}] o Esc para cerrar
+995|Estás en casa. El mapa del piso se completa a medida que exploras las Profundidades.
+996|Piso más profundo abierto: {0}
+997|{0} a: {1}
+998|Fragmento de senda
+999|sala explorada
+1000|Estás aquí
+1001|Aún no despejada
+1002|Aún no explorada
+1003|{0}: aquí espera una grieta prismática a la Corte de la Emperatriz
+1004|Despejada
+1005|Sellada   (estrella arcoíris: la Corte de la Emperatriz)
+1006|Sellada
+1007|{0}  |  generación {1}
+1008| (+{0:0} % de oro)
+1009|Oro encontrado +{0:0} %
+1010|{0} % de carga
+1011|Estadísticas
+1012|Este descenso
+1013|Cámaras despejadas: {0}/{1}
+1014|Oro x{0:0.00}
+1015|   Enemigos x{0:0.00} de vida
+1016|Misiones  {0}/{1}  |  {2}
+1017|Ninguna aceptada. Visita al Heraldo en la plaza.
+1018|  [c/78FF8C:hecha: cóbrala]
+1019|Recompensas:
+1020|Runa de armadura {0}
+1021|{0} pociones
+1022|+{0} de temple
+1023|{0} bendición
+1024|[c/78FF8C:+{0:0} %]
+1025|[c/FF6E6E:{0:0} %]
+1026|[c/8C8C9B:+0 %]
+1027|Vida
+1028|Maná
+1029|Defensa
+1030|Crít.
+1031|Vel. ataque
+1032|Movimiento
+1033|Regen.
+1034|{0:0.#}/s
+1035|[c/78FF8C:+{0}/s]
+1036|[c/8C8C9B:+0/s]
+1037|Oro
+1038|Un mundo de desafío siempre se juega en dificultad Normal. Haz clic para descender.
+1039| Última elegida: {0}.
+1040|Elige tu descenso
+1041|{0:0.##}x de oro
+1042|Cerrar
+1043|Hacienda
+1044|Crónica familiar
+1045|Próxima construcción
+1046|La hacienda está completa
+1047|Plan de construcción   {0}/{1}
+1048|Árbol de habilidades familiar
+1049|{0} {^1:nivel aprendido;niveles aprendidos}, compartidos por todos los herederos. Se abren ramas nuevas al levantar edificios. Allí también se desbloquean las clases: cada nivel necesita su clase madre y el trofeo del guardián de ese piso.
+1050|Abrir árbol de habilidades
+1051|La casa de {0}
+1052|Generación {0}   |   Trofeos de guardianes: {1} (+{2} % de daño, +{3} de vida máx.)   |   Piso más profundo abierto: {4}
+1053|Lleva el nombre ahora: [c/{0}:{1}], {2} de la senda {3}.
+1054|Quienes vinieron antes
+1055|El libro familiar aún está en blanco. Su primera página se escribe cuando un heredero cae en las Profundidades o se retira a la finca.
+1056|LA CRÓNICA FAMILIAR
+1057|LA FINCA
+1058|{0} casillas
+1059|¡Tu finca es legendaria!
+1060|Encargar
+1061|Levantarlo
+1062|COMPLETO
+1063|La hacienda está completa
+1064|Los {0} edificios están en pie, desde el Salón del fundador hasta el Salón heráldico.
+1065|ALZADO
+1066|Coste: {0}
+1067|Coste: nada
+1068|Residente:
+1069|[c/{0}:{1}]   senda {2}
+1070|Este es un mundo de Terralayer
+1071|Terralayer es un juego propio. Para jugar aquí, este personaje será despojado de TODO lo que lleva:\n
+1072|- todos los objetos, monedas, piezas de armadura, accesorios, tintes, mascotas, monturas y ganchos\n
+1073|- el contenido de su hucha, caja fuerte, forja defensiva y bóveda del vacío\n
+1074|- los cristales de vida, frutas de la vida y cristales de maná que haya consumido\n
+1075|También pasará a modo Softcore. No se puede deshacer. Usa un personaje nuevo si quieres conservar este intacto.
+1076|Despojar a este personaje y entrar
+1077|Salir de este mundo
+1078|La rareza y las runas se mantienen.  El refinamiento vuelve a +0.
+1079|EVOLUCIONA A
+1080|AHORA
+1081|EVOLUCIONAR
+1082|CONSERVAR
+1083|El linaje perdura. Elige quién se alza.
+1084|Elige a tu heredero
+1085|La casa {0} empieza su descenso. Elige al primer heredero que empuñará la hoja.
+1086|Generación {0} de la casa {1}. El linaje debe descender de nuevo.
+1087|Último heredero:
+1088|Herederos redistribuidos
+1089|Redistribuir herederos (gratis)
+1090|Volver a los herederos
+1091|Elegir una clase...
+1092|Remonta el linaje hasta una clase: paga su tarifa y los tres herederos serán de esa clase. Sus rasgos y armas siguen siendo aleatorios.
+1093|Primogénito
+1094|Segundogénito
+1095|Tercer hijo
+1096|Cuarto hijo
+1097|Quinto hijo
+1098|Alzarse de nuevo
+1099|Reclamar el linaje
+1100|Maestría de la senda
+1101|[F] alternar, {0:0}/s
+1102|[F] {0:0} de carga
+1103|Arte de combate
+1104|[c/{0}:{1}]
+1105|Rasgos del linaje
+1106|{0} {^0:rasgo;rasgos}
+1107|[c/{0}:Ventaja]
+1108|[c/{0}:Perjuicio]  [c/FFD24A:+{1:0} % de oro]
+1109|[c/{0}:{1}]   {2}
+1110|{0} de defensa
+1111|Casco
+1112|Torso
+1113|Piernas
+1114|engaste de runa vacío
+1115|{0}  |  +{1} de defensa  |  {2}
+1116|Accesorio  |  ligado al linaje: no se puede vender
+1117|Accesorio  |  equipo de clase
+1118|Innato  |  de nacimiento ({0})
+1119|Arma
+1120|{0} ({1})  |  velocidad: {2}  |
+1121|{0} % de crítico  |  retroceso: {1}
+1122|  |  {0} de maná
+1123|[c/{0}:Runa: {1}] ({2}): {3}
+1124|{0} {^1:engaste de runa vacío;engastes de runa vacíos}: inscribe en la forja rúnica
+1125|Atributos

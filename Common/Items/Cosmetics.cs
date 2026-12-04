@@ -9,6 +9,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
 {
@@ -158,7 +159,7 @@ namespace Terralayer.Common.Items
 			Rarity rarity = RollRarity(VanityOdds, rng, g.Guardian ? 1 : 0);
 			int type = Pick(Vanity, rarity, rng);
 			Item.NewItem(new EntitySource_Misc("TerralayerVanity"), npc.Hitbox, type);
-			Net.Chat.Announce($"A {RarityDefs.Name(rarity).ToLower()} piece of vanity falls from the {npc.TypeName}: {Lang.GetItemNameValue(type)}!", RarityDefs.Color(rarity));
+			Net.Chat.Announce(Loc.T("A {0} piece of vanity falls from the {1}: {2}!", RarityDefs.Name(rarity).ToLower(), npc.TypeName, Lang.GetItemNameValue(type)), RarityDefs.Color(rarity));
 		}
 	}
 
@@ -196,13 +197,13 @@ namespace Terralayer.Common.Items
 			var rng = new Random(Main.rand.Next());
 			string name = Lang.GetNPCNameValue(target.type);
 			if (rng.NextDouble() >= Cosmetics.DyeChance) {
-				Main.NewText($"{n} {name} kills... no dye this time.", new Color(150, 150, 165));
+				Main.NewText(Loc.T("{0} {1} kills... no dye this time.", n, name), new Color(150, 150, 165));
 				return;
 			}
 			Rarity rarity = Cosmetics.RollRarity(Cosmetics.DyeOdds, rng);
 			int type = Cosmetics.Pick(Cosmetics.Dyes, rarity, rng);
 			Item.NewItem(Player.GetSource_Misc("TerralayerDye"), target.Hitbox, type);
-			Main.NewText($"{n} {name} kills! A {RarityDefs.Tag(rarity, RarityDefs.Name(rarity).ToLower())} dye drops: {RarityDefs.Tag(rarity, Lang.GetItemNameValue(type))}", new Color(230, 225, 210));
+			Main.NewText(Loc.T("{0} {1} kills! A {2} dye drops: {3}", n, name, RarityDefs.Tag(rarity, RarityDefs.Name(rarity).ToLower()), RarityDefs.Tag(rarity, Lang.GetItemNameValue(type))), new Color(230, 225, 210));
 		}
 	}
 

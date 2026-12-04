@@ -1,7 +1,6 @@
 Keybinds: {
 	ClassAbility.DisplayName: Class Ability
 	OpenEstate.DisplayName: Open Estate
-	DepthsMap.DisplayName: Depths Map
 }
 
 Conditions: {
@@ -146,6 +145,7 @@ NPCs: {
 Projectiles: {
 	ArcaneOrb.DisplayName: Arcane Orb
 	SpiritWolf.DisplayName: Spirit Wolf
+	WaveOmen.DisplayName: Wave Omen
 }
 
 Items: {

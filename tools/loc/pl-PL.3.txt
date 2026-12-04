@@ -1,0 +1,225 @@
+451|wymaga udoskonalenia +{0}; udoskonalenie wraca do +0 przy ewolucji
+452|Może ewoluować w: {0} ({1})
+453|Kupiona w sklepie: nie można jej połączyć z inną bronią
+454|Zapasowa: odkładana, gdy pojawi się twoja własna kopia. Nie można jej łączyć ani sprzedać.
+455|Broń startowa: należy do twojego dziedzica. Nie można jej sprzedać.
+456|  Runa: {0} ({1}): {2}
+457|  Puste gniazdo runy
+458|Podnieś znalezioną kopię, by ją połączyć (+1 udoskonalenia)
+459|{0}% sukcesu : {1}% porażki
+460|Żniwa
+461|Ataki dodatkowo miotają demoniczną kosę
+462|Rozszczepienie
+463|Ataki rozdzielają się na dodatkowe pociski
+464|Żar
+465|Trafienia podpalają wrogów i mogą wybuchać kulami ognia
+466|Mróz
+467|Trafienia odmrażają i spowalniają wrogów
+468|Burza
+469|Trafienia mogą przeskakiwać piorunem na pobliskich wrogów
+470|Trafienia cię leczą
+471|Gwiezdny upadek
+472|Trafienia mogą sprowadzać spadające gwiazdy
+473|Ul
+474|Trafienia mogą uwalniać pszczoły
+475|Jad
+476|Trafienia zatruwają wrogów
+477|Midas
+478|Trafienia złocą wrogów: upuszczają więcej złota
+479|Wstrząs
+480|Co 4. trafienie wybucha eksplozją
+481|Ataki miotają demoniczną kosę ({0}% obrażeń)
+482|Wystrzeliwuje dodatkowe pociski: {0} ({1}% obrażeń)
+483|Podpala wrogów; {0}% szansy na kulę ognia
+484|Odmraża i spowalnia wrogów; {0}% szansy na lodowy pocisk
+485|{0}% szansy na przeskok na wrogów: {1}
+486|Leczy {0:0.#}% zadanych obrażeń
+487|{0}% szansy na sprowadzenie spadającej gwiazdy
+488|{0}% szansy na uwolnienie pszczół
+489|Zakaża wrogów jadem
+490|Zatruwa wrogów
+491|Złoci wrogów na {0} s (więcej monet)
+492|Co 4. trafienie wybucha ({0}% obrażeń)
+493|Za mało ładunku
+494|Bastion!
+495|Zasadzka!
+496|Furia!
+497|Arena cię trzyma
+498|Brak innych zbadanych komnat
+499|Wybierz komnatę na mapie
+500|Twój ładunek jest już pełny
+501|+{0} ładunku
+502|Odłamki drogi działają tylko w Głębinach
+503|Szczelina nie otworzy się, dopóki ta komnata jest zapieczętowana
+504|Brak innych oczyszczonych komnat
+505|Wybierz oczyszczoną komnatę na mapie
+506|Szczelina się otwiera...
+507|Szczelina się zapada
+508|Komnata się pieczętuje: szczelina się zapada
+509|Do tej komnaty nie da się już dotrzeć
+510|Nie masz już Odłamka drogi
+511|Trafienie! Szczelina się zapada
+512|Na razie nie ma czego cofać
+513|Czas się tu nie ugnie
+514|Nie ma jeszcze dziedzica, o którym można by mówić.
+515|Wróć, gdy będziesz w domu i będziesz oddychać.
+516|To sprawa posiadłości. Znajdź mnie w domu.
+517|{0} nie zszedł ani razu. Przejść na emeryturę od czego? Najpierw jedno zejście.
+518|{0} osiadł w majątku po {1} {^2:zejściu;zejściach;zejściach}
+519|{0} odwiesza ekwipunek. Następny dziedzic zachowuje monety i runy i zabiera na pierwsze zejście {1} {^2:błogosławieństwo;błogosławieństwa;błogosławieństw}.
+520|Heroldowie zgubili to pismo. Daj znać twórcy!
+521|Heroldowie zwracają ci opłatę.
+522|To pismo jest puste.
+523|Przeszkolenie na klasę {0} kosztuje {1}.
+524|{0} przeszkala się na klasę {1}.
+525|Hak się ześlizguje!
+526|broń klasowa
+527|Odnów 35% zdrowia (+{0}).
+528|Odnów 50 ładunku zdolności.
+529|Odnów 20% zdrowia (+{0}) i 30 ładunku zdolności.
+530|Odnów teraz 10% zdrowia, a potem regeneruj przez 30 sekund.
+531|Odnów {0} ładunku zdolności, a potem przez {1} min ładuj go dwa razy szybciej.
+532|Najedzony przez 5 minut (mała premia do większości statystyk) i odnowienie 15% zdrowia.
+533|{0} na później.
+534|Żelazna skóra (+8 obrony) przez 2 minuty i odnowienie 15% zdrowia.
+535|Przekuj: {0} – nowy modyfikator, najlepszy z trzech rzutów. Udoskonalenie i runy zostają.
+536|{0}: {1} do końca tego zejścia.
+537|Dwie sztuki: {0} i losowa mikstura wzmacniająca.
+538|Odnów całe zdrowie, manę i ładunek zdolności.
+539|Akcesorium: {0}.
+540|Nowa broń dla twojej ścieżki: {0}.
+541|{0} podwójnie: {1}, dwa stosy.
+542|Kamień runiczny, częściej niż zwykle rzadki.
+543|Element pancerza z głębszych pięter, z już wpisaną runą.
+544|Akcesorium z następnego piętra: {0}.
+545|Coś grzechocze w środku. Runa, ekwipunek z głębin, złoto, błogosławieństwo... albo pułapka.
+546|Runa o jakości rzadkiej lub lepszej.
+547|Trzy losowe błogosławieństwa na to zejście.
+548|{0} zyskuje pełny poziom udoskonalenia.
+549|Broń z głębszego etapu: {0}.
+550|{0} od razu ewoluuje w: {1} (udoskonalenie wraca do +0; rzadkość i runy zostają).
+551|{0} zyskuje dwa poziomy udoskonalenia.
+552|Pięć losowych błogosławieństw na to zejście.
+553|Legendarna runa.
+554|{0} (piętro {1})
+555|Wybór tego oblewa: {0} (bez błogosławieństw w tym zejściu).
+556|Może oblać: {0}. Skarb czasem zawiera błogosławieństwa.
+557|Wybór tego oblewa: {0} (twoja broń ewoluuje).
+558|Walka tą bronią oblewa: {0} (tylko broń startowa).
+559|Podnosi rzadkość twojej broni klasowej.
+560|{0} awansuje z: {1} na: {2}
+561| (+{0} {^1:miejsce na runę;miejsca na runy;miejsc na runy}).
+562|Kopia: {0}. Jest już w pełni udoskonalona.
+563|Kopia
+564|Kopie: {0}
+565|{0}: {1} do połączenia (+{2} {^3:połączenie;połączenia;połączeń}
+566|; teraz {0}/{1} do poz. {2}).
+567|Udoskonalono do +{0}!
+568|Otrzymujesz: {0}.
+569| na to zejście.
+570|Pobłogosławiony:
+571|Przekuwanie nie dało nic lepszego.
+572|Przekuto: {0}.
+573|{0} wznosi się w: {1}!
+574|Skarb zawiera: {0}!
+575|Skarb zawiera: {0}!
+576|Ze skarbu wysypuje się {0}!
+577|To była pułapka! Ze skarbu wyskakuje czempion. Pokonaj go, by zdobyć potężną broń.
+578|Tkaczka run ma w sprzedaży nowe runy.
+579|{0} podnosi zapasową broń: {1}.
+580|Połączono! {0} +{1} ({2})
+581|Twoja własna broń wróciła: {0} – zapasowa zostaje odłożona
+582|Wykuto! {0} (etap {1})
+583|Runy połączone! ({0}% szansy)
+584|{0} ewoluuje w: {1}!
+585|Najpierw trzymaj na pasku szybkiego dostępu broń z Terralayer (z Głębin).
+586|{0} to ostatni etap swojej linii: nie ma w co ewoluować.
+587|Drugi oddech!
+588| (piętro {0}: {1})
+589|Najpierw odblokuj tę klasę.
+590|Co najmniej jedna klasa ścieżki {0} musi zostać w puli dziedziców.
+591|Co najmniej jedna klasa musi zostać w puli dziedziców.
+592|Heroldowie chcą najpierw opłaty.
+593|Heroldowie śledzą ród: występuje trzech dziedziców klasy {0}.
+594|Pokolenie {0}: {1}, {2}, przejmuje nazwisko rodu.
+595|Najpierw wybierz dziedzica.
+596|{0} z twojej sakiewki ({1}%)
+597|{0} z twojego sejfu ({1}%)
+598|Odźwierny pobiera {0} jako myto.
+599|Towarzyszą ci błogosławieństwa:
+600|Piętro {0}: {1}. {2}
+601|Nowe komnaty pozostają zapieczętowane, dopóki nie oczyścisz tej, w której jesteś, ale zawsze możesz wycofać się do zbadanych komnat. Znajdź arenę strażnika. Kliknij prawym przyciskiem szczeliny, by podróżować.
+602|Mapa kartografki odsłania to piętro.
+603|Twoja mapa piętra {0} wypełnia się sama: każda komnata i każda szczelina.
+604|Jeden róg mapy nie chce zostać w jednym kolorze. Gdzieś na tym piętrze czeka pryzmatyczna szczelina...
+605|GŁĘBINY ZOSTAŁY PODBITE! {0} wraca jako legenda. (+{1} premii chwały)
+606|{0} wraca do domu zwycięsko. (+{1} premii za powrót)
+607|{0} wycofuje się do posiadłości ze wszystkim, co niesie.
+608|Najpierw pokonaj strażnika
+609|Nie ma ucieczki w środku walki!
+610|Oczyść tę komnatę, by pójść gdzie indziej (zbadane komnaty pozostają otwarte)
+611|Kliknij prawym ponownie, by porzucić zejście
+612|Ołtarz krwi pije łapczywie i daje potężną runę.
+613|Ołtarz fortuny żąda {0}.
+614|Ołtarz fortuny przyjmuje twoją ofiarę.
+615|Ołtarz przemiany cię przekształca: twoja zdolność to teraz {0}.
+616|Błędna kapliczka wyrzuca cię gdzie indziej...
+617|Kapliczka prób przyzywa czempiona. Udowodnij swoją wartość.
+618|Uzdrawiające źródło cię odnawia.
+619|Kapliczka hazardzisty chce stawki co najmniej {0}.
+620|Fortuna się uśmiecha! Wygrywasz {0}.
+621|Kapliczka połyka twoje {0}.
+622|Trzymaj broń (poniżej maks. udoskonalenia), by ofiarować ją kapliczce.
+623|{0} zostaje udoskonalona do +{1}.
+624|Zdobyto trofeum: Strażnik {0}! (+2% obrażeń, +10 maks. zdrowia, na stałe)
+625|Wędrowiec
+626|3 miejsca na zadania; zadania do 3 gwiazdek.
+627|Zwiadowca
+628|Pojawiają się zadania eksperckie; +10% złota z zadań.
+629|Tropiciel
+630|4. miejsce na zadanie, zadania 4-gwiazdkowe i 6. ogłoszenie.
+631|Straż przednia
+632|Pojawiają się zadania mistrzowskie; +30% złota z zadań.
+633|Czempion
+634|5. miejsce na zadanie, zadania legendarne i 7. ogłoszenie.
+635|Bohater
+636|Runy z zadań są o stopień lepsze; +55% złota z zadań.
+637|Legenda
+638|Każde zadanie daje dodatkowe błogosławieństwo; +75% złota z zadań.
+639|Przyjęto unikalne zadanie: {0}. Nie zajmuje żadnego z twoich miejsc na zadania.
+640|Przyjęto zadanie: {0} ({1})
+641|Porzucono zadanie: {0}.
+642|Herold chce kilku sztuk złota za odświeżenie tablicy.
+643|Odebrano nagrodę za: {0}: {1}. [c/FFD75A:+{2} PD poszukiwacza przygód]
+644|Awans rangi poszukiwacza przygód! Jesteś teraz: {0} (ranga {1}): {2}
+645|Na tablicy Herolda wisi unikalne ogłoszenie: {0}.
+646|{0} – ukończono: {1} ({2})! Wróć do Herolda po nagrodę.
+647|Unikalne zadanie
+648|Zadanie
+649|broń startowa twojego dziedzica
+650|Nowicjusz
+651|Adept
+652|Weteran
+653|Heroiczne
+654|Nagroda: Strażnik {0}
+655|Purysta
+656|Nietykalny
+657|Szybkie zejście
+658|Asceta
+659|Abstynent
+660|Chomik
+661|Łowca czempionów
+662|Kartograf
+663|Obciążona krew
+664|Pielgrzym
+665|Głębokie nurkowanie
+666|Pryzmatyczny zestaw
+667|Unikalne
+668|[c/78FF8C:(zrobione)] {0}
+669|[c/A0A0B4:(do zrobienia)] {0}
+670|Podobno na najgłębszym piętrze otwiera się szczelina we wszystkich kolorach dla tych, których Cesarzowa już skrzywdziła.
+671|Zdobądź Laskę Niezgody (zanieś Klucz światła do uświęconej skrzyni Cesarzowej).
+672|Kup u kartografki mapę piętra 5 i zabierz ją w dół.
+673|Znajdź ujawnioną pryzmatyczną szczelinę; pokonaj Cesarzową Światła nocą, a potem za dnia.
+674| Nagroda: klasy Cesarzowej.
+675|Pokonaj dzienną Cesarzową każdą z jej czterech klas:

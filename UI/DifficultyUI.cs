@@ -7,50 +7,53 @@ using Terralayer.Common.Players;
 using Terralayer.Common.Systems;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
+using D = Terralayer.UI.Draw;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.UI
 {
 	/// <summary>
-	/// 1.3.3: the Gatekeeper's difficulty picker. Three icons (vanilla's world-difficulty art): click one to choose it.
-	/// The chosen one is framed in its colour; hovering any shows what it does.
+	/// The Gate of the Depths: the Gatekeeper's Descend opens it. One click on a difficulty remembers it and goes down;
+	/// the last one picked is outlined (Normal until another is chosen). A small x backs out. Kept plain and dark.
 	/// </summary>
 	public class DifficultyUI : UIState
 	{
-		private UIPanel root;
+		public static readonly Color Blood = new(170, 34, 40);
+		public static readonly Color Bone = new(226, 214, 196);
+
+		private GatePanel root;
 		private RichText info;
 
 		public override void OnInitialize()
 		{
-			root = UIFactory.Panel(520, 270, new Color(26, 24, 40) * 0.97f);
-			root.BorderColor = new Color(200, 170, 110);
+			root = new GatePanel { HAlign = 0.5f, VAlign = 0.5f };
+			root.Width.Set(560, 0);
+			root.Height.Set(286, 0);
 			Append(root);
 
-			var title = new UIText("Descent difficulty", 0.5f, large: true);
-			title.Top.Set(2, 0);
-			root.Append(title);
-
-			var close = new TextButton("Close", () => ModContent.GetInstance<UISystem>().CloseAll());
-			close.Width.Set(80, 0);
-			close.Height.Set(32, 0);
-			close.HAlign = 1f;
+			var close = new CloseX(() => ModContent.GetInstance<UISystem>().CloseAll());
+			close.Width.Set(26, 0);
+			close.Height.Set(26, 0);
+			close.Left.Set(-34, 1f);
+			close.Top.Set(8, 0);
 			root.Append(close);
 
 			for (int i = 0; i < (int)DungeonDifficulty.Count; i++) {
 				var tile = new DifficultyTile((DungeonDifficulty)i);
-				tile.Width.Set(140, 0);
-				tile.Height.Set(124, 0);
-				tile.Top.Set(44, 0);
-				tile.Left.Set(16 + i * 158, 0);
+				tile.Width.Set(160, 0);
+				tile.Height.Set(150, 0);
+				tile.Top.Set(52, 0);
+				tile.Left.Set(24 + i * 176, 0);
 				root.Append(tile);
 			}
 
-			info = new RichText("", 0.8f, new Color(220, 220, 235), true);
-			info.Top.Set(178, 0);
-			info.Width.Set(0, 1f);
+			info = new RichText("", 0.76f, Bone, true);
+			info.Left.Set(24, 0);
+			info.Top.Set(212, 0);
+			info.Width.Set(-48, 1f);
 			root.Append(info);
 		}
 
@@ -58,19 +61,54 @@ namespace Terralayer.UI
 		{
 			base.Update(gameTime);
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
-			DungeonDifficulty shown = DifficultyTile.Hovered ?? lp.ChosenDifficulty;
-			string text = DifficultyDefs.Describe(shown);
-			if (Common.Speedrun.ChallengeWorld.Active)
-				text = "A challenge world always runs at Normal difficulty, the same for everyone.";
-			else if (DifficultyTile.Hovered == null)
-				text = $"Chosen: {DifficultyDefs.Tag(lp.ChosenDifficulty)}. {text} Your choice holds until you change it.";
+			bool challenge = Common.Speedrun.ChallengeWorld.Active;
+			DungeonDifficulty last = challenge ? DungeonDifficulty.Normal : lp.ChosenDifficulty;
+			DungeonDifficulty shown = DifficultyTile.Hovered ?? last;
+			string text = challenge
+				? Loc.T("A challenge world always runs at Normal difficulty. Click to descend.")
+				: DifficultyDefs.Describe(shown) + (DifficultyTile.Hovered == null ? Loc.T(" Last chosen: {0}.", DifficultyDefs.Tag(last)) : "");
 			info.SetText(text);
 			DifficultyTile.Hovered = null;
 			UIFactory.CaptureMouse(root);
 		}
 	}
 
-	/// <summary>One clickable difficulty: its icon, its name, and a frame in its colour when chosen.</summary>
+	/// <summary>A plain dark panel with a thin blood-red edge and the title.</summary>
+	public class GatePanel : UIElement
+	{
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			Rectangle r = GetDimensions().ToRectangle();
+			D.Rect(sb, new Rectangle(r.X + 6, r.Y + 8, r.Width, r.Height), Color.Black * 0.5f);
+			Royal.VGradient(sb, r, new Color(22, 14, 18), new Color(8, 5, 7), 8);
+			D.Border(sb, r, DifficultyUI.Blood * 0.8f, 1);
+			Utils.DrawBorderString(sb, Loc.T("Choose your descent"), new Vector2(r.X + 24, r.Y + 14), DifficultyUI.Bone, 1f);
+			D.Rect(sb, new Rectangle(r.X + 24, r.Y + 40, r.Width - 48, 1), DifficultyUI.Blood * 0.5f);
+		}
+	}
+
+	/// <summary>A small x that closes the window.</summary>
+	public class CloseX : UIElement
+	{
+		public CloseX(Action onClick)
+		{
+			OnLeftClick += (_, _) => {
+				SoundEngine.PlaySound(SoundID.MenuClose);
+				onClick?.Invoke();
+			};
+		}
+
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			Rectangle r = GetDimensions().ToRectangle();
+			Color c = IsMouseHovering ? Color.White : DifficultyUI.Bone * 0.6f;
+			var m = r.Center.ToVector2();
+			D.Line(sb, m + new Vector2(-6, -6), m + new Vector2(6, 6), c, 2f);
+			D.Line(sb, m + new Vector2(-6, 6), m + new Vector2(6, -6), c, 2f);
+		}
+	}
+
+	/// <summary>One difficulty: its icon, name and gold. One click remembers it and descends.</summary>
 	public class DifficultyTile : UIElement
 	{
 		public static DungeonDifficulty? Hovered;
@@ -90,37 +128,46 @@ namespace Terralayer.UI
 			return icons[(int)d].Value;
 		}
 
+		private bool Locked => Common.Speedrun.ChallengeWorld.Active && difficulty != DungeonDifficulty.Normal;
+
+		public override void MouseOver(UIMouseEvent evt)
+		{
+			base.MouseOver(evt);
+			if (!Locked)
+				SoundEngine.PlaySound(SoundID.MenuTick);
+		}
+
 		public override void LeftClick(UIMouseEvent evt)
 		{
 			base.LeftClick(evt);
-			if (Common.Speedrun.ChallengeWorld.Active)
+			if (Locked)
 				return;
-			Main.LocalPlayer.GetModPlayer<LegacyPlayer>().ChosenDifficulty = difficulty;
-			SoundEngine.PlaySound(SoundID.MenuTick);
+			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+			if (!Common.Speedrun.ChallengeWorld.Active)
+				lp.ChosenDifficulty = difficulty; // remembered for every descent after
+			ModContent.GetInstance<UISystem>().CloseAll();
+			SoundEngine.PlaySound(SoundID.MenuOpen);
+			lp.RequestEnterRun(1);
 		}
 
 		protected override void DrawSelf(SpriteBatch sb)
 		{
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
-			bool locked = Common.Speedrun.ChallengeWorld.Active;
-			bool chosen = (locked ? DungeonDifficulty.Normal : lp.ChosenDifficulty) == difficulty;
+			bool last = (Common.Speedrun.ChallengeWorld.Active ? DungeonDifficulty.Normal : lp.ChosenDifficulty) == difficulty;
+			bool hover = IsMouseHovering && !Locked;
 			if (IsMouseHovering)
 				Hovered = difficulty;
 			Rectangle r = GetDimensions().ToRectangle();
 			Color c = DifficultyDefs.Color(difficulty);
 
-			global::Terralayer.UI.Draw.Rect(sb, r, (chosen ? Color.Lerp(new Color(34, 32, 54), c, 0.28f) : new Color(34, 32, 54)) * 0.95f);
-			global::Terralayer.UI.Draw.Border(sb, r, chosen ? c : IsMouseHovering ? c * 0.6f : new Color(70, 68, 90), chosen ? 3 : 2);
+			D.Rect(sb, r, hover ? Color.Lerp(new Color(26, 18, 22), c, 0.12f) : new Color(18, 12, 15));
+			D.Border(sb, r, hover ? c : last ? c * 0.6f : new Color(56, 40, 44), hover || last ? 2 : 1);
 
 			Texture2D tex = Icon(difficulty);
-			float scale = Math.Min(64f / tex.Width, 64f / tex.Height) * (IsMouseHovering ? 1.08f : 1f);
-			Color tint = locked && difficulty != DungeonDifficulty.Normal ? Color.Gray * 0.5f : Color.White;
-			sb.Draw(tex, new Vector2(r.Center.X, r.Y + 44), null, tint, 0f, tex.Size() / 2f, scale, SpriteEffects.None, 0f);
-
-			string name = DifficultyDefs.Name(difficulty);
-			Utils.DrawBorderString(sb, name, new Vector2(r.Center.X, r.Bottom - 40), c, 0.9f, 0.5f);
-			string gold = $"{DifficultyDefs.Gold(difficulty):0.##}x gold";
-			Utils.DrawBorderString(sb, gold, new Vector2(r.Center.X, r.Bottom - 18), new Color(255, 215, 90), 0.72f, 0.5f);
+			float scale = Math.Min(56f / tex.Width, 56f / tex.Height);
+			sb.Draw(tex, new Vector2(r.Center.X, r.Y + 46), null, Locked ? Color.Gray * 0.4f : hover ? Color.White : new Color(200, 190, 190), 0f, tex.Size() / 2f, scale, SpriteEffects.None, 0f);
+			Utils.DrawBorderString(sb, DifficultyDefs.Name(difficulty), new Vector2(r.Center.X, r.Bottom - 50), c, 0.9f, 0.5f);
+			Utils.DrawBorderString(sb, Loc.T("{0:0.##}x gold", DifficultyDefs.Gold(difficulty)), new Vector2(r.Center.X, r.Bottom - 27), new Color(230, 200, 110), 0.7f, 0.5f);
 		}
 	}
 }

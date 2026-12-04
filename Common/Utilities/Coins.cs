@@ -92,7 +92,7 @@ namespace Terralayer.Common.Utilities
 		public static string PurseAndSafe(Player player)
 		{
 			long safe = InBanks(player);
-			return $"Purse: {Format(InPurse(player))}" + (safe > 0 ? $"   Safe: {Format(safe)}" : "");
+			return Loc.T("Purse: {0}", Format(InPurse(player))) + (safe > 0 ? Loc.T("   Safe: {0}", Format(safe)) : "");
 		}
 
 		/// <summary>
@@ -108,7 +108,7 @@ namespace Terralayer.Common.Utilities
 			foreach (Item[] bank in Banks(player))
 				foreach (Item i in bank)
 					if (ValueOf(i) > 0)
-						i.TurnToAir();
+						i.TurnToAir(fullReset: true);
 			PutInBank(player.bank3.item, total - take);
 			return take;
 		}
@@ -144,7 +144,7 @@ namespace Terralayer.Common.Utilities
 
 			for (int i = 0; i < 59; i++) {
 				if (ValueOf(player.inventory[i]) > 0)
-					player.inventory[i].TurnToAir();
+					player.inventory[i].TurnToAir(fullReset: true);
 			}
 
 			// Straight into the inventory: spawned coins would be left lying at the gate when the descent teleports you.

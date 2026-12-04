@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Классовая способность
+	OpenEstate.DisplayName: Открыть поместье
+}
+
+Conditions: {
+	Floor1: После открытия этажа 1
+	Floor2: После открытия этажа 2
+	Floor3: После открытия этажа 3
+	Floor4: После открытия этажа 4
+	Floor5: После открытия этажа 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Настройки Terralayer
+
+		TollPercent: {
+			Label: Пошлина Привратника (%)
+			Tooltip: Доля монет при себе, которую Привратник забирает при каждом спуске. Монеты в сейфе облагаются вдвое меньше. Льгота на пошлину снижает обе.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Доп. пошлина при закреплённой планировке (%)
+			Tooltip: Добавляется к пошлине, пока картограф держит планировку подземелья неизменной.
+		}
+
+		EnemyStrength: {
+			Label: Сила врагов в Глубинах
+			Tooltip: Умножает здоровье и урон врагов в Глубинах.
+		}
+
+		GoldMultiplier: {
+			Label: Множитель золота
+			Tooltip: Умножает бонусное золото с врагов, сундуков и комнат.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Настройки спидрана
+
+		WikiAddress: {
+			Label: Адрес вики
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Управляющий
+
+		TownNPCMood: {
+			Content: В поместье порядок, и у меня тоже.
+			NoHome: Управляющий без поместья? Найдите мне комнату, пожалуйста.
+			FarFromHome: Я далеко от дома.
+			DislikeCrowded: Здесь становится тесно.
+			HateCrowded: Слишком много людей в этом доме!
+			LoveSpace: Много места. Чудесно.
+			LikeNPC_Princess: Мне нравится {NPCName}.
+			Princess_LovesNPC: Мне нравится {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Привратник
+
+		TownNPCMood: {
+			Content: Дела идут. Люди всё спускаются.
+			NoHome: Даже привратнику нужны врата. Или хотя бы дверь.
+			FarFromHome: Я далеко от дома.
+			DislikeCrowded: Здесь становится тесно.
+			HateCrowded: Слишком много людей в этом доме!
+			LoveSpace: Много места. Чудесно.
+			LikeNPC_Princess: Мне нравится {NPCName}.
+			Princess_LovesNPC: Мне нравится {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Кузнец
+
+		TownNPCMood: {
+			Content: Горн горяч, молот тяжёл. Жизнь хороша.
+			NoHome: И куда мне прикажете ставить наковальню?
+			FarFromHome: Я далеко от дома.
+			DislikeCrowded: Здесь становится тесно.
+			HateCrowded: Слишком много людей в этом доме!
+			LoveSpace: Много места. Чудесно.
+			LikeNPC_Princess: Мне нравится {NPCName}.
+			Princess_LovesNPC: Мне нравится {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Ткачиха рун
+
+		TownNPCMood: {
+			Content: Нити сегодня спокойны.
+			NoHome: Я не могу ткать без стен вокруг.
+			FarFromHome: Я далеко от дома.
+			DislikeCrowded: Здесь становится тесно.
+			HateCrowded: Слишком много людей в этом доме!
+			LoveSpace: Много места. Чудесно.
+			LikeNPC_Princess: Мне нравится {NPCName}.
+			Princess_LovesNPC: Мне нравится {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Целительница
+
+		TownNPCMood: {
+			Content: Все залатаны. Пока что.
+			NoHome: Целительница без лазарета — просто человек с бинтами.
+			FarFromHome: Я далеко от дома.
+			DislikeCrowded: Здесь становится тесно.
+			HateCrowded: Слишком много людей в этом доме!
+			LoveSpace: Много места. Чудесно.
+			LikeNPC_Princess: Мне нравится {NPCName}.
+			Princess_LovesNPC: Мне нравится {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Картограф
+
+		TownNPCMood: {
+			Content: Всё ровно там, где я нарисовала.
+			NoHome: Я бы нарисовала себе дом, но так это, кажется, не работает.
+			FarFromHome: Я далеко от дома.
+			DislikeCrowded: Здесь становится тесно.
+			HateCrowded: Слишком много людей в этом доме!
+			LoveSpace: Много места. Чудесно.
+			LikeNPC_Princess: Мне нравится {NPCName}.
+			Princess_LovesNPC: Мне нравится {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Торговец
+	Herald.DisplayName: Герольд
+	LostAngler.DisplayName: Рыбак
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Тайная сфера
+	SpiritWolf.DisplayName: Призрачный волк
+	WaveOmen.DisplayName: Знамение волны
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Запечатанный мешочек с руной
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Осколок заточки
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Осколок пути
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Грамота спелеолога
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Руна стойкости
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Руна жизненной силы
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Руна быстроты
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Руна защиты
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Руна обновления
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Руна ярости
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Руна зефира
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Руна сосредоточенности
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Руна удачи
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Руна шипов
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Руна жатвы
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Руна расщепления
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Руна углей
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Руна мороза
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Руна бури
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Вампирическая руна
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Руна звездопада
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Руна улья
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Руна яда
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Руна Мидаса
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Руна землетрясения
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Карта этажа
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Классовая грамота
+		Tooltip: ""
+	}
+}

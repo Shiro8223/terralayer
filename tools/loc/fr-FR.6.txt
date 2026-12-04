@@ -1,0 +1,222 @@
+1126|{0} {^0:modificateur;modificateurs}
+1127|[c/FFD24A:Or trouvé : +{0:0} %]
+1128|{0} de la voie {1}
+1129|Héritier {0}
+1130|VOUS ÊTES TOMBÉ
+1131|Ci-gît {0}, {1}  -  génération {2}
+1132|Tombé à l'étage {0} : {1}
+1133|Tombé hors des Profondeurs
+1134|{0}   |   Salles nettoyées : {1}   |   Gardiens terrassés : {2}
+1135|[c/FFD75A:Chaque pièce rentre au domaine : {0}]
+1136|   |   Coffre-fort intact : {0}
+1137|BOURSE
+1138|COFFRE
+1139|Partir
+1140|Réafficher ({0})
+1141|Accepter
+1142|Tableau plein
+1143|Aucune quête jurée pour l'instant. Prenez un avis sur le tableau ; il reste ici, d'un héritier à l'autre, jusqu'à ce que vous le réclamiez ou l'abandonniez.
+1144|Réclamer
+1145|Abandonner
+1146|QUÊTES JURÉES  {0}/{1}
+1147|QUÊTES JURÉES
+1148|AVIS AFFICHÉS
+1149|LE TABLEAU DES QUÊTES DU HÉRAUT
+1150|RANG D'AVENTURIER
+1151|{0} XP  |  le rang le plus élevé
+1152|{0} / {1} XP
+1153|Suivant : {0}  -  {1}
+1154|Quêtes accomplies : {0}
+1155|+{0} XP
+1156|RANG SUPÉRIEUR !
+1157|{0} : {1}\nEnsuite, {2} ({3} XP) : {4}
+1158|Unique :
+1159|Accomplie ! Réclamez votre récompense.
+1160|Unique : n'occupe aucun emplacement de quête. Progression : {0}/{1}
+1161|Meilleure descente jusqu'ici : {0}/{1}
+1162|Progression : {0}/{1}
+1163|En cours : jugée pendant vos descentes.
+1164|{0} XP d'aventurier : augmente votre rang d'aventurier
+1165|CHANGER DE CLASSE
+1166|CHANGEUR DE CLASSE
+1167|Voie {0}  -  classe secrète
+1168|Voie {0}  -  rang {1}
+1169|ÉQUIPEMENT
+1170|PASSIF
+1171|CAPACITÉ [{0}]  {1}
+1172|COMMENCE AVEC
+1173|FRAIS
+1174|Garde votre nom, vos traits et votre génération.
+1175|{0} {^1:récompense de salle en attente;récompenses de salle en attente}\nCliquez pour choisir
+1176|Choisissez une récompense  -  {0} en attente
+1177|Choisissez une récompense
+1178|CHOISIR
+1179|Récompenses de salle en sourdine : elles attendront dans le coffre doré, en bas à droite. Cliquez dessus pour choisir.
+1180|Récompenses de salle réactivées : elles apparaîtront à chaque salle nettoyée.
+1181|Réactiver : les récompenses apparaissent à chaque salle nettoyée
+1182|Mettre en sourdine : les récompenses attendent dans un coffre (en bas à droite) jusqu'à ce que vous soyez prêt
+1183|Plus tard
+1184|RÉCEPTACLES
+1185|RUNES
+1186|TOUT DÉLIER ({0})
+1187|DÉLIER {0}
+1188|INSCRIRE
+1189|Tout délier ({0})
+1190|Délier {0}
+1191|La forge runique extrait {0} ({1} {^2:éclat de voie;éclats de voie}).
+1192|Rune {1} {0}
+1193|Vous n'avez aucune arme dans votre barre d'accès rapide et ne portez aucune armure.
+1194|{0}  |  {1}/{2} emplacements
+1195|[c/5AF064:{0} %] : [c/FF5A5A:{1} %]   {2}
+1196|Vous ne portez aucune rune pour : {0}. Trouvez-en dans les Profondeurs, ou achetez-en à la tisseuse de runes ou à un colporteur.
+1197|armure
+1198|arme
+1199|{0} : gravée au feu. ({1} % de chances tenues)
+1200|{0} : fendue par la chaleur et brisée. ({1} % de chances d'échec)
+1201|Apportez une arme ou portez une armure pour inscrire.
+1202|Aucune rune inscrite
+1203|{0} : {1}/{2} emplacements
+1204|DÉLIÉES x{0}
+1205|DÉLIÉE
+1206|INSCRITES x{0}
+1207|INSCRITE
+1208|BRISÉES x{0}
+1209|BRISÉE
+1210|{0} INSCRITES  |  {1} BRISÉES
+1211|Tous les emplacements sont pleins. Déliez des runes pour faire de la place : elles sont extraites au hasard, un éclat de voie chacune.
+1212|Éclats de voie : {0}
+1213|Déposez-la sur un emplacement lumineux
+1214|{0} {^1:rune préparée;runes préparées} : cliquez sur l'une d'elles dans son emplacement pour la reprendre
+1215|Faites glisser des runes sur les emplacements lumineux pour en placer plusieurs à la fois
+1216|[c/{0}:{1}] [c/5AF064:{2} %]
+1217|FORGE RUNIQUE DE CAMPAGNE
+1218|LA FORGE RUNIQUE
+1219|PRÉPARÉE
+1220|Améliorations
+1221|Classes
+1222|Secrets
+1223|ARBRE DE COMPÉTENCES FAMILIAL
+1224|Vainquez l'Impératrice diurne avec chacune de ses quatre classes ({0}/4).
+1225|Quête secrète :
+1226|Nécessite la classe {0}.
+1227|Nécessite le trophée du gardien de l'étage {0}.
+1228|Remportez le trophée du gardien de l'étage {0} pour révéler cette classe.
+1229| {0} quitte la réserve d'héritiers (cliquez dessus dans l'arbre de compétences pour la remettre).
+1230|La classe {0} est débloquée ! Les futurs héritiers pourront être {1}.{2}
+1231|Déjà maîtrisée.
+1232|Construisez d'abord : {0}.
+1233|Apprenez d'abord {0}.
+1234|AMÉLIORATIONS
+1235|CLASSES
+1236|La voie {0}
+1237|Passif
+1238|Capacité
+1239|SECRETS
+1240|Rien de découvert... pour l'instant
+1241|MAISON {0}
+1242|Génération
+1243|Appris
+1244|{0} niveaux d'amélioration
+1245|Réserve d'héritiers
+1246|{0} classes
+1247|Tout ici est partagé par chaque héritier.
+1248|MAÎTRISÉE
+1249|Maîtrisée.
+1250|Nécessite {0} (à bâtir sur la propriété).
+1251|Nécessite {0}.
+1252|Niveau suivant : {0}. Cliquez pour apprendre.
+1253|Effet
+1254|Niveau
+1255|Bâtiment
+1256|Murmure
+1257|Indice
+1258|Scellée. Aucun or ne l'ouvre : elle se révèle quand sa quête est accomplie.
+1259|Débloquer
+1260|Cachée.
+1261|Voie
+1262|{0}, classe secrète (rang {1})
+1263|{0}, rang {1}
+1264|Armure
+1265| (pas de bonus d'ensemble dans Terralayer)
+1266|Accessoires
+1267|Commence avec
+1268|Dans la réserve d'héritiers. Cliquez pour la retirer.
+1269|Hors de la réserve d'héritiers. Cliquez pour la remettre.
+1270|Débloquer pour {0}. Cliquez pour acheter.
+1271|La forge
+1272|Établi du bricoleur
+1273|Comptoir
+1274|RÂTELIER
+1275|Entièrement affinée
+1276|Vous ne portez aucune arme.
+1277|FRAPPER L'ENCLUME
+1278|[c/{0}:{1} éclats (vous en avez {2})]   [c/FFD75A:{3}]
+1279|RECETTES
+1280|Prêt à fusionner
+1281|Rien à fusionner pour l'instant
+1282|Vous en avez une partie
+1283|Prêt
+1284|{0}/{1} pièces
+1285|FUSIONNER
+1286|Les étagères sont vides : votre sac ne contient aucune arme, armure ou accessoire en trop. (L'équipement porté, l'objet en main, les favoris et votre arme de classe ne sont jamais proposés.)
+1287|[i:{0}] [c/E6B4FF:{1} éclats d'affinage]
+1288|LA FORGE
+1289|Choisissez une arme sur le râtelier.
+1290|ENTIÈREMENT AFFINÉE
+1291|Le forgeron n'a plus rien à apprendre à cette lame.
+1292|Dégâts d'affinage +{0:0} %  ->  +{1:0} %
+1293|À +{0}, elle peut évoluer en {1} (évoluer la ramène à +0).
+1294|{0} éclats
+1295|{0}/{1} éclats
+1296|{0} (trop cher)
+1297|Rien à bricoler pour l'instant : trouvez des accessoires qui se combinent.
+1298|Coûte {0} éclats d'affinage et {1}   |   les pièces sont consommées ; le résultat reçoit un nouveau modificateur
+1299|Il vous manque les pièces marquées en rouge.
+1300|NOUS ACHETONS ARMES, ARMURES ET ACCESSOIRES EN TROP
+1301|Le forgeron les fusionne en {0}.
+1302|{0} vendu pour {1}.
+1303|Demande d'un code au wiki...
+1304|En attente de votre approbation sur le site...
+1305|Défis de speedrun
+1306|Lié au wiki en tant que [c/6EE6FF:{0}].
+1307|Non lié à un compte du wiki. Vous pouvez quand même jouer et enregistrer un défi ; liez-le pour soumettre vos parties.
+1308|Ce monde est lié à [c/FFD750:{0}] (graine {1}, {2}).
+1309|Votre chrono démarre à votre première descente. Parlez au Portier quand vous êtes prêt.
+1310|La tentative de ce monde est terminée.
+1311|Tentative en cours : {0}.
+1312|Chargement des défis depuis le wiki...
+1313|Aucun défi en cours pour le moment. Consultez la page Speedruns du wiki.
+1314|n'importe quelle classe
+1315|Commencer ce défi
+1316|{0} Enregistrer ma tentative en ligne
+1317|L'enregistrement envoie votre compte lié, ce défi et des points de contrôle pendant que vous jouez (étages atteints, gardiens terrassés, une mort, l'arrivée). Il est requis pour le statut Vérifié. Votre partie est enregistrée de toute façon ; rien d'autre n'est envoyé tant que vous ne soumettez pas.
+1318|Lier le compte du wiki
+1319|Délier ce jeu
+1320|{0} est verrouillé dans ce monde. Chaque étage sera généré à partir de la graine {1}. Votre chrono démarre à votre première descente.
+1321|Liez votre compte du wiki
+1322|1. Ouvrez la page de liaison du wiki et connectez-vous avec Steam.
+1323|2. Saisissez ce code :
+1324|Votre identité Steam est vérifiée par le site, jamais envoyée par le jeu. Le jeu ne reçoit qu'un jeton de liaison, stocké dans son propre fichier dans votre dossier Terraria (dans aucune sauvegarde). Vous pouvez le révoquer sur le site à tout moment.
+1325|Annuler
+1326|Le code a expiré. Annulez et réessayez.
+1327|Lié au wiki en tant que {0}.
+1328|Le code n'est plus valide. Annulez et réessayez.
+1329|Aucune partie de défi
+1330|DÉFI TERMINÉ
+1331|PARTIE TERMINÉE
+1332|Temps  [c/FFFFFF:{0}]     Étages nettoyés  [c/FFFFFF:{1}]     Morts  [c/FFFFFF:{2}]
+1333|[c/FF9A6A:Non éligible au classement : {0}.] Vous pouvez quand même la soumettre à votre profil.
+1334|Cette tentative n'a pas été enregistrée en ligne, une partie soumise attendra donc une vérification avant d'être classée.
+1335|La soumission envoie : votre compte du wiki lié, ce défi, le journal de partie (étages, salles, gardiens, bienfaits, la mort s'il y en a une, et les temps), le nom et la classe de votre héritier et votre équipement final. Rien d'autre de votre ordinateur. Vous pouvez continuer à jouer normalement dans tous les cas.
+1336|[c/6EE66E:Soumise et vérifiée.] Elle figure au classement.
+1337|[c/FFD750:Soumise : en attente de vérification.] {0}
+1338|[c/FF8080:Le wiki a rejeté cette partie :] {0}
+1339|Liez le compte pour soumettre
+1340|Envoi...
+1341|Soumettre la partie
+1342|Ne pas soumettre
+1343|Envoi...
+1344|[c/6EE66E:Vérifiée !] {0}
+1345|[c/FFD750:Reçue, en attente de vérification.] {0}
+1346|[c/FF8080:Rejetée :] {0}
+1347|[c/FF8080:Non envoyée :] {0} (Rien n'est perdu : réessayez quand vous voulez avec /speedrun result.)

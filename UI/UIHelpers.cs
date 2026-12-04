@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -119,6 +120,10 @@ namespace Terralayer.UI
 		private readonly float scale;
 		private readonly Color color;
 		private readonly bool wrap;
+		/// <summary>Draw with vanilla's dark shadow (light text on dark panels). Off for ink on parchment.</summary>
+		public bool Shadow = true;
+		/// <summary>1.3.4: 0-1, for fading in. Coloured words and the shadow fade with it.</summary>
+		public float Opacity = 1f;
 
 		public RichText(string text, float scale, Color color, bool wrap)
 		{
@@ -130,11 +135,51 @@ namespace Terralayer.UI
 
 		public void SetText(string value)
 		{
-			if (value == text)
+			if (value == text && parsedCulture == Terraria.Localization.Language.ActiveCulture?.Name)
 				return;
 			text = value ?? "";
-			snippets = ChatManager.ParseMessage(text, color).ToArray();
+			parsedCulture = Terraria.Localization.Language.ActiveCulture?.Name;
+			// 1.3.4: through Loc.T (idempotent for text already translated), so text set while the mod loads
+			// follows the language once it's known, and after a language change.
+			snippets = ChatManager.ParseMessage(global::Terralayer.Common.Utilities.Loc.T(text), color).ToArray();
+			outline = null;
 			Measure();
+		}
+
+		private string parsedCulture;
+
+		private TextSnippet[] outline;
+
+		/// <summary>
+		/// A copy of the text for the outline pass: bright coloured words in black, everything else invisible. Empty
+		/// when there's nothing bright to outline, or when the text holds item icons (their widths wouldn't match).
+		/// </summary>
+		private TextSnippet[] BuildOutline()
+		{
+			bool any = false;
+			var copy = new TextSnippet[snippets.Length];
+			for (int i = 0; i < snippets.Length; i++) {
+				TextSnippet s = snippets[i];
+				if (s.GetType() != typeof(TextSnippet))
+					return System.Array.Empty<TextSnippet>();
+				Color c = s.Color;
+				bool bright = c != color && (0.299f * c.R + 0.587f * c.G + 0.114f * c.B) / 255f > 0.55f;
+				any |= bright;
+				copy[i] = new ExactSnippet(s.Text, bright ? Color.Black : Color.Transparent, s.Scale);
+			}
+			return any ? copy : System.Array.Empty<TextSnippet>();
+		}
+
+		/// <summary>
+		/// A snippet drawn in exactly its colour. Vanilla's snippets pass through ChatManager.WaveColor, which forces
+		/// the alpha opaque, so the "invisible" ordinary words of the outline pass came out black and the whole line
+		/// got outlined, not just the coloured word.
+		/// </summary>
+		private class ExactSnippet : TextSnippet
+		{
+			public ExactSnippet(string text, Color color, float scale) : base(text, color, scale) { }
+
+			public override Color GetVisibleColor() => Color;
 		}
 
 		private DynamicSpriteFont Font => FontAssets.MouseText.Value;
@@ -164,9 +209,86 @@ namespace Terralayer.UI
 
 		protected override void DrawSelf(SpriteBatch spriteBatch)
 		{
+			if (parsedCulture != Terraria.Localization.Language.ActiveCulture?.Name)
+				SetText(text);
 			CalculatedStyle d = GetInnerDimensions();
-			ChatManager.DrawColorCodedStringWithShadow(spriteBatch, Font, snippets, new Vector2(d.X, d.Y + 2), 0f, Vector2.Zero,
-				new Vector2(scale), out _, wrap ? d.Width : -1f);
+			if (Opacity <= 0.01f)
+				return;
+			if (Opacity < 0.99f && Shadow) {
+				// Fading: the same text with every colour (and the shadow) scaled down. Vanilla's own pass would
+				// force each coloured word back to full opacity.
+				var faded = new TextSnippet[snippets.Length];
+				for (int i = 0; i < snippets.Length; i++) {
+					TextSnippet s = snippets[i];
+					faded[i] = s.GetType() == typeof(TextSnippet) ? new ExactSnippet(s.Text, s.Color * Opacity, s.Scale) : s;
+				}
+				var at = new Vector2(d.X, d.Y + 2);
+				ChatManager.DrawColorCodedStringShadow(spriteBatch, Font, faded, at, Color.Black * Opacity, 0f, Vector2.Zero, new Vector2(scale), wrap ? d.Width : -1f);
+				ChatManager.DrawColorCodedString(spriteBatch, Font, faded, at, Color.White * Opacity, 0f, Vector2.Zero, new Vector2(scale), out _, wrap ? d.Width : -1f);
+				return;
+			}
+			if (Shadow)
+				ChatManager.DrawColorCodedStringWithShadow(spriteBatch, Font, snippets, new Vector2(d.X, d.Y + 2), 0f, Vector2.Zero,
+					new Vector2(scale), out _, wrap ? d.Width : -1f);
+			else {
+				// 1.3.4: ink text has no shadow, but a bright coloured word in it (a yellow "Expert", a red "Master")
+				// gets a black outline so it stays legible on parchment.
+				var pos = new Vector2(d.X, d.Y + 2);
+				if (outline == null)
+					outline = BuildOutline();
+				if (outline.Length > 0)
+					foreach (Vector2 o in new[] { new Vector2(-1.5f, 0), new Vector2(1.5f, 0), new Vector2(0, -1.5f), new Vector2(0, 1.5f) })
+						ChatManager.DrawColorCodedString(spriteBatch, Font, outline, pos + o, Color.White, 0f, Vector2.Zero, new Vector2(scale), out _, wrap ? d.Width : -1f);
+				ChatManager.DrawColorCodedString(spriteBatch, Font, snippets, pos, Color.White, 0f, Vector2.Zero,
+					new Vector2(scale), out _, wrap ? d.Width : -1f);
+			}
+		}
+	}
+
+	/// <summary>
+	/// 1.3.4: clips drawing to a rectangle (UI space) for reveal and roll animations. Clips nest: an inner one is cut
+	/// to the outer one, and ending it puts the outer one back. The active clips are kept on our own stack rather than
+	/// read back from the graphics device: with deferred sprite batches the device's state lags behind (it's only set
+	/// when a batch flushes), so an inner clip used to "restore" no clip at all and everything drawn after it (a
+	/// chart's text, say) escaped the roll-up.
+	/// </summary>
+	public static class Clip
+	{
+		private static readonly RasterizerState Scissor = new() { CullMode = CullMode.None, ScissorTestEnable = true };
+		private static readonly Stack<Rectangle> stack = new();
+		private static (Rectangle scissor, RasterizerState raster) outside;
+
+		public static (Rectangle scissor, RasterizerState raster) Begin(SpriteBatch sb, Rectangle ui)
+		{
+			GraphicsDevice gd = sb.GraphicsDevice;
+			if (stack.Count == 0)
+				outside = (gd.ScissorRectangle, gd.RasterizerState);
+			sb.End();
+			Vector2 tl = Vector2.Transform(new Vector2(ui.X, ui.Y), Main.UIScaleMatrix);
+			Vector2 br = Vector2.Transform(new Vector2(ui.Right, ui.Bottom), Main.UIScaleMatrix);
+			var r = new Rectangle((int)tl.X, (int)tl.Y, Math.Max(0, (int)(br.X - tl.X)), Math.Max(0, (int)(br.Y - tl.Y)));
+			r = Rectangle.Intersect(r, gd.Viewport.Bounds);
+			if (stack.Count > 0)
+				r = Rectangle.Intersect(r, stack.Peek());
+			stack.Push(r);
+			gd.ScissorRectangle = r;
+			sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Scissor, null, Main.UIScaleMatrix);
+			return outside;
+		}
+
+		public static void End(SpriteBatch sb, (Rectangle scissor, RasterizerState raster) saved)
+		{
+			sb.End();
+			if (stack.Count > 0)
+				stack.Pop();
+			if (stack.Count > 0) {
+				sb.GraphicsDevice.ScissorRectangle = stack.Peek();
+				sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Scissor, null, Main.UIScaleMatrix);
+				return;
+			}
+			sb.GraphicsDevice.ScissorRectangle = outside.scissor;
+			RasterizerState raster = outside.raster != null && !outside.raster.ScissorTestEnable ? outside.raster : RasterizerState.CullCounterClockwise;
+			sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, raster, null, Main.UIScaleMatrix);
 		}
 	}
 

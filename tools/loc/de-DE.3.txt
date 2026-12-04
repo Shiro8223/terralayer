@@ -1,0 +1,225 @@
+451|benötigt Verfeinerung +{0}; die Verfeinerung wird beim Entwickeln auf +0 zurückgesetzt
+452|Kann sich entwickeln zu {0} ({1})
+453|Im Laden gekauft: kann nicht in eine andere Waffe verschmolzen werden
+454|Ersatz: wird weggelegt, wenn deine eigene Kopie auftaucht. Kann nicht verschmolzen oder verkauft werden.
+455|Startwaffe: gehört deinem Erben. Kann nicht verkauft werden.
+456|  Rune: {0} ({1}): {2}
+457|  Leerer Runensockel
+458|Hebe eine gefundene Kopie auf, um sie zu verschmelzen (+1 Verfeinerung)
+459|{0} % Erfolg : {1} % Fehlschlag
+460|Ernte
+461|Angriffe schleudern zusätzlich eine Dämonensense
+462|Spaltung
+463|Angriffe teilen sich in zusätzliche Geschosse
+464|Glut
+465|Treffer setzen Feinde in Brand und können in Feuerbälle bersten
+466|Frost
+467|Treffer verursachen Frostbrand und verlangsamen Feinde
+468|Sturm
+469|Treffer können Blitze auf nahe Feinde überspringen lassen
+470|Treffer heilen dich
+471|Sternenfall
+472|Treffer können fallende Sterne herabrufen
+473|Stock
+474|Treffer können Bienen freisetzen
+475|Gift
+476|Treffer vergiften Feinde
+477|Midas
+478|Treffer vergolden Feinde: Sie lassen mehr Gold fallen
+479|Beben
+480|Jeder 4. Treffer bricht in einer Explosion aus
+481|Angriffe schleudern eine Dämonensense ({0} % Schaden)
+482|Feuert {0} zusätzliche(s) Geschoss(e) ({1} % Schaden)
+483|Entzündet Feinde; {0} % Chance auf einen Feuerball
+484|Frostbrand und Verlangsamung; {0} % Chance auf einen Eisblitz
+485|{0} % Chance, auf {1} Feinde überzuspringen
+486|Heilt {0:0.#} % des verursachten Schadens
+487|{0} % Chance, einen fallenden Stern herabzurufen
+488|{0} % Chance, Bienen freizusetzen
+489|Verseucht Feinde
+490|Vergiftet Feinde
+491|Vergoldet Feinde für {0} s (mehr Münzen)
+492|Jeder 4. Treffer explodiert ({0} % Schaden)
+493|Nicht genug Ladung
+494|Bollwerk!
+495|Hinterhalt!
+496|Raserei!
+497|Die Arena hält dich fest
+498|Noch keine anderen erkundeten Räume
+499|Wähle einen Raum auf der Karte
+500|Deine Ladung ist bereits voll
+501|+{0} Ladung
+502|Wegsplitter funktionieren nur in den Tiefen
+503|Der Riss öffnet sich nicht, solange dieser Raum versiegelt ist
+504|Noch keine anderen gesäuberten Räume
+505|Wähle einen gesäuberten Raum auf der Karte
+506|Der Riss öffnet sich ...
+507|Der Riss bricht zusammen
+508|Der Raum versiegelt sich: Der Riss bricht zusammen
+509|Dieser Raum ist nicht mehr erreichbar
+510|Du trägst keinen Wegsplitter mehr
+511|Getroffen! Der Riss bricht zusammen
+512|Noch nichts zum Zurückspulen
+513|Die Zeit lässt sich hier nicht beugen
+514|Es gibt noch keinen Erben, von dem man sprechen könnte.
+515|Komm wieder, wenn du zu Hause bist und atmest.
+516|Das ist eine Angelegenheit der Heimstatt. Such mich zu Hause auf.
+517|{0} war noch kein einziges Mal unten. Wovon zurücktreten? Erst ein Abstieg.
+518|{0} zog sich nach {1} {^2:Abstieg;Abstiegen} auf das Anwesen zurück
+519|{0} hängt die Ausrüstung an den Nagel. Der nächste Erbe behält Münzen und Runen und nimmt {1} {^2:Segnung;Segnungen} in seinen ersten Abstieg mit.
+520|Die Herolde haben dieses Schreiben verlegt. Sag es dem Entwickler!
+521|Die Herolde geben dir deine Gebühr zurück.
+522|Dieses Schreiben ist leer.
+523|Die Umschulung zum {0} kostet {1}.
+524|{0} schult um zum {1}.
+525|Der Haken rutscht ab!
+526|Klassenwaffe
+527|Stelle 35 % deines Lebens wieder her (+{0}).
+528|Stelle 50 Fähigkeitsladung wieder her.
+529|Stelle 20 % Leben (+{0}) und 30 Fähigkeitsladung wieder her.
+530|Stelle jetzt 10 % Leben wieder her und regeneriere dann 30 Sekunden lang.
+531|Stelle {0} Fähigkeitsladung wieder her und lade danach {1} Minuten lang doppelt so schnell auf.
+532|5 Minuten lang Gut genährt (kleiner Bonus auf die meisten Werte) und 15 % Leben wiederherstellen.
+533|Ein {0} für später.
+534|2 Minuten lang Eisenhaut (+8 Verteidigung) und 15 % Leben wiederherstellen.
+535|Schmiede deine {0} um: ein neuer Modifikator, der beste aus drei Würfen. Verfeinerung und Runen bleiben.
+536|{0}: {1} für den Rest dieses Abstiegs.
+537|Zwei {0} und ein zufälliger Stärkungstrank.
+538|Stelle dein gesamtes Leben, Mana und deine Fähigkeitsladung wieder her.
+539|Ein Accessoire: {0}.
+540|Eine neue Waffe für deinen Pfad: {0}.
+541|{0} doppelt: {1}, zwei Stapel.
+542|Ein Runenstein, eher als sonst selten.
+543|Ein Rüstungsteil aus größerer Tiefe, mit bereits eingeschriebener Rune.
+544|Ein Accessoire von der nächsten Ebene: {0}.
+545|Drinnen klappert etwas. Eine Rune, tiefere Ausrüstung, Gold, ein Segen ... oder eine Falle.
+546|Eine Rune von seltener Qualität oder besser.
+547|Drei zufällige Segen für diesen Abstieg.
+548|Deine {0} erhält eine volle Verfeinerungsstufe.
+549|Eine Waffe aus einer tieferen Stufe: {0}.
+550|Deine {0} entwickelt sich sofort zu {1} (Verfeinerung wird auf +0 gesetzt; Seltenheit und Runen bleiben).
+551|Deine {0} erhält zwei Verfeinerungsstufen.
+552|Fünf zufällige Segen für diesen Abstieg.
+553|Eine legendäre Rune.
+554|{0} (Ebene {1})
+555|Diese Wahl lässt scheitern: {0} (keine Segen auf jenem Abstieg).
+556|Könnte scheitern lassen: {0}. Der Vorrat enthält manchmal Segen.
+557|Diese Wahl lässt scheitern: {0} (deine Waffe entwickelt sich).
+558|Mit dieser Waffe zu kämpfen lässt scheitern: {0} (nur Startwaffe).
+559|Erhöht die Seltenheit deiner Klassenwaffe.
+560|Deine {0} steigt von {1} auf {2}
+561| (+{0} {^1:Runenplatz;Runenplätze}).
+562|Eine Kopie deiner {0}. Sie ist bereits voll verfeinert.
+563|Eine Kopie
+564|{0} Kopien
+565|{0} deiner {1} zum Verschmelzen (+{2} {^3:Verschmelzung;Verschmelzungen}
+566|; jetzt {0}/{1} bis Stufe {2}).
+567|Auf +{0} verfeinert!
+568|Du erhältst {0}.
+569| für diesen Abstieg.
+570|Gesegnet:
+571|Das Umschmieden fand nichts Besseres.
+572|Umgeschmiedet: {0}.
+573|{0} steigt auf zu {1}!
+574|Der Vorrat enthält: {0}!
+575|Der Vorrat enthält {0}!
+576|Der Vorrat verschüttet {0}!
+577|Es war eine Falle! Ein Champion bricht aus dem Vorrat hervor. Besiege ihn für eine starke Waffe.
+578|Die Runenweberin hat neue Runen auf Lager.
+579|{0} hebt eine Ersatz-{1} auf.
+580|Verschmolzen! {0} +{1} ({2})
+581|Deine eigene {0} ist zurück: Der Ersatz wird weggelegt
+582|Geschmiedet! {0} (Stufe {1})
+583|Runen verschmolzen! ({0} % Chance)
+584|{0} entwickelt sich zu {1}!
+585|Halte zuerst eine Terralayer-Waffe (eine aus den Tiefen) in deiner Schnellleiste.
+586|{0} ist die letzte Stufe seiner Linie: Es gibt nichts, wozu es sich entwickeln könnte.
+587|Zweiter Atem!
+588| (Ebene {0}: {1})
+589|Schalte diese Klasse zuerst frei.
+590|Mindestens eine Klasse des Pfades {0} muss im Erbenpool bleiben.
+591|Mindestens eine Klasse muss im Erbenpool bleiben.
+592|Die Herolde wollen zuerst ihre Gebühr.
+593|Die Herolde verfolgen die Blutlinie: Drei Erben der Klasse {0} treten vor.
+594|Generation {0}: {1}, {2}, übernimmt den Familiennamen.
+595|Wähle zuerst deinen Erben.
+596|{0} aus deinem Geldbeutel ({1} %)
+597|{0} aus deinem Tresor ({1} %)
+598|Der Torwächter nimmt {0} als Wegzoll.
+599|Segnungen begleiten dich:
+600|Ebene {0}: {1}. {2}
+601|Neue Räume bleiben versiegelt, bis der Raum, in dem du bist, gesäubert ist, aber du kannst dich immer in erkundete Räume zurückziehen. Finde die Arena des Wächters. Rechtsklicke auf Risse, um zu reisen.
+602|Die Karte der Kartografin enthüllt diese Ebene.
+603|Deine Karte von Ebene {0} füllt sich von selbst: jeder Raum und jeder Riss.
+604|Eine Ecke der Karte will nicht bei einer Farbe bleiben. Irgendwo auf dieser Ebene wartet ein prismatischer Riss ...
+605|DIE TIEFEN SIND BEZWUNGEN! {0} kehrt als Legende zurück. (+{1} Ruhmesbonus)
+606|{0} kehrt siegreich heim. (+{1} Heimkehrbonus)
+607|{0} zieht sich mit allem, was getragen wird, in die Heimstatt zurück.
+608|Besiege zuerst den Wächter
+609|Keine Flucht mitten im Kampf!
+610|Säubere diesen Raum, um woandershin zu gehen (erkundete Räume bleiben offen)
+611|Erneut rechtsklicken, um den Abstieg abzubrechen
+612|Der Blutaltar trinkt tief und gewährt eine mächtige Rune.
+613|Der Altar des Glücks verlangt {0}.
+614|Der Altar des Glücks nimmt deine Gabe an.
+615|Der Altar des Wandels formt dich um: Deine Fähigkeit ist jetzt {0}.
+616|Der irrende Schrein schleudert dich woandershin ...
+617|Der Schrein der Prüfungen beschwört einen Champion. Beweise dich.
+618|Die Heilquelle stellt dich wieder her.
+619|Der Schrein des Spielers will einen Einsatz von mindestens {0}.
+620|Das Glück lächelt! Du gewinnst {0}.
+621|Der Schrein verschlingt deine {0}.
+622|Halte eine Waffe (unter maximaler Verfeinerung), um sie dem Schrein darzubieten.
+623|{0} wird auf +{1} verfeinert.
+624|Trophäe erhalten: Wächter von {0}! (+2 % Schaden, +10 max. Leben, dauerhaft)
+625|Wanderer
+626|3 Questplätze; Quests bis 3 Sterne.
+627|Späher
+628|Experten-Quests erscheinen; +10 % Questgold.
+629|Pfadfinder
+630|Ein 4. Questplatz, 4-Sterne-Quests und ein 6. Aushang.
+631|Vorhut
+632|Meister-Quests erscheinen; +30 % Questgold.
+633|Champion
+634|Ein 5. Questplatz, legendäre Quests und ein 7. Aushang.
+635|Held
+636|Quest-Runen sind eine Güte feiner; +55 % Questgold.
+637|Legende
+638|Jede Quest zahlt einen zusätzlichen Segen; +75 % Questgold.
+639|Einzigartige Quest angenommen: {0}. Sie belegt keinen deiner Questplätze.
+640|Quest angenommen: {0} ({1})
+641|Quest abgebrochen: {0}.
+642|Der Herold will ein paar Gold, um das Brett neu zu bestücken.
+643|Belohnung für {0} erhalten: {1}. [c/FFD75A:+{2} Abenteurer-EP]
+644|Abenteurerrang aufgestiegen! Du bist jetzt {0} (Rang {1}): {2}
+645|Ein einzigartiger Aushang hängt am Brett des Herolds: {0}.
+646|{0} abgeschlossen: {1} ({2})! Kehre zum Herold zurück, um deine Belohnung abzuholen.
+647|Einzigartige Quest
+648|Quest
+649|die Startwaffe deines Erben
+650|Novize
+651|Adept
+652|Veteran
+653|Heldenhaft
+654|Kopfgeld: Wächter von {0}
+655|Der Purist
+656|Unberührbar
+657|Schneller Abstieg
+658|Der Asket
+659|Abstinenzler
+660|Hamsterer
+661|Championjäger
+662|Kartograf
+663|Belastetes Blut
+664|Pilger
+665|Tiefenrausch
+666|Das prismatische Set
+667|Einzigartig
+668|[c/78FF8C:(erledigt)] {0}
+669|[c/A0A0B4:(offen)] {0}
+670|Auf der tiefsten Ebene soll sich ein Riss in allen Farben öffnen, für jene, denen die Kaiserin schon Unrecht getan hat.
+671|Erringe den Stab der Zwietracht (bringe den Schlüssel des Lichts zur geheiligten Truhe der Kaiserin).
+672|Kaufe die Karte der Kartografin von Ebene 5 und trage sie hinab.
+673|Finde den prismatischen Riss, den sie enthüllt; besiege die Kaiserin des Lichts bei Nacht und dann bei Tag.
+674| Belohnung: die Klassen der Kaiserin.
+675|Besiege die Kaiserin bei Tag als jede ihrer vier Klassen:

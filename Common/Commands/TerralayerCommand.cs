@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Microsoft.Xna.Framework;
 using Terralayer.Common.Depths;
 using Terralayer.Common.Heirs;
 using Terralayer.Common.Items;
@@ -18,7 +19,7 @@ namespace Terralayer.Common.Commands
 	{
 		public override CommandType Type => CommandType.Chat;
 		public override string Command => "tl";
-		public override string Usage => "/tl enter [floor] | home | heir | unlock <1-5> | secret [all | <tier or name>] | secret lock [all | <tier or name>] | court | empress [setup | win | all | reset] | coins <gold> | build | boss | boss all | max | chart";
+		public override string Usage => "/tl enter [floor] | home | heir | unlock <1-5> | secret [all | <tier or name>] | secret lock [all | <tier or name>] | court | empress [setup | win | all | reset] | coins <gold> | wayshards [amount] | shards [amount] | runes [amount] [rarity] | build | boss | boss all | classes | evolve | max | chart";
 		public override string Description => "Terralayer testing commands.";
 
 		public override void Action(CommandCaller caller, string input, string[] args)
@@ -57,12 +58,64 @@ namespace Terralayer.Common.Commands
 				case "coins":
 					Coins.GiveCoins(player, (args.Length > 1 && int.TryParse(args[1], out int g) ? g : 50) * Coins.Gold);
 					break;
+				case "shards":
+				case "shard": {
+					int amount = args.Length > 1 && int.TryParse(args[1], out int sh) ? Math.Max(1, sh) : 20;
+					player.QuickSpawnItem(player.GetSource_Misc("TerralayerTest"), ModContent.ItemType<Content.Items.RefinementShard>(), amount);
+					caller.Reply($"{amount} Refinement Shard{(amount == 1 ? "" : "s")} given.");
+					break;
+				}
+				case "runes":
+				case "rune": {
+					// /tl runes [amount] [common|uncommon|rare|epic|legendary]: random weapon and armour runes.
+					int amount = args.Length > 1 && int.TryParse(args[1], out int rn) ? Math.Clamp(rn, 1, 40) : 5;
+					Rarity? fixedRarity = args.Length > 2 && Enum.TryParse(args[2], true, out Rarity rr) ? rr : null;
+					var rng = new Random(Main.rand.Next());
+					for (int i = 0; i < amount; i++)
+						player.QuickSpawnItem(player.GetSource_Misc("TerralayerTest"), Loot.RuneOfRarity(fixedRarity ?? RarityDefs.Roll(1, rng), rng));
+					caller.Reply($"{amount} rune{(amount == 1 ? "" : "s")} given" + (fixedRarity.HasValue ? $" ({fixedRarity})." : "."));
+					break;
+				}
+				case "wayshards":
+				case "wayshard": {
+					int amount = args.Length > 1 && int.TryParse(args[1], out int w) ? Math.Max(1, w) : 10;
+					player.QuickSpawnItem(player.GetSource_Misc("TerralayerTest"), ModContent.ItemType<Content.Items.Wayshard>(), amount);
+					caller.Reply($"{amount} Wayshard{(amount == 1 ? "" : "s")} given.");
+					break;
+				}
 				case "build":
 					World(WorldAction.BuildAll, 0);
 					break;
-				case "boss" when args.Length > 1 && args[1].ToLowerInvariant() == "all":
+				case "boss" when args.Length > 1 && args[1].ToLowerInvariant() == "all": {
+					// 1.3.4: the guardians for the world, and every floor's trophy for you. Classes unlock on the Skill
+					// Tree by your own trophies, so the world flag alone left them locked.
+					bool wasAll = TerralayerWorld.Instance.AllGuardiansSlain;
 					World(WorldAction.ToggleAllBosses, 0);
+					if (!wasAll) {
+						for (int fl = 1; fl <= FloorDefs.Count; fl++)
+							lp.Trophies.Add(fl);
+						caller.Reply("Every floor trophy is yours too: every class on the Skill Tree is revealed and can be bought. (/tl classes unlocks them all for free.)", new Color(255, 215, 80));
+					}
 					break;
+				}
+				case "evolve":
+				case "evolution":
+					// 1.3.4: the evolution prompt for the held weapon, for testing.
+					if (lp.TestEvolution() is string notNow)
+						caller.Reply(notNow);
+					break;
+				case "classes":
+				case "class": {
+					// 1.3.4: every class (not the secret ones: /tl secret all) unlocked and in the heir pool, for testing.
+					int added = ClassKits.All.Where(k => !ClassKits.IsSideClass(k)).Count(k => lp.UnlockedKits.Add(k.Key));
+					for (int fl = 1; fl <= FloorDefs.Count; fl++)
+						lp.Trophies.Add(fl);
+					lp.PoolOff.Clear();
+					if (lp.PendingHeirChoice)
+						lp.HeirOptions.Clear();
+					caller.Reply($"{added} class{(added == 1 ? "" : "es")} unlocked; every class is in the heir pool. Build the Heraldry Hall (/tl build) to switch class at the Herald.", new Color(255, 215, 80));
+					break;
+				}
 				case "max":
 					GiveMax(player);
 					caller.Reply("Test gear handed out: Zenith, Rod of Harmony, solar armor and endgame accessories.");

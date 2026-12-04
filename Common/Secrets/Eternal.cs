@@ -5,6 +5,7 @@ using Terralayer.Common.World;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Secrets
 {
@@ -31,7 +32,7 @@ namespace Terralayer.Common.Secrets
 		public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
 		{
 			if (Eternal && TerralayerWorld.Active)
-				tooltips.Add(new TooltipLine(Mod, "Eternal", "Eternal: a secret's reward. Your family keeps it through every death. It can't be sold.") { OverrideColor = new Color(255, 220, 120) });
+				tooltips.Add(new TooltipLine(Mod, "Eternal", Loc.T("Eternal: a secret's reward. Your family keeps it through every death. It can't be sold.")) { OverrideColor = new Color(255, 220, 120) });
 		}
 
 		public override void SaveData(Item item, TagCompound tag)

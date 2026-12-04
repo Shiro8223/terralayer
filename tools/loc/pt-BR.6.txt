@@ -1,0 +1,222 @@
+1126|{0} {^0:modificador;modificadores}
+1127|[c/FFD24A:Ouro encontrado: +{0:0}%]
+1128|{0} da senda {1}
+1129|Herdeiro {0}
+1130|VOCÊ CAIU
+1131|Aqui jaz {0}, {1}  -  geração {2}
+1132|Caiu no andar {0}: {1}
+1133|Caiu fora das Profundezas
+1134|{0}   |   Salas limpas: {1}   |   Guardiões mortos: {2}
+1135|[c/FFD75A:Cada moeda volta para casa: {0}]
+1136|   |   Cofre intocado: {0}
+1137|BOLSA
+1138|COFRE
+1139|Sair
+1140|Republicar ({0})
+1141|Aceitar
+1142|Quadro cheio
+1143|Ainda não há missões juradas. Pegue um aviso no quadro; ele fica aqui, de herdeiro em herdeiro, até você resgatá-lo ou abandoná-lo.
+1144|Resgatar
+1145|Abandonar
+1146|MISSÕES JURADAS  {0}/{1}
+1147|MISSÕES JURADAS
+1148|AVISOS AFIXADOS
+1149|O QUADRO DE MISSÕES DO ARAUTO
+1150|PATENTE DE AVENTUREIRO
+1151|{0} XP  |  a patente mais alta
+1152|{0} / {1} XP
+1153|Próxima: {0}  -  {1}
+1154|Missões concluídas: {0}
+1155|+{0} XP
+1156|SUBIU DE PATENTE!
+1157|{0}: {1}\nDepois, {2} ({3} XP): {4}
+1158|Única:
+1159|Concluída! Resgate sua recompensa.
+1160|Única: não ocupa espaço de missão. Progresso: {0}/{1}
+1161|Melhor descida até agora: {0}/{1}
+1162|Progresso: {0}/{1}
+1163|Em andamento: avaliada durante suas descidas.
+1164|{0} de XP de aventureiro: aumenta sua patente de aventureiro
+1165|MUDAR DE CLASSE
+1166|TROCA DE CLASSE
+1167|Senda {0}  -  classe secreta
+1168|Senda {0}  -  nível {1}
+1169|EQUIPAMENTO
+1170|PASSIVA
+1171|HABILIDADE [{0}]  {1}
+1172|COMEÇA COM
+1173|TAXA
+1174|Mantém seu nome, traços e geração.
+1175|{0} {^1:recompensa de sala esperando;recompensas de sala esperando}\nClique para escolher
+1176|Escolha uma recompensa  -  {0} esperando
+1177|Escolha uma recompensa
+1178|ESCOLHER
+1179|Recompensas de sala silenciadas: elas vão esperar no baú dourado, no canto inferior direito. Clique nele para escolher.
+1180|Recompensas de sala reativadas: elas aparecem conforme as salas são limpas.
+1181|Reativar: recompensas aparecem conforme as salas são limpas
+1182|Silenciar: recompensas esperam num baú (canto inferior direito) até você estar pronto
+1183|Depois
+1184|RECIPIENTES
+1185|RUNAS
+1186|DESVINCULAR TODAS ({0})
+1187|DESVINCULAR {0}
+1188|INSCREVER
+1189|Desvincular todas ({0})
+1190|Desvincular {0}
+1191|A forja rúnica extrai {0} ({1} {^2:fragmento de passagem;fragmentos de passagem}).
+1192|Runa {1} {0}
+1193|Você não tem arma na barra de atalhos nem armadura equipada.
+1194|{0}  |  {1}/{2} encaixes
+1195|[c/5AF064:{0}%] : [c/FF5A5A:{1}%]   {2}
+1196|Você não carrega runas de {0}. Encontre-as nas Profundezas, ou compre da tecelã de runas ou de um mascate.
+1197|armadura
+1198|arma
+1199|{0}: gravada a fogo. ({1}% de chance mantida)
+1200|{0}: rachou com o calor e se despedaçou. ({1}% de chance de falha)
+1201|Traga uma arma ou use armadura para inscrever.
+1202|Nenhuma runa inscrita
+1203|{0}: {1}/{2} encaixes
+1204|DESVINCULADAS x{0}
+1205|DESVINCULADA
+1206|INSCRITAS x{0}
+1207|INSCRITA
+1208|DESPEDAÇADAS x{0}
+1209|DESPEDAÇADA
+1210|{0} INSCRITAS  |  {1} DESPEDAÇADAS
+1211|Todos os encaixes estão cheios. Desvincule runas para abrir espaço: elas saem ao acaso, um fragmento de passagem cada.
+1212|Fragmentos de passagem: {0}
+1213|Solte-a num encaixe brilhante
+1214|{0} {^1:runa preparada;runas preparadas}: clique numa delas no encaixe para tirá-la
+1215|Arraste runas para os encaixes brilhantes para colocar várias de uma vez
+1216|[c/{0}:{1}] [c/5AF064:{2}%]
+1217|FORJA RÚNICA DE CAMPANHA
+1218|A FORJA RÚNICA
+1219|PREPARADA
+1220|Melhorias
+1221|Classes
+1222|Segredos
+1223|ÁRVORE DE HABILIDADES DA FAMÍLIA
+1224|Derrote a Imperatriz diurna com cada uma das quatro classes dela ({0}/4).
+1225|Missão secreta:
+1226|Exige a classe {0}.
+1227|Exige o troféu do guardião do andar {0}.
+1228|Ganhe o troféu do guardião do andar {0} para revelar esta classe.
+1229| {0} sai do grupo de herdeiros (clique nela na árvore de habilidades para trazê-la de volta).
+1230|A classe {0} foi desbloqueada! Futuros herdeiros poderão ser {1}.{2}
+1231|Já dominado.
+1232|Construa primeiro: {0}.
+1233|Aprenda {0} primeiro.
+1234|MELHORIAS
+1235|CLASSES
+1236|A senda {0}
+1237|Passiva
+1238|Habilidade
+1239|SEGREDOS
+1240|Nada descoberto... ainda
+1241|CASA {0}
+1242|Geração
+1243|Aprendido
+1244|{0} níveis de melhoria
+1245|Grupo de herdeiros
+1246|{0} classes
+1247|Tudo aqui é compartilhado por todos os herdeiros.
+1248|DOMINADO
+1249|Dominado.
+1250|Exige {0} (construa na propriedade).
+1251|Exige {0}.
+1252|Próximo nível: {0}. Clique para aprender.
+1253|Efeito
+1254|Nível
+1255|Construção
+1256|Sussurro
+1257|Dica
+1258|Selada. Nenhum ouro a abre: ela se revela quando sua missão é cumprida.
+1259|Desbloquear
+1260|Oculta.
+1261|Senda
+1262|{0}, classe secreta (nível {1})
+1263|{0}, nível {1}
+1264|Armadura
+1265| (sem bônus de conjunto no Terralayer)
+1266|Acessórios
+1267|Começa com
+1268|No grupo de herdeiros. Clique para tirar.
+1269|Fora do grupo de herdeiros. Clique para colocar de volta.
+1270|Desbloquear por {0}. Clique para comprar.
+1271|A forja
+1272|Bancada do funileiro
+1273|Balcão
+1274|SUPORTE DE ARMAS
+1275|Totalmente refinada
+1276|Você não carrega armas.
+1277|BATER NA BIGORNA
+1278|[c/{0}:{1} fragmentos (você tem {2})]   [c/FFD75A:{3}]
+1279|RECEITAS
+1280|Pronto para fundir
+1281|Nada se funde ainda
+1282|Você tem parte disto
+1283|Pronto
+1284|{0}/{1} partes
+1285|FUNDIR
+1286|As prateleiras estão vazias: sua mochila não tem armas, armaduras ou acessórios sobrando. (Equipamento em uso, o item na mão, favoritos e sua arma de classe nunca são oferecidos.)
+1287|[i:{0}] [c/E6B4FF:{1} fragmentos de refinamento]
+1288|A FERRARIA
+1289|Escolha uma arma do suporte.
+1290|TOTALMENTE REFINADA
+1291|O ferreiro não tem mais nada a ensinar a esta lâmina.
+1292|Dano de refinamento +{0:0}%  ->  +{1:0}%
+1293|Em +{0} ela pode evoluir para {1} (evoluir volta a +0).
+1294|{0} fragmentos
+1295|{0}/{1} fragmentos
+1296|{0} (sem dinheiro)
+1297|Nada para consertar ainda: encontre acessórios que se combinem.
+1298|Custa {0} fragmentos de refinamento e {1}   |   as partes são gastas; o resultado ganha um modificador novo
+1299|Faltam as partes marcadas em vermelho.
+1300|COMPRAMOS ARMAS, ARMADURAS E ACESSÓRIOS SOBRANDO
+1301|O ferreiro os funde em {0}.
+1302|{0} vendido por {1}.
+1303|Pedindo um código à wiki...
+1304|Esperando você aprovar no site...
+1305|Desafios de speedrun
+1306|Vinculado à wiki como [c/6EE6FF:{0}].
+1307|Não vinculado a uma conta da wiki. Você ainda pode jogar e gravar um desafio; vincule para enviar partidas.
+1308|Este mundo está vinculado a [c/FFD750:{0}] (semente {1}, {2}).
+1309|Seu relógio começa na primeira descida. Fale com o Porteiro quando estiver pronto.
+1310|A tentativa deste mundo acabou.
+1311|Tentativa em andamento: {0}.
+1312|Carregando desafios da wiki...
+1313|Nenhum desafio em andamento agora. Veja a página de speedruns da wiki.
+1314|qualquer classe
+1315|Começar este desafio
+1316|{0} Registrar minha tentativa online
+1317|Registrar envia sua conta vinculada, este desafio e checkpoints enquanto você joga (andares alcançados, guardiões mortos, uma morte, o final). É necessário para o status Verificado. Sua partida é gravada de qualquer jeito; nada mais é enviado até você decidir enviar.
+1318|Vincular conta da wiki
+1319|Desvincular este jogo
+1320|{0} está travado neste mundo. Cada andar será gerado com a semente {1}. Seu relógio começa na primeira descida.
+1321|Vincule sua conta da wiki
+1322|1. Abra a página de vínculo da wiki e entre com a Steam.
+1323|2. Digite este código:
+1324|Sua identidade Steam é verificada pelo site, nunca enviada pelo jogo. O jogo só recebe um token de vínculo, guardado num arquivo próprio na sua pasta do Terraria (em nenhum save). Você pode revogá-lo no site a qualquer momento.
+1325|Cancelar
+1326|O código expirou. Cancele e tente de novo.
+1327|Vinculado à wiki como {0}.
+1328|O código não é mais válido. Cancele e tente de novo.
+1329|Nenhuma partida de desafio
+1330|DESAFIO CONCLUÍDO
+1331|PARTIDA ENCERRADA
+1332|Tempo  [c/FFFFFF:{0}]     Andares limpos  [c/FFFFFF:{1}]     Mortes  [c/FFFFFF:{2}]
+1333|[c/FF9A6A:Não elegível para o ranking: {0}.] Você ainda pode enviá-la ao seu perfil.
+1334|Esta tentativa não foi registrada online, então uma partida enviada aguarda revisão antes de entrar no ranking.
+1335|Enviar faz upload de: sua conta da wiki vinculada, este desafio, o registro da partida (andares, salas, guardiões, bênçãos, a morte se houver e os tempos), o nome e a classe do seu herdeiro e seu equipamento final. Nada mais do seu computador. Você pode continuar jogando normalmente de qualquer forma.
+1336|[c/6EE66E:Enviada e verificada.] Está no ranking.
+1337|[c/FFD750:Enviada: aguardando revisão.] {0}
+1338|[c/FF8080:A wiki rejeitou esta partida:] {0}
+1339|Vincule a conta para enviar
+1340|Enviando...
+1341|Enviar partida
+1342|Não enviar
+1343|Enviando...
+1344|[c/6EE66E:Verificada!] {0}
+1345|[c/FFD750:Recebida, aguardando revisão.] {0}
+1346|[c/FF8080:Rejeitada:] {0}
+1347|[c/FF8080:Não enviada:] {0} (Nada foi perdido: tente de novo quando quiser com /speedrun result.)
