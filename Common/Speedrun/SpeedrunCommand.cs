@@ -4,6 +4,7 @@ using Terralayer.Common.World;
 using Terralayer.UI;
 using Terraria;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Speedrun
 {
@@ -24,25 +25,25 @@ namespace Terralayer.Common.Speedrun
 			switch (sub) {
 				case "":
 					if (!TerralayerWorld.Active) {
-						caller.Reply("Speedrun challenges run in Terralayer worlds. Create a new world with the mod enabled.");
+						caller.Reply(Loc.T("Speedrun challenges run in Terralayer worlds. Create a new world with the mod enabled."));
 						return;
 					}
 					ModContent.GetInstance<SpeedrunUISystem>().OpenBoard();
 					break;
 				case "result":
 					if (sp.Run == null || !sp.Run.Finished)
-						caller.Reply("You have no finished challenge run to submit.");
+						caller.Reply(Loc.T("You have no finished challenge run to submit."));
 					else
 						ModContent.GetInstance<SpeedrunUISystem>().ShowResult();
 					break;
 				case "status": {
 					var run = sp.Run;
 					if (run == null) {
-						caller.Reply(ChallengeWorld.Active ? $"This world is bound to {ChallengeWorld.Instance.Challenge.Title}. Your clock starts on the first descent." : "No challenge run.");
+						caller.Reply(ChallengeWorld.Active ? Loc.T("This world is bound to {0}. Your clock starts on the first descent.", ChallengeWorld.Instance.Challenge.Title) : Loc.T("No challenge run."));
 						break;
 					}
-					caller.Reply($"{run.ChallengeTitle}: {run.Status}, {RunState.FormatTime(run.ElapsedMs)}, floor {run.CurrentFloor}, {run.Events.Count} events, "
-						+ (run.Qualifying ? "qualifying" : $"not qualifying ({run.InvalidReason})") + (run.LiveCheckpoints ? ", registered online" : ""));
+					caller.Reply(Loc.T("{0}: {1}, {2}, floor {3}, {4} events, ", run.ChallengeTitle, run.Status, RunState.FormatTime(run.ElapsedMs), run.CurrentFloor, run.Events.Count)
+						+ (run.Qualifying ? Loc.T("qualifying") : Loc.T("not qualifying ({0})", run.InvalidReason)) + (run.LiveCheckpoints ? Loc.T(", registered online") : ""));
 					break;
 				}
 				case "fingerprint" when args.Length > 1 && int.TryParse(args[1], out int seed):

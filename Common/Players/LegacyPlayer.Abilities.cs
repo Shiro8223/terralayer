@@ -13,6 +13,7 @@ using Terraria.DataStructures;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Players
 {
@@ -140,14 +141,14 @@ namespace Terralayer.Common.Players
 					return;
 				}
 				if (Charge < ClassDefs.SustainMinimum) {
-					CombatText.NewText(Player.Hitbox, Color.Gray, "Not enough charge");
+					CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("Not enough charge"));
 					return;
 				}
 				AbilityOn = true;
 			}
 			else {
 				if (Charge < info.Cost) {
-					CombatText.NewText(Player.Hitbox, Color.Gray, "Not enough charge");
+					CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("Not enough charge"));
 					return;
 				}
 				bool used = AbilityClass switch {
@@ -224,7 +225,7 @@ namespace Terralayer.Common.Players
 			if (chargeTicks == 0) {
 				Player.immuneNoBlink = false;
 				BulwarkTicks = 180;
-				CombatText.NewText(Player.Hitbox, new Color(150, 180, 255), "Bulwark!");
+				CombatText.NewText(Player.Hitbox, new Color(150, 180, 255), Loc.T("Bulwark!"));
 			}
 		}
 
@@ -309,7 +310,7 @@ namespace Terralayer.Common.Players
 				d.velocity *= 2f;
 				d.noGravity = true;
 			}
-			CombatText.NewText(target.Hitbox, new Color(200, 160, 255), "Ambush!", true);
+			CombatText.NewText(target.Hitbox, new Color(200, 160, 255), Loc.T("Ambush!"), true);
 		}
 
 		// ------------------------------------------------------------------ Warrior: Earthshatter
@@ -356,7 +357,7 @@ namespace Terralayer.Common.Players
 			}
 			quakes.Add((now, Player.Bottom - new Vector2(0, 12), damage));
 			RageTicks = 300;
-			CombatText.NewText(Player.Hitbox, new Color(255, 110, 90), "Rage!");
+			CombatText.NewText(Player.Hitbox, new Color(255, 110, 90), Loc.T("Rage!"));
 		}
 
 		private void TickSlam()
@@ -409,15 +410,15 @@ namespace Terralayer.Common.Players
 				return Blink(12 * 16, 30); // at home there are no rooms to jump between
 
 			if (room.Id == depths.Plan.BossRoom && depths.Guardian is GuardianState.Awakening or GuardianState.Fighting) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "The arena holds you fast");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("The arena holds you fast"));
 				return false;
 			}
 			if (!depths.Plan.Rooms.Any(r => CanRiftTo(r.Id))) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "No other explored rooms yet");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("No other explored rooms yet"));
 				return false;
 			}
 			RiftSelecting = true; // opens the full map in pick-a-room mode
-			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, "Choose a room on the map");
+			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, Loc.T("Choose a room on the map"));
 			return false; // the charge is paid once a room is picked
 		}
 
@@ -494,38 +495,38 @@ namespace Terralayer.Common.Players
 			// Anyone with Rift Jump is attuned: the shard becomes a free jump's worth of charge.
 			if (AbilityClass == HeirClass.Riftwalker) {
 				if (Charge >= MaxCharge - 0.5f) {
-					CombatText.NewText(Player.Hitbox, Color.Gray, "Your charge is already full");
+					CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("Your charge is already full"));
 					return false;
 				}
 				if (!ConsumeWayshard())
 					return false;
 				Charge = Math.Min(MaxCharge, Charge + Content.Items.Wayshard.AttunedCharge);
-				CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, $"+{(int)Content.Items.Wayshard.AttunedCharge} charge");
+				CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, Loc.T("+{0} charge", (int)Content.Items.Wayshard.AttunedCharge));
 				SoundEngine.PlaySound(SoundID.Item29, Player.Center);
 				return true;
 			}
 			var depths = DepthsSystem.Instance;
 			RoomPlan room = depths.Plan != null ? depths.RoomOf(Player) : null;
 			if (!InRun || room == null) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "Wayshards only work in the Depths");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("Wayshards only work in the Depths"));
 				return false;
 			}
 			if (wayshardChannel > 0 || RiftSelecting)
 				return false;
 			if (depths.Rooms[room.Id].Locked) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "The rift won't open while this room is sealed");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("The rift won't open while this room is sealed"));
 				return false;
 			}
 			if (room.Id == depths.Plan.BossRoom && depths.Guardian is GuardianState.Awakening or GuardianState.Fighting) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "The arena holds you fast");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("The arena holds you fast"));
 				return false;
 			}
 			if (!depths.Plan.Rooms.Any(r => CanWayshardTo(r.Id))) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "No other cleared rooms yet");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("No other cleared rooms yet"));
 				return false;
 			}
 			riftPick = RiftPickMode.Wayshard;
-			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, "Choose a cleared room on the map");
+			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, Loc.T("Choose a cleared room on the map"));
 			return false; // spent only when the channel completes
 		}
 
@@ -536,7 +537,7 @@ namespace Terralayer.Common.Players
 				return;
 			wayshardTarget = id;
 			wayshardChannel = Content.Items.Wayshard.ChannelTicks;
-			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, "The rift opens...");
+			CombatText.NewText(Player.Hitbox, ClassDefs.Get(HeirClass.Riftwalker).Color, Loc.T("The rift opens..."));
 			SoundEngine.PlaySound(SoundID.Item46, Player.Center);
 		}
 
@@ -557,11 +558,11 @@ namespace Terralayer.Common.Players
 			var depths = DepthsSystem.Instance;
 			RoomPlan here = depths.Plan != null ? depths.RoomOf(Player) : null;
 			if (Player.dead || !InRun || here == null) {
-				CancelWayshard("The rift collapses");
+				CancelWayshard(Loc.T("The rift collapses"));
 				return;
 			}
 			if (depths.Rooms[here.Id].Locked) {
-				CancelWayshard("The room seals: the rift collapses");
+				CancelWayshard(Loc.T("The room seals: the rift collapses"));
 				return;
 			}
 			// A shrinking ring of rift light while it opens.
@@ -576,11 +577,11 @@ namespace Terralayer.Common.Players
 			int target = wayshardTarget;
 			wayshardTarget = -1;
 			if (!CanWayshardTo(target)) {
-				CombatText.NewText(Player.Hitbox, Color.OrangeRed, "That room can't be reached any more");
+				CombatText.NewText(Player.Hitbox, Color.OrangeRed, Loc.T("That room can't be reached any more"));
 				return;
 			}
 			if (!ConsumeWayshard()) {
-				CombatText.NewText(Player.Hitbox, Color.OrangeRed, "You no longer carry a Wayshard");
+				CombatText.NewText(Player.Hitbox, Color.OrangeRed, Loc.T("You no longer carry a Wayshard"));
 				return;
 			}
 			RiftPlan landing = depths.Plan.Rifts.FirstOrDefault(r => r.Room == target && r.Kind == RiftKind.Link)
@@ -601,7 +602,7 @@ namespace Terralayer.Common.Players
 				if (it.type != type || it.stack <= 0)
 					continue;
 				if (--it.stack <= 0)
-					it.TurnToAir();
+					it.TurnToAir(fullReset: true);
 				return true;
 			}
 			return false;
@@ -611,7 +612,7 @@ namespace Terralayer.Common.Players
 		public override void OnHurt(Player.HurtInfo info)
 		{
 			if (Player.whoAmI == Main.myPlayer && wayshardChannel > 0)
-				CancelWayshard("Hit! The rift collapses");
+				CancelWayshard(Loc.T("Hit! The rift collapses"));
 		}
 
 		// ------------------------------------------------------------------ Chronomancer: Rewind
@@ -634,7 +635,7 @@ namespace Terralayer.Common.Players
 		private bool Rewind()
 		{
 			if (trailCount < 5) {
-				CombatText.NewText(Player.Hitbox, Color.Gray, "Nothing to rewind yet");
+				CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("Nothing to rewind yet"));
 				return false;
 			}
 			var depths = DepthsSystem.Instance;
@@ -676,7 +677,7 @@ namespace Terralayer.Common.Players
 				trailCount = 0;
 				return true;
 			}
-			CombatText.NewText(Player.Hitbox, Color.Gray, "Time won't bend here");
+			CombatText.NewText(Player.Hitbox, Color.Gray, Loc.T("Time won't bend here"));
 			return false;
 		}
 

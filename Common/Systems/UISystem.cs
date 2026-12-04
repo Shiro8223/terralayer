@@ -21,23 +21,37 @@ namespace Terralayer.Common.Systems
 	{
 		public static ModKeybind Ability { get; private set; }
 		public static ModKeybind Estate { get; private set; }
-		public static ModKeybind Map { get; private set; }
 
 		public override void Load()
 		{
 			Ability = KeybindLoader.RegisterKeybind(Mod, "ClassAbility", "F");
 			Estate = KeybindLoader.RegisterKeybind(Mod, "OpenEstate", "U");
-			Map = KeybindLoader.RegisterKeybind(Mod, "DepthsMap", "Tab");
+			// 1.3.4: no separate Depths Map key any more. Vanilla's Map key (M by default) opens Terralayer's map
+			// (UISystem hooks TryOpeningFullscreenMap); two map keys fought each other, one press opening and the
+			// other straight away closing.
 		}
 
 		public override void Unload()
 		{
 			Ability = null;
 			Estate = null;
-			Map = null;
 		}
 
 		public static string KeyName(ModKeybind bind) => bind?.GetAssignedKeys().FirstOrDefault() ?? "unbound";
+
+		/// <summary>Vanilla's full-map key, as bound in the controls (M by default).</summary>
+		public static string MapKeyName
+		{
+			get {
+				try {
+					var keys = Terraria.GameInput.PlayerInput.CurrentProfile.InputModes[Terraria.GameInput.InputMode.Keyboard].KeyStatus["MapFull"];
+					return keys.Count > 0 ? keys[0] : "unbound";
+				}
+				catch (Exception) {
+					return "M";
+				}
+			}
+		}
 	}
 
 	/// <summary>
@@ -74,8 +88,12 @@ namespace Terralayer.Common.Systems
 		private EvolveUI evolveUI;
 		private UserInterface rewardInterface;
 		private RoomRewardUI rewardUI;
+		private UserInterface chestInterface;
+		private RewardChestState chestState;
 		private QuestUI questUI;
 		private SmithUI smithUI;
+		private CartographerUI cartographerUI;
+		private RetrainUI retrainUI;
 		private DifficultyUI difficultyUI;
 		private bool heirShownDead;
 		public bool BigMap;
@@ -100,6 +118,10 @@ namespace Terralayer.Common.Systems
 			questUI.Activate();
 			smithUI = new SmithUI();
 			smithUI.Activate();
+			cartographerUI = new CartographerUI();
+			cartographerUI.Activate();
+			retrainUI = new RetrainUI();
+			retrainUI.Activate();
 			difficultyUI = new DifficultyUI();
 			difficultyUI.Activate();
 			wipeUI = new WipeWarningUI();
@@ -110,6 +132,9 @@ namespace Terralayer.Common.Systems
 			rewardUI = new RoomRewardUI();
 			rewardUI.Activate();
 			rewardInterface = new UserInterface();
+			chestState = new RewardChestState();
+			chestState.Activate();
+			chestInterface = new UserInterface();
 			heirInterface = new UserInterface();
 			screenInterface = new UserInterface();
 			wipeInterface = new UserInterface();
@@ -148,7 +173,7 @@ namespace Terralayer.Common.Systems
 		{
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 			if (lp.InRun && !allowInRun) {
-				Main.NewText("That can only be done back at the homestead.", Color.Gray);
+				Main.NewText(Loc.T("That can only be done back at the homestead."), Color.Gray);
 				return false;
 			}
 			return !lp.PendingHeirChoice && !lp.PendingWipeConfirm;
@@ -186,6 +211,24 @@ namespace Terralayer.Common.Systems
 			screenInterface.SetState(runeforgeUI);
 		}
 
+		/// <summary>1.3.4: the Class Changer, for retraining the heir in another class.</summary>
+		public void OpenRetrain()
+		{
+			if (!CanOpenScreen())
+				return;
+			retrainUI.Rebuild();
+			screenInterface.SetState(retrainUI);
+		}
+
+		/// <summary>1.3.4: the Cartographer's table (charts and the Atlas of Fixed Ways).</summary>
+		public void OpenCartographer()
+		{
+			if (!CanOpenScreen())
+				return;
+			cartographerUI.Rebuild();
+			screenInterface.SetState(cartographerUI);
+		}
+
 		public void OpenSmith()
 		{
 			if (!CanOpenScreen())
@@ -212,6 +255,30 @@ namespace Terralayer.Common.Systems
 
 		private uint lastMapToggle = uint.MaxValue;
 
+		/// <summary>
+		/// Esc pressed (called from LegacyPlayer.SetControls, before vanilla toggles the inventory): closes the open screen
+		/// (the quest board pulls itself up first) or the map. True if it did, so the key press is used up.
+		/// </summary>
+		public bool HandleEscape()
+		{
+			if (ScreenOpen) {
+				if (screenInterface.CurrentState is QuestUI board)
+					board.BeginClose();
+				else {
+					CloseAll();
+					Terraria.Audio.SoundEngine.PlaySound(Terraria.ID.SoundID.MenuClose);
+				}
+				return true;
+			}
+			if (MapOpen) {
+				BigMap = false;
+				Main.LocalPlayer.GetModPlayer<LegacyPlayer>().RiftSelecting = false;
+				Terraria.Audio.SoundEngine.PlaySound(Terraria.ID.SoundID.MenuClose);
+				return true;
+			}
+			return false;
+		}
+
 		public void ToggleMap()
 		{
 			// Our key and vanilla's map key (routed here too) can be the same key: one press, one toggle.
@@ -229,8 +296,16 @@ namespace Terralayer.Common.Systems
 			Terraria.Audio.SoundEngine.PlaySound(BigMap ? Terraria.ID.SoundID.MenuOpen : Terraria.ID.SoundID.MenuClose);
 		}
 
+		/// <summary>Set by a chat button that opened a screen: the conversation ends at the start of the next frame.</summary>
+		public static bool CloseChatNextFrame;
+
 		public override void UpdateUI(GameTime gameTime)
 		{
+			if (CloseChatNextFrame) {
+				CloseChatNextFrame = false;
+				if (!Main.gameMenu)
+					Main.LocalPlayer.SetTalkNPC(-1);
+			}
 			if (Main.gameMenu || !TerralayerWorld.Active)
 				return;
 			// Hidden under the settings menu, so not clickable through it either.
@@ -273,8 +348,14 @@ namespace Terralayer.Common.Systems
 			Toggle(evolveInterface, evolveUI, lp.PendingEvolutionSlot >= 0 && !player.dead);
 			evolveInterface.Update(gameTime);
 			// The evolution popup takes the same spot, so a reward waits until it's answered.
-			Toggle(rewardInterface, rewardUI, lp.RewardOffered && !player.dead && lp.PendingEvolutionSlot < 0);
+			// 1.3.4: muted, the reward screen only shows once the bell widget is clicked (until the stack is empty).
+			if (lp.PendingRoomRewards <= 0)
+				lp.RewardsOpen = false;
+			Toggle(rewardInterface, rewardUI, lp.RewardOffered && !player.dead && lp.PendingEvolutionSlot < 0 && (!lp.RewardsMuted || lp.RewardsOpen));
 			rewardInterface.Update(gameTime);
+			// The reward chest (bottom right) while muted rewards are waiting: a real UI element, so its click registers.
+			Toggle(chestInterface, chestState, lp.RewardsMuted && lp.PendingRoomRewards > 0 && !lp.RewardsOpen && !player.dead && !ScreenOpen && !DeathScreenUp);
+			chestInterface.Update(gameTime);
 
 			wipeInterface.Update(gameTime);
 			heirInterface.Update(gameTime);
@@ -344,6 +425,7 @@ namespace Terralayer.Common.Systems
 					screenInterface.Draw(Main.spriteBatch, new GameTime());
 					evolveInterface.Draw(Main.spriteBatch, new GameTime());
 					rewardInterface.Draw(Main.spriteBatch, new GameTime());
+					chestInterface.Draw(Main.spriteBatch, new GameTime());
 					heirInterface.Draw(Main.spriteBatch, new GameTime());
 					wipeInterface.Draw(Main.spriteBatch, new GameTime());
 					return true;
@@ -392,24 +474,33 @@ namespace Terralayer.Common.Systems
 
 			var lifeBar = new Rectangle(x, y, HudWidth, h);
 			var manaBar = new Rectangle(x, y + h + 5, HudWidth, h);
-			Draw.Bar(sb, lifeBar, shownLife, new Color(200, 40, 50), new Color(50, 10, 15) * 0.9f, $"Life {life} / {lifeMax}");
-			Draw.Bar(sb, manaBar, shownMana, new Color(50, 90, 220), new Color(10, 15, 50) * 0.9f, $"Mana {mana} / {manaMax}");
+			// 1.3.4: framed gauges (life, mana and the ability share one look).
+			HudArt.Bar(sb, lifeBar, shownLife, new Color(210, 40, 52), new Color(40, 8, 12) * 0.95f, Loc.T("Life {0} / {1}", life, lifeMax), new Color(230, 110, 110), lifeFrac < 0.25f ? 0.2f + 0.15f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 8f) : 0f);
+			HudArt.Bar(sb, manaBar, shownMana, new Color(60, 100, 230), new Color(8, 12, 40) * 0.95f, Loc.T("Mana {0} / {1}", mana, manaMax), new Color(120, 150, 240));
 			if (lifeBar.Contains(mouse))
-				Main.hoverItemName = UIFactory.Wrap("Life doesn't regenerate on its own here.\nRestore it with restoration rewards from cleared rooms, potions and regeneration effects.", 420);
+				Main.hoverItemName = UIFactory.Wrap(Loc.T("Life doesn't regenerate on its own here.\nRestore it with restoration rewards from cleared rooms, potions and regeneration effects."), 420);
 
 			if (lp.Heir != null) {
 				ClassInfo info = lp.AbilityInfo;
-				float pulse = lp.AbilityOn ? 0.75f + 0.25f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 10f) : 1f;
-				Color fill = lp.AbilityOn ? new Color(255, 150, 40) * pulse : new Color(230, 190, 60);
-				string state = lp.AbilityOn ? "ACTIVE" : info.Kind == AbilityKind.Burst ? $"{(int)(lp.Charge / info.Cost)} uses" : lp.Charge >= ClassDefs.SustainMinimum ? "ready" : "charging";
-				var bar = new Rectangle(x, y + (h + 5) * 2, HudWidth, h);
-				Draw.Bar(sb, bar, lp.Charge / LegacyPlayer.MaxCharge, fill, new Color(45, 35, 10) * 0.9f,
-					$"[{KeybindSystem.KeyName(KeybindSystem.Ability)}] {info.AbilityName}: {(int)lp.Charge}% ({state})");
+				float t = Main.GlobalTimeWrappedHourly;
+				bool ready = info.Kind == AbilityKind.Burst ? lp.Charge >= info.Cost : lp.Charge >= ClassDefs.SustainMinimum;
+				// The ability's gauge: the class's colour, a tick per use, a medallion with its key; it glows when ready
+				// and pulses hot while a sustained ability is on.
+				Color fill = lp.AbilityOn ? Color.Lerp(info.Color, new Color(255, 150, 40), 0.5f + 0.5f * (float)Math.Sin(t * 10f)) : info.Color;
+				string state = lp.AbilityOn ? Loc.T("ACTIVE") : info.Kind == AbilityKind.Burst ? Loc.T("{0} uses", (int)(lp.Charge / info.Cost)) : ready ? Loc.T("ready") : Loc.T("charging");
+				var bar = new Rectangle(x + 14, y + (h + 5) * 2 + 2, HudWidth - 14, h + 2);
+				float[] ticks = info.Kind == AbilityKind.Burst
+					? System.Linq.Enumerable.Range(1, (int)(LegacyPlayer.MaxCharge / Math.Max(1f, info.Cost))).Select(i => i * info.Cost / LegacyPlayer.MaxCharge).ToArray()
+					: new[] { ClassDefs.SustainMinimum / LegacyPlayer.MaxCharge };
+				float glow = lp.AbilityOn ? 0.45f : ready ? 0.15f + 0.1f * (float)Math.Sin(t * 3f) : 0f;
+				HudArt.Bar(sb, bar, lp.Charge / LegacyPlayer.MaxCharge, fill, new Color(20, 16, 10) * 0.95f,
+					$"{info.AbilityName}: {(int)lp.Charge}% ({state})", Color.Lerp(info.Color, Color.White, 0.3f), glow, ticks, 8f);
+				HudArt.Medallion(sb, new Vector2(x + 6, bar.Center.Y), 14f, info.Color, KeybindSystem.KeyName(KeybindSystem.Ability), ready ? 0.3f : 0f);
 				if (bar.Contains(mouse)) {
 					string cost = info.Kind == AbilityKind.Sustained
-						? $"Toggle: drains {info.Cost:0} charge a second while on (needs {ClassDefs.SustainMinimum:0} to start)"
-						: $"Costs {info.Cost:0} charge";
-					Main.hoverItemName = UIFactory.Wrap($"{info.AbilityName} ({info.Name} path)\n{info.AbilityDescription}\n{cost}. Charge builds as you hit enemies; restoration rewards refill it.", 420);
+						? Loc.T("Toggle: drains {0:0} charge a second while on (needs {1:0} to start)", info.Cost, ClassDefs.SustainMinimum)
+						: Loc.T("Costs {0:0} charge", info.Cost);
+					Main.hoverItemName = UIFactory.Wrap(Loc.T("{0} ({1} path)\n{2}\n{3}. Charge builds as you hit enemies; restoration rewards refill it.", info.AbilityName, info.Name, info.AbilityDescription, cost), 420);
 				}
 			}
 		}
@@ -422,15 +513,25 @@ namespace Terralayer.Common.Systems
 				return top;
 			SpriteBatch sb = Main.spriteBatch;
 			long purse = Coins.InPurse(p), safe = Coins.InBanks(p);
+			// 1.3.4: a framed purse/safe plate; a gold flash and a floating "+amount" when money comes in.
+			float now = Main.GlobalTimeWrappedHourly;
+			if (lastPurse >= 0 && purse > lastPurse) {
+				gainAmount = purse - lastPurse + (now - gainAt < 1.6f && now >= gainAt ? gainAmount : 0);
+				gainAt = now;
+			}
+			lastPurse = purse;
+			float since = now - gainAt;
+			float flash = since >= 0 && since < 1.6f ? 1f - since / 1.6f : 0f;
 			int rows = safe > 0 ? 2 : 1;
-			var panel = new Rectangle(HudRight - HudWidth, top, HudWidth, 8 + rows * 24);
-			Draw.Rect(sb, panel, new Color(28, 22, 14) * 0.78f);
-			Draw.Border(sb, panel, new Color(200, 165, 80) * 0.8f, 2);
-			CoinRow(sb, "Purse", purse, new Vector2(panel.X + 8, panel.Y + 6));
-			if (safe > 0)
-				CoinRow(sb, "Safe", safe, new Vector2(panel.X + 8, panel.Y + 30));
-			return panel.Bottom;
+			var panel = new Rectangle(HudRight - HudWidth, top, HudWidth, 4 + rows * 30);
+			int bottom = HudArt.Money(sb, panel, purse, safe, flash * 0.8f);
+			if (flash > 0f)
+				Utils.DrawBorderString(sb, "+" + Coins.FormatPlain(gainAmount), new Vector2(panel.X - 10, panel.Y + 6 - (1f - flash) * 14f), new Color(255, 220, 100) * Math.Min(1f, flash * 2f), 0.8f, 1f);
+			return bottom;
 		}
+
+		private static long lastPurse = -1, gainAmount;
+		private static float gainAt = -10f;
 
 		/// <summary>
 		/// 1.3.3: a countdown for every timed quest running right now (Swift Descent on its floor), under the purse.
@@ -451,33 +552,15 @@ namespace Terralayer.Common.Systems
 			int y = panel.Y + 5;
 			foreach ((Quests.Quest q, int left) in timers) {
 				int secs = Math.Max(0, left) / 60;
-				string time = left > 0 ? $"{secs / 60}:{secs % 60:00}" : "time's up";
+				string time = left > 0 ? $"{secs / 60}:{secs % 60:00}" : Loc.T("time's up");
 				Color c = left <= 0 ? new Color(255, 80, 80) : left < 3600 ? new Color(255, 170, 60) : new Color(220, 230, 255);
-				Utils.DrawBorderString(sb, Quests.QuestDefs.Title(q), new Vector2(panel.X + 8, y), new Color(190, 200, 230), 0.72f);
+				Terraria.UI.Chat.ChatManager.DrawColorCodedStringWithShadow(sb, Terraria.GameContent.FontAssets.MouseText.Value, Quests.QuestDefs.Title(q), new Vector2(panel.X + 8, y), new Color(190, 200, 230), 0f, Vector2.Zero, new Vector2(0.72f));
 				Utils.DrawBorderString(sb, time, new Vector2(panel.Right - 8, y), c, 0.8f, 1f);
 				y += 22;
 			}
 			return panel.Bottom;
 		}
 
-		private static void CoinRow(SpriteBatch sb, string label, long copper, Vector2 at)
-		{
-			Utils.DrawBorderString(sb, label, at + new Vector2(0, 2), new Color(230, 210, 160), 0.75f);
-			float x = at.X + 56;
-			(int item, long amount)[] coins = {
-				(ItemID.PlatinumCoin, copper / Coins.Platinum), (ItemID.GoldCoin, copper / Coins.Gold % 100),
-				(ItemID.SilverCoin, copper / Coins.Silver % 100), (ItemID.CopperCoin, copper % 100),
-			};
-			foreach ((int item, long amount) in coins) {
-				Main.instance.LoadItem(item);
-				Texture2D tex = Terraria.GameContent.TextureAssets.Item[item].Value;
-				Rectangle frame = Main.itemAnimations[item] != null ? Main.itemAnimations[item].GetFrame(tex) : tex.Frame();
-				float alpha = amount > 0 ? 1f : 0.35f;
-				sb.Draw(tex, new Vector2(x + 8, at.Y + 9), frame, Color.White * alpha, 0f, frame.Size() / 2f, 0.8f, SpriteEffects.None, 0f);
-				Utils.DrawBorderString(sb, amount.ToString(), new Vector2(x + 20, at.Y + 2), Color.White * alpha, 0.75f);
-				x += 50;
-			}
-		}
 
 		/// <summary>
 		/// Thin bars under the player: ability charge while it isn't full, and (1.3) the hook's hold time while latched
@@ -489,23 +572,34 @@ namespace Terralayer.Common.Systems
 			var lp = p.GetModPlayer<LegacyPlayer>();
 			if (p.dead || lp.Heir == null)
 				return;
-			Vector2 pos = p.Bottom - Main.screenPosition + new Vector2(0, 8);
+			SpriteBatch sb = Main.spriteBatch;
+			Vector2 pos = p.Bottom - Main.screenPosition + new Vector2(0, 10);
+			// 1.3.4: a small framed charge gauge in the class's colour under the feet.
 			if (lp.Charge < LegacyPlayer.MaxCharge || lp.AbilityOn) {
-				Color fill = lp.AbilityOn ? new Color(255, 150, 40) : new Color(230, 190, 60);
-				ThinBar(pos, lp.Charge / LegacyPlayer.MaxCharge, fill);
-				pos.Y += 7;
+				ClassInfo info = lp.AbilityInfo;
+				Color fill = lp.AbilityOn ? Color.Lerp(info.Color, new Color(255, 150, 40), 0.5f + 0.5f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 10f)) : info.Color;
+				HudArt.Bar(sb, new Rectangle((int)pos.X - 24, (int)pos.Y, 48, 5), lp.Charge / LegacyPlayer.MaxCharge, fill, Color.Black * 0.8f, null, info.Color * 0.8f);
 			}
-			if (lp.HookHeld > 0)
-				ThinBar(pos, 1f - lp.HookHeld / (float)lp.HookHoldMax, new Color(110, 200, 255));
-			else if (lp.HookCooldown > 0)
-				ThinBar(pos, 1f - lp.HookCooldown / (float)Math.Max(1, lp.HookCooldownMax), new Color(120, 120, 140));
+
+			// The grappling hook's ring gauge beside the player: draining while latched, refilling on cooldown, a flash
+			// when it's ready again.
+			bool holding = lp.HookHeld > 0;
+			bool cooling = !holding && lp.HookCooldown > 0;
+			if (wasCooling && !cooling && !holding)
+				hookReadyAt = Main.GlobalTimeWrappedHourly;
+			wasCooling = cooling;
+			float flash = Math.Max(0f, 1f - (Main.GlobalTimeWrappedHourly - hookReadyAt) / 0.5f);
+			if (flash > 1f)
+				flash = 0f; // the clock wrapped
+			if (holding || cooling || flash > 0f) {
+				int hook = !p.miscEquips[4].IsAir ? p.miscEquips[4].type : Terraria.ID.ItemID.GrapplingHook;
+				float frac = holding ? 1f - lp.HookHeld / (float)Math.Max(1, lp.HookHoldMax)
+					: cooling ? 1f - lp.HookCooldown / (float)Math.Max(1, lp.HookCooldownMax) : 1f;
+				HudArt.HookGauge(sb, p.Center - Main.screenPosition + new Vector2(p.width / 2f + 20, -10), hook, frac, holding, flash);
+			}
 		}
 
-		private static void ThinBar(Vector2 pos, float fraction, Color fill)
-		{
-			var r = new Rectangle((int)pos.X - 22, (int)pos.Y, 44, 5);
-			Draw.Rect(Main.spriteBatch, r, Color.Black * 0.7f);
-			Draw.Rect(Main.spriteBatch, new Rectangle(r.X + 1, r.Y + 1, (int)(42 * MathHelper.Clamp(fraction, 0f, 1f)), 3), fill);
-		}
+		private static bool wasCooling;
+		private static float hookReadyAt = -10f;
 	}
 }

@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Content.Items
 {
@@ -39,7 +40,7 @@ namespace Terralayer.Content.Items
 			var item = new Item(ModContent.ItemType<ClassWrit>());
 			var writ = (ClassWrit)item.ModItem;
 			writ.KitKey = kit.Key;
-			item.SetNameOverride($"Retrain: {kit.Name}");
+			item.SetNameOverride(Loc.T("Retrain: {0}", kit.Name));
 			item.shopCustomPrice = (int)LegacyPlayer.ClassChangeFee(kit);
 			return item;
 		}
@@ -63,7 +64,7 @@ namespace Terralayer.Content.Items
 		}
 
 		/// <summary>A writ never stays in an inventory (buying one retrains you at once). Any stray one crumbles.</summary>
-		public override void UpdateInventory(Player player) => Item.TurnToAir();
+		public override void UpdateInventory(Player player) => Item.TurnToAir(fullReset: true);
 
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
@@ -78,9 +79,9 @@ namespace Terralayer.Content.Items
 				for (int i = 0; i < lines.Length; i++)
 					tooltips.Add(new TooltipLine(Mod, name + i, lines[i]) { OverrideColor = color });
 			}
-			Para("Path", $"{info.Name} path. {info.Passive.TrimEnd('.')}.", info.Color);
-			Para("Ability", $"[F] {info.AbilityName}: {info.AbilityDescription}", new Color(180, 220, 255));
-			Para("Keeps", "Retrains you now. Keeps your name, traits and generation.", new Color(150, 150, 170));
+			Para("Path", Loc.T("{0} path. {1}.", info.Name, info.Passive.TrimEnd('.')), info.Color);
+			Para("Ability", Loc.T("[F] {0}: {1}", info.AbilityName, info.AbilityDescription), new Color(180, 220, 255));
+			Para("Keeps", Loc.T("Retrains you now. Keeps your name, traits and generation."), new Color(150, 150, 170));
 		}
 	}
 }

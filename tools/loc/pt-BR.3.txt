@@ -1,0 +1,225 @@
+451|exige refinamento +{0}; o refinamento volta a +0 quando evolui
+452|Pode evoluir para {0} ({1})
+453|Comprada na loja: não pode ser fundida em outra arma
+454|Reserva: guardada quando sua própria cópia reaparece. Não pode ser fundida nem vendida.
+455|Arma inicial: é do seu herdeiro. Não pode ser vendida.
+456|  Runa: {0} ({1}): {2}
+457|  Encaixe de runa vazio
+458|Pegue uma cópia encontrada para fundi-la (+1 de refinamento)
+459|{0}% de sucesso : {1}% de falha
+460|Ceifa
+461|Os ataques também arremessam uma foice demoníaca
+462|Divisão
+463|Os ataques se dividem em projéteis extras
+464|Brasa
+465|Os golpes incendeiam inimigos e podem explodir em bolas de fogo
+466|Geada
+467|Os golpes congelam e desaceleram inimigos
+468|Tempestade
+469|Os golpes podem saltar raios para inimigos próximos
+470|Os golpes curam você
+471|Chuva de estrelas
+472|Os golpes podem fazer cair estrelas
+473|Colmeia
+474|Os golpes podem liberar abelhas
+475|Veneno
+476|Os golpes envenenam inimigos
+477|Midas
+478|Os golpes douram inimigos: eles soltam mais ouro
+479|Tremor
+480|Cada 4º golpe irrompe em uma explosão
+481|Os ataques arremessam uma foice demoníaca ({0}% do dano)
+482|Dispara {0} projétil(eis) extra(s) ({1}% do dano)
+483|Incendeia inimigos; {0}% de chance de uma bola de fogo
+484|Congela e desacelera inimigos; {0}% de chance de um raio de gelo
+485|{0}% de chance de saltar para {1} inimigos
+486|Cura {0:0.#}% do dano causado
+487|{0}% de chance de fazer cair uma estrela
+488|{0}% de chance de liberar abelhas
+489|Empeçonha inimigos
+490|Envenena inimigos
+491|Doura inimigos por {0}s (mais moedas)
+492|Cada 4º golpe explode ({0}% do dano)
+493|Carga insuficiente
+494|Baluarte!
+495|Emboscada!
+496|Fúria!
+497|A arena prende você
+498|Ainda não há outras salas exploradas
+499|Escolha uma sala no mapa
+500|Sua carga já está cheia
+501|+{0} de carga
+502|Fragmentos de passagem só funcionam nas Profundezas
+503|A fenda não se abre enquanto esta sala estiver selada
+504|Ainda não há outras salas limpas
+505|Escolha uma sala limpa no mapa
+506|A fenda se abre...
+507|A fenda desmorona
+508|A sala se sela: a fenda desmorona
+509|Essa sala não pode mais ser alcançada
+510|Você não carrega mais um fragmento de passagem
+511|Atingido! A fenda desmorona
+512|Ainda não há nada para rebobinar
+513|O tempo não se dobra aqui
+514|Ainda não há herdeiro digno de nota.
+515|Volte quando estiver em casa e respirando.
+516|Isto é assunto da herdade. Procure-me em casa.
+517|{0} nunca desceu nem uma vez. Aposentar-se de quê, exatamente? Primeiro uma descida.
+518|{0} se aposentou na propriedade após {1} {^2:descida;descidas}
+519|{0} pendura o equipamento. O próximo herdeiro fica com as moedas e as runas, e leva {1} {^2:bênção;bênçãos} para a primeira descida.
+520|Os arautos perderam a pista desse documento. Avise o desenvolvedor!
+521|Os arautos devolvem sua taxa.
+522|Esse documento está em branco.
+523|Retreinar como {0} custa {1}.
+524|{0} se retreina como {1}.
+525|O gancho escorrega!
+526|arma de classe
+527|Restaura 35% da sua vida (+{0}).
+528|Restaura 50 de carga de habilidade.
+529|Restaura 20% da vida (+{0}) e 30 de carga de habilidade.
+530|Restaura 10% da vida agora e regenera por 30 segundos.
+531|Restaura {0} de carga de habilidade e depois acumula carga duas vezes mais rápido por {1} minutos.
+532|Bem alimentado por 5 minutos (pequeno bônus na maioria dos atributos) e restaura 15% da vida.
+533|Uma {0} para mais tarde.
+534|Pele de ferro (+8 de defesa) por 2 minutos e restaura 15% da vida.
+535|Reforje sua {0}: um novo modificador, o melhor de três rolagens. Refinamento e runas continuam.
+536|{0}: {1} pelo resto desta descida.
+537|Duas {0} e uma poção de bônus aleatória.
+538|Restaura toda a sua vida, mana e carga de habilidade.
+539|Um acessório: {0}.
+540|Uma nova arma para sua senda: {0}.
+541|{0} em dobro: {1}, duas cargas.
+542|Uma pedra rúnica, com mais chance que o normal de ser rara.
+543|Uma peça de armadura de mais fundo, com uma runa já inscrita.
+544|Um acessório do próximo andar: {0}.
+545|Algo chacoalha lá dentro. Uma runa, equipamento profundo, ouro, uma bênção... ou uma armadilha.
+546|Uma runa de qualidade rara ou melhor.
+547|Três bênçãos aleatórias para esta descida.
+548|Sua {0} ganha um nível completo de refinamento.
+549|Uma arma de um estágio mais fundo: {0}.
+550|Sua {0} evolui agora mesmo para {1} (o refinamento volta a +0; raridade e runas continuam).
+551|Sua {0} ganha dois níveis de refinamento.
+552|Cinco bênçãos aleatórias para esta descida.
+553|Uma runa lendária.
+554|{0} (andar {1})
+555|Escolher isto faz falhar: {0} (sem bênçãos naquela descida).
+556|Pode fazer falhar: {0}. O esconderijo às vezes contém bênçãos.
+557|Escolher isto faz falhar: {0} (sua arma evolui).
+558|Lutar com esta arma faz falhar: {0} (apenas a arma inicial).
+559|Aumenta a raridade da sua arma de classe.
+560|Sua {0} sobe de {1} para {2}
+561| (+{0} {^1:encaixe de runa;encaixes de runa}).
+562|Uma cópia da sua {0}. Ela já está totalmente refinada.
+563|Uma cópia
+564|{0} cópias
+565|{0} da sua {1} para fundir (+{2} {^3:fusão;fusões}
+566|; agora {0}/{1} rumo ao nv. {2}).
+567|Refinada para +{0}!
+568|Você recebe {0}.
+569| nesta descida.
+570|Abençoado:
+571|A reforja não encontrou nada melhor.
+572|Reforjada: {0}.
+573|{0} ascende para {1}!
+574|O esconderijo contém: {0}!
+575|O esconderijo contém {0}!
+576|O esconderijo derrama {0}!
+577|Era uma armadilha! Um campeão irrompe do esconderijo. Derrote-o para ganhar uma arma forte.
+578|A tecelã de runas tem runas novas no estoque.
+579|{0} pega uma {1} reserva.
+580|Fundida! {0} +{1} ({2})
+581|Sua própria {0} voltou: a reserva foi guardada
+582|Forjado! {0} (estágio {1})
+583|Runas fundidas! ({0}% de chance)
+584|{0} evolui para {1}!
+585|Primeiro segure uma arma do Terralayer (uma das Profundezas) na sua barra de atalhos.
+586|{0} é o último estágio da sua linhagem: não há para onde evoluir.
+587|Segundo fôlego!
+588| (andar {0}: {1})
+589|Primeiro desbloqueie essa classe.
+590|Pelo menos uma classe da senda {0} precisa ficar no grupo de herdeiros.
+591|Pelo menos uma classe precisa ficar no grupo de herdeiros.
+592|Os arautos querem a taxa primeiro.
+593|Os arautos rastreiam a linhagem: três herdeiros da classe {0} dão um passo à frente.
+594|Geração {0}: {1}, {2}, assume o nome da família.
+595|Primeiro escolha seu herdeiro.
+596|{0} da sua bolsa ({1}%)
+597|{0} do seu cofre ({1}%)
+598|O Porteiro cobra {0} de pedágio.
+599|Bênçãos acompanham você:
+600|Andar {0}: {1}. {2}
+601|Salas novas ficam seladas até que a sala em que você está seja limpa, mas você sempre pode recuar para salas exploradas. Encontre a arena do guardião. Clique com o botão direito nas fendas para viajar.
+602|O mapa da cartógrafa revela este andar.
+603|Seu mapa do andar {0} se preenche sozinho: cada sala e cada fenda.
+604|Um canto do mapa não fica de uma só cor. Em algum lugar deste andar, uma fenda prismática espera...
+605|AS PROFUNDEZAS FORAM CONQUISTADAS! {0} retorna como lenda. (+{1} de bônus de glória)
+606|{0} volta para casa vitorioso. (+{1} de bônus de retorno)
+607|{0} recua para a herdade com tudo o que carrega.
+608|Derrote o guardião primeiro
+609|Não há fuga no meio da luta!
+610|Limpe esta sala para ir a outro lugar (salas exploradas continuam abertas)
+611|Clique com o botão direito de novo para abandonar a descida
+612|O altar de sangue bebe fundo e concede uma runa poderosa.
+613|O altar da fortuna quer {0}.
+614|O altar da fortuna aceita sua oferenda.
+615|O altar da mudança transforma você: sua habilidade agora é {0}.
+616|O santuário errante arremessa você para outro lugar...
+617|O santuário das provações invoca um campeão. Prove seu valor.
+618|A fonte de cura restaura você.
+619|O santuário do apostador quer uma aposta de pelo menos {0}.
+620|A sorte sorri! Você ganha {0}.
+621|O santuário engole suas {0}.
+622|Segure uma arma (abaixo do refinamento máximo) para oferecê-la ao santuário.
+623|{0} é refinada para +{1}.
+624|Troféu obtido: Guardião de {0}! (+2% de dano, +10 de vida máx., permanente)
+625|Andarilho
+626|3 espaços de missão; missões de até 3 estrelas.
+627|Batedor
+628|Missões de Especialista aparecem; +10% de ouro de missões.
+629|Desbravador
+630|Um 4º espaço de missão, missões de 4 estrelas e um 6º aviso.
+631|Vanguarda
+632|Missões de Mestre aparecem; +30% de ouro de missões.
+633|Campeão
+634|Um 5º espaço de missão, missões lendárias e um 7º aviso.
+635|Herói
+636|As runas de missão são um grau melhores; +55% de ouro de missões.
+637|Lenda
+638|Toda missão paga uma bênção extra; +75% de ouro de missões.
+639|Missão única aceita: {0}. Ela não ocupa nenhum dos seus espaços de missão.
+640|Missão aceita: {0} ({1})
+641|Missão abandonada: {0}.
+642|O Arauto quer umas moedas de ouro para renovar o quadro.
+643|Recompensa recebida por {0}: {1}. [c/FFD75A:+{2} de XP de aventureiro]
+644|Você subiu de patente de aventureiro! Agora você é {0} (patente {1}): {2}
+645|Um aviso único foi pregado no quadro do Arauto: {0}.
+646|{0} concluída: {1} ({2})! Volte ao Arauto para receber sua recompensa.
+647|Missão única
+648|Missão
+649|a arma inicial do seu herdeiro
+650|Novato
+651|Adepto
+652|Veterano
+653|Heroico
+654|Recompensa: Guardião de {0}
+655|O purista
+656|Intocável
+657|Descida veloz
+658|O asceta
+659|Abstêmio
+660|Acumulador
+661|Caçador de campeões
+662|Cartógrafo
+663|Sangue sobrecarregado
+664|Peregrino
+665|Mergulho profundo
+666|O conjunto prismático
+667|Única
+668|[c/78FF8C:(feito)] {0}
+669|[c/A0A0B4:(a fazer)] {0}
+670|Dizem que no andar mais profundo se abre uma fenda de todas as cores para aqueles que a Imperatriz já prejudicou.
+671|Obtenha o Cetro da Discórdia (leve a Chave da Luz ao baú consagrado da Imperatriz).
+672|Compre o mapa do andar 5 da cartógrafa e leve-o com você.
+673|Encontre a fenda prismática que ele revela; derrote a Imperatriz da Luz à noite e depois de dia.
+674| Recompensa: as classes da Imperatriz.
+675|Derrote a Imperatriz diurna com cada uma das quatro classes dela:

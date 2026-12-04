@@ -1,0 +1,225 @@
+226|Mago consagrado
+227|Arquimago espectral
+228|Salteador
+229|Duelista
+230|Assassino de cristal
+231|Mestre ninja
+232|Brigão
+233|Gladiador
+234|Berserker
+235|Senhor da guerra
+236|Acólito
+237|Apicultor
+238|Mestre do chicote
+239|Rainha aranha
+240|Xamã tiki
+241|Iniciado das fendas
+242|Andarilho das trilhas
+243|Andarilho do vazio
+244|Senhor das fendas
+245|Guardião do tempo
+246|Vigia das horas
+247|Cronarca
+248|Cavaleira da luz estelar
+249|Arqueira do crepúsculo
+250|Dançarina caleidoscópica
+251|Sábia do brilho noturno
+252|Soberana do Terraprisma
+253|o Atemporal
+254|Cavaleiro cacto
+255|Jurado da lâmina
+256|Espingardeiro
+257|Pistoleiro
+258|Arqueiro artesão
+259|Mago dos espinhos
+260|Piromante
+261|Hidromante
+262|Mestre da lâmina
+263|Girador
+264|Adepto do ioiô
+265|Girador de mangual
+266|Bumerangueiro
+267|Lanceiro
+268|Domador de slimes
+269|Açoitador
+270|Invocador de diabretes
+271|Zapeador
+272|Chamador de tempestades
+273|Lâmina-feitiço
+274|Ponteiro
+275|Lâmina das horas
+276|Atador do gelo
+277|Arpoador
+278|Lançador de marés
+279|Escavador
+280|Quebra-rocha
+281|Artilheiro
+282|Mão-corrente
+283|Guardião de fase
+284|Xenoinvocador
+285|Arco celeste
+286|Nebulista
+287|{0:+0;-0} de defesa
+288|{0:+0;-0} de mana máx.
+289|Dano
+290|Dano corpo a corpo
+291|Dano à distância
+292|Dano mágico
+293|Dano de invocação
+294|{0:+0;-0}% de chance de crítico
+295|{0:+0;-0}% de crítico à distância
+296|Velocidade de ataque
+297|Velocidade corpo a corpo
+298|Velocidade de movimento
+299|{0:+0;-0} espaço de lacaio
+300|{0:+0.##;-0.##} de sorte
+301|Reflete {0:0}% do dano de contato
+302|Pulos mais baixos
+303|Pulos mais altos
+304|Cai mais rápido
+305|{0} de enjoo de poção
+306|Tesouros brilham através das paredes
+307|Armadilhas brilham através das paredes
+308|Moedas voam até você
+309|Nada como um peixe
+310|A escuridão turva sua visão
+311|Senda: {0}
+312|{0} de vida máx.
+313|{0} de ouro encontrado
+314|{0} de dano com ferramentas
+315|{0} de mana máx.
+316|Nasceu com {0}
+317|Cura 5 de vida por abate
+318|Emite uma luz suave
+319|+25% de dano recebido
+320|Sem regeneração, curas -20%
+321| (maldição)
+322|Runa: {0}
+323|+{0} de defesa
+324|Armadura
+325|{0} de dano da arma
+326|Qualidade: {0}
+327|+{0}% de crítico da arma
+328|Refinamento +{0}
+329|+{0:0.#}% de crítico da arma
+330|+{0}% de velocidade da arma
+331|Insanamente rápida
+332|Muito rápida
+333|Rápida
+334|Mediana
+335|Lenta
+336|Muito lenta
+337|Extremamente lenta
+338|Lesma
+339|Nenhum
+340|Extremamente fraco
+341|Muito fraco
+342|Fraco
+343|Forte
+344|Muito forte
+345|Extremamente forte
+346|Insano
+347|Ágil
+348|+25% de velocidade de movimento
+349|Robusto
+350|+8 de defesa
+351|Sortudo
+352|+0,3 de sorte: melhores saques e críticos
+353|Peso-pena
+354|Ferradura da sorte inata: sem dano de queda
+355|Sanguinário
+356|Cure 5 de vida sempre que matar um inimigo
+357|Olhos noturnos
+358|Você emite uma luz suave
+359|Mãos rápidas
+360|+12% de velocidade de ataque
+361|Olho de águia
+362|+10% de chance de crítico
+363|Faro para tesouros
+364|Veja tesouros e baús através das paredes
+365|Sentido de perigo
+366|Veja armadilhas e perigos através das paredes
+367|Guelras
+368|Equipamento de mergulho inato: respire e nade debaixo d'água
+369|Passo de nuvem
+370|Nuvem na garrafa inata: um pulo duplo
+371|Escala-paredes
+372|Equipamento de escalada do tigre inato: agarre-se e escale paredes
+373|Magnético
+374|Ímã de tesouro inato: itens voam até você de longe
+375|Pele grossa
+376|Reflete 50% do dano de contato
+377|Ossos de vidro
+378|-35% de vida máx., +20% de dano
+379|Míope
+380|A escuridão turva sua visão
+381|Hemofílico
+382|Efeitos de regeneração não funcionam; curas são 20% mais fracas
+383|Quebradiço
+384|Receba 25% mais dano
+385|Braços fracos
+386|-15% de dano
+387|Desajeitado
+388|-15% de velocidade de ataque
+389|Pesado
+390|Você cai mais rápido e pula mais baixo
+391|Mente frágil
+392|-50% de mana máx.
+393|Bolsa amaldiçoada
+394|-15% de vida máx.
+395|Lerdo
+396|-15% de velocidade de movimento
+397|O alvará do espeleólogo
+398|Compre um alvará do espeleólogo do mascate (salas de mercador a partir do andar 2; aparece raramente) e use-o.
+399|O cerco pirata
+400|Encontre o mapa pirata no baú carmesim no fim da ponte infernal da Parede de Carne, use-o na ponte depois que a Parede morrer e derrote 50 piratas.
+401|O mar oculto
+402|Vença o cerco pirata, ajude o pescador no mar oculto, pesque o Duque Peixe-dragão com uma minhoca trufada e mate-o.
+403|A Chave da Luz
+404|Leve a Chave da Luz de um Mímico Consagrado (salas do tesouro, andares 4-5) ao baú consagrado que aparece quando a Imperatriz da Luz cai.
+405|O Senhor da Lua
+406|Mate o guardião de cada andar para abrir o portal do Senhor da Lua na sala dos troféus e então mate o Senhor da Lua.
+407|A Corte da Imperatriz
+408|Obtenha o Cetro da Discórdia, compre o mapa do andar 5 da cartógrafa, atravesse a fenda prismática que ele revela e derrote a Imperatriz da Luz à noite e depois de dia.
+409|A Imperatriz da Luz entrega seus tesouros à sua casa: {0} (Segredos, nível {1}). (Árvore de habilidades > Melhorias)
+410|Uma classe secreta responde à sua casa: {0} (Segredos, nível {1}). Futuros herdeiros poderão ser {2}. (Árvore de habilidades > Melhorias)
+411|O último tesouro da Imperatriz responde: a Soberana do Terraprisma se junta ao conjunto dela. (Árvore de habilidades > Melhorias)
+412|defesa
+413|dano
+414|velocidade
+415|velocidade corpo a corpo
+416|Inato: parte do seu herdeiro (um traço). Equipe ou desequipe à vontade; não pode ser fundido nem vendido.
+417|Totalmente forjado.
+418|Pegue outra cópia para fundi-las um estágio acima.
+419|Estágio de forja {0}/{1}
+420|Firmeza
+421|Rapidez
+422|Proteção
+423|Fúria
+424|Zéfiro
+425|Foco
+426|Fortuna
+427|Espinhos
+428|+{0} de defesa
+429|+{0} de vida máx.
+430|+{0}% de velocidade de movimento
+431|{0}% menos dano recebido
+432|+{0:0.#} de regeneração de vida
+433|+{0}% de chance de crítico
+434|Pulos mais altos, sem dano de queda
+435|+{0} de mana máx., regeneração de mana mais rápida
+436|+{0}% de ouro encontrado
+437|Reflete {0}% do dano de contato
+438|Runa: {0} ({1}): {2}
+439|Encaixe de runa de armadura vazio
+440|Uma peça de aparência ({0}) cai de {1}: {2}!
+441|{0} abates de {1}... desta vez, nada de tintura.
+442|{0} abates de {1}! Cai uma tintura {2}: {3}
+443|Comum
+444|Incomum
+445|Raro
+446|Épico
+447|Lendário
+448|Refinamento nv. {0}/{1}  (+{2}% de dano)  -  pico de maestria nv. {3}
+449|Próximo refinamento: {0}/{1} fusões
+450|{0}% de chance por fusão

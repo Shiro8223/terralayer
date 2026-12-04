@@ -28,19 +28,22 @@ namespace Terralayer.Content.NPCs
 
 		public override string GetChat()
 		{
+			// 1.3.4: straight to the Estate (it links to the skill tree).
+			if (SkipToScreen(() => ModContent.GetInstance<UISystem>().OpenEstate()))
+				return "";
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
 			StructureDef next = TerralayerWorld.Instance.NextStructure;
-			string build = next != null ? $" Next on my list: the {next.Name}, for {Coins.FormatPlain(next.Cost)}." : "";
+			string build = next != null ? Loc.T(" Next on my list: the {0}, for {1}.", next.Name, Coins.FormatPlain(next.Cost)) : "";
 			return Pick(
-				$"Welcome home, {lp.HeirTitle}. You have no tools, no pick, no axe - but you have coin, and coin builds.{build}",
-				$"Every coin spent here outlives the one who earned it. The Gatekeeper's toll does not.{build}",
-				$"Generation {lp.Generation}. The portraits keep multiplying.{build}");
+				Loc.T("Welcome home, {0}. You have no tools, no pick, no axe - but you have coin, and coin builds.{1}", lp.HeirTitle, build),
+				Loc.T("Every coin spent here outlives the one who earned it. The Gatekeeper's toll does not.{0}", build),
+				Loc.T("Generation {0}. The portraits keep multiplying.{1}", lp.Generation, build));
 		}
 
 		public override void SetChatButtons(ref string button, ref string button2)
 		{
-			button = "Estate";
-			button2 = "Skill Tree";
+			button = Loc.T("Estate");
+			button2 = Loc.T("Skill Tree");
 		}
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
@@ -55,10 +58,10 @@ namespace Terralayer.Content.NPCs
 		public static string Lineage(LegacyPlayer lp)
 		{
 			if (lp.Ancestors.Count == 0)
-				return "The family book is still blank.";
-			var sb = new StringBuilder("Recent ancestors: ");
+				return Loc.T("The family book is still blank.");
+			var sb = new StringBuilder(Loc.T("Recent ancestors: "));
 			foreach (AncestorRecord a in lp.Ancestors.Take(3))
-				sb.Append($"Gen {a.Generation} {ClassDefs.Get(a.Class).Name} - {a.Fate}   ");
+				sb.Append(Loc.T("Gen {0} {1} - {2}   ", a.Generation, ClassDefs.Get(a.Class).Name, a.Fate));
 			return sb.ToString();
 		}
 
@@ -76,52 +79,34 @@ namespace Terralayer.Content.NPCs
 		public override string GetChat()
 		{
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
-			more = false;
 			long purse = Coins.InPurse(Main.LocalPlayer) * lp.TollPercent / 100;
 			long safe = Coins.InBanks(Main.LocalPlayer) * lp.SafeTollPercent / 100;
-			string today = $"{lp.TollPercent}% of your purse ({Coins.FormatPlain(purse)}) and {lp.SafeTollPercent}% of what's in the safe ({Coins.FormatPlain(safe)})";
+			string today = Loc.T("{0}% of your purse ({1}) and {2}% of what's in the safe ({3})", lp.TollPercent, Coins.FormatPlain(purse), lp.SafeTollPercent, Coins.FormatPlain(safe));
 			return Pick(
-				$"Down is easy. Up is the hard part. Toll today: {today}. The safe's the cheaper place to keep it.",
-				$"Coin in your pocket pays me {lp.TollPercent}%. Coin in the safe pays half that. Whatever you find down there, you keep - if you live.",
-				$"The Depths reshape themselves after every descent. Rifts link the rooms. Find the guardian. Toll: {today}.")
-				+ $" Difficulty: {(Common.Speedrun.ChallengeWorld.Active ? "Normal (challenge)" : DifficultyDefs.Name(lp.ChosenDifficulty))}.";
+				Loc.T("Down is easy. Up is the hard part. Toll today: {0}. The safe's the cheaper place to keep it.", today),
+				Loc.T("Coin in your pocket pays me {0}%. Coin in the safe pays half that. Whatever you find down there, you keep - if you live.", lp.TollPercent),
+				Loc.T("The Depths reshape themselves after every descent. Rifts link the rooms. Find the guardian. Toll: {0}.", today))
+				+ Loc.T(" Difficulty: {0}.", (Common.Speedrun.ChallengeWorld.Active ? Loc.T("Normal (challenge)") : DifficultyDefs.Name(lp.ChosenDifficulty)));
 		}
 
-		// 1.3.3: short button labels (long ones ran past the chat box). "Difficulty" opens a picker window; with the
-		// speedrun board available, the second button is "More..." with both behind it.
-		private static bool more;
-
+		// 1.3.4: Descend opens the Gate of the Depths, where the difficulty is chosen (your last choice preselected,
+		// Normal until you pick another) before going down: choosing it is part of every descent now, not a separate
+		// menu. The second button is the speedrun board, when it's available.
 		public override void SetChatButtons(ref string button, ref string button2)
 		{
-			bool speedrun = Common.Speedrun.SpeedrunClient.Enabled;
-			if (more) {
-				button = "Difficulty";
-				button2 = "Speedrun";
-				return;
-			}
-			button = "Descend";
-			button2 = speedrun ? "More..." : "Difficulty";
+			button = Loc.T("Descend");
+			if (Common.Speedrun.SpeedrunClient.Enabled)
+				button2 = Loc.T("Speedrun");
 		}
 
 		/// <summary>Every descent starts at the top: floor 1.</summary>
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 		{
-			bool speedrun = Common.Speedrun.SpeedrunClient.Enabled;
-			if (!more && !firstButton && speedrun) {
-				more = true;
-				Main.npcChatText = "Set how hard the Depths fight back (and how well they pay), or try a speedrun challenge.";
-				return;
-			}
-			bool difficulty = more ? firstButton : !firstButton;
-			bool board = more && !firstButton;
-			more = false;
 			CloseChat();
-			if (difficulty)
+			if (firstButton)
 				ModContent.GetInstance<UISystem>().OpenDifficulty();
-			else if (board)
-				ModContent.GetInstance<UI.SpeedrunUISystem>().OpenBoard();
 			else
-				Main.LocalPlayer.GetModPlayer<LegacyPlayer>().RequestEnterRun(1);
+				ModContent.GetInstance<UI.SpeedrunUISystem>().OpenBoard();
 		}
 	}
 
@@ -137,13 +122,14 @@ namespace Terralayer.Content.NPCs
 		protected override string[] Names => new[] { "Brunhild", "Torvald", "Hagen", "Magda", "Osric", "Grete" };
 		protected override string Structure => "Smithy";
 
-		public override string GetChat() => Pick(
-			"Bring me shards from the Depths and I'll hammer another edge onto that blade. Each one costs more than the last.",
-			"Two trinkets that ought to be one? I can put them together. For a fee.",
-			"Got gear you're not wearing? I'll buy it. Better coin in your purse than rust in your pack.",
-			"I don't sell weapons. The good ones are found, fused and earned.");
+		// 1.3.4: straight to the forge.
+		public override string GetChat() => SkipToScreen(() => ModContent.GetInstance<UISystem>().OpenSmith()) ? "" : Pick(
+			Loc.T("Bring me shards from the Depths and I'll hammer another edge onto that blade. Each one costs more than the last."),
+			Loc.T("Two trinkets that ought to be one? I can put them together. For a fee."),
+			Loc.T("Got gear you're not wearing? I'll buy it. Better coin in your purse than rust in your pack."),
+			Loc.T("I don't sell weapons. The good ones are found, fused and earned."));
 
-		public override void SetChatButtons(ref string button, ref string button2) => button = "Forge";
+		public override void SetChatButtons(ref string button, ref string button2) => button = Loc.T("Forge");
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 		{
@@ -164,16 +150,16 @@ namespace Terralayer.Content.NPCs
 		protected override string Structure => "Sanctum";
 
 		public override string GetChat() => Pick(
-			"My stock travels with the threads: six runes, never the same twice. Come back after your next descent and it'll all have changed.",
-			"Feeling lucky? A sealed pouch holds one rune. Could be a common scrap, could be a legend with perfect odds.",
-			"Carry three runes of one kind and one rarity and they'll fuse into something rarer, and steadier: the fused rune keeps the best odds of the three.");
+			Loc.T("My stock travels with the threads: six runes, never the same twice. Come back after your next descent and it'll all have changed."),
+			Loc.T("Feeling lucky? A sealed pouch holds one rune. Could be a common scrap, could be a legend with perfect odds."),
+			Loc.T("Carry three runes of one kind and one rarity and they'll fuse into something rarer, and steadier: the fused rune keeps the best odds of the three."));
 
 		public override void SetChatButtons(ref string button, ref string button2) => button = ShopButton;
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 		{
 			if (firstButton)
-				shopName = "Shop";
+				shopName = Loc.T("Shop");
 		}
 
 		public override void AddShops() => new NPCShop(Type, "Shop").Add(ModContent.ItemType<RunePouch>()).Register();
@@ -186,11 +172,24 @@ namespace Terralayer.Content.NPCs
 				items[i] = new Item();
 			int slot = 0;
 			List<Item> stock = RuneStock.Generate(lp.RuneStockSeed);
-			for (int i = 0; i < stock.Count; i++)
-				if (!lp.RuneStockSold.Contains(i))
-					items[slot++] = stock[i];
+			for (int i = 0; i < stock.Count; i++) {
+				int left = lp.RuneStockLeft(i);
+				if (left <= 0)
+					continue;
+				SetShopStock(stock[i], left);
+				items[slot++] = stock[i];
+			}
 			var pouch = new Item(ModContent.ItemType<RunePouch>()) { shopCustomPrice = (int)RunePouch.Price };
 			items[slot] = pouch;
+		}
+
+		/// <summary>Marks a rune with how many are left in the shop (-1: not in a shop).</summary>
+		public static void SetShopStock(Item item, int left)
+		{
+			if (item?.ModItem is RuneItem r)
+				r.ShopStock = left;
+			else if (item?.ModItem is ArmorRuneItem a)
+				a.ShopStock = left;
 		}
 
 		/// <summary>Gives each rune on sale fresh "unproven" odds (shop runes top out 20 points lower).</summary>
@@ -215,16 +214,16 @@ namespace Terralayer.Content.NPCs
 		protected override string Structure => "Infirmary";
 
 		public override string GetChat() => Pick(
-			"Potions, bandages, a stern talking-to. The first two cost money.",
-			"The Field Kit upgrade means I pack potions for every heir, free. You're welcome.",
-			"I've stitched up three generations of your family. Mostly the same wounds.");
+			Loc.T("Potions, bandages, a stern talking-to. The first two cost money."),
+			Loc.T("The Field Kit upgrade means I pack potions for every heir, free. You're welcome."),
+			Loc.T("I've stitched up three generations of your family. Mostly the same wounds."));
 
 		public override void SetChatButtons(ref string button, ref string button2) => button = ShopButton;
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 		{
 			if (firstButton)
-				shopName = "Shop";
+				shopName = Loc.T("Shop");
 		}
 
 		public override void AddShops()
@@ -250,8 +249,8 @@ namespace Terralayer.Content.NPCs
 	}
 
 	/// <summary>
-	/// Cartographer's Tower: the homestead's artist. 1.3.3: sells a chart for each opened floor (dearer the deeper it
-	/// goes; see FloorChart), and can pin the layout in place.
+	/// Cartographer's Tower: the homestead's artist. 1.3.4: her table (CartographerUI) sells a chart for each floor once
+	/// you've explored enough of it (see FloorChart.Conditions), and the Atlas of Fixed Ways, which pins the layout.
 	/// </summary>
 	[AutoloadHead]
 	public class Cartographer : LegacyTownNPC
@@ -262,37 +261,19 @@ namespace Terralayer.Content.NPCs
 		protected override string Structure => "Tower";
 
 		public override string GetChat() => TerralayerWorld.Instance.LayoutPinned
-			? "Your layout is pinned: same rooms, same rifts, every descent. The Gatekeeper charges extra for it."
-			: Pick("The Depths reshape after every descent. I can pin them in place, for a price at the gate.",
-				"A chart for every floor you've opened. The deeper the floor, the harder it was to draw. Every room, every rift.",
-				"The fifth floor's chart gave me trouble. Some corners wouldn't stay one colour.");
+			? Loc.T("Your layout is pinned: same rooms, same rifts, every descent. The Gatekeeper charges extra for it.")
+			: Pick(Loc.T("The Depths reshape after every descent. I can pin them in place, for a price at the gate."),
+				Loc.T("A chart for every floor you've opened. The deeper the floor, the harder it was to draw. Every room, every rift."),
+				Loc.T("The fifth floor's chart gave me trouble. Some corners wouldn't stay one colour."));
 
-		public override void SetChatButtons(ref string button, ref string button2)
-		{
-			button = "Buy Charts";
-			button2 = TerralayerWorld.Instance.LayoutPinned ? "Unpin Layout" : "Pin Layout";
-		}
-
-		public override void AddShops()
-		{
-			var shop = new NPCShop(Type, "Charts");
-			for (int f = 1; f <= FloorDefs.Count; f++)
-				shop.Add(FloorChart.Create(f), FloorOpened(f));
-			shop.Register();
-		}
+		public override void SetChatButtons(ref string button, ref string button2) => button = Loc.T("Charts & Atlas");
 
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 		{
-			if (!firstButton) {
-				bool now = !TerralayerWorld.Instance.LayoutPinned;
-				if (Main.netMode == NetmodeID.MultiplayerClient)
-					Common.Net.TerralayerNet.SendWorldAction(Common.Net.WorldAction.TogglePin, 0, "");
-				else
-					TerralayerWorld.Instance.ApplyAction(Common.Net.WorldAction.TogglePin, 0, "");
-				Main.npcChatText = now ? "Pinned. Your next descents will match the last one." : "Unpinned. The Depths will shift again.";
+			if (!firstButton)
 				return;
-			}
-			shopName = "Charts";
+			CloseChat();
+			ModContent.GetInstance<UISystem>().OpenCartographer();
 		}
 	}
 
@@ -326,9 +307,9 @@ namespace Terralayer.Content.NPCs
 		public override bool CanChat() => true;
 
 		public override string GetChat() => Main.rand.Next(3) switch {
-			0 => "Ah, a customer! Prices are high down here. Supply and demand, and nobody supplies anything.",
-			1 => "Wings, boots, hooks - things that keep your feet off the spikes. Interested?",
-			_ => "I've seen a lot of heirs come through. Some even twice. Different faces, same family nose."
+			0 => Loc.T("Ah, a customer! Prices are high down here. Supply and demand, and nobody supplies anything."),
+			1 => Loc.T("Wings, boots, hooks - things that keep your feet off the spikes. Interested?"),
+			_ => Loc.T("I've seen a lot of heirs come through. Some even twice. Different faces, same family nose.")
 		};
 
 		public override void SetChatButtons(ref string button, ref string button2) => button = Terraria.Localization.Language.GetTextValue("LegacyInterface.28");
@@ -336,7 +317,7 @@ namespace Terralayer.Content.NPCs
 		public override void OnChatButtonClicked(bool firstButton, ref string shopName)
 		{
 			if (firstButton)
-				shopName = "Shop";
+				shopName = Loc.T("Shop");
 		}
 
 		private static Item Priced(int type, int gold, int stack = 1) => new(type, stack) { shopCustomPrice = Item.buyPrice(gold: gold) };

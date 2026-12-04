@@ -1,0 +1,225 @@
+901|La reconversion requiert les hérauts d'une salle héraldique. Demandez à l'intendant d'en bâtir une.
+902|Il n'y a aucune autre classe dans votre réserve d'héritiers vers laquelle vous reconvertir.
+903|Encore une journée dans les Profondeurs, alors.
+904|Le pêcheur vous tend un filet à insectes doré. Des créatures dorées apparaîtront désormais dans les Profondeurs : attrapez-en cinq et rapportez-les ici. Une faille de retour s'est ouverte derrière vous, et une autre au domaine vous ramène ici.
+905|Je n'aurais jamais cru que quelqu'un arrive jusqu'ici. Prouvez que ce n'était pas un coup de chance.
+906|Cinq créatures dorées. Attrapées avec ce filet, là en bas dans les trous où vous rampez. Vous en avez {0}.
+907|Mettez ce ver truffe à votre ligne et lancez-le au-dessus de l'eau. Il ne pourra pas résister.
+908|Plus de vers truffes ? Je vous en échange un contre une créature dorée.
+909|Remettre {0} créatures dorées
+910|Échanger contre un ver truffe (1 créature dorée)
+911|Ça ne fait pas cinq. Revenez avec {0} créatures dorées.
+912|Tiens. Pas un coup de chance. Voici une canne dorée, et le seul appât auquel le Duc ne résiste pas. Mettez le ver truffe à votre ligne et lancez-le au-dessus de la mer.
+913|Vous en avez déjà un. Allez le lancer !
+914|Pas de créature dorée, pas d'appât. Allez en attraper une.
+915|Un ver truffe. Lancez-le au-dessus de l'eau et tenez bon.
+916| Prochain sur ma liste : {0}, pour {1}.
+917|Bienvenue à la maison, {0}. Vous n'avez ni outils, ni pioche, ni hache, mais vous avez des pièces, et les pièces bâtissent.{1}
+918|Chaque pièce dépensée ici survit à celui qui l'a gagnée. Le péage du Portier, non.{0}
+919|Génération {0}. Les portraits ne cessent de se multiplier.{1}
+920|Propriété
+921|Arbre de compétences
+922|Le livre de famille est encore vierge.
+923|Ancêtres récents :
+924|Gén. {0} {1} - {2}
+925|{0} % de votre bourse ({1}) et {2} % de ce qu'il y a dans le coffre-fort ({3})
+926|Descendre, c'est facile. Remonter, c'est le plus dur. Péage du jour : {0}. Le coffre-fort est l'endroit le moins cher où le garder.
+927|Les pièces dans votre poche me rapportent {0} %. Celles du coffre-fort, la moitié. Ce que vous trouvez là-dessous, vous le gardez... si vous vivez.
+928|Les Profondeurs se remodèlent après chaque descente. Des failles relient les salles. Trouvez le gardien. Péage : {0}.
+929| Difficulté : {0}.
+930|Normal (défi)
+931|Descendre
+932|Speedrun
+933|Rapportez-moi des éclats des Profondeurs et je forgerai un nouveau fil à cette lame. Chacun coûte plus que le précédent.
+934|Deux colifichets qui devraient n'en faire qu'un ? Je peux les assembler. Contre rémunération.
+935|Du matériel que vous ne portez pas ? Je vous l'achète. Mieux vaut des pièces dans la bourse que de la rouille dans le sac.
+936|Je ne vends pas d'armes. Les bonnes se trouvent, se fusionnent et se méritent.
+937|Forge
+938|Mon stock voyage avec les fils : six runes, jamais deux fois les mêmes. Revenez après votre prochaine descente et tout aura changé.
+939|Vous vous sentez chanceux ? Une bourse scellée contient une rune. Ça peut être un débris commun, ou une légende aux chances parfaites.
+940|Portez trois runes d'un même type et d'une même rareté et elles fusionneront en quelque chose de plus rare et de plus sûr : la rune fusionnée garde les meilleures chances des trois.
+941|Boutique
+942|Des potions, des bandages et un bon sermon. Les deux premiers coûtent de l'argent.
+943|Grâce à l'amélioration Trousse de campagne, je prépare des potions pour chaque héritier, gratuitement. Pas de quoi.
+944|J'ai recousu trois générations de votre famille. Surtout les mêmes blessures.
+945|Votre agencement est épinglé : mêmes salles, mêmes failles, à chaque descente. Le Portier fait payer un supplément.
+946|Les Profondeurs se remodèlent après chaque descente. Je peux les figer, contre un prix à la porte.
+947|Une carte pour chaque étage que vous avez ouvert. Plus l'étage est profond, plus il a été dur à dessiner. Chaque salle, chaque faille.
+948|La carte du cinquième étage m'a donné du fil à retordre. Certains coins refusaient de garder une seule couleur.
+949|Cartes et atlas
+950|Ah, un client ! Les prix sont élevés ici-bas. L'offre et la demande, et personne n'offre rien.
+951|Des ailes, des bottes, des grappins : de quoi garder vos pieds loin des pointes. Intéressé ?
+952|J'ai vu passer beaucoup d'héritiers. Certains même deux fois. Des visages différents, le même nez de famille.
+953|Acheter la carte
+954|Retirer l'épingle
+955|Épingler l'atlas
+956|La cartographe vous a déjà dessiné celle-ci. Revenez après votre prochaine descente.
+957|La cartographe secoue la tête : « {0} d'abord, et je la dessinerai. »
+958|Vous n'en avez pas les moyens.
+959|La cartographe roule la carte de l'étage {0} : {1}. Elle se remplit d'elle-même à votre arrivée.
+960|Vous n'avez pas les moyens de payer l'atlas.
+961|L'épingle est retirée. Les Profondeurs vont de nouveau changer.
+962|L'atlas est épinglé : vos prochaines descentes garderont cet agencement (le péage du Portier augmente tant qu'il est épinglé).
+963|LA TABLE DE LA CARTOGRAPHE
+964|Étage {0} cartographié
+965|Une nouvelle copie après votre prochaine descente.
+966|ÉTAGE {0}
+967|Non cartographié
+968|L'atlas est épinglé
+969|Chaque descente garde les mêmes salles et failles. Il se déroulera de nouveau à votre retour des Profondeurs, si vous voulez retirer l'épingle.
+970|ATLAS DES VOIES FIXES
+971|L'atlas est épinglé : chaque descente garde les mêmes salles et failles. Le péage du Portier reste plus élevé tant qu'il est épinglé. Retirez l'épingle pour que les Profondeurs changent de nouveau.
+972|Une carte des Profondeurs dessinée pour les figer. Épinglez-la et chaque descente gardera les mêmes salles et failles, pour que vous appreniez le chemin. Elle coûte plus que n'importe quelle carte, et le péage du Portier augmente tant qu'elle est épinglée.
+973|ÉPINGLÉ
+974|Entrée
+975|Embuscade
+976|Trésor
+977|Sanctuaire
+978|Marchand
+979|Forge runique
+980|Chambre
+981|Cour de l'Impératrice
+982|Étage {0} : {1}
+983|[c/FF7850:Le gardien s'éveille !]
+984|[c/FF5050:COMBAT DE GARDIEN]
+985|[c/FFD75A:Gardien terrassé]
+986|Nettoyées {0}/{1}  [c/FF7070:salle scellée]
+987|Nettoyées {0}/{1}
+988|[{0}] carte
+989|Éclat de voie : choisissez une salle nettoyée
+990|Saut de faille : choisissez une salle explorée
+991|Le domaine
+992|Cliquez sur une salle lumineuse, puis restez immobile : un coup brise la canalisation   |   [{0}] pour annuler
+993|Cliquez sur une salle lumineuse   |   [{0}] ou [{1}] pour annuler
+994|[{0}] ou Échap pour fermer
+995|Vous êtes chez vous. La carte d'étage se remplit à mesure que vous explorez les Profondeurs.
+996|Étage le plus profond ouvert : {0}
+997|{0} vers : {1}
+998|Éclat de voie
+999|salle explorée
+1000|Vous êtes ici
+1001|Pas encore nettoyée
+1002|Pas encore explorée
+1003|{0} : une faille prismatique vers la Cour de l'Impératrice attend ici
+1004|Nettoyée
+1005|Scellée   (étoile arc-en-ciel : la Cour de l'Impératrice)
+1006|Scellée
+1007|{0}  |  génération {1}
+1008| (+{0:0} % d'or)
+1009|Or trouvé +{0:0} %
+1010|{0} % de charge
+1011|Stats
+1012|Cette descente
+1013|Chambres nettoyées : {0}/{1}
+1014|Or x{0:0.00}
+1015|   Ennemis x{0:0.00} vie
+1016|Quêtes  {0}/{1}  |  {2}
+1017|Aucune acceptée. Rendez visite au Héraut sur la place.
+1018|  [c/78FF8C:terminée : réclamez-la]
+1019|Récompenses :
+1020|Rune d'armure {0}
+1021|{0} potions
+1022|+{0} trempe
+1023|{0} bienfait
+1024|[c/78FF8C:+{0:0} %]
+1025|[c/FF6E6E:{0:0} %]
+1026|[c/8C8C9B:+0 %]
+1027|Vie
+1028|Mana
+1029|Défense
+1030|Crit.
+1031|Vit. d'att.
+1032|Déplacement
+1033|Régén.
+1034|{0:0.#}/s
+1035|[c/78FF8C:+{0}/s]
+1036|[c/8C8C9B:+0/s]
+1037|Or
+1038|Un monde de défi est toujours en difficulté Normal. Cliquez pour descendre.
+1039| Dernier choix : {0}.
+1040|Choisissez votre descente
+1041|{0:0.##}x l'or
+1042|Fermer
+1043|Domaine
+1044|Chronique familiale
+1045|Prochaine construction
+1046|Le domaine est achevé
+1047|Plan de construction   {0}/{1}
+1048|Arbre de compétences familial
+1049|{0} {^1:niveau appris;niveaux appris}, partagés par chaque héritier. De nouvelles branches s'ouvrent quand vous érigez des bâtiments. Les classes s'y débloquent aussi : chaque rang requiert sa classe parente et le trophée du gardien de cet étage.
+1050|Ouvrir l'arbre de compétences
+1051|La maison de {0}
+1052|Génération {0}   |   Trophées de gardiens : {1} (+{2} % de dégâts, +{3} vie max.)   |   Étage le plus profond ouvert : {4}
+1053|Porte le nom à présent : [c/{0}:{1}], {2} de la voie {3}.
+1054|Ceux qui nous ont précédés
+1055|Le livre de famille est encore vierge. Sa première page s'écrit quand un héritier tombe dans les Profondeurs ou se retire sur la propriété.
+1056|LA CHRONIQUE FAMILIALE
+1057|LA PROPRIÉTÉ
+1058|{0} cases
+1059|Votre propriété est légendaire !
+1060|Commander
+1061|L'ériger
+1062|ACHEVÉ
+1063|Le domaine est achevé
+1064|Les {0} bâtiments sont debout, de la salle du fondateur à la salle héraldique.
+1065|ÉLÉVATION
+1066|Coût : {0}
+1067|Coût : rien
+1068|Résident :
+1069|[c/{0}:{1}]   voie {2}
+1070|Ceci est un monde Terralayer
+1071|Terralayer est un jeu à part entière. Pour jouer ici, ce personnage sera dépouillé de TOUT ce qu'il porte :\n
+1072|- chaque objet, pièce, pièce d'armure, accessoire, teinture, familier, monture et grappin\n
+1073|- le contenu de sa tirelire, de son coffre-fort, de sa forge défensive et de son coffre du néant\n
+1074|- les cristaux de vie, fruits de vie et cristaux de mana qu'il a consommés\n
+1075|Il passera aussi en mode Softcore. C'est irréversible. Utilisez un nouveau personnage si vous voulez garder celui-ci intact.
+1076|Dépouiller ce personnage et entrer
+1077|Quitter ce monde
+1078|La rareté et les runes sont conservées.  L'affinage revient à +0.
+1079|ÉVOLUE EN
+1080|ACTUELLE
+1081|ÉVOLUER
+1082|GARDER
+1083|La lignée perdure. Choisissez qui s'élève.
+1084|Choisissez votre héritier
+1085|La maison {0} commence sa descente. Choisissez le premier héritier qui prendra la lame.
+1086|Génération {0} de la maison {1}. La lignée doit redescendre.
+1087|Dernier héritier :
+1088|Héritiers relancés
+1089|Relancer les héritiers (gratuit)
+1090|Retour aux héritiers
+1091|Choisir une classe...
+1092|Remontez la lignée jusqu'à une classe : payez ses frais et les trois héritiers seront de cette classe. Leurs traits et armes restent aléatoires.
+1093|Premier-né
+1094|Deuxième-né
+1095|Troisième-né
+1096|Quatrième-né
+1097|Cinquième-né
+1098|Se relever
+1099|Revendiquer la lignée
+1100|Maîtrise de la voie
+1101|[F] bascule, {0:0}/s
+1102|[F] {0:0} de charge
+1103|Art du combat
+1104|[c/{0}:{1}]
+1105|Traits de la lignée
+1106|{0} {^0:trait;traits}
+1107|[c/{0}:Atout]
+1108|[c/{0}:Fléau]  [c/FFD24A:+{1:0} % d'or]
+1109|[c/{0}:{1}]   {2}
+1110|{0} défense
+1111|Casque
+1112|Torse
+1113|Jambes
+1114|emplacement de rune vide
+1115|{0}  |  +{1} défense  |  {2}
+1116|Accessoire  |  lié à la lignée : invendable
+1117|Accessoire  |  équipement de classe
+1118|Inné  |  né avec ({0})
+1119|Arme
+1120|{0} ({1})  |  vitesse : {2}  |
+1121|{0} % de critique  |  recul : {1}
+1122|  |  {0} mana
+1123|[c/{0}:Rune : {1}] ({2}) : {3}
+1124|{0} {^1:emplacement de rune vide;emplacements de rune vides} : inscrivez à la forge runique
+1125|Attributs

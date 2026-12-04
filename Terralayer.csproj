@@ -5,5 +5,10 @@
   <Import Project="$(USERPROFILE)\Documents\My Games\Terraria\tModLoader\ModSources\tModLoader.targets" Condition="!Exists('..\tModLoader.targets')" />
   <PropertyGroup>
     <AssemblyName>Terralayer</AssemblyName>
+    <!-- Published builds carry no local folder paths (the debug info records source files as Terralayer\...). -->
+    <PathMap>$(MSBuildProjectDirectory)\=Terralayer\</PathMap>
+    <Deterministic>true</Deterministic>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>
 </Project>

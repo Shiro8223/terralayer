@@ -1,0 +1,225 @@
+226|Geheiligter Magier
+227|Gespenster-Erzmagier
+228|Wegelagerer
+229|Duellant
+230|Kristallassassine
+231|Ninjameister
+232|Raufbold
+233|Gladiator
+234|Berserker
+235|Kriegsherr
+236|Akolyth
+237|Imker
+238|Peitschenmeister
+239|Spinnenkönigin
+240|Tiki-Schamane
+241|Riss-Novize
+242|Wegläufer
+243|Leerenwandler
+244|Rissfürst
+245|Zeitwächter
+246|Stundenhüter
+247|Chronarch
+248|Sternenlicht-Ritter
+249|Abenddämmerungs-Schützin
+250|Kaleidoskop-Tänzerin
+251|Nachtglanz-Weise
+252|Terraprisma-Souverän
+253|der Zeitlose
+254|Kaktusritter
+255|Klingengeschworener
+256|Schrotflintenschütze
+257|Pistolero
+258|Bogner
+259|Dornenmagier
+260|Pyromant
+261|Hydromant
+262|Klingenmeister
+263|Kreisler
+264|Jojo-Adept
+265|Flegelschwinger
+266|Bumerangwerfer
+267|Lanzenträger
+268|Schleimbändiger
+269|Peitscher
+270|Wichtelrufer
+271|Zapper
+272|Sturmrufer
+273|Zauberklinge
+274|Uhrzeiger
+275|Stundenklinge
+276|Frostbinder
+277|Harpunier
+278|Gezeitenwirker
+279|Tunnelgräber
+280|Felsbrecher
+281|Kanonier
+282|Kettenhand
+283|Phasenwächter
+284|Xenorufer
+285|Himmelsbogen
+286|Nebulist
+287|{0:+0;-0} Verteidigung
+288|{0:+0;-0} max. Mana
+289|Schaden
+290|Nahkampfschaden
+291|Fernkampfschaden
+292|Magieschaden
+293|Beschwörungsschaden
+294|{0:+0;-0} % kritische Trefferchance
+295|{0:+0;-0} % Fernkampf-Krit.
+296|Angriffstempo
+297|Nahkampftempo
+298|Bewegungstempo
+299|{0:+0;-0} Dienerplatz
+300|{0:+0.##;-0.##} Glück
+301|Reflektiert {0:0} % des Kontaktschadens
+302|Niedrigere Sprünge
+303|Höhere Sprünge
+304|Fällt schneller
+305|{0} Trankkrankheit
+306|Schätze leuchten durch Wände
+307|Fallen leuchten durch Wände
+308|Münzen fliegen zu dir
+309|Schwimmt wie ein Fisch
+310|Dunkelheit trübt deine Sicht
+311|Pfad: {0}
+312|{0} max. Leben
+313|{0} gefundenes Gold
+314|{0} Werkzeugschaden
+315|{0} max. Mana
+316|Geboren mit {0}
+317|Heilt 5 Leben pro Tötung
+318|Verströmt ein sanftes Licht
+319|+25 % erlittener Schaden
+320|Keine Regeneration, Heilung -20 %
+321| (Fluch)
+322|Rune: {0}
+323|+{0} Verteidigung
+324|Rüstung
+325|{0} Waffenschaden
+326|Güte: {0}
+327|+{0} % Waffen-Krit.
+328|Verfeinerung +{0}
+329|+{0:0.#} % Waffen-Krit.
+330|+{0} % Waffentempo
+331|Wahnsinnig schnell
+332|Sehr schnell
+333|Schnell
+334|Durchschnittlich
+335|Langsam
+336|Sehr langsam
+337|Extrem langsam
+338|Schnecke
+339|Kein
+340|Extrem schwach
+341|Sehr schwach
+342|Schwach
+343|Stark
+344|Sehr stark
+345|Extrem stark
+346|Wahnsinnig
+347|Flink
+348|+25 % Bewegungstempo
+349|Robust
+350|+8 Verteidigung
+351|Glückspilz
+352|+0,3 Glück: bessere Beutewürfe und kritische Treffer
+353|Federleicht
+354|Angeborenes Glückshufeisen: kein Fallschaden
+355|Blutdurstig
+356|Heile 5 Leben, wann immer du einen Feind tötest
+357|Nachtaugen
+358|Du verströmst ein sanftes Licht
+359|Flinke Hände
+360|+12 % Angriffstempo
+361|Adlerauge
+362|+10 % kritische Trefferchance
+363|Schatzgespür
+364|Sieh Schätze und Truhen durch Wände
+365|Gefahrengespür
+366|Sieh Fallen und Gefahren durch Wände
+367|Kiemen
+368|Angeborene Tauchausrüstung: unter Wasser atmen und schwimmen
+369|Wolkenschritt
+370|Angeborene Wolke in einer Flasche: ein Doppelsprung
+371|Wandkrabbler
+372|Angeborene Tiger-Kletterausrüstung: an Wänden haften und klettern
+373|Magnetisch
+374|Angeborener Schatzmagnet: Gegenstände fliegen von weit her zu dir
+375|Dickhäutig
+376|Reflektiere 50 % des Kontaktschadens
+377|Glasknochen
+378|-35 % max. Leben, +20 % Schaden
+379|Kurzsichtig
+380|Dunkelheit trübt deine Sicht
+381|Bluter
+382|Regenerationseffekte wirken nicht; Heilung ist 20 % schwächer
+383|Spröde
+384|Erleide 25 % mehr Schaden
+385|Schwache Arme
+386|-15 % Schaden
+387|Tollpatschig
+388|-15 % Angriffstempo
+389|Schwerfällig
+390|Du fällst schneller und springst niedriger
+391|Schwacher Geist
+392|-50 % max. Mana
+393|Verfluchter Beutel
+394|-15 % max. Leben
+395|Träge
+396|-15 % Bewegungstempo
+397|Der Freibrief des Höhlenforschers
+398|Kaufe beim Hausierer einen Freibrief des Höhlenforschers (Händlerräume ab Ebene 2; er taucht selten auf) und benutze ihn.
+399|Die Piratenbelagerung
+400|Finde die Piratenkarte in der purpurnen Truhe am Ende der Höllenbrücke der Fleischwand, benutze sie auf der Brücke, sobald die Wand tot ist, und besiege 50 Piraten.
+401|Das verborgene Meer
+402|Gewinne die Piratenbelagerung, hilf dem Angler am verborgenen Meer, angle Herzog Fischron mit einem Trüffelwurm und erschlage ihn.
+403|Der Schlüssel des Lichts
+404|Bringe den Schlüssel des Lichts von einem Heiligen Mimic (Schatzräume, Ebenen 4–5) zur geheiligten Truhe, die erscheint, wenn die Kaiserin des Lichts fällt.
+405|Der Mondherr
+406|Erschlage den Wächter jeder Ebene, um das Portal des Mondherrn im Trophäenraum zu öffnen, und erschlage dann den Mondherrn.
+407|Der Hof der Kaiserin
+408|Erringe den Stab der Zwietracht, kaufe die Karte der Kartografin von Ebene 5, tritt durch den prismatischen Riss, den sie enthüllt, und besiege die Kaiserin des Lichts bei Nacht und dann bei Tag.
+409|Die Kaiserin des Lichts überlässt deinem Haus ihre Schätze: {0} (Geheimnisse, Stufe {1}). (Fähigkeitenbaum > Verbesserungen)
+410|Eine geheime Klasse antwortet deinem Haus: {0} (Geheimnisse, Stufe {1}). Künftige Erben können {2} sein. (Fähigkeitenbaum > Verbesserungen)
+411|Der letzte Schatz der Kaiserin antwortet: Der Terraprisma-Souverän schließt sich ihrem Set an. (Fähigkeitenbaum > Verbesserungen)
+412|Verteidigung
+413|Schaden
+414|Tempo
+415|Nahkampftempo
+416|Angeboren: Teil deines Erben (eine Eigenschaft). Frei an- und ablegbar; kann nicht verschmolzen oder verkauft werden.
+417|Vollständig geschmiedet.
+418|Hebe eine weitere Kopie auf, um beide eine Stufe höher zu verschmelzen.
+419|Schmiedestufe {0}/{1}
+420|Standhaftigkeit
+421|Schnelligkeit
+422|Abwehr
+423|Zorn
+424|Zephyr
+425|Fokus
+426|Glück
+427|Dornen
+428|+{0} Verteidigung
+429|+{0} max. Leben
+430|+{0} % Bewegungstempo
+431|{0} % weniger erlittener Schaden
+432|+{0:0.#} Lebensregeneration
+433|+{0} % kritische Trefferchance
+434|Höhere Sprünge, kein Fallschaden
+435|+{0} max. Mana, schnellere Manaregeneration
+436|+{0} % gefundenes Gold
+437|Reflektiere {0} % des Kontaktschadens
+438|Rune: {0} ({1}): {2}
+439|Leerer Rüstungsrunen-Sockel
+440|Ein {0} Kosmetikstück fällt von {1}: {2}!
+441|{0} {1} getötet ... diesmal kein Färbemittel.
+442|{0} {1} getötet! Ein {2} Färbemittel fällt: {3}
+443|Gewöhnlich
+444|Ungewöhnlich
+445|Selten
+446|Episch
+447|Legendär
+448|Verfeinerungsstufe {0}/{1}  (+{2} % Schaden)  –  Meisterschaftsspitze Stufe {3}
+449|Nächste Verfeinerung: {0}/{1} Verschmelzungen
+450|{0} % Chance pro Verschmelzung

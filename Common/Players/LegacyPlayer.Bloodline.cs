@@ -36,16 +36,16 @@ namespace Terralayer.Common.Players
 		public string BloodlineBlocked()
 		{
 			if (!TerralayerWorld.Active || Heir == null || PendingHeirChoice)
-				return "There's no heir to speak of yet.";
+				return Loc.T("There's no heir to speak of yet.");
 			if (InRun || Player.dead)
-				return "Come back when you're home and breathing.";
+				return Loc.T("Come back when you're home and breathing.");
 			if (!TerralayerWorld.Instance.InLobby(Player.Center.ToTileCoordinates()))
-				return "This is homestead business. Find me at home.";
+				return Loc.T("This is homestead business. Find me at home.");
 			return null;
 		}
 
 		public string RetireBlocked() => BloodlineBlocked()
-			?? (HeirDescents < 1 ? $"{HeirTitle} hasn't been down even once. Retire from what, exactly? One descent first." : null);
+			?? (HeirDescents < 1 ? Loc.T("{0} hasn't been down even once. Retire from what, exactly? One descent first.", HeirTitle) : null);
 
 		/// <summary>The heir steps down. Coins and carried runes stay; the next heir gets blessings for their first descent.</summary>
 		public bool Retire()
@@ -55,7 +55,7 @@ namespace Terralayer.Common.Players
 				return false;
 			}
 			int blessings = RetirementBlessings;
-			Ancestors.Insert(0, new AncestorRecord { Name = HeirTitle, Class = Class, Generation = Generation, Fate = $"{HeirTitle} retired to the estate after {HeirDescents} descent{(HeirDescents == 1 ? "" : "s")}" });
+			Ancestors.Insert(0, new AncestorRecord { Name = HeirTitle, Class = Class, Generation = Generation, Fate = Loc.T("{0} retired to the estate after {1} {^2:descent;descents}", HeirTitle, HeirDescents, HeirDescents) });
 			if (Ancestors.Count > 15)
 				Ancestors.RemoveRange(15, Ancestors.Count - 15);
 
@@ -63,14 +63,14 @@ namespace Terralayer.Common.Players
 			ResetAbilityState();
 			PendingEvolutionSlot = -1;
 			ClearRunRewards();
-			Wipe(keepCoins: true, keepRunes: true);
+			Wipe(keepCoins: true, keepRunes: true, keepCosmetics: true);
 			PendingBlessings += blessings;
 			BloodDebt = 0f;
 			RefreshRuneStock(quiet: true);
 			HeirOptions = RollHeirs();
 			PendingHeirChoice = true; // the heir screen opens (the plain picker: nobody died)
 			SoundEngine.PlaySound(SoundID.Item4);
-			Main.NewText($"{HeirTitle} hangs up their gear. The next heir keeps the coin and runes, and carries {blessings} blessing{(blessings == 1 ? "" : "s")} into their first descent.", new Color(255, 215, 140));
+			Main.NewText(Loc.T("{0} hangs up their gear. The next heir keeps the coin and runes, and carries {1} {^2:blessing;blessings} into their first descent.", HeirTitle, blessings, blessings), new Color(255, 215, 140));
 			return true;
 		}
 
@@ -84,16 +84,16 @@ namespace Terralayer.Common.Players
 			// was noted from the shop slot itself in CanBuyItem.
 			ClassKit kit = ClassKits.Get(pendingWritKit ?? "");
 			pendingWritKit = null;
-			item.TurnToAir();
+			item.TurnToAir(fullReset: true);
 			if (Main.mouseItem.ModItem is Content.Items.ClassWrit)
-				Main.mouseItem.TurnToAir();
+				Main.mouseItem.TurnToAir(fullReset: true);
 			if (kit == null) {
-				Main.NewText("The heralds lost track of that writ. Tell the developer!", Color.Gray);
+				Main.NewText(Loc.T("The heralds lost track of that writ. Tell the developer!"), Color.Gray);
 				return;
 			}
 			if (!ChangeClass(kit, prepaid: true)) {
 				Coins.PutInInventory(Player, ClassChangeFee(kit));
-				Main.NewText("The heralds hand your fee back.", Color.Gray);
+				Main.NewText(Loc.T("The heralds hand your fee back."), Color.Gray);
 				return;
 			}
 			Main.npcChatText = "";
@@ -107,7 +107,7 @@ namespace Terralayer.Common.Players
 		{
 			if (item.ModItem is Content.Items.ClassWrit writ) {
 				if (writ.Kit == null || BloodlineBlocked() is string why) {
-					Main.NewText(BloodlineBlocked() ?? "That writ is blank.", Color.OrangeRed);
+					Main.NewText(BloodlineBlocked() ?? Loc.T("That writ is blank."), Color.OrangeRed);
 					return false;
 				}
 				pendingWritKit = writ.KitKey;
@@ -131,7 +131,7 @@ namespace Terralayer.Common.Players
 			if (kit == null || !HeirPool().Contains(kit.Key) || kit.Key == Heir.KitKey)
 				return false;
 			if (!prepaid && !Player.BuyItem(ClassChangeFee(kit))) {
-				Main.NewText($"Retraining as a {kit.Name} costs {Coins.FormatPlain(ClassChangeFee(kit))}.", Color.OrangeRed);
+				Main.NewText(Loc.T("Retraining as a {0} costs {1}.", kit.Name, Coins.FormatPlain(ClassChangeFee(kit))), Color.OrangeRed);
 				return false;
 			}
 
@@ -150,7 +150,7 @@ namespace Terralayer.Common.Players
 				if (Player.armor[s].IsAir)
 					continue;
 				Give(Player.armor[s]);
-				Player.armor[s].TurnToAir();
+				Player.armor[s].TurnToAir(fullReset: true);
 			}
 			// The old class's starter is just a weapon now: it can be sold (the new one gets the mark in GiveKit).
 			foreach (Item[] set in new[] { Player.inventory }.Concat(Coins.Banks(Player)))
@@ -163,7 +163,7 @@ namespace Terralayer.Common.Players
 			Charge = MaxCharge;
 			GiveKit();
 			SoundEngine.PlaySound(SoundID.Coins);
-			Main.NewText($"{HeirTitle} retrains as a {Heir.ClassLabel}.", ClassInfo.Color);
+			Main.NewText(Loc.T("{0} retrains as a {1}.", HeirTitle, Heir.ClassLabel), ClassInfo.Color);
 			return true;
 		}
 	}

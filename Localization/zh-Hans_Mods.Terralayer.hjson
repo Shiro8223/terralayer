@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: 职业技能
+	OpenEstate.DisplayName: 打开庄园
+}
+
+Conditions: {
+	Floor1: 开启第 1 层后
+	Floor2: 开启第 2 层后
+	Floor3: 开启第 3 层后
+	Floor4: 开启第 4 层后
+	Floor5: 开启第 5 层后
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Terralayer 设置
+
+		TollPercent: {
+			Label: 守门人通行费 (%)
+			Tooltip: 每次下潜时守门人从你携带的钱币中收取的比例。保险箱中的钱币按一半比例收取。减免通行费会同时降低两者。
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: 布局固定时的额外通行费 (%)
+			Tooltip: 当制图师保持地牢布局固定时，加到通行费上。
+		}
+
+		EnemyStrength: {
+			Label: 深渊敌人强度
+			Tooltip: 倍增深渊中敌人的生命和伤害。
+		}
+
+		GoldMultiplier: {
+			Label: 金币倍率
+			Tooltip: 倍增来自敌人、宝箱和房间的额外金币。
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: 速通设置
+
+		WikiAddress: {
+			Label: 维基地址
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: 管家
+
+		TownNPCMood: {
+			Content: 庄园井井有条，我也一样。
+			NoHome: 没有庄园的管家？请给我找个房间吧。
+			FarFromHome: 我离家很远。
+			DislikeCrowded: 这里越来越挤了。
+			HateCrowded: 这房子里人太多了！
+			LoveSpace: 空间充足。真好。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: 守门人
+
+		TownNPCMood: {
+			Content: 生意稳定。人们一直在往下走。
+			NoHome: 就连守门人也需要一扇大门。至少也得有扇门。
+			FarFromHome: 我离家很远。
+			DislikeCrowded: 这里越来越挤了。
+			HateCrowded: 这房子里人太多了！
+			LoveSpace: 空间充足。真好。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Smith: {
+		DisplayName: 铁匠
+
+		TownNPCMood: {
+			Content: 锻炉正热，铁锤沉重。生活真好。
+			NoHome: 我该把铁砧放在哪儿？
+			FarFromHome: 我离家很远。
+			DislikeCrowded: 这里越来越挤了。
+			HateCrowded: 这房子里人太多了！
+			LoveSpace: 空间充足。真好。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: 符文编织者
+
+		TownNPCMood: {
+			Content: 今天的丝线很平静。
+			NoHome: 没有墙壁环绕，我就没法编织。
+			FarFromHome: 我离家很远。
+			DislikeCrowded: 这里越来越挤了。
+			HateCrowded: 这房子里人太多了！
+			LoveSpace: 空间充足。真好。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Healer: {
+		DisplayName: 治疗师
+
+		TownNPCMood: {
+			Content: 大家都包扎好了。暂时。
+			NoHome: 没有医务室的治疗师只是个拿着绷带的人。
+			FarFromHome: 我离家很远。
+			DislikeCrowded: 这里越来越挤了。
+			HateCrowded: 这房子里人太多了！
+			LoveSpace: 空间充足。真好。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Cartographer: {
+		DisplayName: 制图师
+
+		TownNPCMood: {
+			Content: 一切都在我画的位置上。
+			NoHome: 我想给自己画栋房子，但好像行不通。
+			FarFromHome: 我离家很远。
+			DislikeCrowded: 这里越来越挤了。
+			HateCrowded: 这房子里人太多了！
+			LoveSpace: 空间充足。真好。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Peddler.DisplayName: 小贩
+	Herald.DisplayName: 传令官
+	LostAngler.DisplayName: 渔夫
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: 奥术法球
+	SpiritWolf.DisplayName: 幽灵狼
+	WaveOmen.DisplayName: 浪潮预兆
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: 密封的符文袋
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: 精炼碎片
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: 路径碎片
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: 洞穴探险者特许状
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: 坚毅符文
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: 活力符文
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: 迅速符文
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: 守护符文
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: 复苏符文
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: 狂怒符文
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: 和风符文
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: 专注符文
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: 财富符文
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: 荆棘符文
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: 收割符文
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: 分裂符文
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: 余烬符文
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: 冰霜符文
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: 风暴符文
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: 嗜血符文
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: 星落符文
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: 蜂巢符文
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: 剧毒符文
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: 点金符文
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: 震荡符文
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: 楼层地图
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: 职业文书
+		Tooltip: ""
+	}
+}

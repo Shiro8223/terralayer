@@ -1,0 +1,225 @@
+1|Moc
+2|+4% obrażeń
+3|Witalność
+4|+15 maks. zdrowia
+5|Kamienna skóra
+6|+2 obrony
+7|Precyzja
+8|+3% szansy na trafienie krytyczne
+9|Chyżość
+10|+5% szybkości ruchu
+11|Szał
+12|+4% szybkości ataku
+13|Odnowa
+14|+1 regeneracji zdrowia
+15|Wnikliwość
+16|+20 maks. many
+17|Chciwość
+18|+6% znalezionego złota
+19|+{0}% obr.
+20|+{0} zdrowia
+21|+{0} obrony
+22|+{0}% kryt.
+23|+{0}% szybk.
+24|+{0}% szybk. ataku
+25|+{0} regen.
+26|+{0} many
+27|+{0}% złota
+28|Brutalny
+29|Opancerzony
+30|Wampiryczny
+31|Regenerujący
+32|{0} kamikadze {1}
+33|{0} czempion {1}
+34|Uświęcony mimik upuszcza Klucz światła. Coś, gdzieś, czeka na otwarcie...
+35|Zejście na poziomie {0}: Głębiny biją mocniej i płacą {1:0.##}x złota.
+36|Piętro {0}: {1}. Seria złota x{2:0.00}!
+37| ({0}: x{1:0.00} złota)
+38|Coś złotego połyskuje w tej komnacie...
+39|Ostatni obrońcy komnaty uciekają w ciemność.
+40|Zasadzka! Rozbłyskują niebieskie omeny: nadchodzi druga fala i czempion. Droga naprzód pozostaje zapieczętowana, dopóki nie padną.
+41|Zasadzka odparta! Szczeliny otwierają się ponownie.
+42|Komnata oczyszczona!
+43|Każda komnata na tym piętrze jest oczyszczona. Pozostał tylko strażnik.
+44|Szczeliny przygasają. Strażnik {0} się budzi...
+45|Strażnik wycofuje się w ciemność...
+46|Uświęcona skrzynia materializuje się w blasku. Wygląda, jakby czekała na klucz.
+47|Otwiera się nowe piętro: {0}. Odźwierny może cię teraz tam wysłać.
+48|Głębiny zostały podbite! Wejdź w złotą szczelinę, by powrócić w chwale
+49|wejdź w fioletową szczelinę, by zejść niżej, albo w złotą, by zabezpieczyć łupy i wrócić do domu
+50|Strażnik {0} poległ! Pojawia się skrzynia; {1}.
+51|Ekspert
+52|Mistrz
+53|Normalny
+54|Normalny: Głębiny takie, jakie są.
+55|{0}: wrogowie i strażnicy mają {1:0}x zdrowia i biją {2:0}x mocniej; każda moneta jest warta {3:0.##}x.
+56|Zapomniane Sale
+57|Kruszejące kamienne sale, zalane piwnice i korytarze pełne pułapek.
+58|Zielone Głębiny
+59|Zarośnięte jaskinie, ukryte stawy i ogrody pod gołym niebem.
+60|Popielna Twierdza
+61|Forteca nad piekłem, pełna kanałów lawy i kuźni.
+62|Pryzmatyczna Iglica
+63|Kryształowe wieże i ogrody chmur, tam w górze, gdzie powietrze rzednie.
+64|Zatopiona Świątynia
+65|Najgłębsze ruiny: pułapki z włóczniami, zalane sale i serce dżungli.
+66|Opatrunek
+67|Doładowanie
+68|Złap oddech
+69|Bandaż
+70|Jasność umysłu
+71|Racje polowe
+72|Zapasowa mikstura
+73|Tonik żelaznej skóry
+74|Udoskonal
+75|Przekuj
+76|Błogosławieństwo
+77|Sakiewka
+78|Torba mikstur
+79|Pełne odnowienie
+80|Amulet
+81|Arsenał
+82|Podwójne błogosławieństwo
+83|Kamień runiczny
+84|Zbrojownia
+85|Błyskotka
+86|Podwójne udoskonalenie
+87|Tajemniczy skarb
+88|Wzniesiona runa
+89|Triumf
+90|Arcydzieło
+91|Złocony arsenał
+92|Wzniesienie
+93|Błogosławieństwo rodu
+94|Legendarna runa
+95|Naostrz
+96|Wywyższ
+97|Wróć do domu (kończy zejście)
+98|Powróć w chwale
+99|Wróć do domu z łupami (+15% złota)
+100|Zejdź na piętro {0} (seria złota +25%)
+101|Zapieczętowane podczas walki
+102|Zapieczętowane: oczyść tę komnatę, by iść dalej
+103|Arena strażnika
+104|Wycofaj się:
+105|Wróć do:
+106|Sala trofeów
+107|Niezbadana
+108|Prawy przycisk
+109|Za daleko
+110|Kuźnia run (wpisywanie run)
+111|{0}: Wróć do domu
+112|{0}: Ukryte morze
+113|Polowa kuźnia run (wpisywanie w noszony ekwipunek)
+114|{0}: Dwór Cesarzowej (kończy zejście)
+115|Jama Króla Szlamu
+116|Czuwająca Kotlina
+117|Królewski Ul
+118|Zamarznięta Nora
+119|Katedra Kości
+120|Żelazna Odlewnia
+121|Kryształowy Dwór
+122|Gąszcz
+123|Ołtarz Słońca
+124|Pryzmatyczne Sanktuarium
+125|Arena
+126|Ołtarz krwi
+127|Ołtarz fortuny
+128|Ołtarz przemiany
+129|Błędna kapliczka
+130|Kapliczka prób
+131|Uzdrawiające źródło
+132|Kapliczka hazardzisty
+133|Kapliczka udoskonalenia
+134|oddaj 15% maks. zdrowia (to zejście) za potężną runę
+135|zaoferuj {0} za ekwipunek z głębszych pięter
+136|wymień swoją zdolność na zdolność innej ścieżki (do śmierci tego dziedzica)
+137|zostań wyrzucony do losowej komnaty na tym piętrze
+138|przyzwij czempiona; pokonaj go, by zdobyć potężną broń
+139|odnów zdrowie i manę oraz zyskaj ochronne błogosławieństwa
+140|postaw 20% sakiewki: wygraj 2,5x albo strać wszystko
+141|+1 udoskonalenia trzymanej broni za 10% maks. zdrowia (to zejście)
+142|Obrońca
+143|Sir
+144|+10% maks. zdrowia, +4 obrony, odporność na odrzut podczas blokowania
+145|Szarża egidy
+146|Szarżuj z tarczą w stronę kursora, nietykalny, przewracając wrogów. Potem przez 3 sekundy otrzymujesz o 40% mniej obrażeń.
+147|Strzelec
+148|Strażnik
+149|+8% obrażeń dystansowych, +6% krytyka dystansowego
+150|Burza strzał
+151|Odskocz do tyłu i przez 2 sekundy sprowadzaj deszcz strzał na kursor.
+152|Arkana
+153|Mag
+154|+20 maks. many, +8% obrażeń magicznych
+155|Arkanowa orbita
+156|Trzy arkanowe kule krążą wokół ciebie, paląc wszystko, czego dotkną, i strzelając w pobliskich wrogów. Zaklęcia kosztują o 40% mniej many.
+157|Cień
+158|Zjawa
+159|+10% szybkości ruchu, +5% szansy na krytyk
+160|Krok cienia
+161|Teleportuj się do 20 pól w stronę kursora, przez chwilę nietykalny. Twoje następne trafienie w ciągu 2 sekund to krytyczna zasadzka za 150%.
+162|Wojownik
+163|Łupieżca
+164|+10% maks. zdrowia, +8% szybkości walki wręcz
+165|Rozłupanie ziemi
+166|Uderz w ziemię i rozłup ją: fale uderzeniowe rozchodzą się w obie strony. Potem 5 sekund furii (+20% obrażeń, kradzież życia).
+167|Władca bestii
+168|Opiekun
+169|+8% obrażeń przywołańców, +1 miejsce na sługę
+170|Duchowa wataha
+171|Zawyj, by przywołać watahę trzech widmowych wilków, które polują przez 8 sekund. Twoi słudzy i bicze zadają w tym czasie o 25% więcej.
+172|Wędrowiec szczelin
+173|Podróżnik
+174|+8% obrażeń magicznych i dystansowych; podróż przez szczeliny daje przypływ szybkości
+175|Skok przez szczelinę
+176|Otwórz mapę piętra i wejdź prosto do dowolnej zbadanej już komnaty. (W domu: krótka teleportacja.)
+177|Chronomanta
+178|Zegarmistrz
+179|+6% szybkości ataku; choroba mikstur mija o 25% szybciej
+180|Cofnięcie
+181|Wróć tam, gdzie stałeś 3 sekundy temu, z ówczesnym zdrowiem i maną (jeśli było ich więcej), zrzucając wszystkie osłabienia.
+182|Przywoływacz pływów
+183|Pan pływów
+184|+8% obrażeń, pływa jak ryba; Skrzydła Księcia Rybrona są częścią dziedzica
+185|Tajfun
+186|Wypuść sześć ostrych tajfunów, które wyszukują wrogów w pobliżu kursora.
+187|Grotołaz
+188|Poszukiwacz
+189|+25% znalezionego złota, +25% obrażeń narzędziami; monety lecą do ciebie, a skarby lśnią
+190|Gorączka złota
+191|Wyrzuć strumień złotych monet w stronę kursora i pozłoć każdego pobliskiego wroga (upuszczają więcej monet). Przez 8 sekund znajdujesz o 50% więcej złota.
+192|Korsarz
+193|Kapitan
+194|+8% obrażeń w walce wręcz i dystansowych, +8 obrony (piracki strój jest lekki)
+195|Salwa burtowa
+196|Wystrzel salwę sześciu kul armatnich w stronę kursora. Przez kolejne 5 sekund atakujesz o 25% szybciej.
+197|Siewca niezgody
+198|Zwiastun
+199|+10% obrażeń magicznych i przywołańców; stan chaosu z Laski Niezgody mija dwa razy szybciej
+200|Niezgoda
+201|Rozedrzyj przestrzeń do 25 pól w stronę kursora, nietykalny przez sekundę. Kryształowe odłamki wybuchają w miejscu startu i lądowania, a wrogowie blisko lądowania są zdezorientowani przez 3 sekundy.
+202|Lunarcha
+203|Zrodzony z księżyca
+204|+8% obrażeń, +4% szansy na krytyk, +20 maks. many, +1 miejsce na sługę
+205|Księżycowy upadek
+206|Widmowe strzały spadają na kursor przez półtorej sekundy. Przez kolejne 5 sekund zadajesz o 15% więcej obrażeń.
+207|Cesarzowa
+208|Promienna
+209|+10% obrażeń, +5% szansy na krytyk, +10% szybkości ruchu
+210|Pryzmatyczny deszcz
+211|Pryzmatyczna gwiazda spada na każdego z maksymalnie dziesięciu wrogów w pobliżu kursora. Przez kolejne 5 sekund lśnisz: +10% obrażeń i brak odrzutu.
+212|Giermek
+213|Rycerz
+214|Templariusz
+215|Roztopiony czempion
+216|Paladyn
+217|Kolos
+218|Łowca
+219|Skamieniały tropiciel
+220|Nekrostrzelec
+221|Mroźny tropiciel
+222|Grzybitowy snajper
+223|Uczeń
+224|Mag meteorów
+225|Kryształowy czarownik

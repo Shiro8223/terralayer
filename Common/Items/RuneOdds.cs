@@ -1,5 +1,6 @@
 using System;
 using Terraria;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
 {
@@ -38,6 +39,6 @@ namespace Terralayer.Common.Items
 		public static string Tag(int chance) => $"[c/5AF064:{chance}%] : [c/FF5A5A:{100 - chance}%]";
 
 		/// <summary>Plain text version for places that don't render tags.</summary>
-		public static string Plain(int chance) => $"{chance}% success : {100 - chance}% fail";
+		public static string Plain(int chance) => Loc.T("{0}% success : {1}% fail", chance, 100 - chance);
 	}
 }

@@ -1,0 +1,286 @@
+Keybinds: {
+	ClassAbility.DisplayName: Capacité de classe
+	OpenEstate.DisplayName: Ouvrir la propriété
+}
+
+Conditions: {
+	Floor1: Après l'ouverture de l'étage 1
+	Floor2: Après l'ouverture de l'étage 2
+	Floor3: Après l'ouverture de l'étage 3
+	Floor4: Après l'ouverture de l'étage 4
+	Floor5: Après l'ouverture de l'étage 5
+}
+
+Configs: {
+	TerralayerConfig: {
+		DisplayName: Paramètres de Terralayer
+
+		TollPercent: {
+			Label: Péage du Portier (%)
+			Tooltip: Part des pièces que vous portez prise par le Portier à chaque descente. Les pièces du coffre-fort sont taxées à moitié. Allègement du péage réduit les deux.
+		}
+
+		PinnedLayoutExtraToll: {
+			Label: Péage supplémentaire quand l'agencement est épinglé (%)
+			Tooltip: S'ajoute au péage tant que la cartographe garde l'agencement du donjon fixe.
+		}
+
+		EnemyStrength: {
+			Label: Force des ennemis des Profondeurs
+			Tooltip: Multiplie la vie et les dégâts des ennemis des Profondeurs.
+		}
+
+		GoldMultiplier: {
+			Label: Multiplicateur d'or
+			Tooltip: Multiplie l'or bonus des ennemis, coffres et salles.
+		}
+	}
+
+	SpeedrunConfig: {
+		DisplayName: Paramètres de speedrun
+
+		WikiAddress: {
+			Label: Adresse du wiki
+			Tooltip: ""
+		}
+	}
+}
+
+NPCs: {
+	Steward: {
+		DisplayName: Intendant
+
+		TownNPCMood: {
+			Content: La propriété est en ordre, et moi aussi.
+			NoHome: Un intendant sans propriété ? Trouvez-moi une chambre, s'il vous plaît.
+			FarFromHome: Je suis bien loin de chez moi.
+			DislikeCrowded: Ça devient bondé par ici.
+			HateCrowded: Bien trop de monde dans cette maison !
+			LoveSpace: Beaucoup de place. Charmant.
+			LikeNPC_Princess: J'aime bien {NPCName}.
+			Princess_LovesNPC: J'aime bien {NPCName}.
+		}
+	}
+
+	Gatekeeper: {
+		DisplayName: Portier
+
+		TownNPCMood: {
+			Content: Les affaires tournent. Les gens continuent de descendre.
+			NoHome: Même un portier a besoin d'une porte. Ou au moins d'un portail.
+			FarFromHome: Je suis bien loin de chez moi.
+			DislikeCrowded: Ça devient bondé par ici.
+			HateCrowded: Bien trop de monde dans cette maison !
+			LoveSpace: Beaucoup de place. Charmant.
+			LikeNPC_Princess: J'aime bien {NPCName}.
+			Princess_LovesNPC: J'aime bien {NPCName}.
+		}
+	}
+
+	Smith: {
+		DisplayName: Forgeron
+
+		TownNPCMood: {
+			Content: La forge est chaude, le marteau lourd. La vie est belle.
+			NoHome: Où suis-je censé mettre une enclume ?
+			FarFromHome: Je suis bien loin de chez moi.
+			DislikeCrowded: Ça devient bondé par ici.
+			HateCrowded: Bien trop de monde dans cette maison !
+			LoveSpace: Beaucoup de place. Charmant.
+			LikeNPC_Princess: J'aime bien {NPCName}.
+			Princess_LovesNPC: J'aime bien {NPCName}.
+		}
+	}
+
+	Runeweaver: {
+		DisplayName: Tisseuse de runes
+
+		TownNPCMood: {
+			Content: Les fils sont calmes aujourd'hui.
+			NoHome: Je ne peux pas tisser sans murs autour de moi.
+			FarFromHome: Je suis bien loin de chez moi.
+			DislikeCrowded: Ça devient bondé par ici.
+			HateCrowded: Bien trop de monde dans cette maison !
+			LoveSpace: Beaucoup de place. Charmant.
+			LikeNPC_Princess: J'aime bien {NPCName}.
+			Princess_LovesNPC: J'aime bien {NPCName}.
+		}
+	}
+
+	Healer: {
+		DisplayName: Guérisseuse
+
+		TownNPCMood: {
+			Content: Tout le monde est rafistolé. Pour l'instant.
+			NoHome: Une guérisseuse sans infirmerie, ce n'est qu'une personne avec des bandages.
+			FarFromHome: Je suis bien loin de chez moi.
+			DislikeCrowded: Ça devient bondé par ici.
+			HateCrowded: Bien trop de monde dans cette maison !
+			LoveSpace: Beaucoup de place. Charmant.
+			LikeNPC_Princess: J'aime bien {NPCName}.
+			Princess_LovesNPC: J'aime bien {NPCName}.
+		}
+	}
+
+	Cartographer: {
+		DisplayName: Cartographe
+
+		TownNPCMood: {
+			Content: Tout est exactement là où je l'ai dessiné.
+			NoHome: Je me dessinerais bien une maison, mais ça ne semble pas marcher.
+			FarFromHome: Je suis bien loin de chez moi.
+			DislikeCrowded: Ça devient bondé par ici.
+			HateCrowded: Bien trop de monde dans cette maison !
+			LoveSpace: Beaucoup de place. Charmant.
+			LikeNPC_Princess: J'aime bien {NPCName}.
+			Princess_LovesNPC: J'aime bien {NPCName}.
+		}
+	}
+
+	Peddler.DisplayName: Colporteur
+	Herald.DisplayName: Héraut
+	LostAngler.DisplayName: Pêcheur
+}
+
+Projectiles: {
+	ArcaneOrb.DisplayName: Orbe arcanique
+	SpiritWolf.DisplayName: Loup spirituel
+	WaveOmen.DisplayName: Présage de vague
+}
+
+Items: {
+	RunePouch: {
+		DisplayName: Bourse à rune scellée
+		Tooltip: ""
+	}
+
+	RefinementShard: {
+		DisplayName: Éclat d'affinage
+		Tooltip: ""
+	}
+
+	Wayshard: {
+		DisplayName: Éclat de voie
+		Tooltip: ""
+	}
+
+	SpelunkersCharter: {
+		DisplayName: Charte du spéléologue
+		Tooltip: ""
+	}
+
+	FortitudeRune: {
+		DisplayName: Rune de fermeté
+		Tooltip: ""
+	}
+
+	VigorRune: {
+		DisplayName: Rune de vigueur
+		Tooltip: ""
+	}
+
+	SwiftnessRune: {
+		DisplayName: Rune de rapidité
+		Tooltip: ""
+	}
+
+	WardingRune: {
+		DisplayName: Rune de protection
+		Tooltip: ""
+	}
+
+	RenewalRune: {
+		DisplayName: Rune de renouveau
+		Tooltip: ""
+	}
+
+	FuryRune: {
+		DisplayName: Rune de fureur
+		Tooltip: ""
+	}
+
+	ZephyrRune: {
+		DisplayName: Rune de zéphyr
+		Tooltip: ""
+	}
+
+	FocusRune: {
+		DisplayName: Rune de concentration
+		Tooltip: ""
+	}
+
+	FortuneRune: {
+		DisplayName: Rune de fortune
+		Tooltip: ""
+	}
+
+	ThornsRune: {
+		DisplayName: Rune d'épines
+		Tooltip: ""
+	}
+
+	ReapingRune: {
+		DisplayName: Rune de moisson
+		Tooltip: ""
+	}
+
+	SplittingRune: {
+		DisplayName: Rune de division
+		Tooltip: ""
+	}
+
+	EmberRune: {
+		DisplayName: Rune de braise
+		Tooltip: ""
+	}
+
+	FrostRune: {
+		DisplayName: Rune de givre
+		Tooltip: ""
+	}
+
+	StormRune: {
+		DisplayName: Rune de tempête
+		Tooltip: ""
+	}
+
+	VampiricRune: {
+		DisplayName: Rune vampirique
+		Tooltip: ""
+	}
+
+	StarfallRune: {
+		DisplayName: Rune de pluie d'étoiles
+		Tooltip: ""
+	}
+
+	HiveRune: {
+		DisplayName: Rune de ruche
+		Tooltip: ""
+	}
+
+	VenomRune: {
+		DisplayName: Rune de venin
+		Tooltip: ""
+	}
+
+	MidasRune: {
+		DisplayName: Rune de Midas
+		Tooltip: ""
+	}
+
+	QuakeRune: {
+		DisplayName: Rune de séisme
+		Tooltip: ""
+	}
+
+	FloorChart: {
+		DisplayName: Carte d'étage
+		Tooltip: ""
+	}
+
+	ClassWrit: {
+		DisplayName: Acte de classe
+		Tooltip: ""
+	}
+}

@@ -1,0 +1,74 @@
+1|Klassenfähigkeit
+2|Anwesen öffnen
+3|Nach dem Öffnen von Ebene 1
+4|Nach dem Öffnen von Ebene 2
+5|Nach dem Öffnen von Ebene 3
+6|Nach dem Öffnen von Ebene 4
+7|Nach dem Öffnen von Ebene 5
+8|Terralayer-Einstellungen
+9|Wegzoll des Torwächters (%)
+10|Anteil der getragenen Münzen, den der Torwächter bei jedem Abstieg nimmt. Münzen im Tresor werden mit der Hälfte besteuert. Zollerlass senkt beides.
+11|Zusätzlicher Wegzoll bei festgesteckter Anordnung (%)
+12|Wird zum Wegzoll addiert, solange die Kartografin die Anordnung des Verlieses festhält.
+13|Gegnerstärke in den Tiefen
+14|Multipliziert Leben und Schaden der Gegner in den Tiefen.
+15|Gold-Multiplikator
+16|Multipliziert Bonusgold von Gegnern, Truhen und Räumen.
+17|Speedrun-Einstellungen
+18|Wiki-Adresse
+19|Verwalter
+20|Das Anwesen ist in Ordnung, und ich auch.
+21|Ein Verwalter ohne Anwesen? Such mir bitte ein Zimmer.
+22|Ich bin weit weg von zu Hause.
+23|Es wird hier ziemlich voll.
+24|Viel zu viele Leute in diesem Haus!
+25|Reichlich Platz. Herrlich.
+26|Ich mag {NPCName}.
+27|Torwächter
+28|Das Geschäft läuft. Die Leute gehen weiter hinunter.
+29|Selbst ein Torwächter braucht ein Tor. Oder wenigstens eine Tür.
+30|Schmied
+31|Die Esse ist heiß, der Hammer schwer. Das Leben ist gut.
+32|Wo soll ich denn einen Amboss hinstellen?
+33|Runenweberin
+34|Die Fäden sind heute ruhig.
+35|Ohne Wände um mich herum kann ich nicht weben.
+36|Heilerin
+37|Alle sind zusammengeflickt. Fürs Erste.
+38|Eine Heilerin ohne Krankenstube ist nur jemand mit Verbänden.
+39|Kartografin
+40|Alles ist genau da, wo ich es gezeichnet habe.
+41|Ich würde mir ein Haus zeichnen, aber das scheint nicht zu funktionieren.
+42|Hausierer
+43|Herold
+44|Angler
+45|Arkane Kugel
+46|Geisterwolf
+47|Wellenomen
+48|Versiegelter Runenbeutel
+49|Verfeinerungssplitter
+50|Wegsplitter
+51|Freibrief des Höhlenforschers
+52|Standhaftigkeitsrune
+53|Lebenskraftrune
+54|Schnelligkeitsrune
+55|Abwehrrune
+56|Erneuerungsrune
+57|Zornrune
+58|Zephyrrune
+59|Fokusrune
+60|Glücksrune
+61|Dornenrune
+62|Ernterune
+63|Spaltungsrune
+64|Glutrune
+65|Frostrune
+66|Sturmrune
+67|Vampirrune
+68|Sternenfallrune
+69|Stockrune
+70|Giftrune
+71|Midasrune
+72|Bebenrune
+73|Ebenenkarte
+74|Klassenschreiben

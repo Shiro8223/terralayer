@@ -6,6 +6,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
 {
@@ -25,22 +26,26 @@ namespace Terralayer.Common.Items
 		Count
 	}
 
-	public record RuneInfo(string Name, string Summary, Color Color);
+	public record RuneInfo(string NameText, string SummaryText, Color Color)
+	{
+		public string Name => Loc.T(NameText);
+		public string Summary => Loc.T(SummaryText);
+	}
 
 	public static class RuneDefs
 	{
 		private static readonly RuneInfo[] Infos = {
-			new("Reaping", "Attacks also hurl a demon scythe", new Color(170, 80, 255)),
-			new("Splitting", "Attacks split into extra projectiles", new Color(120, 220, 255)),
-			new("Ember", "Hits set foes ablaze and may burst into fireballs", new Color(255, 120, 40)),
-			new("Frost", "Hits frostburn and slow foes", new Color(140, 220, 255)),
-			new("Storm", "Hits may arc lightning to nearby foes", new Color(255, 245, 120)),
-			new("Vampiric", "Hits heal you", new Color(220, 40, 60)),
-			new("Starfall", "Hits may call down falling stars", new Color(255, 230, 150)),
-			new("Hive", "Hits may release bees", new Color(250, 200, 40)),
-			new("Venom", "Hits poison foes", new Color(120, 230, 80)),
-			new("Midas", "Hits gild foes: they drop more gold", new Color(255, 210, 60)),
-			new("Quake", "Every 4th hit erupts in an explosion", new Color(200, 140, 90)),
+			new(Loc.N("Reaping"), Loc.N("Attacks also hurl a demon scythe"), new Color(170, 80, 255)),
+			new(Loc.N("Splitting"), Loc.N("Attacks split into extra projectiles"), new Color(120, 220, 255)),
+			new(Loc.N("Ember"), Loc.N("Hits set foes ablaze and may burst into fireballs"), new Color(255, 120, 40)),
+			new(Loc.N("Frost"), Loc.N("Hits frostburn and slow foes"), new Color(140, 220, 255)),
+			new(Loc.N("Storm"), Loc.N("Hits may arc lightning to nearby foes"), new Color(255, 245, 120)),
+			new(Loc.N("Vampiric"), Loc.N("Hits heal you"), new Color(220, 40, 60)),
+			new(Loc.N("Starfall"), Loc.N("Hits may call down falling stars"), new Color(255, 230, 150)),
+			new(Loc.N("Hive"), Loc.N("Hits may release bees"), new Color(250, 200, 40)),
+			new(Loc.N("Venom"), Loc.N("Hits poison foes"), new Color(120, 230, 80)),
+			new(Loc.N("Midas"), Loc.N("Hits gild foes: they drop more gold"), new Color(255, 210, 60)),
+			new(Loc.N("Quake"), Loc.N("Every 4th hit erupts in an explosion"), new Color(200, 140, 90)),
 		};
 
 		public static RuneInfo Get(RuneType t) => Infos[(int)t];
@@ -49,17 +54,17 @@ namespace Terralayer.Common.Items
 		{
 			float p = RarityDefs.Potency(r.Rarity);
 			return r.Type switch {
-				RuneType.Reaping => $"Attacks hurl a demon scythe ({(int)(60 * p)}% damage)",
-				RuneType.Splitting => $"Fires {(r.Rarity >= Rarity.Epic ? 2 : 1)} extra projectile(s) ({(int)(40 * Math.Min(p, 2.5f))}% damage)",
-				RuneType.Ember => $"Ignites foes; {(int)(12 * p)}% chance to burst a fireball",
-				RuneType.Frost => $"Frostburns and slows foes; {(int)(10 * p)}% chance of an ice bolt",
-				RuneType.Storm => $"{(int)Math.Min(60, 20 * p)}% chance to arc to {1 + (int)p} foes",
-				RuneType.Vampiric => $"Heal {3 * p:0.#}% of damage dealt",
-				RuneType.Starfall => $"{(int)Math.Min(60, 15 * p)}% chance to call a falling star",
-				RuneType.Hive => $"{(int)Math.Min(70, 25 * p)}% chance to release bees",
-				RuneType.Venom => p >= 1.7f ? "Envenoms foes" : "Poisons foes",
-				RuneType.Midas => $"Gilds foes for {(int)(5 * p)}s (more coins)",
-				RuneType.Quake => $"Every 4th hit explodes ({(int)(80 * p)}% damage)",
+				RuneType.Reaping => Loc.T("Attacks hurl a demon scythe ({0}% damage)", (int)(60 * p)),
+				RuneType.Splitting => Loc.T("Fires {0} extra projectile(s) ({1}% damage)", (r.Rarity >= Rarity.Epic ? 2 : 1), (int)(40 * Math.Min(p, 2.5f))),
+				RuneType.Ember => Loc.T("Ignites foes; {0}% chance to burst a fireball", (int)(12 * p)),
+				RuneType.Frost => Loc.T("Frostburns and slows foes; {0}% chance of an ice bolt", (int)(10 * p)),
+				RuneType.Storm => Loc.T("{0}% chance to arc to {1} foes", (int)Math.Min(60, 20 * p), 1 + (int)p),
+				RuneType.Vampiric => Loc.T("Heal {0:0.#}% of damage dealt", 3 * p),
+				RuneType.Starfall => Loc.T("{0}% chance to call a falling star", (int)Math.Min(60, 15 * p)),
+				RuneType.Hive => Loc.T("{0}% chance to release bees", (int)Math.Min(70, 25 * p)),
+				RuneType.Venom => p >= 1.7f ? Loc.T("Envenoms foes") : Loc.T("Poisons foes"),
+				RuneType.Midas => Loc.T("Gilds foes for {0}s (more coins)", (int)(5 * p)),
+				RuneType.Quake => Loc.T("Every 4th hit explodes ({0}% damage)", (int)(80 * p)),
 				_ => ""
 			};
 		}

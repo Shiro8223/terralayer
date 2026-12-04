@@ -1,0 +1,225 @@
+676|. Nagroda: Władczyni Terrapryzmatu.
+677|{0} Zejście musi być na poziomie trudności {1} lub wyższym (wybieranym przy Bramie Głębin).
+678|Zabij strażnika piętra {0} ({1})
+679|{0}, używając tylko broni startowej ({1}). Nie może po drodze ewoluować.
+680|{0}, przyjmując najwyżej 3 trafienia podczas walki.
+681|{0} w ciągu {1} min od przybycia na piętro.
+682|{0} bez przyjęcia ani jednego błogosławieństwa w tym zejściu.
+683|{0} bez wypicia mikstury leczniczej w tym zejściu.
+684|Wróć do domu żywy z co najmniej {0} złota zarobionego w jednym zejściu.
+685|Zabij czempionów: {0}. Postęp przechodzi między zejściami.
+686|Postaw stopę w każdej komnacie piętra {0} ({1}) w jednym zejściu.
+687|{0} dziedzicem, który ma co najmniej 2 brzemiona.
+688|Użyj kapliczek: {0} w jednym zejściu.
+689|Zaczynając od piętra 1, dotrzyj na piętro {0} ({1}) w jednym zejściu.
+690|{0} złota
+691|Runa broni: {0}
+692|Runa pancerza: {0}
+693|Mikstury lecznicze na następne zejście: {0}
+694|+{0} udoskonalenia broni dziedzica, dopóki dziedzic żyje (złoto, jeśli jest już maksymalne)
+695|{0} {^1:losowe błogosławieństwo;losowe błogosławieństwa;losowych błogosławieństw} na początku następnego zejścia
+696|Światło zagina się wokół ciebie. To Dwór Cesarzowej... i zapada noc.
+697|Światło Cesarzowej się chwieje... wróć na jej Dwór!
+698|Światło Dworu gaśnie. Cesarzowa poczeka na twój powrót.
+699|Cesarzowa się wycofuje... ale Dwór jeszcze z tobą nie skończył.
+700|Cesarzowa Światła się przebudziła!
+701|Cesarzowa Światła powraca, płonąc światłem dnia!
+702|Cesarzowa upada... a słońce rozdziera noc. Powstanie znowu, za dnia!
+703|Dzienna Cesarzowa Światła pokonana! Jej skarby odpowiadają twojemu rodowi. Szczelina do domu czeka w zachodnim końcu sali.
+704|Cesarzowa zostawia po sobie:
+705|Wieczne: nagroda za sekret. Twój ród zachowuje to po każdej śmierci. Nie można tego sprzedać.
+706|Cesarzowa uległa klasie {0}: {1}/4 do Władczyni Terrapryzmatu.
+707|Klucz światła wtapia się w skrzynię... i zostawia Laskę Niezgody. Jest twoja na zawsze.
+708|X na mapie oznacza daleki koniec mostu nad jeziorem ognia...
+709|Nie, dopóki Ściana stoi.
+710|Piraci już tu są!
+711|Nad lawą bije widmowy dzwon okrętowy... PIRACI abordażują most! Pokonaj 50 z nich.
+712|Pokonani piraci: {0}/{1}
+713|Piraci odpływają z powrotem w dym...
+714|Ostatni pirat pada. Słony wiatr wieje nad mostem... i porywa cię. Tajna klasa odpowiada: Korsarz.
+715|Książę Rybron tonie pod falami! Tajna rama w Sali trofeów się wypełnia, a tajna klasa odpowiada przypływowi: Przywoływacz pływów.
+716|Tu na dole nic nie bierze na zwykłą przynętę. Wystarczy tylko Trufliowy robak (pierwszy w miejscach na przynęty).
+717|Na tych wodach zarzuca tylko Złota wędka, i tylko z Trufliowym robakiem.
+718|Wyzwania speedrun są tylko dla jednego gracza.
+719|Ten świat już prowadzi to wyzwanie.
+720|Ten świat jest już powiązany z innym wyzwaniem. Utwórz nowy świat dla tego.
+721|To wyzwanie wymaga wersji generowania {0}; twój Terralayer ma wersję {1}. Zaktualizuj moda (albo poczekaj na wyzwanie dla twojej wersji).
+722|To wyzwanie powstało dla innej wersji formatu przebiegu. Zaktualizuj Terralayer.
+723|To wyzwanie wymaga Terralayer {0}; masz {1}.
+724|To wyzwanie jeszcze się nie zaczęło.
+725|To wyzwanie się skończyło.
+726|Przed rozpoczęciem wybierz pierwszego dziedzica.
+727|Rozpocznij wyzwanie w posiadłości, przed pierwszym zejściem.
+728|To wyzwanie nie dopuszcza ścieżki {0}. Dozwolone: {1}.
+729|Tylko pierwszy dziedzic rodu może podjąć to wyzwanie. Utwórz nową postać.
+730|To wyzwanie wymaga zupełnie nowego świata: ten został już zbadany.
+731|To wyzwanie wymaga zupełnie nowego świata: wzniesiono tu już budynki.
+732|To wyzwanie wymaga zupełnie nowej postaci: ten ród ma już ulepszenia, trofea lub odblokowane klasy.
+733|To wyzwanie wymaga zupełnie nowej postaci.
+734|Wyzwania speedrun są na razie offline.
+735|Wiki odpowiedziało: {0}.
+736|Wiki nie odpowiedziało na czas. Sprawdź połączenie.
+737|Nie udało się połączyć z wiki. Sprawdź połączenie.
+738|Próba zarejestrowana w wiki: punkty kontrolne na żywo są włączone.
+739|Nie udało się zarejestrować próby online ({0}). Twój przebieg nadal jest zapisywany i można go przesłać na końcu.
+740|Najpierw połącz konto wiki.
+741|Wiki nie rozpoznało połączenia tej gry (mogło zostać cofnięte). Połącz ponownie i spróbuj jeszcze raz.
+742|Wyzwania speedrun odbywają się w światach Terralayer. Utwórz nowy świat z włączonym modem.
+743|Nie masz ukończonego przebiegu wyzwania do przesłania.
+744|Ten świat jest powiązany z: {0}. Zegar rusza przy pierwszym zejściu.
+745|Brak przebiegu wyzwania.
+746|{0}: {1}, {2}, piętro {3}, zdarzenia: {4},
+747|kwalifikuje się
+748|nie kwalifikuje się ({0})
+749|, zarejestrowany online
+750|Próba wyzwania w tym świecie się skończyła. Utwórz nowy świat, by spróbować ponownie.
+751|Próba wyzwania w tym świecie należy do innej postaci, więc to zejście nie jest zapisywane.
+752|Wyzwanie rozpoczęte: {0}. Zegar tyka. Jeden dziedzic, jedno życie.
+753|WYZWANIE UKOŃCZONE w {0}!
+754|Twój dziedzic poległ. Ta próba wyzwania się skończyła.
+755|Opuściłeś Głębiny, zanim padł ostatni strażnik. Ta próba wyzwania się skończyła.
+756|To można zrobić tylko po powrocie do posiadłości.
+757|Zdrowie {0} / {1}
+758|Mana {0} / {1}
+759|Zdrowie nie regeneruje się tu samo.\nOdnawiaj je nagrodami odnowienia z oczyszczonych komnat, miksturami i efektami regeneracji.
+760|AKTYWNA
+761|Użycia: {0}
+762|gotowa
+763|ładowanie
+764|Przełącznik: zużywa {0:0} ładunku na sekundę, gdy jest włączona (potrzeba {1:0}, by zacząć)
+765|Kosztuje {0:0} ładunku
+766|{0} (ścieżka: {1})\n{2}\n{3}. Ładunek rośnie, gdy trafiasz wrogów; nagrody odnowienia go uzupełniają.
+767|koniec czasu
+768|Sakiewka: {0}
+769|   Sejf: {0}
+770|Król Szlam
+771|Oko Cthulhu
+772|Królowa Pszczół
+773|Deerclops
+774|Szkieletron
+775|Ściana Mięcha
+776|Władca Księżyca
+777|Niszczyciel
+778|Szkieletron Prime
+779|Bliźniaki
+780|Królowa Szlamu
+781|Plantera
+782|Golem
+783|Cesarzowa Światła
+784|Sala Założyciela
+785|Dom zarządcy, opiekuna rodowego majątku.
+786|Wartownia
+787|Posterunek Odźwiernego i jedyna droga w dół, do Głębin.
+788|Kuźnia
+789|Palenisko i kowal. Odblokowuje Mistrzostwo kuźni (silniejsze bronie startowe) i Moc.
+790|Plac treningowy
+791|Miejsce ćwiczeń twoich dziedziców. Odblokowuje Witalność, Bastion, Lekkostopość i klasę Berserker.
+792|Sanktuarium run
+793|Dołącza do ciebie tkaczka run. Odblokowuje Powinowactwo run i klasę Cienistego ostrza.
+794|Izba chorych
+795|Wprowadza się uzdrowicielka. Odblokowuje Zestaw polowy (darmowe mikstury) i Drugi oddech.
+796|Wieża kartografki
+797|Przybywa kartografka. Odblokowuje Zwiad, mapy pięter i klasę Przywoływacza bestii.
+798|Skarbiec
+799|Krypty na rodowy majątek. Odblokowuje Ulgę w myto i Fortunę.
+800|Relikwiarz
+801|Sala portretów przodków. Odblokowuje Błogosławieństwo przodków (darmowe błogosławieństwo przy każdym zejściu).
+802|Wielki zamek
+803|Siedziba wielkiego rodu. Odblokowuje Mistrzostwo ładunku i Dziedzictwo królów.
+804|Sala heraldyczna
+805|Strażnicy rodowych linii. Na ekranie dziedziców: wybierz za opłatą klasę następnego dziedzica i raz na pokolenie wylosuj kandydatów ponownie.
+806|Trofeum: {0} zawiśnie w Sali trofeów.
+807|Coś rozdziera się w Sali trofeów...
+808|Ktoś cię obserwuje...
+809|Władcy Księżyca już nie ma. Twój ród jest legendą. Przejdź przez portal, by wrócić do domu.
+810|Spojrzenie Władcy Księżyca się chwieje... wróć na arenę!
+811|{0} – zbudowano w posiadłości!
+812|Wszyscy strażnicy zapomniani: ramy w Sali trofeów opustoszeją przy następnym zejściu.
+813|Wszyscy strażnicy pokonani: portal Władcy Księżyca otwiera się w Sali trofeów.
+814|Wznoszenie podłoża skalnego
+815|Zakładanie posiadłości
+816|+5% obrażeń na poziom
+817|Mistrzostwo kuźni
+818|Dziedzice zaczynają z +1 udoskonaleniem broni na poziom
+819|Witalność
+820|+15 maks. zdrowia na poziom
+821|Plac
+822|Bastion
+823|+2 obrony na poziom
+824|Lekkostopość
+825|+4% szybkości ruchu na poziom
+826|Powinowactwo run
+827|+25% szansy na poziom, że dziedzic zacznie z runą
+828|Sanktuarium
+829|Arkana
+830|+20 maks. many na poziom
+831|Zestaw polowy
+832|+2 mikstury lecznicze na początku każdego zejścia na poziom
+833|Drugi oddech
+834|Raz na zejście przeżyj śmiertelny cios z 30% zdrowia
+835|Zwiad
+836|Mapa pokazuje, jaki rodzaj komnaty leży za każdą szczeliną
+837|Wieża
+838|Ulga w myto
+839|Odźwierny pobiera o 8% mniej na poziom
+840|+8% znalezionego złota na poziom
+841|Błogosławieństwo przodków
+842|Każde zejście zaczyna się z losowym błogosławieństwem
+843|Mistrzostwo ładunku
+844|+15% tempa ładowania zdolności na poziom
+845|Zamek
+846|Dziedzictwo królów
+847|+5% obrażeń i +5% maks. zdrowia na poziom
+848|Hak
+849|Haki trzymają 1 s dłużej i odnawiają się 0,35 s szybciej na poziom (bazowo: 3 s trzymania, 2 s odnowienia w Głębinach)
+850|Przetrwanie
+851|Zwinność
+852|Przeszkol: {0}
+853|Ścieżka: {0}. {1}.
+854|[F] {0}: {1}
+855|Przeszkala cię od razu. Zachowujesz imię, cechy i pokolenie.
+856|Otwórz piętro {0}
+857|Zbadaj komnaty na piętrze {1}: {0}
+858|Postaw stopę w każdym rodzaju komnaty (dowolne piętro)
+859|Zdobądź trofeum strażnika piętra 3
+860|Postaw stopę w każdym rodzaju komnaty na piętrze 5
+861|Mapa piętra {0}: {1}
+862|Gdy następnym razem dotrzesz na piętro {0}, wypełni się sama: każda komnata i każda szczelina na mapie.
+863|Zużywa się przy tym. Trzymaj ją w ekwipunku.
+864|Pod światło jeden róg mieni się wszystkimi kolorami...
+865|Zanieś je kowalowi w posiadłości, by udoskonalić broń
+866|Każdy poziom udoskonalenia kosztuje więcej odłamków niż poprzedni
+867|Szansa wpisania: {0}  (porażka roztrzaskuje runę)
+868|W sprzedaży: {0}
+869|Wpisz ją w kuźni run w posiadłości (kosztuje złoto)
+870|Zachowana, jeśli wrócisz żywy; tracona, jeśli zginiesz
+871|Noś 3 identyczne runy, by połączyć je w wyższą rzadkość (zachowuje najlepszą szansę, +6%)
+872|Runa pancerza:
+873|Wpisz ją w pancerz w kuźni run (kosztuje złoto)
+874|Kliknij prawym, by otworzyć: losowa runa, do broni lub pancerza, dowolnej rzadkości i szansy
+875|Twój ród ma już Przywilej grotołaza.
+876|Klasa Grotołaza odblokowana! Przyszli dziedzice mogą być grotołazami: narzędzia górnicze jako broń i oko do złota.
+877|Twój ród ma już ten przywilej
+878|Użyj, by odblokować klasę Grotołaza dla swojego rodu
+879|Grotołazi walczą kilofami, wiertłami i młotami, znajdują o 25% więcej złota i mogą wywołać Gorączkę złota
+880|Dostrojony: odnawia {0} ładunku zdolności (darmowy Skok przez szczelinę)
+881|Inni dziedzice skupiają je, by przenieść się do oczyszczonej komnaty
+882|Użyj w Głębinach, by wybrać na mapie zbadaną, oczyszczoną komnatę, a potem skup się przez 1,5 sekundy, by przez nią przejść
+883|Nie otworzy się, gdy twoja komnata jest zapieczętowana; otrzymanie obrażeń przerywa skupienie (odłamek nie przepada)
+884|Jednorazowy
+885|Wróciłeś w jednym kawałku, i to z {0} {^0:czynem;czynami;czynami} wartymi zapłaty! Zobaczmy tablicę.
+886|Nagrody, zakłady, wyzwania. Weź do trzech. Im trudniejszy czyn, tym więcej gwiazdek obok i tym grubsza sakiewka.
+887|Każdy dziedzic myśli, że pokona Głębiny miedzianym ostrzem. Udowodnij to, a zapłacę.
+888|Gwiazdki na ogłoszeniu mówią, jak bardzo zaboli. Zielone to spacer. Karmazynowe to pogrzeb.
+889|Nie musisz kończyć zadania za jednym razem. Obleć je, zgiń, spróbuj z następnym dziedzicem. Tablica poczeka.
+890|Wyślij dziedzica na emeryturę
+891|Zmień klasę
+892|Emerytura: {0}
+893|Nieważne
+894|Tablica zadań
+895|Ród
+896|Gotów ustąpić? Przejdź na emeryturę, a następca zachowa twoje monety i każdą noszoną runę, a
+897|na pierwsze zejście wyruszy pobłogosławiony (teraz błogosławieństwa: {0}; im dłużej służysz, tym więcej).
+898|Albo zachowaj imię i zapłać heroldom za przeszkolenie w innej klasie. Tanio nie jest.
+899|{0} odwiesza ekwipunek na dobre. Twój ekwipunek i wszystko, co nie jest monetą ani runą, odchodzi razem z nim.
+900|Twój następca dostaje błogosławieństwa: {0}. Na pewno?

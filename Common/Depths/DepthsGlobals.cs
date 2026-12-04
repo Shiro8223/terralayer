@@ -161,6 +161,13 @@ namespace Terralayer.Common.Depths
 			self.netUpdate = true;
 		}
 
+		public static string AffixName(ChampionAffix a) => a switch {
+			ChampionAffix.Brutal => Loc.T("Brutal"),
+			ChampionAffix.Armored => Loc.T("Armored"),
+			ChampionAffix.Vampiric => Loc.T("Vampiric"),
+			_ => Loc.T("Regenerating"),
+		};
+
 		public static Color AffixColor(ChampionAffix a) => a switch {
 			ChampionAffix.Brutal => new Color(255, 70, 40),
 			ChampionAffix.Armored => new Color(120, 175, 255),
@@ -237,9 +244,9 @@ namespace Terralayer.Common.Depths
 		public override void ModifyTypeName(NPC npc, ref string typeName)
 		{
 			if (Kamikaze(npc))
-				typeName = $"{Affix} Kamikaze {typeName}";
+				typeName = Loc.T("{0} Kamikaze {1}", AffixName(Affix), typeName);
 			else if (Champion)
-				typeName = $"{Affix} Champion {typeName}";
+				typeName = Loc.T("{0} Champion {1}", AffixName(Affix), typeName);
 		}
 
 		/// <summary>1.3.3: no champion can be hurt by other NPCs (vanilla bees sting everything they touch). Its prize is yours to win.</summary>
@@ -330,24 +337,54 @@ namespace Terralayer.Common.Depths
 		}
 
 		private int stuckTicks;
+		private Vector2 stuckAnchor;
 
 		/// <summary>
 		/// Failsafe: a walking room enemy wedged inside solid tiles (a slime jumping into a wall, a champion that grew
-		/// against one) for a second is moved back to open floor in its room.
+		/// against one) for a second and a half is moved back to open floor in its room.
+		/// 1.3.4 fix: this used vanilla's Collision.SolidCollision, which counts a sloped tile as a full block. Every room
+		/// is slope-smoothed, so an enemy standing on a slope for a second "was stuck" and teleported to a fresh spot,
+		/// hurt as it was. Now only the middle of its body counts, only full unsloped blocks count, and an enemy that's
+		/// still getting about isn't stuck.
 		/// </summary>
 		private void CheckStuck(NPC npc)
 		{
 			if (!FromDepths || Guardian || npc.noTileCollide || Main.netMode == NetmodeID.MultiplayerClient
 				|| (Main.GameUpdateCount + (uint)npc.whoAmI) % 6 != 0)
 				return;
-			// Inset a little so merely touching a wall (or standing on a slope) doesn't count.
-			var inner = new Vector2(npc.position.X + 4, npc.position.Y + 4);
-			bool stuck = Collision.SolidCollision(inner, Math.Max(2, npc.width - 8), Math.Max(2, npc.height - 8));
-			stuckTicks = stuck ? stuckTicks + 6 : 0;
-			if (stuckTicks >= 60) {
+			if (!Buried(npc)) {
+				stuckTicks = 0;
+				return;
+			}
+			if (stuckTicks == 0)
+				stuckAnchor = npc.Center;
+			else if (Vector2.Distance(npc.Center, stuckAnchor) > 24f) {
+				stuckTicks = 0; // it's moving: it can get itself out
+				return;
+			}
+			stuckTicks += 6;
+			if (stuckTicks >= 90) {
 				stuckTicks = 0;
 				DepthsSystem.Instance.Unstick(npc, Room);
 			}
+		}
+
+		/// <summary>Is the core of the NPC's body (its middle half each way) inside a full, unsloped solid block?</summary>
+		private static bool Buried(NPC npc)
+		{
+			int insetX = Math.Max(2, npc.width / 4), insetY = Math.Max(2, npc.height / 4);
+			int x0 = (int)((npc.position.X + insetX) / 16f), x1 = (int)((npc.position.X + npc.width - insetX) / 16f);
+			int y0 = (int)((npc.position.Y + insetY) / 16f), y1 = (int)((npc.position.Y + npc.height - insetY) / 16f);
+			for (int x = x0; x <= x1; x++)
+				for (int y = y0; y <= y1; y++) {
+					if (!WorldGen.InWorld(x, y))
+						continue;
+					Tile t = Main.tile[x, y];
+					if (t.HasUnactuatedTile && Main.tileSolid[t.TileType] && !Main.tileSolidTop[t.TileType]
+						&& t.Slope == SlopeType.Solid && !t.IsHalfBlock)
+						return true;
+				}
+			return false;
 		}
 
 		// ---- 1.3.3: guardians fight with their Expert / Master attacks on harder descents ----
@@ -375,8 +412,29 @@ namespace Terralayer.Common.Depths
 			return npc.boss && g.FromDepths;
 		}
 
+		// ---- 1.3.4: casters keep their rhythm ----
+		// Vanilla sets a caster's timer (ai[0]) to 400 on every hit, which is past all its casting points (100-300) and
+		// short of its teleport (650). Kept under fire, a Dark Caster in the Forbidden Library never cast and never
+		// teleported: stun-locked. In the Depths the hit reset is undone, so casters fire on schedule and teleport
+		// every ~11 seconds whatever you do. (Rune Wizards and the other special casters keep vanilla's rules.)
+		private float lastCasterTimer = -1f;
+
+		private static bool PlainCaster(NPC npc) => npc.aiStyle == NPCAIStyleID.Caster && npc.type is not (NPCID.RuneWizard or 283 or 284 or 533);
+
+		private void UnstunCaster(NPC npc)
+		{
+			if (!FromDepths || !PlainCaster(npc) || Main.netMode == NetmodeID.MultiplayerClient)
+				return;
+			// A natural tick only reaches 400 from 399; anything else that lands on 400 was a hit.
+			if (npc.ai[0] == 400f && lastCasterTimer >= 1f && lastCasterTimer != 399f) {
+				npc.ai[0] = lastCasterTimer;
+				npc.netUpdate = true;
+			}
+		}
+
 		public override bool PreAI(NPC npc)
 		{
+			UnstunCaster(npc);
 			if (ExpertOverride == null || MasterOverride == null || !TerralayerWorld.Active)
 				return true;
 			DungeonDifficulty d = DepthsSystem.Instance.Difficulty;
@@ -402,6 +460,8 @@ namespace Terralayer.Common.Depths
 		public override void PostAI(NPC npc)
 		{
 			RestoreMode();
+			if (FromDepths && PlainCaster(npc))
+				lastCasterTimer = npc.ai[0];
 			if (Kamikaze(npc)) {
 				npc.friendly = false; // a friendly bee that becomes a champion turns on you
 				npc.dontTakeDamageFromHostiles = true;
@@ -462,7 +522,7 @@ namespace Terralayer.Common.Depths
 				Secrets.SecretEvents.Instance.OnDukeSlain();
 			if (HallowedMimic) {
 				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, ItemID.LightKey);
-				Net.Chat.Announce("The Hallowed Mimic drops a Key of Light. Something, somewhere, is waiting to be unlocked...", new Color(255, 180, 255));
+				Net.Chat.Announce(Loc.T("The Hallowed Mimic drops a Key of Light. Something, somewhere, is waiting to be unlocked..."), new Color(255, 180, 255));
 			}
 
 			if (npc.friendly || npc.townNPC || npc.lifeMax <= 5 || npc.value <= 0)
@@ -538,19 +598,19 @@ namespace Terralayer.Common.Depths
 			if (!TerralayerWorld.Active)
 				return;
 			if (Keys.Contains(item.type) && source is not EntitySource_Misc) {
-				item.TurnToAir();
+				item.TurnToAir(fullReset: true);
 				item.active = false;
 				return;
 			}
 			if (Homestead.IsRelicItem(item.type)) {
-				item.TurnToAir();
+				item.TurnToAir(fullReset: true);
 				item.active = false;
 				return;
 			}
 			// Anything an NPC drops (its loot, or the item a slime carries) is filtered.
 			bool fromNpc = source is EntitySource_Loot { Entity: NPC } or EntitySource_Death { Entity: NPC };
 			if (fromNpc && !Allowed.Contains(item.type)) {
-				item.TurnToAir();
+				item.TurnToAir(fullReset: true);
 				item.active = false;
 			}
 		}

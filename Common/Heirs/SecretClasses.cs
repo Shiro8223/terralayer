@@ -6,11 +6,16 @@ using Terralayer.Common.Secrets;
 using Terralayer.Common.World;
 using Terraria;
 using Terraria.ID;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Heirs
 {
 	/// <summary>A secret class: its slot in the Secrets branch, its kit, and the secret quest that unlocks it.</summary>
-	public record SecretClass(int Tier, HeirClass Path, string KitKey, string Quest, string HowTo);
+	public record SecretClass(int Tier, HeirClass Path, string KitKey, string QuestText, string HowToText)
+	{
+		public string Quest => Loc.T(QuestText);
+		public string HowTo => Loc.T(HowToText);
+	}
 
 	/// <summary>
 	/// 1.3.3: the Secrets branch of the skill tree (Upgrades page). Five secret classes, one per tier, each unlocked by
@@ -20,18 +25,18 @@ namespace Terralayer.Common.Heirs
 	public static class SecretClasses
 	{
 		public static readonly SecretClass[] All = {
-			new(1, HeirClass.Spelunker, "Spelunker", "The Spelunker's Charter",
-				"Buy a Spelunker's Charter from the Peddler (merchant rooms from floor 2; it turns up rarely) and use it."),
-			new(2, HeirClass.Corsair, "Corsair", "The Pirate Siege",
-				"Find the Pirate Map in the crimson chest at the far end of the Wall of Flesh's hellbridge, use it on the bridge once the Wall is dead, and defeat 50 pirates."),
-			new(3, HeirClass.Fishron, "Tidecaller", "The Hidden Sea",
-				"Win the pirate siege, help the Angler at the hidden sea, fish up Duke Fishron with a Truffle Worm, and slay him."),
-			new(4, HeirClass.Discordant, "Discordant", "The Key of Light",
-				"Take the Key of Light from a Hallowed Mimic (treasure rooms, floors 4-5) to the hallowed chest that appears when the Empress of Light falls."),
-			new(5, HeirClass.Lunarch, "Lunarch", "The Moon Lord",
-				"Slay every floor's guardian to open the Moon Lord's portal in the Trophy Room, then slay the Moon Lord."),
-			new(6, HeirClass.Empress, "EmpressStarlight", "The Empress's Court",
-				"Claim the Rod of Discord, buy the Cartographer's chart of floor 5, step through the prismatic rift it reveals, and defeat the Empress of Light by night and then by day."),
+			new(1, HeirClass.Spelunker, "Spelunker", Loc.N("The Spelunker's Charter"),
+				Loc.N("Buy a Spelunker's Charter from the Peddler (merchant rooms from floor 2; it turns up rarely) and use it.")),
+			new(2, HeirClass.Corsair, "Corsair", Loc.N("The Pirate Siege"),
+				Loc.N("Find the Pirate Map in the crimson chest at the far end of the Wall of Flesh's hellbridge, use it on the bridge once the Wall is dead, and defeat 50 pirates.")),
+			new(3, HeirClass.Fishron, "Tidecaller", Loc.N("The Hidden Sea"),
+				Loc.N("Win the pirate siege, help the Angler at the hidden sea, fish up Duke Fishron with a Truffle Worm, and slay him.")),
+			new(4, HeirClass.Discordant, "Discordant", Loc.N("The Key of Light"),
+				Loc.N("Take the Key of Light from a Hallowed Mimic (treasure rooms, floors 4-5) to the hallowed chest that appears when the Empress of Light falls.")),
+			new(5, HeirClass.Lunarch, "Lunarch", Loc.N("The Moon Lord"),
+				Loc.N("Slay every floor's guardian to open the Moon Lord's portal in the Trophy Room, then slay the Moon Lord.")),
+			new(6, HeirClass.Empress, "EmpressStarlight", Loc.N("The Empress's Court"),
+				Loc.N("Claim the Rod of Discord, buy the Cartographer's chart of floor 5, step through the prismatic rift it reveals, and defeat the Empress of Light by night and then by day.")),
 		};
 
 		/// <summary>The four Empress classes her Court unlocks together.</summary>
@@ -82,14 +87,14 @@ namespace Terralayer.Common.Heirs
 				ClassInfo info = ClassDefs.Get(s.Path);
 				string names = string.Join(", ", KitsOf(s).Select(k => ClassKits.Get(k).Name));
 				Main.NewText(s.Path == HeirClass.Empress
-					? $"The Empress of Light yields her treasures to your house: {names} (Secrets, tier {s.Tier}). (Skill Tree > Upgrades)"
-					: $"A secret class answers your house: the {names} (Secrets, tier {s.Tier}). Future heirs may be {names}s. (Skill Tree > Upgrades)", info.Color);
+					? Loc.T("The Empress of Light yields her treasures to your house: {0} (Secrets, tier {1}). (Skill Tree > Upgrades)", names, s.Tier)
+					: Loc.T("A secret class answers your house: the {0} (Secrets, tier {1}). Future heirs may be {2}s. (Skill Tree > Upgrades)", names, s.Tier, names), info.Color);
 				Terraria.Audio.SoundEngine.PlaySound(SoundID.Item4);
 			}
 			// The Terraprisma Sovereign: the daytime Empress has fallen to each of her four classes.
 			if (!lp.UnlockedKits.Contains(TerraprismaKit) && EmpressVictories(p) >= EmpressKits.Length) {
 				lp.UnlockedKits.Add(TerraprismaKit);
-				Main.NewText("The Empress's last treasure answers: the Terraprisma Sovereign joins her set. (Skill Tree > Upgrades)", ClassDefs.Get(HeirClass.Empress).Color);
+				Main.NewText(Loc.T("The Empress's last treasure answers: the Terraprisma Sovereign joins her set. (Skill Tree > Upgrades)"), ClassDefs.Get(HeirClass.Empress).Color);
 				Terraria.Audio.SoundEngine.PlaySound(SoundID.Item4);
 			}
 		}

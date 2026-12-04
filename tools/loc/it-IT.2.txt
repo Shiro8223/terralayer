@@ -1,0 +1,225 @@
+226|Mago consacrato
+227|Arcimago spettrale
+228|Tagliaborse
+229|Duellante
+230|Assassino di cristallo
+231|Maestro ninja
+232|Attaccabrighe
+233|Gladiatore
+234|Berserker
+235|Signore della guerra
+236|Accolito
+237|Apicoltore
+238|Maestro della frusta
+239|Regina ragno
+240|Sciamano tiki
+241|Iniziato dei varchi
+242|Camminavie
+243|Camminatore del vuoto
+244|Signore dei varchi
+245|Custode del tempo
+246|Guardiano delle ore
+247|Cronarca
+248|Cavaliera della luce stellare
+249|Arciera del vespro
+250|Danzatrice caleidoscopica
+251|Saggia del bagliore notturno
+252|Sovrana del Terraprisma
+253|il Senza Tempo
+254|Cavaliere cactus
+255|Giurato della lama
+256|Fuciliere
+257|Pistolero
+258|Arcaio
+259|Mago delle spine
+260|Piromante
+261|Idromante
+262|Maestro di spada
+263|Trottolista
+264|Adepto dello yo-yo
+265|Roteatore di mazzafrusto
+266|Lanciatore di boomerang
+267|Lanciere
+268|Domatore di slime
+269|Frustatore
+270|Evocatore di diavoletti
+271|Zappatore
+272|Richiamatempeste
+273|Lamaincanto
+274|Lancetta
+275|Lama oraria
+276|Legatore di gelo
+277|Ramponiere
+278|Lanciamaree
+279|Scavatunnel
+280|Spaccaroccia
+281|Artigliere
+282|Manocatena
+283|Guardiano di fase
+284|Xenoevocatore
+285|Arco celeste
+286|Nebulista
+287|{0:+0;-0} difesa
+288|{0:+0;-0} mana max.
+289|Danni
+290|Danni in mischia
+291|Danni a distanza
+292|Danni magici
+293|Danni da evocazione
+294|{0:+0;-0}% probabilità di critico
+295|{0:+0;-0}% critico a distanza
+296|Velocità d'attacco
+297|Velocità in mischia
+298|Velocità di movimento
+299|{0:+0;-0} slot servitore
+300|{0:+0.##;-0.##} fortuna
+301|Riflette il {0:0}% dei danni da contatto
+302|Salti più bassi
+303|Salti più alti
+304|Cade più in fretta
+305|{0} nausea da pozione
+306|I tesori brillano attraverso i muri
+307|Le trappole brillano attraverso i muri
+308|Le monete volano verso di te
+309|Nuota come un pesce
+310|L'oscurità offusca la tua vista
+311|Sentiero: {0}
+312|{0} vita max.
+313|{0} oro trovato
+314|{0} danni con gli attrezzi
+315|{0} mana max.
+316|Nato con {0}
+317|Cura 5 vita per uccisione
+318|Emana una luce soffusa
+319|+25% danni subiti
+320|Nessuna rigenerazione, cure -20%
+321| (maledizione)
+322|Runa: {0}
+323|+{0} difesa
+324|Armatura
+325|{0} danni dell'arma
+326|Qualità: {0}
+327|+{0}% critico dell'arma
+328|Affinamento +{0}
+329|+{0:0.#}% critico dell'arma
+330|+{0}% velocità dell'arma
+331|Follemente veloce
+332|Molto veloce
+333|Veloce
+334|Nella media
+335|Lenta
+336|Molto lenta
+337|Estremamente lenta
+338|Lumaca
+339|Nessuno
+340|Estremamente debole
+341|Molto debole
+342|Debole
+343|Forte
+344|Molto forte
+345|Estremamente forte
+346|Folle
+347|Svelto
+348|+25% velocità di movimento
+349|Robusto
+350|+8 difesa
+351|Fortunato
+352|+0,3 fortuna: bottini e critici migliori
+353|Peso piuma
+354|Ferro di cavallo fortunato innato: niente danni da caduta
+355|Assetato di sangue
+356|Cura 5 vita ogni volta che uccidi un nemico
+357|Occhi notturni
+358|Emani una luce soffusa
+359|Mani lesta
+360|+12% velocità d'attacco
+361|Occhio d'aquila
+362|+10% probabilità di critico
+363|Fiuto per i tesori
+364|Vedi tesori e scrigni attraverso i muri
+365|Senso del pericolo
+366|Vedi trappole e pericoli attraverso i muri
+367|Branchie
+368|Attrezzatura da sub innata: respira e nuota sott'acqua
+369|Passo di nuvola
+370|Nuvola in bottiglia innata: un doppio salto
+371|Arrampicamuri
+372|Attrezzatura da arrampicata della tigre innata: aggrappati e scala i muri
+373|Magnetico
+374|Calamita del tesoro innata: gli oggetti volano verso di te da lontano
+375|Pelle dura
+376|Riflette il 50% dei danni da contatto
+377|Ossa di vetro
+378|-35% vita max., +20% danni
+379|Miope
+380|L'oscurità offusca la tua vista
+381|Emofiliaco
+382|Gli effetti di rigenerazione non funzionano; le cure sono più deboli del 20%
+383|Fragile
+384|Subisci il 25% di danni in più
+385|Braccia deboli
+386|-15% danni
+387|Maldestro
+388|-15% velocità d'attacco
+389|Pesante
+390|Cadi più in fretta e salti meno in alto
+391|Mente fragile
+392|-50% mana max.
+393|Borsa maledetta
+394|-15% vita max.
+395|Fiacco
+396|-15% velocità di movimento
+397|La licenza dello speleologo
+398|Compra una licenza dello speleologo dal venditore ambulante (stanze del mercante dal piano 2; compare di rado) e usala.
+399|L'assedio pirata
+400|Trova la mappa pirata nello scrigno cremisi in fondo al ponte infernale del Muro di carne, usala sul ponte quando il Muro è morto e sconfiggi 50 pirati.
+401|Il mare nascosto
+402|Vinci l'assedio pirata, aiuta il pescatore al mare nascosto, pesca il Duca Pescedrago con un verme tartufo e uccidilo.
+403|La chiave della luce
+404|Porta la chiave della luce di un Mimic consacrato (stanze del tesoro, piani 4-5) allo scrigno consacrato che compare quando cade l'Imperatrice della luce.
+405|Il Signore della Luna
+406|Uccidi il guardiano di ogni piano per aprire il portale del Signore della Luna nella sala dei trofei, poi uccidi il Signore della Luna.
+407|La Corte dell'Imperatrice
+408|Ottieni la Verga della discordia, compra la mappa del piano 5 dalla cartografa, attraversa il varco prismatico che rivela e sconfiggi l'Imperatrice della luce di notte e poi di giorno.
+409|L'Imperatrice della luce cede i suoi tesori alla tua casata: {0} (Segreti, livello {1}). (Albero delle abilità > Potenziamenti)
+410|Una classe segreta risponde alla tua casata: {0} (Segreti, livello {1}). I futuri eredi potranno essere {2}. (Albero delle abilità > Potenziamenti)
+411|L'ultimo tesoro dell'Imperatrice risponde: la Sovrana del Terraprisma si unisce al suo set. (Albero delle abilità > Potenziamenti)
+412|difesa
+413|danni
+414|velocità
+415|velocità in mischia
+416|Innato: parte del tuo erede (un tratto). Equipaggialo o toglilo liberamente; non può essere fuso né venduto.
+417|Forgiato del tutto.
+418|Raccogli un'altra copia per fonderle un livello più in alto.
+419|Livello di forgia {0}/{1}
+420|Tenacia
+421|Rapidità
+422|Protezione
+423|Furia
+424|Zefiro
+425|Concentrazione
+426|Fortuna
+427|Spine
+428|+{0} difesa
+429|+{0} vita max.
+430|+{0}% velocità di movimento
+431|{0}% danni subiti in meno
+432|+{0:0.#} rigenerazione vita
+433|+{0}% probabilità di critico
+434|Salti più alti, niente danni da caduta
+435|+{0} mana max., rigenerazione del mana più rapida
+436|+{0}% oro trovato
+437|Riflette il {0}% dei danni da contatto
+438|Runa: {0} ({1}): {2}
+439|Incastro per runa d'armatura vuoto
+440|Un pezzo estetico ({0}) cade da {1}: {2}!
+441|{0} {1} uccisi... niente tintura stavolta.
+442|{0} {1} uccisi! Cade una tintura {2}: {3}
+443|Comune
+444|Non comune
+445|Raro
+446|Epico
+447|Leggendario
+448|Affinamento liv. {0}/{1}  (+{2}% danni)  -  picco di maestria liv. {3}
+449|Prossimo affinamento: {0}/{1} fusioni
+450|{0}% di probabilità per fusione

@@ -12,6 +12,7 @@ using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.World
 {
@@ -195,6 +196,28 @@ namespace Terralayer.Common.World
 				if (!Active)
 					orig();
 			};
+			// 1.3.4: no obsidian/hellstone box round the spot where the Wall of Flesh died (vanilla builds one to keep its
+			// loot out of the lava). On the hellbridge it was left floating in the arena.
+			On_NPC.CreateBrickBoxForWallOfFlesh += (orig, self) => {
+				if (!Active)
+					orig(self);
+			};
+			// 1.3.4: the Rod of Discord / Harmony works in the Depths' Lihzahrd rooms (floor 5's temple brick walls).
+			// Vanilla refuses to teleport onto a Lihzahrd brick wall until Plantera is dead (the temple lock), which a
+			// Terralayer world never sets. For that one check the lock is lifted, then put back.
+			On_Player.ItemCheck_UseTeleportRod += (orig, self, item) => {
+				if (!Active || NPC.downedPlantBoss) {
+					orig(self, item);
+					return;
+				}
+				NPC.downedPlantBoss = true;
+				try {
+					orig(self, item);
+				}
+				finally {
+					NPC.downedPlantBoss = false;
+				}
+			};
 			// No armor set bonuses in Terralayer worlds: each piece is judged on its own stats (and its rune), so a
 			// better piece from a chest is always worth wearing. Individual armor stats are untouched.
 			// Expert mode lets enemies scoop up coins on the ground and drop them later; with gold-find bonuses on top
@@ -243,9 +266,9 @@ namespace Terralayer.Common.World
 			int index = Array.FindIndex(Homestead.Relics, r => r.boss == type);
 			if (index < 0 || !BossesSlain.Add(type))
 				return;
-			Chat.Announce($"A trophy of {Homestead.Relics[index].name} will hang in the Trophy Room.", new Color(255, 215, 120));
+			Chat.Announce(Loc.T("A trophy of {0} will hang in the Trophy Room.", Loc.T(Homestead.Relics[index].name)), new Color(255, 215, 120));
 			if (type != NPCID.MoonLordCore && AllGuardiansSlain)
-				Chat.Announce("Something tears open in the Trophy Room...", new Color(110, 230, 255));
+				Chat.Announce(Loc.T("Something tears open in the Trophy Room..."), new Color(110, 230, 255));
 			Sync();
 		}
 
@@ -257,7 +280,7 @@ namespace Terralayer.Common.World
 				Moon = MoonState.Countdown;
 				moonTimer = 6 * 60;
 				moonAway = 0;
-				Chat.Announce("You are being watched...", new Color(50, 255, 130));
+				Chat.Announce(Loc.T("You are being watched..."), new Color(50, 255, 130));
 				Sync();
 			}
 			return Homestead.MoonArrival(this, player);
@@ -269,7 +292,7 @@ namespace Terralayer.Common.World
 			RecordBossKill(NPCID.MoonLordCore);
 			foreach (Player p in Main.ActivePlayers)
 				Secrets.SecretPlayer.Award(p, Secrets.SecretFlag.MoonLordSlain); // 1.3.3: unlocks the Lunarch
-			Chat.Announce("The Moon Lord is no more. Your house is legend. Step through the portal to return home.", new Color(110, 230, 255));
+			Chat.Announce(Loc.T("The Moon Lord is no more. Your house is legend. Step through the portal to return home."), new Color(110, 230, 255));
 			Sync();
 		}
 
@@ -297,7 +320,7 @@ namespace Terralayer.Common.World
 			else if (anyAlive && moonAway++ < MoonGrace) {
 				// Strayed too far (still alive): a few seconds to come back before the Moon Lord gives up on you.
 				if (moonAway == 1 && Moon == MoonState.Fighting)
-					Chat.Announce("The Moon Lord's gaze wavers... return to the arena!", new Color(50, 255, 130));
+					Chat.Announce(Loc.T("The Moon Lord's gaze wavers... return to the arena!"), new Color(50, 255, 130));
 			}
 			else {
 				// Everyone died, left through the portal, or stayed away: the Moon Lord withdraws.
@@ -348,7 +371,7 @@ namespace Terralayer.Common.World
 						return; // strictly linear
 					Structures.Build(next, Structures.PlotCenter(Structures.IndexOf(next.Key), LobbyCenterX), LobbyGroundY);
 					Built.Add(next.Key);
-					Chat.Announce($"The {next.Name} has been built on the homestead!", new Color(255, 215, 120));
+					Chat.Announce(Loc.T("The {0} has been built on the homestead!", next.Name), new Color(255, 215, 120));
 					break;
 				}
 				case WorldAction.TogglePin:
@@ -366,7 +389,7 @@ namespace Terralayer.Common.World
 						foreach (var r in Homestead.Relics)
 							if (r.boss != NPCID.MoonLordCore)
 								BossesSlain.Add(r.boss);
-					Chat.Announce(all ? "Every guardian forgotten: the Trophy Room's frames empty on the next descent." : "Every guardian slain: the Moon Lord's portal opens in the Trophy Room.", new Color(110, 230, 255));
+					Chat.Announce(all ? Loc.T("Every guardian forgotten: the Trophy Room's frames empty on the next descent.") : Loc.T("Every guardian slain: the Moon Lord's portal opens in the Trophy Room."), new Color(110, 230, 255));
 					break;
 				}
 				case WorldAction.BuildAll:
@@ -392,7 +415,7 @@ namespace Terralayer.Common.World
 
 		private void GenBedrock(GenerationProgress progress, GameConfiguration configuration)
 		{
-			progress.Message = "Raising the bedrock";
+			progress.Message = Loc.T("Raising the bedrock");
 			int w = Main.maxTilesX;
 			int h = Main.maxTilesY;
 			int cx = w / 2;
@@ -448,7 +471,7 @@ namespace Terralayer.Common.World
 
 		private void GenHomestead(GenerationProgress progress, GameConfiguration configuration)
 		{
-			progress.Message = "Founding the homestead";
+			progress.Message = Loc.T("Founding the homestead");
 			int cx = LobbyCenterX;
 			int ground = LobbyGroundY;
 			var rng = new Random(WorldGen.genRand.Next());

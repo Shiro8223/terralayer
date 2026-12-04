@@ -1,0 +1,225 @@
+451|requiere refinamiento +{0}; el refinamiento vuelve a +0 al evolucionar
+452|Puede evolucionar a {0} ({1})
+453|Comprada en tienda: no se puede fusionar con otra arma
+454|De repuesto: se guarda cuando aparece tu propia copia. No se puede fusionar ni vender.
+455|Arma inicial: es de tu heredero. No se puede vender.
+456|  Runa: {0} ({1}): {2}
+457|  Engaste de runa vacío
+458|Recoge una copia encontrada para fusionarla (+1 de refinamiento)
+459|{0} % de éxito : {1} % de fallo
+460|Siega
+461|Los ataques también lanzan una guadaña demoníaca
+462|División
+463|Los ataques se dividen en proyectiles extra
+464|Ascua
+465|Los golpes prenden fuego a los enemigos y pueden estallar en bolas de fuego
+466|Escarcha
+467|Los golpes congelan y ralentizan a los enemigos
+468|Tormenta
+469|Los golpes pueden encadenar rayos a enemigos cercanos
+470|Los golpes te curan
+471|Lluvia de estrellas
+472|Los golpes pueden hacer caer estrellas
+473|Colmena
+474|Los golpes pueden soltar abejas
+475|Veneno
+476|Los golpes envenenan a los enemigos
+477|Midas
+478|Los golpes doran a los enemigos: sueltan más oro
+479|Temblor
+480|Cada 4.º golpe estalla en una explosión
+481|Los ataques lanzan una guadaña demoníaca ({0} % de daño)
+482|Dispara {0} proyectil(es) extra ({1} % de daño)
+483|Prende fuego a los enemigos; {0} % de prob. de lanzar una bola de fuego
+484|Congela y ralentiza a los enemigos; {0} % de prob. de un rayo de hielo
+485|{0} % de prob. de encadenar a {1} enemigos
+486|Cura el {0:0.#} % del daño infligido
+487|{0} % de prob. de hacer caer una estrella
+488|{0} % de prob. de soltar abejas
+489|Emponzoña a los enemigos
+490|Envenena a los enemigos
+491|Dora a los enemigos durante {0} s (más monedas)
+492|Cada 4.º golpe explota ({0} % de daño)
+493|No hay carga suficiente
+494|¡Baluarte!
+495|¡Emboscada!
+496|¡Furia!
+497|La arena te retiene
+498|Aún no hay otras salas exploradas
+499|Elige una sala en el mapa
+500|Tu carga ya está llena
+501|+{0} de carga
+502|Los fragmentos de senda solo funcionan en las Profundidades
+503|La grieta no se abrirá mientras esta sala esté sellada
+504|Aún no hay otras salas despejadas
+505|Elige una sala despejada en el mapa
+506|La grieta se abre...
+507|La grieta se derrumba
+508|La sala se sella: la grieta se derrumba
+509|Ya no se puede llegar a esa sala
+510|Ya no llevas un fragmento de senda
+511|¡Golpe! La grieta se derrumba
+512|Aún no hay nada que rebobinar
+513|Aquí el tiempo no se doblega
+514|Aún no hay heredero del que hablar.
+515|Vuelve cuando estés en casa y respirando.
+516|Esto es asunto de la hacienda. Búscame en casa.
+517|{0} no ha bajado ni una vez. ¿Retirarse de qué, exactamente? Primero un descenso.
+518|{0} se retiró a la finca tras {1} {^2:descenso;descensos}
+519|{0} cuelga el equipo. El próximo heredero conserva las monedas y las runas, y lleva {1} {^2:bendición;bendiciones} a su primer descenso.
+520|Los heraldos perdieron la pista de ese escrito. ¡Avisa al desarrollador!
+521|Los heraldos te devuelven la tarifa.
+522|Ese escrito está en blanco.
+523|Reentrenarte como {0} cuesta {1}.
+524|{0} se reentrena como {1}.
+525|¡El gancho resbala!
+526|arma de clase
+527|Recupera el 35 % de tu vida (+{0}).
+528|Recupera 50 de carga de habilidad.
+529|Recupera el 20 % de vida (+{0}) y 30 de carga de habilidad.
+530|Recupera ahora el 10 % de vida y luego regenera durante 30 segundos.
+531|Recupera {0} de carga de habilidad y luego acumula carga el doble de rápido durante {1} minutos.
+532|Bien alimentado durante 5 minutos (pequeña mejora a casi todos los atributos) y recupera el 15 % de vida.
+533|Una {0} para más tarde.
+534|Piel de hierro (+8 de defensa) durante 2 minutos y recupera el 15 % de vida.
+535|Reforja tu {0}: un modificador nuevo, el mejor de tres tiradas. El refinamiento y las runas se mantienen.
+536|{0}: {1} durante el resto de este descenso.
+537|Dos {0} y una poción de mejora aleatoria.
+538|Recupera toda tu vida, maná y carga de habilidad.
+539|Un accesorio: {0}.
+540|Un arma nueva para tu senda: {0}.
+541|{0} doble: {1}, dos acumulaciones.
+542|Una piedra rúnica, más propensa de lo normal a ser rara.
+543|Una pieza de armadura de más abajo, con una runa ya inscrita.
+544|Un accesorio del siguiente piso: {0}.
+545|Algo traquetea dentro. Una runa, equipo profundo, oro, una bendición... o una trampa.
+546|Una runa de calidad rara o mejor.
+547|Tres bendiciones aleatorias para este descenso.
+548|Tu {0} gana un nivel completo de refinamiento.
+549|Un arma de una etapa más profunda: {0}.
+550|Tu {0} evoluciona ahora mismo a {1} (el refinamiento vuelve a +0; la rareza y las runas se mantienen).
+551|Tu {0} gana dos niveles de refinamiento.
+552|Cinco bendiciones aleatorias para este descenso.
+553|Una runa legendaria.
+554|{0} (piso {1})
+555|Elegir esto hace fallar: {0} (sin bendiciones en ese descenso).
+556|Podría hacer fallar: {0}. El alijo a veces contiene bendiciones.
+557|Elegir esto hace fallar: {0} (tu arma evoluciona).
+558|Luchar con esta arma hace fallar: {0} (solo el arma inicial).
+559|Aumenta la rareza de tu arma de clase.
+560|Tu {0} sube de {1} a {2}
+561| (+{0} {^1:engaste de runa;engastes de runa}).
+562|Una copia de tu {0}. Ya está completamente refinada.
+563|Una copia
+564|{0} copias
+565|{0} de tu {1} para fusionar (+{2} {^3:fusión;fusiones}
+566|; ahora {0}/{1} hacia el Nv {2}).
+567|¡Refinada a +{0}!
+568|Recibes {0}.
+569| durante este descenso.
+570|Bendecido:
+571|La reforja no encontró nada mejor.
+572|Reforjada: {0}.
+573|¡{0} asciende a {1}!
+574|¡El alijo contiene: {0}!
+575|¡El alijo contiene {0}!
+576|¡El alijo derrama {0}!
+577|¡Era una trampa! Un campeón sale del alijo. Derrótalo para obtener un arma fuerte.
+578|La tejedora de runas tiene runas nuevas en existencia.
+579|{0} recoge una {1} de repuesto.
+580|¡Fusionada! {0} +{1} ({2})
+581|Tu propia {0} ha vuelto: la de repuesto se guarda
+582|¡Forjado! {0} (etapa {1})
+583|¡Runas fusionadas! ({0} % de probabilidad)
+584|¡{0} evoluciona a {1}!
+585|Primero sostén un arma de Terralayer (una de las Profundidades) en tu barra rápida.
+586|{0} es la última etapa de su linaje: no puede evolucionar más.
+587|¡Segundo aliento!
+588| (piso {0}: {1})
+589|Primero desbloquea esa clase.
+590|Al menos una clase de {0} tiene que quedarse en la reserva de herederos.
+591|Al menos una clase tiene que quedarse en la reserva de herederos.
+592|Los heraldos quieren primero su tarifa.
+593|Los heraldos rastrean el linaje: tres herederos de clase {0} dan un paso al frente.
+594|Generación {0}: {1}, {2}, toma el apellido de la familia.
+595|Primero elige a tu heredero.
+596|{0} de tu bolsa ({1} %)
+597|{0} de tu caja fuerte ({1} %)
+598|El Portero se cobra {0} como peaje.
+599|Las bendiciones te acompañan:
+600|Piso {0}: {1}. {2}
+601|Las salas nuevas permanecen selladas hasta despejar aquella en la que estás, pero siempre puedes retroceder a las salas exploradas. Encuentra la arena del guardián. Haz clic derecho en las grietas para viajar.
+602|El mapa de la cartógrafa revela este piso.
+603|Tu mapa del piso {0} se completa solo: cada sala y cada grieta.
+604|Una esquina del mapa no se queda de un solo color. En algún lugar de este piso espera una grieta prismática...
+605|¡LAS PROFUNDIDADES HAN SIDO CONQUISTADAS! {0} vuelve convertido en leyenda. (+{1} de bonificación de gloria)
+606|{0} vuelve a casa victorioso. (+{1} de bonificación de regreso)
+607|{0} se retira a la hacienda con todo lo que lleva.
+608|Primero derrota al guardián
+609|¡No hay escapatoria en pleno combate!
+610|Despeja esta sala para ir a otra nueva (las salas exploradas siguen abiertas)
+611|Haz clic derecho otra vez para abandonar el descenso
+612|El altar de sangre bebe a fondo y concede una runa poderosa.
+613|El altar de la fortuna quiere {0}.
+614|El altar de la fortuna acepta tu ofrenda.
+615|El altar del cambio te transforma: tu habilidad ahora es {0}.
+616|El santuario errante te lanza a otra parte...
+617|El santuario de las pruebas invoca a un campeón. Demuestra tu valía.
+618|El manantial curativo te restablece.
+619|El santuario del jugador quiere una apuesta de al menos {0}.
+620|¡La fortuna sonríe! Ganas {0}.
+621|El santuario se traga tus {0}.
+622|Sostén un arma (por debajo del refinamiento máximo) para ofrecerla al santuario.
+623|{0} se refina a +{1}.
+624|Trofeo obtenido: ¡Guardián de {0}! (+2 % de daño, +10 de vida máx., permanente)
+625|Vagabundo
+626|3 espacios de misión; misiones de hasta 3 estrellas.
+627|Explorador
+628|Aparecen misiones de Experto; +10 % de oro de misiones.
+629|Rastreador
+630|Un 4.º espacio de misión, misiones de 4 estrellas y un 6.º aviso.
+631|Vanguardia
+632|Aparecen misiones de Maestro; +30 % de oro de misiones.
+633|Campeón
+634|Un 5.º espacio de misión, misiones legendarias y un 7.º aviso.
+635|Héroe
+636|Las runas de misión son de un grado superior; +55 % de oro de misiones.
+637|Leyenda
+638|Cada misión da una bendición extra; +75 % de oro de misiones.
+639|Misión única aceptada: {0}. No ocupa ninguno de tus espacios de misión.
+640|Misión aceptada: {0} ({1})
+641|Misión abandonada: {0}.
+642|El Heraldo quiere un par de monedas de oro para renovar el tablón.
+643|Recompensa obtenida por {0}: {1}. [c/FFD75A:+{2} de PX de aventurero]
+644|¡Subes de rango de aventurero! Ahora eres {0} (rango {1}): {2}
+645|Un aviso único aparece clavado en el tablón del Heraldo: {0}.
+646|{0} completada: {1} ({2}). Vuelve al Heraldo para cobrar tu recompensa.
+647|Misión única
+648|Misión
+649|el arma inicial de tu heredero
+650|Novato
+651|Adepto
+652|Veterano
+653|Heroico
+654|Recompensa: Guardián de {0}
+655|El purista
+656|Intocable
+657|Descenso veloz
+658|El asceta
+659|Abstemio
+660|Acaparador
+661|Cazacampeones
+662|Cartógrafo
+663|Sangre lastrada
+664|Peregrino
+665|Inmersión profunda
+666|El conjunto prismático
+667|Única
+668|[c/78FF8C:(hecho)] {0}
+669|[c/A0A0B4:(pendiente)] {0}
+670|Dicen que en el piso más profundo se abre una grieta de todos los colores para quienes la Emperatriz ya ha agraviado.
+671|Consigue la vara de la discordia (lleva la llave de luz al cofre sagrado de la Emperatriz).
+672|Compra el mapa del piso 5 a la cartógrafa y llévalo contigo.
+673|Encuentra la grieta prismática que revela; derrota a la Emperatriz de la luz de noche y luego de día.
+674| Recompensa: las clases de la Emperatriz.
+675|Derrota a la Emperatriz diurna con cada una de sus cuatro clases:

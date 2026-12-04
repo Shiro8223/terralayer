@@ -7,6 +7,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
 {
@@ -37,7 +38,7 @@ namespace Terralayer.Common.Items
 			new int[] { PrefixID.Wild, PrefixID.Rash, PrefixID.Violent },
 		};
 
-		public static string FamilyName(int f) => f switch { 0 => "defense", 1 => "damage", 2 => "speed", _ => "melee speed" };
+		public static string FamilyName(int f) => f switch { 0 => Loc.T("defense"), 1 => Loc.T("damage"), 2 => Loc.T("speed"), _ => Loc.T("melee speed") };
 
 		public static int RarityFor(int stage) => stage switch { 1 => ItemRarityID.Green, 2 => ItemRarityID.Blue, 3 => ItemRarityID.Yellow, _ => -1 };
 
@@ -86,14 +87,14 @@ namespace Terralayer.Common.Items
 			if (!TerralayerWorld.Active)
 				return;
 			if (Innate) {
-				tooltips.Add(new TooltipLine(Mod, "Innate", "Innate: part of your heir (a trait). Equip or unequip it freely; it can't be merged or sold.") { OverrideColor = new Color(170, 220, 255) });
+				tooltips.Add(new TooltipLine(Mod, "Innate", Loc.T("Innate: part of your heir (a trait). Equip or unequip it freely; it can't be merged or sold.")) { OverrideColor = new Color(170, 220, 255) });
 				return;
 			}
 			TooltipLine name = tooltips.Find(t => t.Name == "ItemName" && t.Mod == "Terraria");
 			if (name != null && Stage > 0)
 				name.OverrideColor = ColorFor(Stage);
-			string next = Stage >= MaxStage ? "Fully forged." : "Pick up another copy to merge them one stage higher.";
-			tooltips.Add(new TooltipLine(Mod, "ForgeStage", $"Forge stage {Stage}/{MaxStage}" + (Family >= 0 ? $" ({FamilyName(Family)})" : "") + $". {next}") {
+			string next = Stage >= MaxStage ? Loc.T("Fully forged.") : Loc.T("Pick up another copy to merge them one stage higher.");
+			tooltips.Add(new TooltipLine(Mod, "ForgeStage", Loc.T("Forge stage {0}/{1}", Stage, MaxStage) + (Family >= 0 ? $" ({FamilyName(Family)})" : "") + $". {next}") {
 				OverrideColor = Stage > 0 ? ColorFor(Stage) : new Color(170, 170, 185)
 			});
 		}

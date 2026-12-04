@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.UI;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.UI
 {
@@ -68,10 +69,10 @@ namespace Terralayer.UI
 			mode = Mode.Link;
 			afterLink = returnToResult ? Mode.Result : Mode.Board;
 			ticket = null;
-			linkStatus = "Asking the wiki for a code...";
+			linkStatus = Loc.T("Asking the wiki for a code...");
 			SpeedrunClient.StartLink((t, err) => {
 				ticket = t;
-				linkStatus = err ?? "Waiting for you to approve it on the website...";
+				linkStatus = err ?? Loc.T("Waiting for you to approve it on the website...");
 				pollTimer = 180;
 				Rebuild();
 			});
@@ -135,44 +136,44 @@ namespace Terralayer.UI
 
 		private void BuildBoard()
 		{
-			Title("Speedrun Challenges", Rift);
+			Title(Loc.T("Speedrun Challenges"), Rift);
 			var acct = SpeedrunClient.Linked;
-			Line(acct != null ? $"Linked to the wiki as [c/6EE6FF:{acct.DisplayName}]." : "Not linked to a wiki account. You can still play and record a challenge; link to submit runs.", 0.8f, Muted);
+			Line(acct != null ? Loc.T("Linked to the wiki as [c/6EE6FF:{0}].", acct.DisplayName) : Loc.T("Not linked to a wiki account. You can still play and record a challenge; link to submit runs."), 0.8f, Muted);
 
 			var cw = ChallengeWorld.Instance;
 			if (ChallengeWorld.Active) {
-				Line($"This world is bound to [c/FFD750:{cw.Challenge.Title}] (seed {cw.Challenge.Seed}, {cw.Challenge.Ruleset}).", 0.85f);
+				Line(Loc.T("This world is bound to [c/FFD750:{0}] (seed {1}, {2}).", cw.Challenge.Title, cw.Challenge.Seed, cw.Challenge.Ruleset), 0.85f);
 				var run = SpeedrunPlayer.Local?.Run;
-				Line(run == null || run.ClientRunId != cw.AttemptId ? "Your clock starts on your first descent. Talk to the Gatekeeper when you're ready." : run.Finished ? "This world's attempt is over." : $"Attempt in progress: {RunState.FormatTime(run.ElapsedMs)}.", 0.8f, Muted);
+				Line(run == null || run.ClientRunId != cw.AttemptId ? Loc.T("Your clock starts on your first descent. Talk to the Gatekeeper when you're ready.") : run.Finished ? Loc.T("This world's attempt is over.") : Loc.T("Attempt in progress: {0}.", RunState.FormatTime(run.ElapsedMs)), 0.8f, Muted);
 			}
 			else if (loading)
-				Line("Loading challenges from the wiki...", 0.85f, Muted);
+				Line(Loc.T("Loading challenges from the wiki..."), 0.85f, Muted);
 			else if (boardError != null)
 				Line($"[c/FF8080:{boardError}]", 0.85f);
 			else if (challenges == null || challenges.Count == 0)
-				Line("No challenges are running right now. Check the wiki's Speedruns page.", 0.85f, Muted);
+				Line(Loc.T("No challenges are running right now. Check the wiki's Speedruns page."), 0.85f, Muted);
 			else {
 				foreach (ChallengeDef c in challenges) {
 					string why = cw.Ineligible(c, Main.LocalPlayer);
-					string paths = c.EligiblePaths.Count == 0 ? "any class" : string.Join(", ", c.EligiblePaths);
+					string paths = c.EligiblePaths.Count == 0 ? Loc.T("any class") : string.Join(", ", c.EligiblePaths);
 					Line($"[c/FFD750:{c.Title}]  seed {c.Seed} · {c.Ruleset} · {paths} · ends {c.EndsAt:d MMM yyyy}", 0.85f, null, 2);
 					Line(why == null ? c.Description : $"[c/FF9A6A:{why}]", 0.75f, Muted, 2);
 					ChallengeDef pick = c;
-					Button("Begin this challenge", () => Begin(pick), 0, 220, y, why == null);
+					Button(Loc.T("Begin this challenge"), () => Begin(pick), 0, 220, y, why == null);
 					y += 44;
 				}
 				string reg = registerOnline ? "[x]" : "[ ]";
-				Button($"{reg} Register my attempt online", () => { registerOnline = !registerOnline; Rebuild(); }, 0, 300, y, acct != null);
+				Button(Loc.T("{0} Register my attempt online", reg), () => { registerOnline = !registerOnline; Rebuild(); }, 0, 300, y, acct != null);
 				y += 40;
-				Line("Registering sends your linked account, this challenge and checkpoints as you play (floors reached, guardians slain, a death, the finish). It's required for Verified status. Your run is recorded either way; nothing else is sent until you choose to submit.", 0.72f, Muted);
+				Line(Loc.T("Registering sends your linked account, this challenge and checkpoints as you play (floors reached, guardians slain, a death, the finish). It's required for Verified status. Your run is recorded either way; nothing else is sent until you choose to submit."), 0.72f, Muted);
 			}
 
 			float bottom = 470;
 			if (acct == null)
-				Button("Link wiki account", () => OpenLink(false), 0, 200, bottom);
+				Button(Loc.T("Link wiki account"), () => OpenLink(false), 0, 200, bottom);
 			else
-				Button("Unlink this game", () => { SpeedrunClient.Unlink(); Rebuild(); }, 0, 200, bottom);
-			Button("Close", Close, 420, 190, bottom);
+				Button(Loc.T("Unlink this game"), () => { SpeedrunClient.Unlink(); Rebuild(); }, 0, 200, bottom);
+			Button(Loc.T("Close"), Close, 420, 190, bottom);
 		}
 
 		private void Begin(ChallengeDef def)
@@ -185,7 +186,7 @@ namespace Terralayer.UI
 			}
 			cw.Bind(def);
 			SpeedrunClient.PendingLive = registerOnline && SpeedrunClient.Linked != null;
-			Main.NewText($"{def.Title} is locked into this world. Every floor will be generated from seed {def.Seed}. Your clock starts on your first descent.", Gold);
+			Main.NewText(Loc.T("{0} is locked into this world. Every floor will be generated from seed {1}. Your clock starts on your first descent.", def.Title, def.Seed), Gold);
 			Rebuild();
 		}
 
@@ -193,17 +194,17 @@ namespace Terralayer.UI
 
 		private void BuildLink()
 		{
-			Title("Link your wiki account", Rift);
-			Line("1. Open the wiki's link page and sign in with Steam.", 0.85f);
+			Title(Loc.T("Link your wiki account"), Rift);
+			Line(Loc.T("1. Open the wiki's link page and sign in with Steam."), 0.85f);
 			Line($"   [c/6EE6FF:{ticket?.Url ?? SpeedrunClient.Base + "/link"}]", 0.85f);
-			Line("2. Enter this code:", 0.85f);
+			Line(Loc.T("2. Enter this code:"), 0.85f);
 			var code = new UIText(ticket?.Code ?? "....", 1.1f, large: true) { HAlign = 0.5f, TextColor = Gold };
 			code.Top.Set(y, 0);
 			root.Append(code);
 			y += 64;
 			Line(linkStatus, 0.8f, Muted);
-			Line("Your Steam identity is checked by the website, never sent from the game. The game only receives a link token, stored in its own file in your Terraria folder (not in any save). You can revoke it on the website any time.", 0.72f, Muted);
-			Button("Cancel", () => { ticket = null; if (afterLink == Mode.Result) OpenResult(); else OpenBoard(); }, 420, 190, 470);
+			Line(Loc.T("Your Steam identity is checked by the website, never sent from the game. The game only receives a link token, stored in its own file in your Terraria folder (not in any save). You can revoke it on the website any time."), 0.72f, Muted);
+			Button(Loc.T("Cancel"), () => { ticket = null; if (afterLink == Mode.Result) OpenResult(); else OpenBoard(); }, 420, 190, 470);
 		}
 
 		public override void Update(GameTime gameTime)
@@ -212,18 +213,18 @@ namespace Terralayer.UI
 			if (mode == Mode.Link && ticket != null && --pollTimer <= 0) {
 				pollTimer = 180; // every 3 seconds
 				if (DateTime.UtcNow > ticket.Expires) {
-					linkStatus = "The code expired. Cancel and try again.";
+					linkStatus = Loc.T("The code expired. Cancel and try again.");
 					ticket = null;
 					Rebuild();
 				}
 				else {
 					SpeedrunClient.PollLink(ticket, (linked, err, waiting) => {
 						if (linked) {
-							Main.NewText($"Linked to the wiki as {SpeedrunClient.Linked?.DisplayName}.", Rift);
+							Main.NewText(Loc.T("Linked to the wiki as {0}.", SpeedrunClient.Linked?.DisplayName), Rift);
 							if (afterLink == Mode.Result) OpenResult(); else { challenges = null; OpenBoard(); }
 						}
 						else if (!waiting) {
-							linkStatus = err ?? "The code is no longer valid. Cancel and try again.";
+							linkStatus = err ?? Loc.T("The code is no longer valid. Cancel and try again.");
 							ticket = null;
 							Rebuild();
 						}
@@ -240,27 +241,27 @@ namespace Terralayer.UI
 		{
 			RunState run = SpeedrunPlayer.Local?.Run;
 			if (run == null) {
-				Title("No challenge run", Muted);
-				Button("Close", Close, 420, 190, 470);
+				Title(Loc.T("No challenge run"), Muted);
+				Button(Loc.T("Close"), Close, 420, 190, 470);
 				return;
 			}
 			bool done = run.Status == RunStatus.Completed;
-			Title(done ? "CHALLENGE COMPLETED" : "RUN OVER", done ? Gold : new Color(255, 140, 110));
+			Title(done ? Loc.T("CHALLENGE COMPLETED") : Loc.T("RUN OVER"), done ? Gold : new Color(255, 140, 110));
 			Line($"[c/FFD750:{run.ChallengeTitle}]", 0.95f);
-			Line($"Time  [c/FFFFFF:{RunState.FormatTime(run.ElapsedMs)}]     Floors cleared  [c/FFFFFF:{run.FloorsCleared}]     Deaths  [c/FFFFFF:{run.Deaths}]", 0.85f, Muted);
+			Line(Loc.T("Time  [c/FFFFFF:{0}]     Floors cleared  [c/FFFFFF:{1}]     Deaths  [c/FFFFFF:{2}]", RunState.FormatTime(run.ElapsedMs), run.FloorsCleared, run.Deaths), 0.85f, Muted);
 			Line($"Heir  [c/FFFFFF:{run.HeirName}]  ({run.Path}{(string.IsNullOrEmpty(run.Variant) ? "" : " · " + run.Variant)})     Enemies  [c/FFFFFF:{run.Kills}]", 0.85f, Muted);
 			if (!run.Qualifying)
-				Line($"[c/FF9A6A:Not eligible for the ranked leaderboard: {run.InvalidReason}.] You can still submit it to your profile.", 0.78f);
+				Line(Loc.T("[c/FF9A6A:Not eligible for the ranked leaderboard: {0}.] You can still submit it to your profile.", run.InvalidReason), 0.78f);
 			else if (!run.LiveCheckpoints)
-				Line("This attempt wasn't registered online, so a submitted run waits for review before it can rank.", 0.78f, Muted);
+				Line(Loc.T("This attempt wasn't registered online, so a submitted run waits for review before it can rank."), 0.78f, Muted);
 
-			Line("Submitting uploads: your linked wiki account, this challenge, the run log (floors, rooms, guardians, boons, the death if any, and timings), your heir's name and class, and your final equipment. Nothing else from your computer. You can play on normally either way.", 0.72f, Muted);
+			Line(Loc.T("Submitting uploads: your linked wiki account, this challenge, the run log (floors, rooms, guardians, boons, the death if any, and timings), your heir's name and class, and your final equipment. Nothing else from your computer. You can play on normally either way."), 0.72f, Muted);
 
 			if (run.Submit is SubmitState.Accepted or SubmitState.Pending or SubmitState.Rejected)
 				Line(run.Submit switch {
-					SubmitState.Accepted => "[c/6EE66E:Submitted and verified.] It's on the leaderboard.",
-					SubmitState.Pending => $"[c/FFD750:Submitted: pending review.] {run.SubmitMessage}",
-					_ => $"[c/FF8080:The wiki rejected this run:] {run.SubmitMessage}",
+					SubmitState.Accepted => Loc.T("[c/6EE66E:Submitted and verified.] It's on the leaderboard."),
+					SubmitState.Pending => Loc.T("[c/FFD750:Submitted: pending review.] {0}", run.SubmitMessage),
+					_ => Loc.T("[c/FF8080:The wiki rejected this run:] {0}", run.SubmitMessage),
 				}, 0.85f);
 			if (resultStatus != "")
 				Line(resultStatus, 0.82f);
@@ -269,24 +270,24 @@ namespace Terralayer.UI
 			bool linked = SpeedrunClient.Linked != null;
 			bool sent = run.Submit is SubmitState.Accepted or SubmitState.Pending or SubmitState.Rejected;
 			if (!linked && !sent)
-				Button("Link account to submit", () => OpenLink(true), 0, 240, bottom);
+				Button(Loc.T("Link account to submit"), () => OpenLink(true), 0, 240, bottom);
 			else
-				Button(resultBusy ? "Submitting..." : "Submit Run", () => SubmitRun(run), 0, 200, bottom, linked && !sent && !resultBusy);
-			Button(sent ? "Close" : "Don't Submit", () => { if (!sent) run.Submit = SubmitState.Declined; Close(); }, 420, 190, bottom);
+				Button(resultBusy ? Loc.T("Submitting...") : Loc.T("Submit Run"), () => SubmitRun(run), 0, 200, bottom, linked && !sent && !resultBusy);
+			Button(sent ? Loc.T("Close") : Loc.T("Don't Submit"), () => { if (!sent) run.Submit = SubmitState.Declined; Close(); }, 420, 190, bottom);
 		}
 
 		private void SubmitRun(RunState run)
 		{
 			resultBusy = true;
-			resultStatus = "Sending...";
+			resultStatus = Loc.T("Sending...");
 			Rebuild();
 			SpeedrunClient.Submit(run, (state, msg, url) => {
 				resultBusy = false;
 				resultStatus = state switch {
-					SubmitState.Accepted => $"[c/6EE66E:Verified!] {url}",
-					SubmitState.Pending => $"[c/FFD750:Received, pending review.] {url}",
-					SubmitState.Rejected => $"[c/FF8080:Rejected:] {msg}",
-					_ => $"[c/FF8080:Not sent:] {msg} (Nothing was lost: try again any time with /speedrun result.)",
+					SubmitState.Accepted => Loc.T("[c/6EE66E:Verified!] {0}", url),
+					SubmitState.Pending => Loc.T("[c/FFD750:Received, pending review.] {0}", url),
+					SubmitState.Rejected => Loc.T("[c/FF8080:Rejected:] {0}", msg),
+					_ => Loc.T("[c/FF8080:Not sent:] {0} (Nothing was lost: try again any time with /speedrun result.)", msg),
 				};
 				Rebuild();
 			});

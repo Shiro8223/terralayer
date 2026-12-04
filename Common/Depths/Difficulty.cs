@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Depths
 {
@@ -15,13 +16,13 @@ namespace Terralayer.Common.Depths
 	public static class DifficultyDefs
 	{
 		public static string Name(DungeonDifficulty d) => d switch {
-			DungeonDifficulty.Expert => "Expert",
-			DungeonDifficulty.Master => "Master",
-			_ => "Normal"
+			DungeonDifficulty.Expert => Loc.T("Expert"),
+			DungeonDifficulty.Master => Loc.T("Master"),
+			_ => Loc.T("Normal")
 		};
 
 		public static Color Color(DungeonDifficulty d) => d switch {
-			DungeonDifficulty.Expert => new Color(255, 165, 60),
+			DungeonDifficulty.Expert => new Color(255, 214, 60), // 1.3.4: yellow, so quest titles and text read as one with it
 			DungeonDifficulty.Master => new Color(255, 70, 95),
 			_ => new Color(200, 200, 215)
 		};
@@ -53,8 +54,8 @@ namespace Terralayer.Common.Depths
 		public static string Tag(DungeonDifficulty d) => $"[c/{Color(d).Hex3()}:{Name(d)}]";
 
 		public static string Describe(DungeonDifficulty d) => d == DungeonDifficulty.Normal
-			? "Normal: the Depths as they come."
-			: $"{Name(d)}: enemies and guardians have {Strength(d):0}x life and hit {Strength(d):0}x as hard; every coin pays {Gold(d):0.##}x.";
+			? Loc.T("Normal: the Depths as they come.")
+			: Loc.T("{0}: enemies and guardians have {1:0}x life and hit {2:0}x as hard; every coin pays {3:0.##}x.", Name(d), Strength(d), Strength(d), Gold(d));
 
 		public static DungeonDifficulty Next(DungeonDifficulty d) => (DungeonDifficulty)(((int)d + 1) % (int)DungeonDifficulty.Count);
 	}
