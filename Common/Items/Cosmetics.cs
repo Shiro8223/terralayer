@@ -202,7 +202,12 @@ namespace Terralayer.Common.Items
 			}
 			Rarity rarity = Cosmetics.RollRarity(Cosmetics.DyeOdds, rng);
 			int type = Cosmetics.Pick(Cosmetics.Dyes, rarity, rng);
-			Item.NewItem(Player.GetSource_Misc("TerralayerDye"), target.Hitbox, type);
+			// 1.3.4.1: made on this client, so it has to be sent to the server like any item a player drops. It never
+			// was: in multiplayer the dye existed only in a hidden local slot, so nobody (not even the killer) ever saw it,
+			// picked it up or got to put it on.
+			int index = Item.NewItem(Player.GetSource_Misc("TerralayerDye"), target.Hitbox, type);
+			if (Main.netMode == NetmodeID.MultiplayerClient)
+				NetMessage.SendData(MessageID.SyncItem, -1, -1, null, index, 1f);
 			Main.NewText(Loc.T("{0} {1} kills! A {2} dye drops: {3}", n, name, RarityDefs.Tag(rarity, RarityDefs.Name(rarity).ToLower()), RarityDefs.Tag(rarity, Lang.GetItemNameValue(type))), new Color(230, 225, 210));
 		}
 	}

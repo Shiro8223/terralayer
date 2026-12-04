@@ -155,7 +155,7 @@ Seeded challenges published on the wiki (terralayer-wiki.vercel.app/community/sp
   - Trial champions, and the Moon arena build.
 - Also verified headlessly: back-travel and forward-sealing rifts and the open arena on every floor, the safe toll, rune odds and fusion, quest generation and saving, every shrine theme, the credit sign and the Herald.
 - **Not yet verified in the game client:** the screens (skill tree, Runeforge, quest board, death screen, evolution popup), rift and portal drawing, abilities, shops, how the vanilla bosses behave in their arenas, and the Moon Lord fight itself.
-- Multiplayer has networking code but is untested; treat the mod as singleplayer-first.
+- Multiplayer has networking code and 1.3.4.1 fixed the first round of player reports (chests, quests, the Peddler, arrivals, terrain), but it still hasn't been played with two real clients; treat the mod as singleplayer-first.
 - NPCs use vanilla sprites. Override `Texture`/`HeadTexture` in `Content/NPCs`, or add PNGs, to use custom art.
 
 ## Code map
@@ -165,6 +165,7 @@ Seeded challenges published on the wiki (terralayer-wiki.vercel.app/community/sp
 - `Common/Items`: rarity, `RefinedWeapon` (refinement, merging, runes on weapons), rune effects, loot tables
 - `Common/Heirs`, `Common/Players/LegacyPlayer.cs`: heirs, classes and variants, traits, charge, death, run start and end; `LegacyPlayer.Abilities.cs`: the eight class abilities; `LegacyPlayer.Rewards.cs`: rolling and applying room-clear cards; `LegacyPlayer.Hooks.cs`: hook hold timer and cooldown
 - `Common/Quests`: quest definitions, generation and rewards (`Quests.cs`), tracking and the board (`QuestPlayer.cs`)
+- `Common/Depths/InstancedChests.cs` (1.3.4.1): per-player loot from the same chest in multiplayer
 - `Common/Depths/Rooms/TrophyRoom.cs`: floor 1's Trophy Room; `Common/Depths/FloorBalance.cs`: per-floor enemy and guardian bands, and the hit cap; `Common/Depths/WallOfFleshArena.cs`: pins the Wall of Flesh to the hellbridge; `Common/Depths/RoomVeil.cs`: darkness beyond the current room's walls
 - Release notes: `devlog/`
 - `UI`: heir select and death screen, quest board, Estate, wipe warning, floor map (and Rift Jump picker); HUD in `Common/Systems/UISystem.cs`; `GenTextures` draws the star, glow and vignette textures in code

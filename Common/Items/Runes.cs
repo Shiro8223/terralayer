@@ -173,6 +173,9 @@ namespace Terralayer.Common.Items
 						break;
 
 					case RuneType.Quake:
+						// 1.3.4.1: no eruption off a target that can't be hurt (the Golem's shielded body, say).
+						if (target.dontTakeDamage || Depths.DepthsNPC.GolemShielded(target))
+							break;
 						if (++lp.QuakeCounter >= 4) {
 							lp.QuakeCounter = 0;
 							Projectile.NewProjectile(Source(player), target.Center, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, (int)(baseDmg * 0.8f * p), 6f, player.whoAmI, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);

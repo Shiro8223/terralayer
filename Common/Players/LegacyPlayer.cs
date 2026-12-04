@@ -156,6 +156,8 @@ namespace Terralayer.Common.Players
 		private int riftCooldown;
 		private bool rightWasHeld;
 		private int retreatConfirm;
+		/// <summary>1.3.4.1: the gold rift home takes a second right-click (except on the last floor).</summary>
+		private int homeConfirm;
 		private int abilityTapCooldown;
 		private long stashedCoins;
 		private bool refill;
@@ -986,8 +988,53 @@ namespace Terralayer.Common.Players
 		{
 			Player.RemoveAllGrapplingHooks();
 			Player.Teleport(pos, style);
-			if (Main.netMode == NetmodeID.MultiplayerClient)
+			if (Main.netMode == NetmodeID.MultiplayerClient) {
 				NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, pos.X, pos.Y, style);
+				if (Player.whoAmI == Main.myPlayer) {
+					// 1.3.4.1: hold still until the server has sent the tiles here (see OnTilesReady).
+					tileHold = TileHoldMax;
+					tileHoldAt = Player.position;
+					TerralayerNet.RequestTiles(Player.Center);
+				}
+			}
+		}
+
+		// ---- 1.3.4.1: no falling through a world that hasn't arrived yet ----
+		// In multiplayer, a client that teleports somewhere it hasn't been since that floor was built has the tiles there
+		// only as they were (or none at all) until the server sends the new ones, a moment later. Following the host down
+		// to a new floor, or joining a descent already under way, could drop you straight through the floor. Now after
+		// every Terralayer teleport the client asks for those tiles and holds still (no falling, no fall damage) until
+		// the server says they're sent, for three seconds at most.
+		private const int TileHoldMax = 180;
+		private int tileHold;
+		private Vector2 tileHoldAt;
+
+		/// <summary>The server has sent the tiles around where we landed (they arrive before this message).</summary>
+		public void OnTilesReady()
+		{
+			if (tileHold > 0)
+				tileHold = Math.Min(tileHold, 2); // a couple of ticks for them to settle
+		}
+
+		/// <summary>Back to the homestead's spawn point (dropping any hold for tiles at the old spot).</summary>
+		private void GoHome()
+		{
+			tileHold = 0;
+			Player.Spawn(PlayerSpawnContext.RecallFromItem);
+		}
+
+		/// <summary>Holds the player in place while the tiles around them load. True while holding (from PreUpdateMovement).</summary>
+		private bool HoldForTiles()
+		{
+			if (tileHold <= 0)
+				return false;
+			tileHold--;
+			if (Player.dead)
+				return false;
+			Player.position = tileHoldAt;
+			Player.velocity = Vector2.Zero;
+			Player.fallStart = (int)(Player.position.Y / 16f);
+			return true;
 		}
 
 		// ------------------------------------------------------------------ death and second wind
@@ -1022,6 +1069,7 @@ namespace Terralayer.Common.Players
 				return;
 
 			// The new-heir screen comes first, so nothing below can ever skip it.
+			tileHold = 0;
 			bool wasInRun = InRun;
 			InRun = false;
 			if (wasInRun)
@@ -1486,7 +1534,7 @@ namespace Terralayer.Common.Players
 			PendingEvolutionSlot = -1;
 			ClearRunRewards();
 			Player.RemoveAllGrapplingHooks();
-			Player.Spawn(PlayerSpawnContext.RecallFromItem);
+			GoHome();
 			// Coming home alive keeps everything you carry: gear, gold, runes. Only death strips an heir.
 			EquipHook();
 			refill = true;
@@ -1510,6 +1558,8 @@ namespace Terralayer.Common.Players
 				riftCooldown--;
 			if (retreatConfirm > 0)
 				retreatConfirm--;
+			if (homeConfirm > 0)
+				homeConfirm--;
 
 			if (InRun && !Player.dead && TerralayerWorld.Instance.InLobby(Player.Center.ToTileCoordinates()) && !pendingEnd.HasValue) {
 				EndRun(RunEnd.Retreat);
@@ -1595,7 +1645,7 @@ namespace Terralayer.Common.Players
 				HoverCourtReturn = true;
 				if (rightPressed && InteractInRange) {
 					Player.RemoveAllGrapplingHooks();
-					Player.Spawn(PlayerSpawnContext.RecallFromItem);
+					GoHome();
 					return false;
 				}
 				return true;
@@ -1607,7 +1657,7 @@ namespace Terralayer.Common.Players
 						EndRun(DepthsSystem.Instance.Floor >= FloorDefs.Count ? RunEnd.Conquered : RunEnd.Victory);
 					else {
 						Player.RemoveAllGrapplingHooks();
-						Player.Spawn(PlayerSpawnContext.RecallFromItem);
+						GoHome();
 					}
 					return false;
 				}
@@ -1627,7 +1677,7 @@ namespace Terralayer.Common.Players
 					HoverMoonReturn = true;
 					if (rightPressed && InteractInRange) {
 						Player.RemoveAllGrapplingHooks();
-						Player.Spawn(PlayerSpawnContext.RecallFromItem);
+						GoHome();
 						return false;
 					}
 					return true;
@@ -1776,6 +1826,15 @@ namespace Terralayer.Common.Players
 					EndRun(RunEnd.Retreat);
 					break;
 				case RiftKind.ReturnHome:
+					// 1.3.4.1: a stray right-click near the guardian's chest used to end the descent on the spot. Now going
+					// home takes a second click, like the retreat rift. The last floor's great rift is the end of the
+					// descent anyway, so it still goes on one.
+					if (!depths.Plan.IsFinalFloor && homeConfirm <= 0) {
+						homeConfirm = 180;
+						CombatText.NewText(Player.Hitbox, new Color(255, 215, 80), Loc.T("Right-click again to go home with your spoils"), true);
+						return;
+					}
+					homeConfirm = 0;
 					EndRun(depths.Floor >= FloorDefs.Count ? RunEnd.Conquered : RunEnd.Victory);
 					break;
 				case RiftKind.Descend:
@@ -1890,7 +1949,10 @@ namespace Terralayer.Common.Players
 				}
 			}
 			UsedShrines.Add(room.Id);
-			Player.GetModPlayer<Quests.QuestPlayer>().OnShrineUsed();
+			// 1.3.4.1: a shrine counts once for the whole party's Pilgrim quests, whoever uses it.
+			int shrineKey = depths.Floor * 1000 + room.Id;
+			Player.GetModPlayer<Quests.QuestPlayer>().OnSharedEvent(QuestEventKind.ShrineUsed, shrineKey);
+			TerralayerNet.ShareQuestEvent(QuestEventKind.ShrineUsed, shrineKey);
 		}
 
 		// ------------------------------------------------------------------ room-clear rewards
@@ -1912,10 +1974,16 @@ namespace Terralayer.Common.Players
 			ClarityTicks = 0;
 		}
 
-		public void OnGuardianSlain(int floor)
+		/// <summary>
+		/// A floor's guardian fell. 1.3.4.1: the whole party hears of it, for their quests; the trophy (and the death
+		/// screen's guardian count) is still for those who were in the arena.
+		/// </summary>
+		public void OnGuardianSlain(int floor, bool inArena = true)
 		{
+			Player.GetModPlayer<Quests.QuestPlayer>().OnGuardianSlain(floor, inArena);
+			if (!inArena)
+				return;
 			RunGuardians++;
-			Player.GetModPlayer<Quests.QuestPlayer>().OnGuardianSlain(floor);
 			if (Trophies.Add(floor))
 				Main.NewText(Loc.T("Trophy earned: Guardian of the {0}! (+2% damage, +10 max life, permanently)", FloorDefs.Get(floor).Name), new Color(255, 215, 80));
 		}

@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Rejected:] {0}"
 T9a417a2d6c17: "[c/FF8080:Not sent:] {0} (Nothing was lost: try again any time with /speedrun result.)"
 T23f487e1d9b4: Ambush Cleared!
 T15afa0970c86: Play!
+T5329951a3c6f: Right-click again to go home with your spoils
+Tb11aafcbf910: 1 per rune, you have {0}
+Teccf537b7cec: Unbinding draws runes out of the vessel at random: one Wayshard for each rune.
+T759d6fef85b9: Unbinding draws {0} {^0:rune;runes} out at random and takes {0} {^0:Wayshard;Wayshards}. You have {1}.

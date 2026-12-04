@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Odrzucono:] {0}"
 T9a417a2d6c17: "[c/FF8080:Nie wysłano:] {0} (Nic nie przepadło: spróbuj ponownie w każdej chwili poleceniem /speedrun result.)"
 T23f487e1d9b4: Zasadzka odparta!
 T15afa0970c86: Graj!
+T5329951a3c6f: Kliknij prawym ponownie, by wrócić do domu z łupami
+Tb11aafcbf910: 1 na runę, masz {0}
+Teccf537b7cec: Uwalnianie wyciąga runy z naczynia losowo: jeden Odłamek drogi za każdą runę.
+T759d6fef85b9: Uwalnianie wyciąga losowo {0} {^0:runę;runy;run} i kosztuje {0} {^0:Odłamek drogi;Odłamki drogi;Odłamków drogi}. Masz {1}.

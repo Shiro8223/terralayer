@@ -43,6 +43,14 @@ namespace Terralayer.Common.Depths
 		public BoonStat Boon;
 		public int Item;
 		public Rarity ItemRarity;
+		/// <summary>
+		/// 1.3.4.1: the carried weapon a weapon card (Refine, Double Refine, Masterwork, Ascension, Hone, Exalt, Reforge)
+		/// works on, picked at random from the inventory when the card is rolled, and its type. It used to be the class
+		/// weapon (or, for Reforge, whatever you held), so no other weapon ever got these upgrades, and switching weapons
+		/// while choosing changed the card.
+		/// </summary>
+		public Terraria.Item Weapon;
+		public int WeaponType;
 	}
 
 	public static class RewardCards

@@ -1,0 +1,4 @@
+1350|Clic droit à nouveau pour rentrer avec votre butin
+1351|1 par rune, vous en avez {0}
+1352|Délier extrait des runes du réceptacle au hasard : un éclat de voie par rune.
+1353|Délier extrait {0} {^0:rune;runes} au hasard et coûte {0} {^0:éclat de voie;éclats de voie}. Vous en avez {1}.

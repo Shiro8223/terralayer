@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Rifiutata:] {0}"
 T9a417a2d6c17: "[c/FF8080:Non inviata:] {0} (Non è andato perso nulla: riprova quando vuoi con /speedrun result.)"
 T23f487e1d9b4: Imboscata respinta!
 T15afa0970c86: Gioca!
+T5329951a3c6f: Clic destro di nuovo per tornare a casa con il bottino
+Tb11aafcbf910: 1 per runa, ne hai {0}
+Teccf537b7cec: Slegare estrae le rune dal recipiente a caso: una scheggia di via per ogni runa.
+T759d6fef85b9: Slegare estrae {0} {^0:runa;rune} a caso e costa {0} {^0:scheggia di via;schegge di via}. Ne hai {1}.

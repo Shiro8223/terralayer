@@ -1347,5 +1347,9 @@
 "[c/FF8080:Rejected:] {0}",
 "[c/FF8080:Not sent:] {0} (Nothing was lost: try again any time with /speedrun result.)",
 "Ambush Cleared!",
-"Play!"
+"Play!",
+"Right-click again to go home with your spoils",
+"1 per rune, you have {0}",
+"Unbinding draws runes out of the vessel at random: one Wayshard for each rune.",
+"Unbinding draws {0} {^0:rune;runes} out at random and takes {0} {^0:Wayshard;Wayshards}. You have {1}."
 ]

@@ -890,6 +890,8 @@ namespace Terralayer.Common.Players
 		{
 			if (Player.whoAmI != Main.myPlayer)
 				return;
+			if (HoldForTiles())
+				return;
 			if (chargeTicks > 0) {
 				Player.velocity.X = chargeDir * 15f;
 				if (Player.velocity.Y > 0f)

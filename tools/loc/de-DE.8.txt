@@ -1,0 +1,4 @@
+1350|Erneut rechtsklicken, um mit deiner Beute heimzukehren
+1351|1 pro Rune, du hast {0}
+1352|Das Lösen zieht Runen zufällig aus dem Gefäß: ein Wegsplitter pro Rune.
+1353|Das Lösen zieht {0} {^0:Rune;Runen} zufällig heraus und kostet {0} {^0:Wegsplitter;Wegsplitter}. Du hast {1}.

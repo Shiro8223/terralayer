@@ -1,0 +1,4 @@
+1350|Kliknij prawym ponownie, by wrócić do domu z łupami
+1351|1 na runę, masz {0}
+1352|Uwalnianie wyciąga runy z naczynia losowo: jeden Odłamek drogi za każdą runę.
+1353|Uwalnianie wyciąga losowo {0} {^0:runę;runy;run} i kosztuje {0} {^0:Odłamek drogi;Odłamki drogi;Odłamków drogi}. Masz {1}.

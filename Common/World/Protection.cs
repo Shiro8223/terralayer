@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -18,6 +20,44 @@ namespace Terralayer.Common.World
 		public override bool CanKillTile(int i, int j, int type, ref bool blockDamaged) => !Locked || Breakable(type);
 
 		public override bool CanExplode(int i, int j, int type) => !Locked || Breakable(type);
+
+		/// <summary>
+		/// 1.3.4.1: the backstop. The hooks above stop the machine doing the mining or blasting, but WorldGen.KillTile
+		/// itself never asks them, and in multiplayer the server applies whatever tile breaks a client reports. Bombs
+		/// were taking chunks out of the Depths and the homestead in multiplayer. Now a protected tile refuses to go on
+		/// every machine, and the server sends the true tiles back to anyone whose screen thought otherwise.
+		/// </summary>
+		public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
+		{
+			if (!Locked || Breakable(type) || effectOnly)
+				return;
+			bool attempt = !fail;
+			// Just the dust. (A failed break alone still turns moss to stone and grass to dirt.)
+			fail = true;
+			effectOnly = true;
+			noItem = true;
+			if (attempt)
+				Resync(i, j);
+		}
+
+		private static readonly Dictionary<Point, uint> lastResync = new();
+
+		/// <summary>
+		/// Server: sends the tiles around (i, j) back to everyone, at most every two seconds per spot (lava keeps trying
+		/// to burn the same torch, for one).
+		/// </summary>
+		public static void Resync(int i, int j)
+		{
+			if (Main.netMode != NetmodeID.Server)
+				return;
+			var p = new Point(i, j);
+			if (lastResync.TryGetValue(p, out uint at) && Main.GameUpdateCount - at < 120)
+				return;
+			if (lastResync.Count > 4096)
+				lastResync.Clear();
+			lastResync[p] = Main.GameUpdateCount;
+			NetMessage.SendTileSquare(-1, i - 1, j - 1, 3, 3);
+		}
 
 		/// <summary>
 		/// 1.3.3: breaking scenery drops nothing (grass seeds, glowing mushrooms, herbs, cobwebs, vines...). Loot comes from
@@ -43,8 +83,11 @@ namespace Terralayer.Common.World
 
 		public override void KillWall(int i, int j, int type, ref bool fail)
 		{
-			if (Locked)
-				fail = true;
+			if (!Locked || fail)
+				return;
+			fail = true;
+			// 1.3.4.1: and anyone who saw it go gets it back (see ProtectedTiles.KillTile).
+			ProtectedTiles.Resync(i, j);
 		}
 	}
 

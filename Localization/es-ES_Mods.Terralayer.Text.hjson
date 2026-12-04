@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Rechazada:] {0}"
 T9a417a2d6c17: "[c/FF8080:No enviada:] {0} (No se ha perdido nada: inténtalo cuando quieras con /speedrun result.)"
 T23f487e1d9b4: ¡Emboscada superada!
 T15afa0970c86: ¡Jugar!
+T5329951a3c6f: Haz clic derecho otra vez para volver a casa con tu botín
+Tb11aafcbf910: 1 por runa, tienes {0}
+Teccf537b7cec: Desligar extrae runas del recipiente al azar: un fragmento de senda por cada runa.
+T759d6fef85b9: Desligar extrae {0} {^0:runa;runas} al azar y cuesta {0} {^0:fragmento de senda;fragmentos de senda}. Tienes {1}.

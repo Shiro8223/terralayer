@@ -92,6 +92,11 @@ namespace Terralayer.Common.Depths
 		private int guardianTimer;
 		private int lastGuardian;
 		private bool guardianKilled;
+		/// <summary>
+		/// 1.3.4.1: the guardian NPCs this fight spawned (slot and type). A guardian whose slot empties with its life at
+		/// zero died, whether or not its kill hook reported in; see <see cref="UpdateGuardian"/>.
+		/// </summary>
+		private readonly List<(int index, int type)> guardianSlots = new();
 		private bool forcingNight;
 		private bool savedDayTime;
 		private double savedTime;
@@ -258,6 +263,19 @@ namespace Terralayer.Common.Depths
 			return list;
 		}
 
+		/// <summary>
+		/// 1.3.4.1: everyone on this descent: alive and either in the Depths or still on the run (between floors, say).
+		/// Shared quest progress goes to all of them.
+		/// </summary>
+		public List<Player> RunParty(int except = -1)
+		{
+			var list = new List<Player>();
+			foreach (Player p in Main.ActivePlayers)
+				if (p.whoAmI != except && !p.dead && (InDepths(p) || p.GetModPlayer<LegacyPlayer>().InRun))
+					list.Add(p);
+			return list;
+		}
+
 		// ------------------------------------------------------------------ runs
 
 		/// <summary>Builds (or joins) the Depths for a player starting a descent. Returns where to stand.</summary>
@@ -300,6 +318,8 @@ namespace Terralayer.Common.Depths
 			Rooms[Plan.StartRoom].Cleared = true;
 			Guardian = GuardianState.Dormant;
 			guardianKilled = false;
+			guardianSlots.Clear();
+			InstancedChests.Clear(); // the last floor's chests (and everyone's share of them) are gone
 
 			DungeonBuilder.BuildFloor(Plan, builtBounds, runClass, runGoldMult * GoldBonus * TerralayerConfig.Instance.GoldMultiplier);
 			builtBounds.Clear();
@@ -906,6 +926,14 @@ namespace Terralayer.Common.Depths
 
 				case GuardianState.Fighting:
 					bool alive = Main.npc.Any(n => n.active && n.GetGlobalNPC<DepthsNPC>().Guardian);
+					// 1.3.4.1: a guardian that's gone from its slot with no life left was slain, even if its kill hook
+					// never reported it. Rarely a dead guardian was taken for one that had fled ("retreats into the
+					// dark"): no chest, no rift down, and the fight reset.
+					foreach (var (index, type) in guardianSlots) {
+						NPC n = Main.npc[index];
+						if (!n.active && n.type == type && n.life <= 0)
+							guardianKilled = true;
+					}
 					if (!alive) {
 						if (guardianKilled) {
 							DefeatGuardian(arena, inArena);
@@ -932,6 +960,7 @@ namespace Terralayer.Common.Depths
 			bool bridge = arena.Arch == Archetype.HellBridge;
 			// 1.3: the guardian appears at the arena's centre, unless someone is standing there: then on the far side.
 			int centerX = I.Center.X;
+			guardianSlots.Clear();
 			Player near = Main.player.Where(p => p.active && !p.dead && arena.Bounds.Contains(p.Center.ToTileCoordinates()))
 				.OrderBy(p => Math.Abs(p.Center.X / 16f - centerX)).FirstOrDefault();
 			if (!bridge && near != null && Math.Abs(near.Center.X / 16f - centerX) < 20)
@@ -950,6 +979,7 @@ namespace Terralayer.Common.Depths
 				g.FromDepths = true;
 				g.Floor = Floor;
 				g.Room = arena.Id;
+				guardianSlots.Add((index, pick[i]));
 				// 1.3: life comes from the floor's guardian band (see FloorBalance), plus half the family scaling.
 				npc.lifeMax = (int)(FloorBalance.GuardianLife(pick[i], pick, Floor, FloorLifeMult, npc) * DifficultyStrength);
 				npc.life = npc.lifeMax;
@@ -996,8 +1026,10 @@ namespace Terralayer.Common.Depths
 
 			string next = Floor >= FloorDefs.Count ? Loc.T("the Depths are conquered! Step into the gold rift to return in glory") : Loc.T("step into the purple rift to descend, or the gold rift to bank your spoils and go home");
 			Chat.Announce(Loc.T("The guardian of the {0} has fallen! A chest appears; {1}.", Plan.Info.Name, next), new Color(255, 215, 80));
-			foreach (Player p in inArena)
-				TerralayerNet.SendGuardianSlain(p, Floor);
+			// 1.3.4.1: the whole party shares the kill for their quests; the trophy still goes to those in the arena.
+			foreach (Player p in RunParty())
+				TerralayerNet.SendGuardianSlain(p, Floor, inArena.Contains(p));
+			guardianSlots.Clear();
 			Sync();
 		}
 
@@ -1029,6 +1061,10 @@ namespace Terralayer.Common.Depths
 			forcingNight = true;
 			savedDayTime = Main.dayTime;
 			savedTime = Main.time;
+			// 1.3.4.1: midnight straight away, so the sync that announces the awakening already carries the night (it
+			// used to start on the next tick, and clients heard about it only when the guardian spawned).
+			Main.dayTime = false;
+			Main.time = 16200;
 		}
 
 		private void EndForcedNight()

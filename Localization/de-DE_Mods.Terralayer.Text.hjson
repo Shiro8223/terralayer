@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Abgelehnt:] {0}"
 T9a417a2d6c17: "[c/FF8080:Nicht gesendet:] {0} (Nichts ging verloren: Versuche es jederzeit erneut mit /speedrun result.)"
 T23f487e1d9b4: Hinterhalt überstanden!
 T15afa0970c86: Spielen!
+T5329951a3c6f: Erneut rechtsklicken, um mit deiner Beute heimzukehren
+Tb11aafcbf910: 1 pro Rune, du hast {0}
+Teccf537b7cec: Das Lösen zieht Runen zufällig aus dem Gefäß: ein Wegsplitter pro Rune.
+T759d6fef85b9: Das Lösen zieht {0} {^0:Rune;Runen} zufällig heraus und kostet {0} {^0:Wegsplitter;Wegsplitter}. Du hast {1}.

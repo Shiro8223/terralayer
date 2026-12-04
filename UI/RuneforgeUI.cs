@@ -153,7 +153,7 @@ namespace Terralayer.UI
 				for (int n = 1; n <= used; n++) {
 					int count = n;
 					string label = n == used && n > 1 ? Loc.T("UNBIND ALL ({0})", n) : Loc.T("UNBIND {0}", n);
-					var b = new ArcaneButton(label, () => Unbind(count), () => CanUnbind(count), true);
+					var b = new ArcaneButton(label, () => Unbind(count), () => CanUnbind(count), true) { Shards = () => count };
 					b.Width.Set(w, 0);
 					b.Height.Set(42, 0);
 					b.Left.Set(x0 + (n - 1) * (w + 10), 0.5f);
@@ -169,12 +169,22 @@ namespace Terralayer.UI
 				inscribe.Left.Set(-110, 0.5f);
 				inscribe.Top.Set(-52, 1f);
 				controls.Append(inscribe);
+				// 1.3.4.1: with a socket or two filled, the small unbind buttons now show their Wayshard price (and what you
+				// carry) too; only a full vessel used to say that unbinding takes Wayshards.
+				if (used > 0) {
+					var note = new ShardNote();
+					note.Width.Set(124, 0);
+					note.Height.Set(16, 0);
+					note.Left.Set(118, 0.5f);
+					note.Top.Set(-74, 1f);
+					controls.Append(note);
+				}
 				for (int n = 1; n <= used; n++) {
 					int count = n;
-					var b = new ArcaneButton(n == used && n > 1 ? Loc.T("Unbind all ({0})", n) : Loc.T("Unbind {0}", n), () => Unbind(count), () => CanUnbind(count), false);
-					b.Width.Set(100, 0);
+					var b = new ArcaneButton(n == used && n > 1 ? Loc.T("Unbind all ({0})", n) : Loc.T("Unbind {0}", n), () => Unbind(count), () => CanUnbind(count), false) { Shards = () => count };
+					b.Width.Set(124, 0);
 					b.Height.Set(20, 0);
-					b.Left.Set(122, 0.5f);
+					b.Left.Set(118, 0.5f);
 					b.Top.Set(-54 + (n - 1) * 23, 1f);
 					controls.Append(b);
 				}
@@ -855,6 +865,23 @@ namespace Terralayer.UI
 	}
 
 	/// <summary>A glowing arcane button: violet and alive when it can be used, dim when it can't.</summary>
+	/// <summary>1.3.4.1: "Wayshards: N" over the small unbind buttons, so a part-filled vessel says what unbinding costs.</summary>
+	public class ShardNote : UIElement
+	{
+		protected override void DrawSelf(SpriteBatch sb)
+		{
+			Rectangle r = GetDimensions().ToRectangle();
+			int have = RuneforgeUI.Wayshards();
+			string label = Loc.T("1 per rune, you have {0}", have);
+			float w = Royal.Measure(label, 0.62f).X;
+			float x0 = r.Center.X - (14 + 4 + w) / 2f;
+			Royal.DrawItem(sb, ModContent.ItemType<Wayshard>(), new Vector2(x0 + 7, r.Center.Y), 14, Color.White);
+			Royal.Text(sb, label, new Vector2(x0 + 18, r.Center.Y - Royal.Measure(label, 0.62f).Y * 0.4f), have > 0 ? new Color(200, 180, 255) : new Color(255, 110, 100), 0.62f);
+			if (IsMouseHovering)
+				Main.hoverItemName = Loc.T("Unbinding draws runes out of the vessel at random: one Wayshard for each rune.");
+		}
+	}
+
 	public class ArcaneButton : UIElement
 	{
 		private readonly string textRaw;
@@ -864,6 +891,8 @@ namespace Terralayer.UI
 		private readonly bool main;
 		/// <summary>A price shown on the button with a coin (red when you can't afford it).</summary>
 		public Func<long> Price;
+		/// <summary>1.3.4.1: a Wayshard price shown on the button (red when you carry too few), explained on hover.</summary>
+		public Func<int> Shards;
 
 		public ArcaneButton(string text, Action onClick, Func<bool> enabled, bool main)
 		{
@@ -895,7 +924,28 @@ namespace Terralayer.UI
 			}
 			float scale = main ? 0.95f : 0.72f;
 			long price = Price?.Invoke() ?? 0;
-			if (price > 0) {
+			int shards = Shards?.Invoke() ?? 0;
+			if (shards > 0) {
+				int have = RuneforgeUI.Wayshards();
+				string cost = $"x{shards}";
+				float iconSize = main ? 20f : 14f;
+				float cs = main ? 0.8f : 0.66f;
+				// Shrink label and price together if a long (translated) label wouldn't fit the button.
+				float full = Royal.Measure(text, scale).X + 8 + iconSize + 2 + Royal.Measure(cost, cs).X;
+				float fit = Math.Min(1f, (r.Width - 12) / Math.Max(1f, full));
+				scale *= fit;
+				cs *= fit;
+				iconSize *= fit;
+				float tw = Royal.Measure(text, scale).X;
+				float cw = Royal.Measure(cost, cs).X;
+				float x0 = r.Center.X - (tw + 8 + iconSize + 2 + cw) / 2f;
+				Royal.Text(sb, text, new Vector2(x0, r.Center.Y - Royal.Measure(text, scale).Y * 0.4f), on ? Color.White : new Color(140, 135, 150), scale);
+				Royal.DrawItem(sb, ModContent.ItemType<Wayshard>(), new Vector2(x0 + tw + 8 + iconSize / 2f, r.Center.Y), iconSize, Color.White);
+				Royal.Text(sb, cost, new Vector2(x0 + tw + 8 + iconSize + 2, r.Center.Y - Royal.Measure(cost, cs).Y * 0.4f), have >= shards ? new Color(200, 180, 255) : new Color(255, 110, 100), cs);
+				if (IsMouseHovering)
+					Main.hoverItemName = Loc.T("Unbinding draws {0} {^0:rune;runes} out at random and takes {0} {^0:Wayshard;Wayshards}. You have {1}.", shards, have);
+			}
+			else if (price > 0) {
 				string cost = Coins.FormatPlain(price);
 				float cw = Royal.Measure(cost, 0.8f).X;
 				float tw = Royal.Measure(text, scale).X;

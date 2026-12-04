@@ -94,6 +94,8 @@ namespace Terralayer.Common.Depths
 			if (index >= 0) {
 				lootRng ??= new Random();
 				Loot.Fill(Main.chest[index], Loot.ChestContents(kind, tier, favored, goldMult, lootRng));
+				// 1.3.4.1: in multiplayer each player gets their own roll from it (see InstancedChests).
+				InstancedChests.Register(index, kind, tier, goldMult);
 			}
 			return index;
 		}

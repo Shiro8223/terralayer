@@ -1,0 +1,4 @@
+1350|Haz clic derecho otra vez para volver a casa con tu botín
+1351|1 por runa, tienes {0}
+1352|Desligar extrae runas del recipiente al azar: un fragmento de senda por cada runa.
+1353|Desligar extrae {0} {^0:runa;runas} al azar y cuesta {0} {^0:fragmento de senda;fragmentos de senda}. Tienes {1}.

@@ -31,34 +31,79 @@ namespace Terralayer.Common.Players
 			return carried?.type ?? Heir.WeaponType;
 		}
 
-		/// <summary>The carried copy of the class weapon, or null.</summary>
-		private Item CarriedClassWeapon()
+		// ---- 1.3.4.1: weapon cards pick a weapon ----
+		// Refine, Double Refine, Masterwork, Ascension, Hone and Exalt only ever worked on the class weapon, so no other
+		// weapon could be upgraded from a room clear; Reforge worked on whatever you held, and switching weapons while the
+		// cards were up changed the card. Now each weapon card names one carried weapon, chosen at random (from those it
+		// can still improve) when the card is rolled, and works on that weapon whatever you hold.
+
+		/// <summary>Cards that work on one of your weapons.</summary>
+		public static bool TargetsWeapon(CardType t) => t is CardType.Refine or CardType.DoubleRefine or CardType.Masterwork
+			or CardType.Ascension or CardType.Hone or CardType.Exalt or CardType.Reforge;
+
+		/// <summary>Can a card of type <paramref name="t"/> improve this weapon?</summary>
+		private static bool CanImprove(CardType t, Item w, RefinedWeapon r) => t switch {
+			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork => r.Level < RefinedWeapon.MaxLevel,
+			CardType.Reforge => true,
+			CardType.Ascension => Loot.EvolutionOf(w.type) > 0 || r.Level < RefinedWeapon.MaxLevel,
+			// Hone needs a step of rarity to climb; Exalt two whole steps (it never wastes one).
+			CardType.Hone => r.Rarity < Rarity.Legendary,
+			CardType.Exalt => r.Rarity <= Rarity.Rare,
+			_ => false
+		};
+
+		/// <summary>Every carried Terralayer weapon (not a spare) a card of type <paramref name="t"/> could improve.</summary>
+		private List<Item> WeaponsFor(CardType t)
 		{
-			int type = RefineWeaponType();
-			return type > 0 ? Player.inventory.FirstOrDefault(i => i.type == type && RefinedWeapon.Of(i) != null) : null;
+			var list = new List<Item>();
+			for (int i = 0; i < 50; i++) {
+				Item item = Player.inventory[i];
+				var r = RefinedWeapon.Of(item);
+				if (r != null && !r.Spare && CanImprove(t, item, r))
+					list.Add(item);
+			}
+			return list;
 		}
 
-		/// <summary>The weapon a Reforge works on: the held weapon, else the class weapon.</summary>
-		private Item ReforgeTarget() => RefinedWeapon.Of(Player.HeldItem) != null ? Player.HeldItem : CarriedClassWeapon();
+		/// <summary>
+		/// The weapon a card works on: the one it was rolled for, wherever it's been moved (on the cursor included); if
+		/// that exact item is gone (merged away, say), a carried weapon of the same kind; else null.
+		/// </summary>
+		private Item CardWeapon(RewardCard c)
+		{
+			if (c.Weapon != null && !c.Weapon.IsAir && RefinedWeapon.Of(c.Weapon) != null
+				&& (Array.IndexOf(Player.inventory, c.Weapon) >= 0 || c.Weapon == Main.mouseItem))
+				return c.Weapon;
+			if (c.WeaponType <= 0)
+				return null;
+			return Player.inventory.FirstOrDefault(i => i.type == c.WeaponType && RefinedWeapon.Of(i) is RefinedWeapon r && !r.Spare);
+		}
+
+		/// <summary>The card's weapon, or (if it's no longer carried) another weapon the card can still improve.</summary>
+		private Item CardWeaponOrAny(RewardCard c)
+		{
+			Item w = CardWeapon(c);
+			if (w != null)
+				return w;
+			List<Item> others = WeaponsFor(c.Type);
+			return others.Count > 0 ? others[Main.rand.Next(others.Count)] : null;
+		}
+
+		private string CardWeaponName(RewardCard c) => CardWeapon(c)?.Name
+			?? (c.WeaponType > 0 ? Lang.GetItemNameValue(c.WeaponType) : Loc.T("class weapon"));
 
 		private bool Valid(CardType t)
 		{
-			Item w = CarriedClassWeapon();
-			var r = RefinedWeapon.Of(w);
 			float lifeFrac = Player.statLife / (float)Math.Max(1, Player.statLifeMax2);
 			if (RewardCards.IsHealing(t) && t != CardType.CatchBreath && lifeFrac > 0.85f)
 				return false;
+			if (TargetsWeapon(t))
+				return WeaponsFor(t).Count > 0;
 			return t switch {
 				CardType.CatchBreath => Charge < MaxCharge - 15 || lifeFrac <= 0.85f,
 				CardType.Recharge => Charge < MaxCharge - 15,
 				CardType.FullRestore => lifeFrac < 0.7f || Charge < MaxCharge / 2 || Player.statMana < Player.statManaMax2 / 2,
 				CardType.Clarity => ClarityTicks < ClarityDuration / 2,
-				CardType.Refine or CardType.DoubleRefine or CardType.Masterwork => r != null && r.Level < RefinedWeapon.MaxLevel,
-				CardType.Reforge => ReforgeTarget() != null,
-				CardType.Ascension => r != null && (Loot.EvolutionOf(w.type) > 0 || r.Level < RefinedWeapon.MaxLevel),
-				// Hone needs a step of rarity to climb; Exalt two whole steps (it never wastes one).
-				CardType.Hone => r != null && r.Rarity < Rarity.Legendary,
-				CardType.Exalt => r != null && r.Rarity <= Rarity.Rare,
 				_ => true
 			};
 		}
@@ -100,6 +145,13 @@ namespace Terralayer.Common.Players
 		/// <summary>Rolls whatever a card carries (so the card can say exactly what you'll get).</summary>
 		private void FillCard(ref RewardCard card, Random rng)
 		{
+			if (TargetsWeapon(card.Type)) {
+				List<Item> pool = WeaponsFor(card.Type);
+				if (pool.Count > 0) {
+					card.Weapon = pool[rng.Next(pool.Count)];
+					card.WeaponType = card.Weapon.type;
+				}
+			}
 			switch (card.Type) {
 				case CardType.Boon:
 				case CardType.TwinBoon:
@@ -129,8 +181,8 @@ namespace Terralayer.Common.Players
 		public string CardText(RewardCard c)
 		{
 			int heal(float f) => (int)(Player.statLifeMax2 * f * HealScale);
-			Item w = CarriedClassWeapon();
-			string weapon = w != null ? w.Name : Loc.T("class weapon");
+			Item w = CardWeapon(c);
+			string weapon = CardWeaponName(c);
 			BoonInfo b = Boons.Get(c.Boon);
 			return c.Type switch {
 				CardType.Mend => Loc.T("Restore 35% of your life (+{0}).", heal(0.35f)),
@@ -142,8 +194,8 @@ namespace Terralayer.Common.Players
 				CardType.SparePotion => Loc.T("A {0} for later.", Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)),
 				CardType.Tonic => Loc.T("Ironskin (+8 defense) for 2 minutes and restore 15% life."),
 
-				CardType.Refine => RefineText(1),
-				CardType.Reforge => Loc.T("Reforge your {0}: a new modifier, the best of three rolls. Refinement and runes stay.", ReforgeTarget()?.Name ?? weapon),
+				CardType.Refine => RefineText(c, 1),
+				CardType.Reforge => Loc.T("Reforge your {0}: a new modifier, the best of three rolls. Refinement and runes stay.", weapon),
 				CardType.Boon => Loc.T("{0}: {1} for the rest of this descent.", b.Name, b.PerStack),
 				CardType.CoinPurse => $"{Coins.Format(PurseGold())}.",
 				CardType.Satchel => Loc.T("Two {0}s and a random buff potion.", Lang.GetItemNameValue(Loot.Healing(Depth, 1).type)),
@@ -155,7 +207,7 @@ namespace Terralayer.Common.Players
 				CardType.RuneStone => Loc.T("A rune stone, likelier than usual to be rare."),
 				CardType.Armory => Loc.T("An armor piece from deeper down, with a rune already inscribed."),
 				CardType.Trinket => Loc.T("An accessory from the next floor: {0}.", Lang.GetItemNameValue(c.Item)),
-				CardType.DoubleRefine => RefineText(2),
+				CardType.DoubleRefine => RefineText(c, 2),
 
 				CardType.Mystery => Loc.T("Something rattles inside. A rune, deeper gear, gold, a blessing... or a trap."),
 				CardType.AscendantRune => Loc.T("A rune of Rare quality or better."),
@@ -168,8 +220,8 @@ namespace Terralayer.Common.Players
 					: Loc.T("Your {0} gains two refinement levels.", weapon),
 				CardType.LineBlessing => Loc.T("Five random Boons for this descent."),
 				CardType.LegendaryRune => Loc.T("A Legendary rune."),
-				CardType.Hone => RarityUpText(1),
-				CardType.Exalt => RarityUpText(2),
+				CardType.Hone => RarityUpText(c, 1),
+				CardType.Exalt => RarityUpText(c, 2),
 				_ => ""
 			};
 		}
@@ -194,7 +246,7 @@ namespace Terralayer.Common.Players
 					hit = qp.FailedByBoon();
 					return hit.Count > 0 ? Loc.T("Might fail: {0}. The cache sometimes holds Boons.", Names(hit)) : null;
 				case CardType.Ascension:
-					hit = CarriedClassWeapon() is Item w && Loot.EvolutionOf(w.type) > 0 ? qp.FailedByEvolving() : new List<Quests.Quest>();
+					hit = CardWeapon(c) is Item w && Loot.EvolutionOf(w.type) > 0 ? qp.FailedByEvolving() : new List<Quests.Quest>();
 					return hit.Count > 0 ? Loc.T("Taking this fails: {0} (your weapon evolves).", Names(hit)) : null;
 				case CardType.Arsenal:
 				case CardType.GildedArsenal:
@@ -208,15 +260,15 @@ namespace Terralayer.Common.Players
 		/// <summary>The icon a card shows: the weapon it gives or works on where that makes sense.</summary>
 		public int CardIcon(RewardCard c) => c.Type switch {
 			CardType.Arsenal or CardType.GildedArsenal or CardType.Charm or CardType.Trinket => c.Item,
-			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork or CardType.Ascension or CardType.Hone or CardType.Exalt => CarriedClassWeapon()?.type ?? RewardCards.Get(c.Type).Icon(),
-			CardType.Reforge => ReforgeTarget()?.type ?? RewardCards.Get(c.Type).Icon(),
+			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork or CardType.Ascension or CardType.Hone or CardType.Exalt
+				or CardType.Reforge => CardWeapon(c)?.type ?? (c.WeaponType > 0 ? c.WeaponType : RewardCards.Get(c.Type).Icon()),
 			_ => RewardCards.Get(c.Type).Icon()
 		};
 
-		/// <summary>1.3.3, Hone / Exalt: what your class weapon's rarity becomes.</summary>
-		private string RarityUpText(int steps)
+		/// <summary>1.3.3, Hone / Exalt: what the card's weapon's rarity becomes.</summary>
+		private string RarityUpText(RewardCard c, int steps)
 		{
-			Item w = CarriedClassWeapon();
+			Item w = CardWeapon(c);
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
 				return Loc.T("Raises your class weapon's rarity.");
@@ -226,9 +278,9 @@ namespace Terralayer.Common.Players
 				+ (slots > 0 ? Loc.T(" (+{0} rune {^1:slot;slots}).", slots, slots) : ".");
 		}
 
-		private void RaiseRarity(int steps)
+		private void RaiseRarity(RewardCard c, int steps)
 		{
-			Item w = CarriedClassWeapon();
+			Item w = CardWeaponOrAny(c);
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
 				return;
@@ -237,11 +289,11 @@ namespace Terralayer.Common.Players
 			CombatText.NewText(Player.Hitbox, RarityDefs.Color(r.Rarity), $"{RarityDefs.Name(r.Rarity)}!", true);
 		}
 
-		private string RefineText(int copies)
+		private string RefineText(RewardCard c, int copies)
 		{
-			Item carried = CarriedClassWeapon();
+			Item carried = CardWeapon(c);
 			var r = RefinedWeapon.Of(carried);
-			string name = carried?.Name ?? Lang.GetItemNameValue(RefineWeaponType());
+			string name = CardWeaponName(c);
 			if (r != null && r.Level >= RefinedWeapon.MaxLevel)
 				return Loc.T("A copy of your {0}. It is already fully refined.", name);
 			string what = copies == 1 ? Loc.T("A copy") : Loc.T("{0} copies", copies);
@@ -283,8 +335,8 @@ namespace Terralayer.Common.Players
 					Player.AddBuff(BuffID.Ironskin, 60 * 120);
 					break;
 
-				case CardType.Refine: GiveRefineCopies(1); break;
-				case CardType.Reforge: Reforge(); break;
+				case CardType.Refine: GiveRefineCopies(c, 1); break;
+				case CardType.Reforge: Reforge(c); break;
 				case CardType.Boon: AddBoons(c.Boon, 1); break;
 				case CardType.CoinPurse:
 					Coins.PutInInventory(Player, PurseGold());
@@ -314,13 +366,13 @@ namespace Terralayer.Common.Players
 				case CardType.TwinBoon: AddBoons(c.Boon, 2); break;
 				case CardType.RuneStone: GiveAnnounced(Loot.RollRune(1, rng)); break;
 				case CardType.Armory: GiveAnnounced(Loot.RollArmor(Depth + 1, rng, 1)); break;
-				case CardType.DoubleRefine: GiveRefineCopies(2); break;
+				case CardType.DoubleRefine: GiveRefineCopies(c, 2); break;
 
 				case CardType.Mystery: OpenMysteryCache(rng); break;
 				case CardType.AscendantRune: GiveAnnounced(Loot.RuneOfRarity((Rarity)Math.Max((int)Rarity.Rare, (int)RarityDefs.Roll(2, rng)), rng)); break;
 				case CardType.Triumph: RandomBoons(3, rng); break;
 				case CardType.Masterwork: {
-					var r = RefinedWeapon.Of(CarriedClassWeapon());
+					var r = RefinedWeapon.Of(CardWeaponOrAny(c));
 					if (r != null) {
 						r.AddFusions(r.Level - r.Fusion);
 						CombatText.NewText(Player.Hitbox, RarityDefs.Color(Rarity.Epic), Loc.T("Refined to +{0}!", r.Level - 1), true);
@@ -328,11 +380,11 @@ namespace Terralayer.Common.Players
 					break;
 				}
 
-				case CardType.Ascension: Ascend(); break;
+				case CardType.Ascension: Ascend(c); break;
 				case CardType.LineBlessing: RandomBoons(5, rng); break;
 				case CardType.LegendaryRune: GiveAnnounced(Loot.RuneOfRarity(Rarity.Legendary, rng)); break;
-				case CardType.Hone: RaiseRarity(1); break;
-				case CardType.Exalt: RaiseRarity(2); break;
+				case CardType.Hone: RaiseRarity(c, 1); break;
+				case CardType.Exalt: RaiseRarity(c, 2); break;
 			}
 			Color color = RarityDefs.Color(RewardCards.Get(c.Type).Rarity);
 			CombatText.NewText(Player.Hitbox, color, RewardCards.Get(c.Type).Name, true);
@@ -353,9 +405,11 @@ namespace Terralayer.Common.Players
 			}
 		}
 
-		private void GiveRefineCopies(int copies)
+		private void GiveRefineCopies(RewardCard c, int copies)
 		{
-			int type = RefineWeaponType();
+			int type = CardWeapon(c)?.type ?? c.WeaponType;
+			if (type <= 0)
+				type = RefineWeaponType();
 			for (int i = 0; i < copies && type > 0; i++)
 				Give(RefinedWeapon.Create(type, Rarity.Common)); // found copies: they fuse on the next inventory pass
 		}
@@ -388,32 +442,43 @@ namespace Terralayer.Common.Players
 			Main.NewText(Loc.T("Blessed: ") + string.Join(", ", names), new Color(255, 215, 140));
 		}
 
-		private void Reforge()
+		/// <summary>Puts <paramref name="replacement"/> where <paramref name="old"/> is (an inventory slot or the cursor).</summary>
+		private bool Replace(Item old, Item replacement)
 		{
-			Item target = ReforgeTarget();
+			int slot = Array.IndexOf(Player.inventory, old);
+			if (slot >= 0) {
+				Player.inventory[slot] = replacement;
+				return true;
+			}
+			if (old == Main.mouseItem) {
+				Main.mouseItem = replacement;
+				return true;
+			}
+			return false;
+		}
+
+		private void Reforge(RewardCard c)
+		{
+			Item target = CardWeaponOrAny(c);
 			if (target == null)
 				return;
-			int slot = Array.IndexOf(Player.inventory, target);
 			Item reforged = RefinedWeapon.Reforged(target);
-			if (slot < 0 || reforged == null) {
+			if (reforged == null || !Replace(target, reforged)) {
 				Main.NewText(Loc.T("The reforge found nothing better."), Color.Gray);
 				return;
 			}
-			Player.inventory[slot] = reforged;
 			Main.NewText(Loc.T("Reforged: {0}.", reforged.Name), RarityDefs.Color(Rarity.Uncommon));
 		}
 
-		private void Ascend()
+		private void Ascend(RewardCard c)
 		{
-			Item w = CarriedClassWeapon();
+			Item w = CardWeaponOrAny(c);
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
 				return;
-			int slot = Array.IndexOf(Player.inventory, w);
 			Item evolved = Loot.EvolutionOf(w.type) > 0 ? RefinedWeapon.Evolve(w) : null;
-			if (evolved != null && slot >= 0) {
-				string from = w.Name;
-				Player.inventory[slot] = evolved;
+			string from = w.Name;
+			if (evolved != null && Replace(w, evolved)) {
 				SoundEngine.PlaySound(SoundID.Item119, Player.Center);
 				Main.NewText(Loc.T("{0} ascends into {1}!", from, evolved.Name), RarityDefs.Color(Rarity.Legendary));
 				Player.GetModPlayer<Quests.QuestPlayer>().OnEvolved();

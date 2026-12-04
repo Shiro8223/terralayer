@@ -1,0 +1,4 @@
+1350|Clique com o botão direito de novo para voltar para casa com o seu espólio
+1351|1 por runa, você tem {0}
+1352|Desvincular tira runas do recipiente ao acaso: um fragmento de passagem por runa.
+1353|Desvincular tira {0} {^0:runa;runas} ao acaso e custa {0} {^0:fragmento de passagem;fragmentos de passagem}. Você tem {1}.

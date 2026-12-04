@@ -1376,3 +1376,7 @@ Ted0783528bc3: "[c/FF8080:Rejeitada:] {0}"
 T9a417a2d6c17: "[c/FF8080:Não enviada:] {0} (Nada foi perdido: tente de novo quando quiser com /speedrun result.)"
 T23f487e1d9b4: Emboscada vencida!
 T15afa0970c86: Jogar!
+T5329951a3c6f: Clique com o botão direito de novo para voltar para casa com o seu espólio
+Tb11aafcbf910: 1 por runa, você tem {0}
+Teccf537b7cec: Desvincular tira runas do recipiente ao acaso: um fragmento de passagem por runa.
+T759d6fef85b9: Desvincular tira {0} {^0:runa;runas} ao acaso e custa {0} {^0:fragmento de passagem;fragmentos de passagem}. Você tem {1}.
