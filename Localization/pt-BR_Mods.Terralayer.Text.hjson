@@ -447,9 +447,6 @@ T1f6c66b46e48: Épico
 Tc34ca920616a: Lendário
 T7782d6a377fc: Refinamento nv. {0}/{1}  (+{2}% de dano)  -  pico de maestria nv. {3}
 Taaebcabe8952: Próximo refinamento: {0}/{1} fusões
-Tffeedb68bd2f: "{0}% de chance por fusão"
-T8cce401eea51: exige refinamento +{0}; o refinamento volta a +0 quando evolui
-Tb7f04b91c9cc: Pode evoluir para {0} ({1})
 T4e3377ed1d67: Comprada na loja: não pode ser fundida em outra arma
 T565e6fd2ecb6: Reserva: guardada quando sua própria cópia reaparece. Não pode ser fundida nem vendida.
 T03c8766d1169: Arma inicial: é do seu herdeiro. Não pode ser vendida.
@@ -578,7 +575,6 @@ T77d95f25df17: "{0} pega uma {1} reserva."
 Td149118b424c: Fundida! {0} +{1} ({2})
 Tc338f47bddbe: Sua própria {0} voltou: a reserva foi guardada
 T97b985692e41: Forjado! {0} (estágio {1})
-Tda4a786b32b4: Runas fundidas! ({0}% de chance)
 T7586319f05f7: "{0} evolui para {1}!"
 T64556db54296: Primeiro segure uma arma do Terralayer (uma das Profundezas) na sua barra de atalhos.
 T09748d333d16: "{0} é o último estágio da sua linhagem: não há para onde evoluir."
@@ -874,6 +870,7 @@ Tdf766025b84b: Cada nível de refinamento custa mais fragmentos que o anterior
 T5dfd90f40534: Chance de inscrição: {0}  (uma falha despedaça a runa)
 Tf84cee6fe708: Em estoque: {0}
 Tf02ba6ee31d9: Inscreva-a na forja rúnica da herdade (custa ouro)
+T63d5320c6148: Mantida se você voltar vivo para casa; perdida se morrer
 Te6f94846717e: Runa de armadura:
 T18bb6fcc1ed4: Inscreva-a numa armadura em uma forja rúnica (custa ouro)
 Tea9cebfd42b9: Clique com o botão direito para abrir: uma runa aleatória, de arma ou armadura, de qualquer raridade e chance
@@ -1314,12 +1311,10 @@ T96593f476d67: Escolha uma arma do suporte.
 T39da9012296c: TOTALMENTE REFINADA
 Td7e1f0c1bfa5: O ferreiro não tem mais nada a ensinar a esta lâmina.
 T0c4ad925e939: Dano de refinamento +{0:0}%  ->  +{1:0}%
-T6aabad13b826: Em +{0} ela pode evoluir para {1} (evoluir volta a +0).
 Tc0a629d9cca2: "{0} fragmentos"
 T52773b53e442: "{0}/{1} fragmentos"
 T78bdeb94a2bb: "{0} (sem dinheiro)"
 T4f81517e7221: Nada para consertar ainda: encontre acessórios que se combinem.
-T113fc1ec6d9a: Custa {0} fragmentos de refinamento e {1}   |   as partes são gastas; o resultado ganha um modificador novo
 T575515939959: Faltam as partes marcadas em vermelho.
 T8721d8eca6bf: COMPRAMOS ARMAS, ARMADURAS E ACESSÓRIOS SOBRANDO
 Te608b9673238: O ferreiro os funde em {0}.
@@ -1395,8 +1390,6 @@ Td78456480da9: Deixado aqui por {0}.
 T14ce331f3a91: Câmara de runas
 T59d8a7edc0d4: +6 de capacidade da câmara de runas por nível (começa com 10). Runas na câmara, na forja rúnica, sobrevivem a todo herdeiro
 T934826e2c366: Mantida se você voltar vivo para casa; perdida se morrer. A câmara de runas da forja rúnica a guarda após qualquer morte
-T65e7fe6a92a8: Clique com o botão direito carregando 3 runas idênticas para fundi-las numa raridade maior (mantém a melhor chance, +6%)
-T5233199d16b4: Três runas de um tipo e uma raridade se fundem em algo mais raro, e mais firme, quando você quiser: clique com o botão direito em uma. A runa fundida mantém a melhor chance das três.
 T7ff963d628ca: Duas runas do mesmo tipo numa arma agora agem juntas. Dois fogos queimam mais que um.
 T0b88e9d94740: A câmara de runas junto à forja guarda runas após qualquer morte. O cofre? Só dinheiro, hoje em dia.
 Tc9b9342e9870: RUNAS CARREGADAS

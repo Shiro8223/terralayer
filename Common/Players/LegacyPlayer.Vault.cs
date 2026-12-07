@@ -30,8 +30,10 @@ namespace Terralayer.Common.Players
 
 		public int VaultCapacity => VaultBase + VaultPerLevel * Upgrades[(int)UpgradeType.RuneVault];
 
-		/// <summary>Runes in the vault (a stack of pouches counts each pouch).</summary>
-		public int VaultCount => RuneVault.Sum(i => i.stack);
+		/// <summary>Runes in the vault (a stack of pouches counts each pouch; 1.3.6: a stack of Essence counts once).</summary>
+		public int VaultCount => RuneVault.Sum(VaultWeight);
+
+		public static int VaultWeight(Item i) => i.ModItem is RuneEssence ? 1 : i.stack;
 
 		/// <summary>Stores what's in inventory slot <paramref name="slot"/> (as much of the stack as fits). Returns how many went in.</summary>
 		public int StoreInVault(int slot)
@@ -40,11 +42,22 @@ namespace Terralayer.Common.Players
 			if (!IsRune(it))
 				return 0;
 			int room = VaultCapacity - VaultCount;
+			// 1.3.6: Essence piles onto the stack already stored, taking no room of its own.
+			Item essence = it.ModItem is RuneEssence ? RuneVault.FirstOrDefault(v => v.type == it.type && v.stack < v.maxStack) : null;
+			if (essence != null) {
+				int add = Math.Min(it.stack, essence.maxStack - essence.stack);
+				essence.stack += add;
+				it.stack -= add;
+				if (it.stack <= 0)
+					it.TurnToAir(fullReset: true);
+				SoundEngine.PlaySound(SoundID.Grab);
+				return add;
+			}
 			if (room <= 0) {
 				Main.NewText(Loc.T("The Rune Vault is full ({0}/{1}). The Rune Vault node in the family skill tree makes room.", VaultCount, VaultCapacity), Color.OrangeRed);
 				return 0;
 			}
-			int n = Math.Min(room, it.stack);
+			int n = it.ModItem is RuneEssence ? it.stack : Math.Min(room, it.stack);
 			Item stored = it.Clone();
 			stored.stack = n;
 			stored.favorited = false;

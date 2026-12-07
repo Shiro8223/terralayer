@@ -111,6 +111,8 @@ namespace Terralayer.Common.Players
 		public bool AbilityOn;
 		public float GoldFind = 1f;
 		public float ArmorGoldBonus;
+		/// <summary>1.3.6: Medium armour pieces each add 5% ability charge rate (set by ArmourSets every frame).</summary>
+		public float ArmourChargeBonus;
 		public float QuakeCounter;
 		public bool PendingWipeConfirm;
 		public int PendingEvolutionSlot = -1;
@@ -512,6 +514,8 @@ namespace Terralayer.Common.Players
 			for (int b = Player.buffType.Length - 1; b >= 0; b--)
 				if (Player.buffType[b] > 0)
 					Player.DelBuff(b);
+			// 1.3.6: Wardrobe looks unlock per heir.
+			Player.GetModPlayer<ArmourSets>().Wardrobe.Clear();
 		}
 
 		/// <summary>
@@ -532,7 +536,9 @@ namespace Terralayer.Common.Players
 		public static bool IsCosmetic(Item i) => i != null && !i.IsAir && (i.vanity || i.dye > 0 || i.hairDye >= 0);
 
 		/// <summary>Weapon runes, armour runes and sealed Rune Pouches: what the Rune Vault holds (and the safe did, before 1.3.5).</summary>
-		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch);
+		/// <summary>What the Rune Vault keeps and a living heir carries home: runes, pouches, and (1.3.6) Sigils and Essence.</summary>
+		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch
+			|| i.ModItem is SigilItem || i.ModItem is RuneEssence);
 
 		/// <summary>Extra accessory slots added by other mods live outside the vanilla arrays.</summary>
 		private void ClearModdedAccessorySlots(bool keepCosmetics)
@@ -576,7 +582,7 @@ namespace Terralayer.Common.Players
 				BoughtWrit(item);
 				return;
 			}
-			if (vendor.type == ModContent.GetInstance<Content.NPCs.Runeweaver>().Type && (item.ModItem is RuneItem || item.ModItem is ArmorRuneItem)) {
+			if (vendor.type == ModContent.GetInstance<Content.NPCs.Runeweaver>().Type && (item.ModItem is RuneItem || item.ModItem is ArmorRuneItem || item.ModItem is SigilItem)) {
 				List<Item> stock = RuneStock.Generate(RuneStockSeed);
 				Content.NPCs.Runeweaver.SetShopStock(item, -1); // the copy you bought isn't on a shelf any more
 				for (int i = 0; i < stock.Count; i++)
@@ -627,6 +633,7 @@ namespace Terralayer.Common.Players
 		{
 			GoldFind = 1f;
 			ArmorGoldBonus = 0f;
+			ArmourChargeBonus = 0f;
 		}
 
 		public override void PostUpdateEquips()
@@ -774,7 +781,7 @@ namespace Terralayer.Common.Players
 		{
 			if (!TerralayerWorld.Active || target.friendly || target.lifeMax <= 5 || AbilityOn)
 				return;
-			float rate = (1f + 0.15f * Upgrades[(int)UpgradeType.ChargeMastery]) * (ClarityTicks > 0 ? ClarityRate : 1f);
+			float rate = (1f + 0.15f * Upgrades[(int)UpgradeType.ChargeMastery] + ArmourChargeBonus) * (ClarityTicks > 0 ? ClarityRate : 1f);
 			Charge = Math.Min(MaxCharge, Charge + Math.Min(ChargePerHitCap, damageDone * ChargePerDamage) * rate);
 		}
 
@@ -936,11 +943,12 @@ namespace Terralayer.Common.Players
 				if (PendingEvolutionSlot < 0 && merged.EvolutionReady(Player.inventory[target]) && Main.rand.NextFloat() < RefinedWeapon.EvolveChance(stage)) {
 					PendingEvolutionSlot = target;
 					PendingEvolutionType = Player.inventory[target].type;
+					SmithyEvolve = false;
 					SoundEngine.PlaySound(SoundID.Item29, Player.Center);
 				}
 			}
 
-			MergeAccessories(); // 1.3.5: runes no longer fuse by themselves (see FuseRune)
+			MergeAccessories(); // runes no longer fuse by themselves (1.3.6: they merge at the Runeforge, see RuneMerger)
 		}
 
 		/// <summary>
@@ -997,55 +1005,51 @@ namespace Terralayer.Common.Players
 			}
 		}
 
-		/// <summary>
-		/// 1.3.5: runes no longer fuse by themselves in the inventory: that ate duplicates a player wanted to stack on a
-		/// weapon. Right-clicking a rune fuses it with two identical carried runes (same type and rarity) instead.
-		/// Returns the inventory slots of every identical carried rune, or null if there aren't three.
-		/// </summary>
-		private List<int> FuseSet(Item clicked, out int slot, out Rarity rarity)
+		/// <summary>1.3.6: the evolution on offer was asked for at the Smithy, and is paid for when accepted.</summary>
+		public bool SmithyEvolve;
+
+		/// <summary>The Smithy's price to evolve the weapon in <paramref name="slot"/>; null if it can't evolve there.</summary>
+		public (int materialType, int materials, int shards, long gold)? SmithyEvolveCost(int slot)
 		{
-			slot = Array.IndexOf(Player.inventory, clicked);
-			rarity = clicked?.ModItem is RuneItem r ? r.Rarity : clicked?.ModItem is ArmorRuneItem a ? a.Rarity : Rarity.Legendary;
-			if (slot < 0 || slot >= Main.InventorySlotsTotal || rarity >= Rarity.Legendary)
+			Item item = slot >= 0 && slot < Main.InventorySlotsTotal ? Player.inventory[slot] : null;
+			var r = RefinedWeapon.Of(item);
+			if (r == null || r.Spare || !r.SmithyReady(item))
 				return null;
-			var same = new List<int>();
-			for (int i = 0; i < Main.InventorySlotsTotal; i++) {
-				Item it = Player.inventory[i];
-				if (it.type == clicked.type && (it.ModItem is RuneItem ri ? ri.Rarity : it.ModItem is ArmorRuneItem ai ? ai.Rarity : Rarity.Legendary) == rarity)
-					same.Add(i);
-			}
-			return same.Count >= 3 ? same : null;
+			var c = ForgeDefs.EvolveCost(Loot.StageOf(item.type) + 1);
+			return (ForgeDefs.MaterialType(c.materialTier), c.materials, c.shards, c.gold);
 		}
 
-		public bool CanFuseRune(Item clicked) => TerralayerWorld.Active && FuseSet(clicked, out _, out _) != null;
+		public bool CanPaySmithyEvolve(int slot) => SmithyEvolveCost(slot) is var (mat, n, shards, gold)
+			&& ForgeDefs.Count(Player, mat) >= n && ForgeDefs.Count(Player, ModContent.ItemType<RefinementShard>()) >= shards && Player.CanAfford(gold);
 
-		/// <summary>The clicked rune and the two identical ones with the best odds fuse; the result keeps the best odds, plus a little.</summary>
-		public void FuseRune(Item clicked)
+		/// <summary>Offers the Smithy evolution for the weapon in <paramref name="slot"/> (the EvolveUI asks; paid on accepting).</summary>
+		public bool OfferSmithyEvolution(int slot)
 		{
-			List<int> same = FuseSet(clicked, out int slot, out Rarity rarity);
-			if (same == null)
-				return;
-			static int Odds(Item i) => i.ModItem is RuneItem r ? r.Chance : i.ModItem is ArmorRuneItem a ? a.Chance : 0;
-			var used = same.Where(i => i != slot).OrderByDescending(i => Odds(Player.inventory[i])).Take(2).Append(slot).ToList();
-			int best = used.Max(i => Odds(Player.inventory[i]));
-			Rarity next = rarity + 1;
-			int odds = RuneOdds.Fused(next, best);
-			Item result = clicked.ModItem is RuneItem w
-				? RuneItem.Create(w.Kind, next, chance: odds)
-				: ArmorRuneItem.Create(((ArmorRuneItem)clicked.ModItem).Kind, next, chance: odds);
-			foreach (int i in used)
-				Player.inventory[i].TurnToAir(fullReset: true);
-			Player.inventory[slot] = result;
-			CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), Loc.T("Runes fused! ({0}% odds)", odds), true);
-			SoundEngine.PlaySound(SoundID.Item37, Player.Center);
+			if (!CanPaySmithyEvolve(slot))
+				return false;
+			PendingEvolutionSlot = slot;
+			PendingEvolutionType = Player.inventory[slot].type;
+			SmithyEvolve = true;
+			return true;
 		}
 
 		public void AcceptEvolution()
 		{
 			int slot = PendingEvolutionSlot;
+			bool smithy = SmithyEvolve;
 			PendingEvolutionSlot = -1;
+			SmithyEvolve = false;
 			if (slot < 0 || Player.inventory[slot].type != PendingEvolutionType)
 				return;
+			if (smithy) {
+				// Paid now: check again (the pack may have changed while the prompt was up).
+				if (!CanPaySmithyEvolve(slot) || SmithyEvolveCost(slot) is not var (mat, n, shards, gold) || !Player.BuyItem(gold)) {
+					Main.NewText(Loc.T("The Smith shakes their head: you can't cover the cost any more."), new Color(255, 150, 120));
+					return;
+				}
+				ForgeDefs.Take(Player, mat, n);
+				ForgeDefs.Take(Player, ModContent.ItemType<RefinementShard>(), shards);
+			}
 			Item evolved = RefinedWeapon.Evolve(Player.inventory[slot]);
 			if (evolved == null)
 				return;
@@ -1056,7 +1060,11 @@ namespace Terralayer.Common.Players
 			Player.GetModPlayer<Quests.QuestPlayer>().OnEvolved();
 		}
 
-		public void DeclineEvolution() => PendingEvolutionSlot = -1;
+		public void DeclineEvolution()
+		{
+			PendingEvolutionSlot = -1;
+			SmithyEvolve = false;
+		}
 
 		/// <summary>The /tl evolve test: offers the evolution for the held weapon straight away (if its line has a next stage).</summary>
 		public string TestEvolution()
@@ -1069,6 +1077,7 @@ namespace Terralayer.Common.Players
 				return Loc.T("{0} is the last stage of its line: nothing to evolve into.", item.Name);
 			PendingEvolutionSlot = slot;
 			PendingEvolutionType = item.type;
+			SmithyEvolve = false;
 			SoundEngine.PlaySound(SoundID.Item29, Player.Center);
 			return null;
 		}
@@ -2057,6 +2066,35 @@ namespace Terralayer.Common.Players
 					Main.NewText(Loc.T("{0} is refined to +{1}.", Player.HeldItem.Name, held.Level - 1), color);
 					break;
 				}
+
+				case ShrineType.Legend: {
+					// 1.3.6: the crafted road to Legendary. Refinement, runes and mastery stay as they are.
+					var held = RefinedWeapon.Of(Player.HeldItem);
+					if (held == null || held.Rarity != Rarity.Epic || held.Level < RefinedWeapon.MaxLevel) {
+						Main.NewText(Loc.T("The Legend Shrine wants an Epic weapon at +{0} in your hand.", RefinedWeapon.MaxLevel - 1), color);
+						return;
+					}
+					var missing = Enumerable.Range(1, ForgeDefs.Tiers).Where(t => ForgeDefs.Count(Player, ForgeDefs.MaterialType(t)) < ForgeDefs.LegendMaterials).ToList();
+					if (missing.Count > 0) {
+						Main.NewText(Loc.T("The Legend Shrine wants {0} of each floor's material. Missing: {1}.", ForgeDefs.LegendMaterials,
+							string.Join(", ", missing.Select(t => Lang.GetItemNameValue(ForgeDefs.MaterialType(t))))), color);
+						return;
+					}
+					if (!Player.BuyItem(ForgeDefs.LegendGold)) {
+						Main.NewText(Loc.T("The Legend Shrine wants {0}.", Coins.Format(ForgeDefs.LegendGold)), color);
+						return;
+					}
+					for (int t = 1; t <= ForgeDefs.Tiers; t++)
+						ForgeDefs.Take(Player, ForgeDefs.MaterialType(t), ForgeDefs.LegendMaterials);
+					held.Rarity = Rarity.Legendary;
+					Player.HeldItem.rare = RarityDefs.Vanilla(Rarity.Legendary);
+					if (Main.netMode == NetmodeID.MultiplayerClient)
+						NetMessage.SendData(MessageID.SyncEquipment, -1, -1, null, Player.whoAmI, PlayerItemSlotID.Inventory0 + Player.selectedItem);
+					SoundEngine.PlaySound(SoundID.Item119, Player.Center);
+					SoundEngine.PlaySound(SoundID.Item4, Player.Center);
+					Main.NewText(Loc.T("{0} awakens: it is Legendary!", Player.HeldItem.Name), RarityDefs.Color(Rarity.Legendary));
+					break;
+				}
 			}
 			UsedShrines.Add(room.Id);
 			// 1.3.4.1: a shrine counts once for the whole party's Pilgrim quests, whoever uses it.
@@ -2102,6 +2140,10 @@ namespace Terralayer.Common.Players
 			Player.GetModPlayer<Quests.QuestPlayer>().OnGuardianSlain(floor, inArena);
 			if (!inArena)
 				return;
+			// 1.3.6: a fallen guardian unlocks its set of looks in the Wardrobe.
+			var plan = DepthsSystem.Instance?.Plan;
+			if (plan != null && plan.Floor == floor && plan.BossRoom >= 0 && plan.BossRoom < plan.Rooms.Count)
+				Player.GetModPlayer<ArmourSets>().OnGuardianSlain(plan.Rooms[plan.BossRoom].Guardian);
 			RunGuardians++;
 			if (Trophies.Add(floor))
 				Main.NewText(Loc.T("Trophy earned: Guardian of the {0}! (+2% damage, +10 max life, permanently)", FloorDefs.Get(floor).Name), new Color(255, 215, 80));

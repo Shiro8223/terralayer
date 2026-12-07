@@ -798,6 +798,11 @@ namespace Terralayer.Common.Depths.Rooms
 					Gen.PlaceOnFloor(fx - 9, r.FloorY, TileID.MythrilAnvil);
 					Gen.PlaceOnFloor(fx + 9, r.FloorY, TileID.Hellforge);
 					break;
+				case ShrineType.Legend:
+					Gen.PlaceOnFloor(fx - 9, r.FloorY, TileID.AdamantiteForge);
+					Gen.PlaceOnFloor(fx + 8, r.FloorY, TileID.Candelabras);
+					Gen.PlaceOnFloor(fx - 13, r.FloorY, TileID.Candelabras);
+					break;
 			}
 		}
 	}

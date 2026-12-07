@@ -317,29 +317,75 @@ namespace Terralayer.Common.Items
 		public static IEnumerable<(int tier, int type, Attunement? cls)> AllAccessories() =>
 			Accessories.SelectMany((pool, i) => pool.Select(a => (i + 1, a.type, a.cls)));
 
+		/// <summary>1.3.6: the share of found armour that comes attuned (a Common or Uncommon Sigil's worth).</summary>
+		public const double FoundAttunedChance = 0.4;
+
 		/// <summary>
 		/// A found armor piece. It always comes with an armor rune already inscribed, so a new piece has something to
-		/// offer over the one you're wearing (the rune lasts as long as the piece, i.e. this descent).
+		/// offer over the one you're wearing (the rune lasts as long as the piece, i.e. this descent). 1.3.6: it also has
+		/// its floor's tier and a random weight, which set its defence instead of the vanilla item's, and 40% of the
+		/// time a Common or Uncommon attunement (half of those to the heir's own class).
 		/// </summary>
-		public static Item RollArmor(int floor, Random rng, int runeBias = 0)
+		public static Item RollArmor(int floor, Random rng, int runeBias = 0, HeirClass? favored = null)
 		{
-			int[] pool = Armor[ClampTier(floor) - 1];
+			int tier = ClampTier(floor);
+			int[] pool = Armor[tier - 1];
 			var item = new Item(pool[rng.Next(pool.Length)]);
 			var r = RunedArmor.Of(item);
 			if (r != null) {
 				r.HasRune = true;
 				r.Rune = new ArmorSocket((ArmorRuneType)rng.Next((int)ArmorRuneType.Count), RarityDefs.Roll(runeBias, rng));
+				r.Tier = tier;
+				r.Weight = (ArmourWeight)(1 + rng.Next(3));
+				if (rng.NextDouble() < FoundAttunedChance) {
+					r.Attuned = true;
+					r.Sigil = SigilDefs.Of(favored.HasValue && rng.NextDouble() < 0.5 ? RollAttunement(favored.Value, rng) : (Attunement)rng.Next((int)Attunement.Count));
+					r.SigilRarity = rng.NextDouble() < 0.7 ? Rarity.Common : Rarity.Uncommon;
+				}
+				r.SyncDefence(item);
 			}
 			return item;
 		}
 
-		/// <summary>Half weapon runes, half armor runes.</summary>
+		/// <summary>1.3.6: found armour or, 40% of the time, a bare Armour Base to craft with.</summary>
+		public static Item RollArmorOrBase(int floor, Random rng, int runeBias, HeirClass? favored) =>
+			rng.NextDouble() < 0.4 ? ArmourBase.Roll(ClampTier(floor), rng) : RollArmor(floor, rng, runeBias, favored);
+
+		/// <summary>1.3.6: a Sigil. Half the time for one of the heir's own damage classes.</summary>
+		public static Item RollSigil(Rarity r, Random rng, HeirClass? favored = null)
+		{
+			Attunement a = favored.HasValue && rng.NextDouble() < 0.5 ? RollAttunement(favored.Value, rng) : (Attunement)rng.Next((int)Attunement.Count);
+			return SigilItem.Create(SigilDefs.Of(a), r);
+		}
+
+		/// <summary>A weapon or armour rune of a rolled rarity (half each).</summary>
 		public static Item RollRune(int rarityBias, Random rng) => RuneOfRarity(RarityDefs.Roll(rarityBias, rng), rng);
 
-		/// <summary>A random weapon or armor rune of exactly this rarity.</summary>
+		/// <summary>A random weapon or armor rune of exactly this rarity. (Cards and pouches promise a rune, so never a Sigil.)</summary>
 		public static Item RuneOfRarity(Rarity r, Random rng) => rng.NextDouble() < 0.5
 			? RuneItem.Create((RuneType)rng.Next((int)RuneType.Count), r, rng)
 			: ArmorRuneItem.Create((ArmorRuneType)rng.Next((int)ArmorRuneType.Count), r, rng);
+
+		/// <summary>1.3.6: the share of chest runes that come as a Sigil instead.</summary>
+		public const double ChestSigilShare = 0.2;
+
+		/// <summary>1.3.6, a chest's rune: a weapon rune, an armour rune or a Sigil (40% / 40% / 20%).</summary>
+		public static Item RollRuneOrSigil(int rarityBias, Random rng, HeirClass? favored = null)
+		{
+			Rarity r = RarityDefs.Roll(rarityBias, rng);
+			return rng.NextDouble() < ChestSigilShare ? RollSigil(r, rng, favored) : RuneOfRarity(r, rng);
+		}
+
+		/// <summary>1.3.6: floor materials in a chest: wooden 1-2, gold 2-4, champion 3-5, guardian hoard 10-15.</summary>
+		public static Item Materials(ChestKind kind, int floor, Random rng) => FloorMaterial.Create(ClampTier(floor), kind switch {
+			ChestKind.Wooden => 1 + rng.Next(2),
+			ChestKind.Gold => 2 + rng.Next(3),
+			ChestKind.Champion => 3 + rng.Next(3),
+			_ => 10 + rng.Next(6)
+		});
+
+		/// <summary>1.3.6: the chance an enemy on its floor drops one of the floor's material (champions always drop 2-3).</summary>
+		public const double EnemyMaterialChance = 0.10;
 
 		public static Item Healing(int floor, int stack) => new(HealingPotion[ClampTier(floor) - 1], stack);
 
@@ -361,7 +407,7 @@ namespace Terralayer.Common.Items
 				return RollWeapon(floor, favored, bias, rng);
 			if (r < weaponChance + accessoryChance)
 				return RollAccessory(floor, rng, favored);
-			return RollArmor(floor, rng, bias);
+			return RollArmorOrBase(floor, rng, bias, favored);
 		}
 
 		/// <summary>One MAIN item, then SIDES: a potion and some coins (and a rune in the best chests).</summary>
@@ -374,6 +420,7 @@ namespace Terralayer.Common.Items
 				case ChestKind.Wooden:
 					items.Add(RollMain(floor, favored, 0, rng));
 					items.Add(Shards(1 + rng.Next(2) + floor / 2));
+					items.Add(Materials(kind, floor, rng));
 					items.Add(RollPotion(floor, rng));
 					MaybeWayshard(items, 0.05, rng);
 					AddGold(items, (long)(goldBase * (0.6 + rng.NextDouble()) * goldMult));
@@ -381,15 +428,17 @@ namespace Terralayer.Common.Items
 				case ChestKind.Gold:
 					items.Add(RollMain(floor, favored, 1, rng));
 					items.Add(Shards(2 + rng.Next(3) + floor / 2));
+					items.Add(Materials(kind, floor, rng));
 					items.Add(RollPotion(floor, rng));
 					if (rng.NextDouble() < 0.25)
-						items.Add(RollRune(0, rng));
+						items.Add(RollRuneOrSigil(0, rng, favored));
 					MaybeWayshard(items, 0.12, rng);
 					AddGold(items, (long)(goldBase * (1.5 + rng.NextDouble()) * goldMult));
 					break;
 				case ChestKind.Champion:
 					items.Add(RollMain(floor, favored, 1, rng, 0.55, 0.3));
 					items.Add(Shards(3 + rng.Next(3) + floor));
+					items.Add(Materials(kind, floor, rng));
 					items.Add(Healing(floor, 2));
 					MaybeWayshard(items, 0.20, rng);
 					AddGold(items, (long)(goldBase * (2 + rng.NextDouble()) * goldMult));
@@ -397,7 +446,13 @@ namespace Terralayer.Common.Items
 				case ChestKind.Guardian:
 					items.Add(RollMain(floor, favored, 1, rng, 0.6, 0.25));
 					items.Add(Shards(5 + rng.Next(4) + floor));
-					items.Add(RollRune(0, rng));
+					items.Add(RollRuneOrSigil(0, rng, favored));
+					// 1.3.6: the guardian's hoard: a big batch of the floor's material, often an Armour Base or a Sigil.
+					items.Add(Materials(kind, floor, rng));
+					if (rng.NextDouble() < 0.5)
+						items.Add(ArmourBase.Roll(ClampTier(floor), rng));
+					if (rng.NextDouble() < 0.35)
+						items.Add(RollSigil(RarityDefs.Roll(0, rng), rng, favored));
 					items.Add(Healing(floor, 2));
 					AddGold(items, (long)(goldBase * (6 + rng.NextDouble() * 3) * goldMult));
 					break;

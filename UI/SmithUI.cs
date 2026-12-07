@@ -25,9 +25,10 @@ namespace Terralayer.UI
 	/// accessories sit on the workbench beside what they make. Storefront: your spare gear on the Smith's shelves under
 	/// price tags; click one to sell it. (The rules behind each live in Tinkering, Selling and RefinementShard.)
 	/// </summary>
-	public class SmithUI : UIState
+	public partial class SmithUI : UIState
 	{
-		private enum Tab { Refine, Tinker, Sell }
+		private enum Tab { Refine, Armoury, Tinker, Sell }
+		private const int TabCount = 4;
 
 		public static readonly Color Ember = new(255, 140, 50);
 		public static readonly Color Steel = new(150, 150, 165);
@@ -35,7 +36,7 @@ namespace Terralayer.UI
 		private SmithFrame root;
 		private UIElement page;
 		private RichText purse, shards;
-		private readonly SmithTab[] tabs = new SmithTab[3];
+		private readonly SmithTab[] tabs = new SmithTab[TabCount];
 		private Tab tab;
 		private bool needsRebuild;
 
@@ -71,14 +72,15 @@ namespace Terralayer.UI
 			close.Top.Set(12, 0);
 			root.Append(close);
 
-			string[] names = { Loc.T("The Forge"), Loc.T("Tinker's Bench"), Loc.T("Storefront") };
-			int[] icons = { ItemID.IronAnvil, ItemID.TinkerersWorkshop, ItemID.GoldCoin };
-			for (int i = 0; i < 3; i++) {
+			// 1.3.6: the Armoury (armour crafting, salvage and re-attuning) sits beside the Forge.
+			string[] names = { Loc.T("The Forge"), Loc.T("Armoury"), Loc.T("Tinker's Bench"), Loc.T("Storefront") };
+			int[] icons = { ItemID.IronAnvil, ItemID.MythrilChainmail, ItemID.TinkerersWorkshop, ItemID.GoldCoin };
+			for (int i = 0; i < TabCount; i++) {
 				var which = (Tab)i;
 				tabs[i] = new SmithTab(names[i], icons[i], () => { tab = which; needsRebuild = true; });
-				tabs[i].Width.Set(190, 0);
+				tabs[i].Width.Set(176, 0);
 				tabs[i].Height.Set(36, 0);
-				tabs[i].Left.Set(-295 + i * 200, 0.5f);
+				tabs[i].Left.Set(-362 + i * 184, 0.5f);
 				tabs[i].Top.Set(56, 0);
 				root.Append(tabs[i]);
 			}
@@ -100,11 +102,12 @@ namespace Terralayer.UI
 		private void Rebuild()
 		{
 			page.RemoveAllChildren();
-			for (int i = 0; i < 3; i++)
+			for (int i = 0; i < TabCount; i++)
 				tabs[i].Selected = (Tab)i == tab;
 			switch (tab) {
 				case Tab.Refine: BuildForge(); break;
-				case Tab.Tinker: BuildBench(); break;
+				case Tab.Armoury: BuildArmoury(); break;
+				case Tab.Tinker: if (attuneMode) BuildAttune(); else BuildBench(); break;
 				case Tab.Sell: BuildStore(); break;
 			}
 			Recalculate();
@@ -192,11 +195,21 @@ namespace Terralayer.UI
 					return Loc.T("[c/{0}:{1} shards (you hold {2})]   [c/FFD75A:{3}]", (have >= cost ? "E6B4FF" : "FF7A6E"), cost, have, Coins.FormatPlain(RefinementShard.FeeFor(r.Level)));
 				},
 			};
-			strike.Width.Set(300, 0);
+			strike.Width.Set(280, 0);
 			strike.Height.Set(48, 0);
-			strike.Left.Set(-150, 0.5f);
+			strike.Left.Set(-286, 0.5f);
 			strike.Top.Set(-54, 1f);
 			scene.Append(strike);
+
+			// 1.3.6: evolving is something you choose and pay for here, from refinement +3.
+			var evolve = new ForgeButton(Loc.T("EVOLVE"), () => StartEvolve(), () => CanEvolve(out _)) {
+				Sub = () => EvolveSub(),
+			};
+			evolve.Width.Set(280, 0);
+			evolve.Height.Set(48, 0);
+			evolve.Left.Set(6, 0.5f);
+			evolve.Top.Set(-54, 1f);
+			scene.Append(evolve);
 		}
 
 		private static bool CanRefine(out int cost, out long fee)
@@ -290,6 +303,7 @@ namespace Terralayer.UI
 			merge.Left.Set(-150, 0.5f);
 			merge.Top.Set(-54, 1f);
 			scene.Append(merge);
+			AppendAttuneToggle(scene);
 		}
 
 		// ------------------------------------------------------------------ the storefront
@@ -363,7 +377,7 @@ namespace Terralayer.UI
 			base.Update(gameTime);
 			// The storefront is about the shop: no shard or purse readouts there.
 			bool store = tab == Tab.Sell;
-			shards.SetText(store ? "" : Loc.T("[i:{0}] [c/E6B4FF:{1} refinement shards]", ModContent.ItemType<RefinementShard>(), ShardCount()));
+			shards.SetText(store ? "" : tab == Tab.Armoury ? MaterialsText() : Loc.T("[i:{0}] [c/E6B4FF:{1} refinement shards]", ModContent.ItemType<RefinementShard>(), ShardCount()));
 			purse.SetText(store ? "" : Coins.PurseAndSafe(Me));
 			UIFactory.CaptureMouse(root);
 		}
@@ -681,8 +695,8 @@ namespace Terralayer.UI
 			float now = RefinedWeapon.RefineBonus(w.Level) * 100, next = RefinedWeapon.RefineBonus(w.Level + 1) * 100;
 			Royal.Text(sb, Loc.T("Refinement damage +{0:0}%  ->  +{1:0}%", now, next), new Vector2(tx, y1), new Color(150, 230, 140), 0.74f, 0.5f);
 			y1 += 20;
-			if (Loot.EvolutionOf(weapon.type) > 0 && w.Level + 1 >= RefinedWeapon.EvolveLevelRequired(0)) {
-				Royal.Text(sb, Loc.T("At +{0} it can evolve into {1} (evolving resets it to +0).", w.Level, Lang.GetItemNameValue(Loot.EvolutionOf(weapon.type))), new Vector2(tx, y1), new Color(220, 170, 255), 0.64f, 0.5f, r.Width - 30);
+			if (Loot.EvolutionOf(weapon.type) > 0 && w.Level + 1 >= RefinedWeapon.SmithyEvolveLevel && w.Level < RefinedWeapon.SmithyEvolveLevel) {
+				Royal.Text(sb, Loc.T("At +{0} it can evolve into {1} here (evolving resets it to +0).", w.Level, Lang.GetItemNameValue(Loot.EvolutionOf(weapon.type))), new Vector2(tx, y1), new Color(220, 170, 255), 0.64f, 0.5f, r.Width - 30);
 				y1 += 18;
 			}
 			string shardText = have >= cost ? Loc.T("{0} shards", cost) : Loc.T("{0}/{1} shards", have, cost);
@@ -777,7 +791,7 @@ namespace Terralayer.UI
 
 			long fee = Tinkering.Fee(rec);
 			bool ready = Ready(rec);
-			Royal.Text(sb, ready ? Loc.T("Costs {0} refinement shards and {1}   |   the parts are used up; the result gets a fresh modifier", Tinkering.ShardCost(rec), Coins.FormatPlain(fee)) : Loc.T("You're missing the parts marked in red."),
+			Royal.Text(sb, ready ? Loc.T("Costs {0} refinement shards and {1}   |   the parts are used up; the result keeps the best forge stage among them", Tinkering.ShardCost(rec), Coins.FormatPlain(fee)) : Loc.T("You're missing the parts marked in red."),
 				new Vector2(r.Center.X, bench.Bottom + 14), ready ? (Main.LocalPlayer.CanAfford(fee) ? new Color(255, 215, 90) : new Color(255, 110, 100)) : new Color(255, 120, 110), 0.72f, 0.5f, r.Width - 30);
 		}
 	}
@@ -923,20 +937,32 @@ namespace Terralayer.UI
 				return false;
 			SmithUI.TakeShards(ShardCost(r));
 			int wornSlot = -1;
+			// 1.3.6: the result keeps the highest forge stage among the parts, and that part's family.
+			int bestStage = 0, bestFamily = -1;
+			void Note(Item part)
+			{
+				var f = AccessoryForge.Of(part);
+				if (f != null && (f.Stage > bestStage || f.Stage == bestStage && bestFamily < 0 && f.Family >= 0)) {
+					bestStage = f.Stage;
+					bestFamily = f.Family;
+				}
+			}
 			foreach (Item need in r.requiredItem) {
-				int inv = Array.FindIndex(p.inventory, 0, 50, i => i.type == need.type);
+				int inv = Array.FindIndex(p.inventory, 0, 50, i => i.type == need.type && AccessoryForge.Of(i)?.Innate != true);
 				if (inv >= 0) {
+					Note(p.inventory[inv]);
 					p.inventory[inv].TurnToAir(fullReset: true);
 					continue;
 				}
-				int worn = WornSlots(p).FirstOrDefault(s => p.armor[s].type == need.type, -1);
+				int worn = WornSlots(p).FirstOrDefault(s => p.armor[s].type == need.type && AccessoryForge.Of(p.armor[s])?.Innate != true, -1);
 				if (worn >= 0) {
+					Note(p.armor[worn]);
 					p.armor[worn].TurnToAir(fullReset: true);
 					if (wornSlot < 0)
 						wornSlot = worn;
 				}
 			}
-			var result = new Item(r.createItem.type);
+			var result = bestStage > 0 && bestFamily >= 0 ? AccessoryForge.Forged(r.createItem.type, bestStage, bestFamily) : AccessoryForge.WithFamily(new Item(r.createItem.type), bestFamily);
 			if (wornSlot >= 0)
 				p.armor[wornSlot] = result;
 			else
@@ -971,8 +997,12 @@ namespace Terralayer.UI
 			if (r != null)
 				price = price * (10 + 4 * (int)r.Rarity + 2 * (r.Level - 1)) / 10;
 			var a = RunedArmor.Of(item);
-			if (a != null && a.HasRune)
-				price += 30 * Coins.Silver * (1 + (int)a.Rune.Rarity);
+			if (a != null) {
+				foreach (ArmorSocket rune in a.Runes)
+					price += 30 * Coins.Silver * (1 + (int)rune.Rarity);
+				if (a.Tier > 0)
+					price += 15 * Coins.Silver * a.Tier;
+			}
 			return price;
 		}
 

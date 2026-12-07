@@ -589,6 +589,9 @@ namespace Terralayer.Common.Depths
 				Secrets.SecretEvents.Instance.OnPirateKilled();
 			if (npc.type == NPCID.DukeFishron && Secrets.OceanArena.InReach(npc.Center))
 				Secrets.SecretEvents.Instance.OnDukeSlain();
+			// 1.3.6: Duke Fishron alone carries the secret Tide Sigil.
+			if (npc.type == NPCID.DukeFishron)
+				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, Content.Items.SigilItem.Create(SigilKind.Tide, RarityDefs.Roll(1)));
 			if (HallowedMimic) {
 				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, ItemID.LightKey);
 				Net.Chat.Announce(Loc.T("The Hallowed Mimic drops a Key of Light. Something, somewhere, is waiting to be unlocked..."), new Color(255, 180, 255));
@@ -616,6 +619,12 @@ namespace Terralayer.Common.Depths
 			var source = new EntitySource_Misc("Terralayer");
 			if (Champion)
 				Item.NewItem(source, npc.Hitbox, Trial ? Loot.RollWeapon(Floor, cls, 2, rng) : Loot.RollMain(Floor, cls, 1, rng, 0.5, 0.25));
+			// 1.3.6: the floor's material: 10% from an enemy, 2-3 from a champion.
+			if (FromDepths && !Guardian && Floor >= 1) {
+				int mats = Champion ? 2 + rng.Next(2) : rng.NextDouble() < Loot.EnemyMaterialChance ? 1 : 0;
+				if (mats > 0)
+					Item.NewItem(source, npc.Hitbox, Content.Items.FloorMaterial.Create(Floor, mats));
+			}
 			if (Kamikaze(npc) && !Spent && rng.NextDouble() < FlowerCrownChance)
 				Item.NewItem(source, npc.Hitbox, ItemID.GarlandHat);
 			if (FromDepths)

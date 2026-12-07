@@ -72,5 +72,41 @@
 72|Runa de temblor
 73|Mapa de piso
 74|Escrito de clase
-75|Bendiciones del linaje
-76|Bendiciones de la familia para un descenso
+75|Hierro antiguo
+76|Fibra de raíz viva
+77|Lingote de ceniza
+78|Fragmento de prisma
+79|Reliquia del templo
+80|Sello cuerpo a cuerpo
+81|Sello a distancia
+82|Sello mágico
+83|Sello de invocación
+84|Sello de la marea
+85|Base de casco
+86|Base de pechera
+87|Base de grebas
+88|Esencia rúnica
+89|Casco ligero
+90|Casco medio
+91|Casco pesado
+92|Pechera ligera
+93|Pechera media
+94|Pechera pesada
+95|Grebas ligeras
+96|Grebas medias
+97|Grebas pesadas
+98|Runa de carcaj
+99|Runa de correa
+100|Runa de flujo
+101|Runa de filo
+102|Bendiciones del linaje
+103|Bendiciones de la familia para un descenso
+104|Firme
+105|Agudo
+106|Certero
+107|Lúcido
+108|Arcano
+109|Sabio
+110|Leal
+111|Devoto
+112|Soberano

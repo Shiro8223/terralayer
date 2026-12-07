@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Class Writ
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Ancient Iron
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Livingroot Fibre
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Cinder Ingot
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Prism Shard
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Temple Relic
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Melee Sigil
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Ranged Sigil
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Magic Sigil
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Summon Sigil
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Tide Sigil
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Helm Base
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Chest Base
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Legs Base
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Rune Essence
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Light Helm
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Medium Helm
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Heavy Helm
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Light Chestpiece
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Medium Chestpiece
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Heavy Chestpiece
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Light Leggings
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Medium Leggings
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Heavy Leggings
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Quiver Rune
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Leash Rune
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Flow Rune
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Edge Rune
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Blessings of the Line
 		Description: Boons from the family for a descent
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Steady
+	Keen.DisplayName: Keen
+	Deadeye.DisplayName: Deadeye
+	Lucid.DisplayName: Lucid
+	Arcane.DisplayName: Arcane
+	Sage.DisplayName: Sage
+	Loyal.DisplayName: Loyal
+	Devoted.DisplayName: Devoted
+	Sovereign.DisplayName: Sovereign
 }

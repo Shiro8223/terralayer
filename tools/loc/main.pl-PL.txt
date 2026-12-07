@@ -72,5 +72,41 @@
 72|Runa wstrząsu
 73|Mapa piętra
 74|Pismo klasowe
-75|Błogosławieństwa rodu
-76|Błogosławieństwa rodziny na zejście
+75|Pradawne żelazo
+76|Włókno żywego korzenia
+77|Sztabka żaru
+78|Odłamek pryzmatu
+79|Relikt świątyni
+80|Pieczęć walki wręcz
+81|Pieczęć dystansowa
+82|Pieczęć magii
+83|Pieczęć przywołania
+84|Pieczęć przypływu
+85|Podstawa hełmu
+86|Podstawa napierśnika
+87|Podstawa nagolenników
+88|Esencja run
+89|Lekki hełm
+90|Średni hełm
+91|Ciężki hełm
+92|Lekki napierśnik
+93|Średni napierśnik
+94|Ciężki napierśnik
+95|Lekkie nagolenniki
+96|Średnie nagolenniki
+97|Ciężkie nagolenniki
+98|Runa kołczanu
+99|Runa smyczy
+100|Runa przepływu
+101|Runa ostrza
+102|Błogosławieństwa rodu
+103|Błogosławieństwa rodziny na zejście
+104|Pewny
+105|Bystry
+106|Celny
+107|Jasny
+108|Tajemny
+109|Mędrczy
+110|Lojalny
+111|Oddany
+112|Władczy
