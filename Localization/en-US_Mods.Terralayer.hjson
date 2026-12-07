@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: Blessings of the Line
+		Description: Boons from the family for a descent
+	}
+}

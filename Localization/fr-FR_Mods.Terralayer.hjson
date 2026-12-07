@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: Bénédictions de la lignée
+		Description: Des bienfaits de la famille pour une descente
+	}
+}

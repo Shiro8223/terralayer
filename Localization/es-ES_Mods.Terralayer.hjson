@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: Bendiciones del linaje
+		Description: Bendiciones de la familia para un descenso
+	}
+}

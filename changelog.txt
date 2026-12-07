@@ -3,7 +3,8 @@ Terralayer v1.3.5 (in development: GitHub only, not published to the Steam Works
 Quality of life
 - Clearing a room ends Potion Sickness and resets the potion cooldown
 - At the homestead your heir runs as if on asphalt (no tiles needed; not in the Moon arena)
-- Exchange Chest on the plaza, left of spawn, for swapping items with other players. What an heir leaves there is destroyed if that heir dies or retires before someone takes it (coins, vanity and dyes are always safe)
+- Exchange Chest on the plaza, left of spawn, for swapping items with other players. What an heir leaves there is destroyed if that heir dies or retires before someone takes it (coins, vanity and dyes are always safe). Deposits are tagged by character, not by name, so two characters with the same name never share them
+- Retirement blessings are easy to see: a "Blessings of the Line" buff lists them at home and on the descent they go with, the heir screen shows what the new heir inherits, and the map's descent panel shows the Boons the family gave
 
 Runes
 - Duplicate runes on a weapon stack: chances combine (two 20% runes = 36%), damage adds up, Splitting's extra shots add up (at most 6, each a little weaker past two)
@@ -24,6 +25,13 @@ Balance
 - The Ascension card only rolls for a weapon at +5 or more that can still evolve, and always evolves it
 - Expert and Master guardians use their Master Mode attacks (life and damage multipliers unchanged)
 - Half of accessory drops come from your heir's own damage classes
+
+Fixes
+- Multiplayer: a player who joined during a descent saw rifts where the server had built nothing (often across the room or in the rock) and could be teleported into the rock. Clients now get each floor's room layout and guardian from the server
+- Multiplayer: one client could overwrite another player's class, gold find and run state
+- Multiplayer: the Golden Bug Net's golden critters never appeared on a server
+- Multiplayer: loot chest shares are kept per character (two characters with the same name shared one)
+- Multiplayer: "Room cleared!" now shows on a server
 
 Terralayer v1.3.4.1
 

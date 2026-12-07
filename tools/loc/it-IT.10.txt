@@ -1,0 +1,12 @@
+1393|Benedetto dalla stirpe x{0}
+1394|Benedizioni della stirpe
+1395|Questa discesa è iniziata con {0} {^1:beneficio;benefici} dalla famiglia:
+1396|{0} grazie al ritiro di {1}
+1397|un antenato
+1398|{0} {^1:beneficio casuale ti accompagna;benefici casuali ti accompagnano} nella prossima discesa
+1399|{0} dal ritiro di {1}
+1400|{0} dalle ricompense delle missioni
+1401|+1 in più dalla Benedizione ancestrale del Reliquiario
+1402|Benedizioni della stirpe: {0}
+1403|Eredità: {0} {^1:benedizione;benedizioni} per la prima discesa ({2} dal ritiro di {3})
+1404|Eredità: {0} {^1:benedizione;benedizioni} per la prima discesa

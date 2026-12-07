@@ -66,6 +66,8 @@ namespace Terralayer.Common.Players
 			Wipe(keepCoins: true, keepRunes: true, keepCosmetics: true);
 			ExchangeChest.HeirsGone(Player, Generation + 1); // 1.3.5: retiring is leaving, too
 			PendingBlessings += blessings;
+			PendingRetireBlessings += blessings;
+			RetiredBy = HeirTitle;
 			BloodDebt = 0f;
 			RefreshRuneStock(quiet: true);
 			HeirOptions = RollHeirs();

@@ -1,0 +1,12 @@
+1393|Abençoado pela linhagem x{0}
+1394|Bênçãos da linhagem
+1395|Esta descida começou com {0} {^1:bênção;bênçãos} da família:
+1396|{0} delas pela aposentadoria de {1}
+1397|um ancestral
+1398|{0} {^1:bênção aleatória acompanha;bênçãos aleatórias acompanham} você na próxima descida
+1399|{0} pela aposentadoria de {1}
+1400|{0} de recompensas de missões
+1401|+1 a mais pela Bênção ancestral do Relicário
+1402|Bênçãos da linhagem: {0}
+1403|Herança: {0} {^1:bênção;bênçãos} para a primeira descida ({2} pela aposentadoria de {3})
+1404|Herança: {0} {^1:bênção;bênçãos} para a primeira descida

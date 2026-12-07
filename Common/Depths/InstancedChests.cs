@@ -63,10 +63,14 @@ namespace Terralayer.Common.Depths
 			return true;
 		}
 
-		/// <summary>A player's share of a chest, rolled the first time they open it. Keyed by name, so it survives a rejoin.</summary>
+		/// <summary>
+		/// A player's share of a chest, rolled the first time they open it. Keyed by the character's id (1.3.5; it was the
+		/// name, so two characters with one name shared a share), which survives a rejoin like the name did.
+		/// </summary>
 		private static Item[] ShareOf(Entry entry, Player player)
 		{
-			string key = player.name ?? "";
+			string id = player.GetModPlayer<LegacyPlayer>().CharacterId;
+			string key = string.IsNullOrEmpty(id) ? "name:" + (player.name ?? "") : id;
 			if (entry.Shares.TryGetValue(key, out Item[] items))
 				return items;
 			items = new Item[Chest.maxItems];

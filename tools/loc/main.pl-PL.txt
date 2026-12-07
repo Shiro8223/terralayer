@@ -72,3 +72,5 @@
 72|Runa wstrząsu
 73|Mapa piętra
 74|Pismo klasowe
+75|Błogosławieństwa rodu
+76|Błogosławieństwa rodziny na zejście

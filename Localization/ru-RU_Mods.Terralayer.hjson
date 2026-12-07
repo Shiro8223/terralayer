@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: Благословения рода
+		Description: Дары семьи на спуск
+	}
+}

@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: Benedizioni della stirpe
+		Description: Benefici della famiglia per una discesa
+	}
+}

@@ -72,3 +72,5 @@
 72|Bebenrune
 73|Ebenenkarte
 74|Klassenschreiben
+75|Segen der Linie
+76|Segen der Familie für einen Abstieg

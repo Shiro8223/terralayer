@@ -72,3 +72,5 @@
 72|Runa de temblor
 73|Mapa de piso
 74|Escrito de clase
+75|Bendiciones del linaje
+76|Bendiciones de la familia para un descenso

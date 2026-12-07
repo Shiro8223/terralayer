@@ -32,7 +32,7 @@ namespace Terralayer.Common.Net
 		QuestEvent,     // both ways (1.3.4.1): kind, key. Shared quest progress for everyone on the run
 		NeedTiles,      // client -> server (1.3.4.1): x, y. Send me the tiles where I just teleported
 		TilesReady,     // server -> client (1.3.4.1): they're sent (and arrive before this)
-		ExchangePurge,  // client -> server (1.3.5): keepFrom. My heirs before this generation are gone; clear their Exchange Chest deposits
+		ExchangePurge,  // client -> server (1.3.5): keepFrom, character id. My heirs before this generation are gone; clear their Exchange Chest deposits
 	}
 
 	/// <summary>1.3.4.1: quest progress shared by everyone on a descent (see QuestPlayer.OnSharedEvent).</summary>
@@ -131,8 +131,15 @@ namespace Terralayer.Common.Net
 
 				case PacketType.ExchangePurge: {
 					int keepFrom = reader.ReadInt32();
-					if (Main.netMode == NetmodeID.Server)
-						ExchangeChest.Purge(Main.player[whoAmI].name, keepFrom); // the sender's own deposits, never anyone else's
+					string id = reader.ReadString();
+					if (Main.netMode != NetmodeID.Server)
+						break;
+					// The sender's own deposits, never anyone else's: the server goes by the id this client gave for its slot
+					// (with its first sync), and takes the one in the packet only if no sync has arrived yet.
+					var sender = Main.player[whoAmI].GetModPlayer<LegacyPlayer>();
+					if (string.IsNullOrEmpty(sender.CharacterId))
+						sender.CharacterId = id;
+					ExchangeChest.Purge(sender.CharacterId, keepFrom);
 					break;
 				}
 
@@ -211,6 +218,10 @@ namespace Terralayer.Common.Net
 
 				case PacketType.SyncPlayer: {
 					int player = reader.ReadByte();
+					// 1.3.5: a client speaks only for itself. The server used to take the slot from the packet, so one
+					// client could overwrite another player's class, gold find and run state everywhere.
+					if (Main.netMode == NetmodeID.Server)
+						player = whoAmI;
 					var lp = Main.player[player].GetModPlayer<LegacyPlayer>();
 					lp.ReceiveSync(reader);
 					if (Main.netMode == NetmodeID.Server)
@@ -232,11 +243,12 @@ namespace Terralayer.Common.Net
 			p.Send();
 		}
 
-		public static void SendExchangePurge(int keepFrom)
+		public static void SendExchangePurge(int keepFrom, string characterId)
 		{
 			ModPacket p = Mod.GetPacket();
 			p.Write((byte)PacketType.ExchangePurge);
 			p.Write(keepFrom);
+			p.Write(characterId ?? "");
 			p.Send();
 		}
 
@@ -430,6 +442,18 @@ namespace Terralayer.Common.Net
 
 	public static class Chat
 	{
+		/// <summary>
+		/// 1.3.5: floating text over someone, from the server too. CombatText does nothing on a server, so "Room cleared!"
+		/// never showed in multiplayer; the server sends vanilla's combat-text message instead.
+		/// </summary>
+		public static void Float(Rectangle at, Color color, string text, bool dramatic = false)
+		{
+			if (Main.netMode == NetmodeID.Server)
+				NetMessage.SendData(MessageID.CombatTextString, -1, -1, NetworkText.FromLiteral(text), (int)color.PackedValue, at.Center.X, at.Y);
+			else
+				CombatText.NewText(at, color, text, dramatic);
+		}
+
 		public static void Announce(string text, Color color)
 		{
 			if (Main.netMode == NetmodeID.SinglePlayer)

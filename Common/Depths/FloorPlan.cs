@@ -92,7 +92,22 @@ namespace Terralayer.Common.Depths
 			return null;
 		}
 
-		public static FloorPlan Generate(int seed, int floor)
+		/// <summary>Where one room went in the world, as the server sends it (see <see cref="Generate"/>).</summary>
+		public struct Placement
+		{
+			public Rectangle Interior;
+			public Band Band;
+		}
+
+		/// <summary>
+		/// Builds the plan for (<paramref name="seed"/>, <paramref name="floor"/>). The server works out the guardian and
+		/// where each room goes itself; a multiplayer client passes what the server sent (<paramref name="guardianPick"/>,
+		/// <paramref name="placed"/>). 1.3.5: clients used to work those out too, from world state that isn't always
+		/// theirs yet: a player joining mid-descent read the Depths' sync before the homestead's (systems sync in name
+		/// order), placed the rooms around a lobby at 0,0, and saw rifts where the server had built nothing, often across
+		/// the room or in the rock. Their own copy of the guardian rule (beaten guardians sit out) could also disagree.
+		/// </summary>
+		public static FloorPlan Generate(int seed, int floor, int guardianPick = -1, Placement[] placed = null)
 		{
 			var plan = new FloorPlan { Seed = seed, Floor = floor };
 			var rng = new Random(seed * 31 + floor);
@@ -101,18 +116,38 @@ namespace Terralayer.Common.Depths
 			// The maze itself (rooms, links, kinds, layouts, room seeds) lives in LayoutGraph so it can be tested and
 			// checked by the wiki's server; this keeps using the same rng, so world placement continues where it left off.
 			plan.Adopt(LayoutGraph.Build(rng, floor, info.RoomsMin, info.RoomsMax, info.Archetypes, info.BossArch));
-			// A guardian you've already beaten sits out until you've beaten every guardian of this floor.
-			// Speedrun challenges skip that rule so every player meets the same guardian.
-			var slain = World.TerralayerWorld.Instance.BossesSlain;
-			bool challenge = Speedrun.ChallengeWorld.Active;
-			plan.GuardianPick = LayoutGraph.PickGuardian(seed, floor, info.Guardians.Length, challenge ? null : i => !slain.Contains(info.Guardians[i][0]));
+			if (guardianPick >= 0 && guardianPick < info.Guardians.Length)
+				plan.GuardianPick = guardianPick;
+			else {
+				// A guardian you've already beaten sits out until you've beaten every guardian of this floor.
+				// Speedrun challenges skip that rule so every player meets the same guardian.
+				var slain = World.TerralayerWorld.Instance.BossesSlain;
+				bool challenge = Speedrun.ChallengeWorld.Active;
+				plan.GuardianPick = LayoutGraph.PickGuardian(seed, floor, info.Guardians.Length, challenge ? null : i => !slain.Contains(info.Guardians[i][0]));
+			}
 			plan.Fingerprint = LayoutGraph.Fnv1a(plan.Graph.Canonical(Speedrun.ChallengeGen.Version, floor, seed, plan.GuardianPick));
 			plan.Rooms[plan.BossRoom].Guardian = info.Guardians[plan.GuardianPick][0];
-			plan.PlaceInWorld(rng, info);
+			if (placed != null && placed.Length == plan.Rooms.Count)
+				plan.Adopt(placed);
+			else
+				plan.PlaceInWorld(rng, info);
 			foreach (RoomPlan r in plan.Rooms)
 				RoomArchetype.For(r.Arch).Layout(r, new Random(r.Seed));
 			plan.CreateRifts();
 			return plan;
+		}
+
+		/// <summary>Each room's spot in the world, for the server to send to clients.</summary>
+		public Placement[] Placements() => Rooms.Select(r => new Placement { Interior = r.Interior, Band = r.Band }).ToArray();
+
+		private void Adopt(Placement[] placed)
+		{
+			for (int i = 0; i < Rooms.Count; i++) {
+				Rectangle I = placed[i].Interior;
+				Rooms[i].Interior = I;
+				Rooms[i].Bounds = new Rectangle(I.X - Shell, I.Y - Shell, I.Width + Shell * 2, I.Height + Shell * 2);
+				Rooms[i].Band = placed[i].Band;
+			}
 		}
 
 		/// <summary>The maze this plan was built from (kept for the layout fingerprint).</summary>

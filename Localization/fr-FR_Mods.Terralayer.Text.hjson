@@ -1414,3 +1414,15 @@ T5631a8bfb387: Les runes d'ici survivent à la mort de chaque héritier, comme l
 Tc931f4e42809: Cliquez sur une rune portée pour la ranger, sur une rune rangée pour la reprendre.
 Tb27132a88d1c: Capacité dépassée (runes venues de l'ancien coffre-fort) : retirez-en avant d'en ranger d'autres.
 Tc77cb25709b3: Le nœud Caveau des runes de l'arbre de compétences familial ajoute {0} places par niveau.
+T57c6a0677ddd: Béni par la lignée x{0}
+T2ca2bd767201: Bénédictions de la lignée
+T8364db148030: Cette descente a commencé avec {0} {^1:bienfait;bienfaits} de la famille :
+Ta2083ef76e2c: dont {0} grâce à la retraite de {1}
+Tc8fa215d1fef: un ancêtre
+T9f955a2426ba: "{0} {^1:bienfait aléatoire vous accompagne;bienfaits aléatoires vous accompagnent} dans votre prochaine descente"
+T8e45507f6701: "{0} grâce à la retraite de {1}"
+T4af8e6d74579: "{0} grâce aux récompenses de quêtes"
+T34573e482ce3: +1 de plus grâce à la Bénédiction ancestrale du Reliquaire
+Tdc72f75bddff: Bénédictions de la lignée : {0}
+Tc982567a2539: Héritage : {0} {^1:bénédiction;bénédictions} pour la première descente ({2} grâce à la retraite de {3})
+Ta469b176ee44: Héritage : {0} {^1:bénédiction;bénédictions} pour la première descente

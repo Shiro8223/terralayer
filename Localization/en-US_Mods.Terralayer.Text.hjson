@@ -1414,3 +1414,15 @@ T5631a8bfb387: Runes here survive every heir's death, like coins in the safe.
 Tc931f4e42809: Click a carried rune to store it, a stored one to take it back.
 Tb27132a88d1c: Over capacity (runes moved from the old safe): take some out before storing more.
 Tc77cb25709b3: The Rune Vault node in the family skill tree adds {0} room per level.
+T57c6a0677ddd: Blessed by the line x{0}
+T2ca2bd767201: Blessings of the Line
+T8364db148030: This descent began with {0} {^1:Boon;Boons} from the family:
+Ta2083ef76e2c: "{0} of them from {1}'s retirement"
+Tc8fa215d1fef: an ancestor
+T9f955a2426ba: "{0} random {^1:Boon;Boons} go with you into your next descent"
+T8e45507f6701: "{0} from {1}'s retirement"
+T4af8e6d74579: "{0} from quest rewards"
+T34573e482ce3: +1 more from the Reliquary's Ancestral Blessing
+Tdc72f75bddff: Blessings of the line: {0}
+Tc982567a2539: Inheritance: {0} {^1:blessing;blessings} for the first descent ({2} from {3}'s retirement)
+Ta469b176ee44: Inheritance: {0} {^1:blessing;blessings} for the first descent
