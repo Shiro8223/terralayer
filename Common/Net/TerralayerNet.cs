@@ -32,6 +32,7 @@ namespace Terralayer.Common.Net
 		QuestEvent,     // both ways (1.3.4.1): kind, key. Shared quest progress for everyone on the run
 		NeedTiles,      // client -> server (1.3.4.1): x, y. Send me the tiles where I just teleported
 		TilesReady,     // server -> client (1.3.4.1): they're sent (and arrive before this)
+		ExchangePurge,  // client -> server (1.3.5): keepFrom. My heirs before this generation are gone; clear their Exchange Chest deposits
 	}
 
 	/// <summary>1.3.4.1: quest progress shared by everyone on a descent (see QuestPlayer.OnSharedEvent).</summary>
@@ -128,6 +129,13 @@ namespace Terralayer.Common.Net
 					Main.LocalPlayer.GetModPlayer<LegacyPlayer>().OnTilesReady();
 					break;
 
+				case PacketType.ExchangePurge: {
+					int keepFrom = reader.ReadInt32();
+					if (Main.netMode == NetmodeID.Server)
+						ExchangeChest.Purge(Main.player[whoAmI].name, keepFrom); // the sender's own deposits, never anyone else's
+					break;
+				}
+
 				case PacketType.RequestTrial:
 					if (Main.netMode == NetmodeID.Server)
 						DepthsSystem.Instance.SpawnTrialChampion(Main.player[whoAmI]);
@@ -221,6 +229,14 @@ namespace Terralayer.Common.Net
 			p.Write(goldMult);
 			p.Write(lifeMult);
 			p.Write((byte)difficulty);
+			p.Send();
+		}
+
+		public static void SendExchangePurge(int keepFrom)
+		{
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.ExchangePurge);
+			p.Write(keepFrom);
 			p.Send();
 		}
 

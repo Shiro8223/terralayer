@@ -1,0 +1,39 @@
+1354| Os guardiões lutam com seus ataques do modo Mestre.
+1355|À distância
+1356|Magia
+1357|Invocação
+1358|Corpo a corpo
+1359|  {0} runas de {1} juntas: {2}
+1360|Dispara {0} projétil(eis) extra(s) ({1}% do dano cada); armas corpo a corpo cujo golpe não pode se dividir lançam um raio de espada no lugar
+1361|Sua {0} evolui agora mesmo (o refinamento volta a +0; raridade e runas continuam).
+1362|A câmara de runas está cheia ({0}/{1}). O nó Câmara de runas da árvore de habilidades da família abre espaço.
+1363|Não há espaço no seu inventário.
+1364|O cofre da família agora guarda só dinheiro. Movido para a nova câmara de runas da forja rúnica: {0} {^0:runa;runas}. Lá, as runas sobrevivem a todo herdeiro.
+1365|O baú de trocas: deixe aqui itens para outro jogador pegar. O que seu herdeiro deixar se perde se ele morrer ou se aposentar antes que alguém pegue. Moedas, aparência e tinturas estão sempre a salvo.
+1366|Poção pronta
+1367|Baú de trocas
+1368|O que seu herdeiro deixou no baú de trocas se foi com ele.
+1369|Deixado aqui por {0}. Perdido se o herdeiro dele morrer antes que alguém o pegue.
+1370|Deixado aqui por {0}.
+1371|Câmara de runas
+1372|+6 de capacidade da câmara de runas por nível (começa com 10). Runas na câmara, na forja rúnica, sobrevivem a todo herdeiro
+1373|Mantida se você voltar vivo para casa; perdida se morrer. A câmara de runas da forja rúnica a guarda após qualquer morte
+1374|Clique com o botão direito carregando 3 runas idênticas para fundi-las numa raridade maior (mantém a melhor chance, +6%)
+1375|Três runas de um tipo e uma raridade se fundem em algo mais raro, e mais firme, quando você quiser: clique com o botão direito em uma. A runa fundida mantém a melhor chance das três.
+1376|Duas runas do mesmo tipo numa arma agora agem juntas. Dois fogos queimam mais que um.
+1377|A câmara de runas junto à forja guarda runas após qualquer morte. O cofre? Só dinheiro, hoje em dia.
+1378|RUNAS CARREGADAS
+1379|CÂMARA DE RUNAS
+1380|Câmara de runas: só em casa
+1381|Voltar à forja
+1382|Câmara de runas ({0}/{1})
+1383|{0}% de chance  |  clique para guardar
+1384|Clique para guardar
+1385|Você não carrega runas.
+1386|{0}% de chance  |  clique para pegar
+1387|Clique para pegar
+1388|A câmara está vazia. Clique numa runa carregada para guardá-la aqui.
+1389|As runas aqui sobrevivem à morte de todo herdeiro, como as moedas no cofre.
+1390|Clique numa runa carregada para guardá-la, numa guardada para pegá-la de volta.
+1391|Acima da capacidade (runas trazidas do antigo cofre): pegue algumas antes de guardar mais.
+1392|O nó Câmara de runas da árvore de habilidades da família adiciona {0} de espaço por nível.

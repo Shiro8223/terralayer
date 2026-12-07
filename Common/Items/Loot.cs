@@ -129,14 +129,69 @@ namespace Terralayer.Common.Items
 		}
 
 		// Thin pools, mobility early. No wings before tier 4. No basic Grappling Hook: every heir already starts with one.
-		private static readonly int[][] Accessories = {
+		// 1.3.5: every tier gained class accessories and a defensive piece, and half of all accessory drops come from the
+		// heir's own class (see RollAccessory). Each entry is tagged with the damage class it serves (null: any class).
+		private static readonly (int type, Attunement? cls)[][] Accessories = {
 			// (No Band of Regeneration: life only comes back through restoration in Terralayer.)
-			new int[] { ItemID.CloudinaBottle, ItemID.HermesBoots, ItemID.Aglet, ItemID.ShinyRedBalloon, ItemID.FeralClaws, ItemID.ClimbingClaws },
-			new int[] { ItemID.AmethystHook, ItemID.BlizzardinaBottle, ItemID.LuckyHorseshoe, ItemID.AnkletoftheWind, ItemID.ObsidianSkull, ItemID.SharkToothNecklace, ItemID.BandofStarpower, ItemID.FrogLeg, ItemID.ShoeSpikes },
-			new int[] { ItemID.RubyHook, ItemID.SandstorminaBottle, ItemID.RocketBoots, ItemID.MagmaStone, ItemID.CelestialMagnet, ItemID.PanicNecklace, ItemID.HoneyComb, ItemID.TitanGlove, ItemID.CobaltShield },
-			new int[] { ItemID.DualHook, ItemID.FairyWings, ItemID.WarriorEmblem, ItemID.RangerEmblem, ItemID.SorcererEmblem, ItemID.SummonerEmblem, ItemID.CrossNecklace, ItemID.StarCloak },
-			new int[] { ItemID.IlluminantHook, ItemID.LeafWings, ItemID.AvengerEmblem, ItemID.CharmofMyths, ItemID.SpectreBoots, ItemID.FleshKnuckles },
+			new (int, Attunement?)[] { (ItemID.CloudinaBottle, null), (ItemID.HermesBoots, null), (ItemID.Aglet, null), (ItemID.ShinyRedBalloon, null),
+				(ItemID.FeralClaws, Attunement.Melee), (ItemID.ClimbingClaws, null) },
+			new (int, Attunement?)[] { (ItemID.AmethystHook, null), (ItemID.BlizzardinaBottle, null), (ItemID.LuckyHorseshoe, null), (ItemID.AnkletoftheWind, null),
+				(ItemID.ObsidianSkull, null), (ItemID.SharkToothNecklace, null), (ItemID.BandofStarpower, Attunement.Magic), (ItemID.FrogLeg, null), (ItemID.ShoeSpikes, null),
+				(ItemID.YoYoGlove, Attunement.Melee), (ItemID.ManaFlower, Attunement.Magic) },
+			new (int, Attunement?)[] { (ItemID.RubyHook, null), (ItemID.SandstorminaBottle, null), (ItemID.RocketBoots, null), (ItemID.MagmaStone, Attunement.Melee),
+				(ItemID.CelestialMagnet, Attunement.Magic), (ItemID.PanicNecklace, null), (ItemID.HoneyComb, null), (ItemID.TitanGlove, Attunement.Melee), (ItemID.CobaltShield, null),
+				(ItemID.MagicQuiver, Attunement.Ranged), (ItemID.RifleScope, Attunement.Ranged), (ItemID.MagicCuffs, Attunement.Magic),
+				(ItemID.ApprenticeScarf, Attunement.Summon), (ItemID.PygmyNecklace, Attunement.Summon), (ItemID.WormScarf, null), (ItemID.ObsidianShield, null) },
+			new (int, Attunement?)[] { (ItemID.DualHook, null), (ItemID.FairyWings, null), (ItemID.WarriorEmblem, Attunement.Melee), (ItemID.RangerEmblem, Attunement.Ranged),
+				(ItemID.SorcererEmblem, Attunement.Magic), (ItemID.SummonerEmblem, Attunement.Summon), (ItemID.CrossNecklace, null), (ItemID.StarCloak, null),
+				(ItemID.PowerGlove, Attunement.Melee), (ItemID.MoltenQuiver, Attunement.Ranged), (ItemID.ArcaneFlower, Attunement.Magic),
+				(ItemID.HerculesBeetle, Attunement.Summon), (ItemID.NecromanticScroll, Attunement.Summon), (ItemID.FrozenTurtleShell, null) },
+			new (int, Attunement?)[] { (ItemID.IlluminantHook, null), (ItemID.LeafWings, null), (ItemID.AvengerEmblem, null), (ItemID.CharmofMyths, null),
+				(ItemID.SpectreBoots, null), (ItemID.FleshKnuckles, null),
+				(ItemID.BerserkerGlove, Attunement.Melee), (ItemID.FireGauntlet, Attunement.Melee), (ItemID.ReconScope, Attunement.Ranged),
+				(ItemID.CelestialCuffs, Attunement.Magic), (ItemID.PapyrusScarab, Attunement.Summon), (ItemID.PaladinsShield, null) },
 		};
+
+		/// <summary>1.3.5: the share of accessory drops rolled from the heir's own class (the rest come from the whole tier).</summary>
+		public const double ClassAccessoryChance = 0.5;
+
+		private static readonly Dictionary<HeirClass, (Attunement cls, int weight)[]> pathClasses = new();
+
+		/// <summary>
+		/// 1.3.5: the damage classes a path fights with, weighted by how many of its weapons deal each, read from its own
+		/// weapon lines (a Chronomancer's are magic, ranged and melee; a Riftwalker's magic and, from its knives, melee).
+		/// </summary>
+		public static (Attunement cls, int weight)[] AttunementsOf(HeirClass path)
+		{
+			if (pathClasses.TryGetValue(path, out var known))
+				return known;
+			var counts = new int[(int)Attunement.Count];
+			if (Lines.TryGetValue(path, out int[][] lines))
+				foreach (int[] line in lines)
+					foreach (int type in line)
+						if (ContentSamples.ItemsByType.TryGetValue(type, out Item sample) && sample.DamageType != null)
+							counts[(int)AttunementDefs.Of(sample.DamageType)]++;
+			var list = new List<(Attunement, int)>();
+			for (int i = 0; i < counts.Length; i++)
+				if (counts[i] > 0)
+					list.Add(((Attunement)i, counts[i]));
+			if (list.Count == 0)
+				list.Add((Attunement.Melee, 1));
+			return pathClasses[path] = list.ToArray();
+		}
+
+		/// <summary>One of the path's damage classes, by weight.</summary>
+		public static Attunement RollAttunement(HeirClass path, Random rng)
+		{
+			var options = AttunementsOf(path);
+			int roll = rng.Next(options.Sum(o => o.weight));
+			foreach (var (cls, weight) in options) {
+				if (roll < weight)
+					return cls;
+				roll -= weight;
+			}
+			return options[0].cls;
+		}
 
 		private static readonly int[][] Armor = {
 			new int[] { ItemID.TinHelmet, ItemID.TinChainmail, ItemID.TinGreaves, ItemID.SilverHelmet, ItemID.SilverChainmail, ItemID.SilverGreaves },
@@ -238,11 +293,29 @@ namespace Terralayer.Common.Items
 			return RefinedWeapon.Create(pool[rng.Next(pool.Length)], RarityDefs.Roll(rarityBias, rng));
 		}
 
-		public static Item RollAccessory(int floor, Random rng)
+		/// <summary>
+		/// An accessory from this floor's tier (no modifier: forge stages come from merging copies). 1.3.5: half the time
+		/// it's one for <paramref name="favored"/>'s class, from this tier (or, where the tier has none for that class, the
+		/// nearest tier below that does); the rest of the time anything from the tier.
+		/// </summary>
+		public static Item RollAccessory(int floor, Random rng, HeirClass? favored = null)
 		{
-			int[] pool = Accessories[ClampTier(floor) - 1];
-			return new Item(pool[rng.Next(pool.Length)]); // no modifier: forge stages come from merging copies
+			int tier = ClampTier(floor);
+			if (favored.HasValue && rng.NextDouble() < ClassAccessoryChance) {
+				Attunement cls = RollAttunement(favored.Value, rng);
+				for (int t = tier; t >= 1; t--) {
+					int[] mine = Accessories[t - 1].Where(a => a.cls == cls).Select(a => a.type).ToArray();
+					if (mine.Length > 0)
+						return new Item(mine[rng.Next(mine.Length)]);
+				}
+			}
+			var pool = Accessories[tier - 1];
+			return new Item(pool[rng.Next(pool.Length)].type);
 		}
+
+		/// <summary>Every accessory the Depths can drop, by tier (for tests and tables).</summary>
+		public static IEnumerable<(int tier, int type, Attunement? cls)> AllAccessories() =>
+			Accessories.SelectMany((pool, i) => pool.Select(a => (i + 1, a.type, a.cls)));
 
 		/// <summary>
 		/// A found armor piece. It always comes with an armor rune already inscribed, so a new piece has something to
@@ -287,7 +360,7 @@ namespace Terralayer.Common.Items
 			if (r < weaponChance)
 				return RollWeapon(floor, favored, bias, rng);
 			if (r < weaponChance + accessoryChance)
-				return RollAccessory(floor, rng);
+				return RollAccessory(floor, rng, favored);
 			return RollArmor(floor, rng, bias);
 		}
 

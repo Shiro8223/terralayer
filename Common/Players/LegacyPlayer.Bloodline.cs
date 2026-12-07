@@ -64,6 +64,7 @@ namespace Terralayer.Common.Players
 			PendingEvolutionSlot = -1;
 			ClearRunRewards();
 			Wipe(keepCoins: true, keepRunes: true, keepCosmetics: true);
+			ExchangeChest.HeirsGone(Player, Generation + 1); // 1.3.5: retiring is leaving, too
 			PendingBlessings += blessings;
 			BloodDebt = 0f;
 			RefreshRuneStock(quiet: true);

@@ -479,7 +479,6 @@ Tb5da0d24aea0: Trafienia złocą wrogów: upuszczają więcej złota
 Td275e1c0f8be: Wstrząs
 Tf597f82eeee5: Co 4. trafienie wybucha eksplozją
 T9d1e0ad9dd28: Ataki miotają demoniczną kosę ({0}% obrażeń)
-T65c4fe797bc1: Wystrzeliwuje dodatkowe pociski: {0} ({1}% obrażeń)
 T4508cff20e2e: Podpala wrogów; {0}% szansy na kulę ognia
 T162cc943d8f9: Odmraża i spowalnia wrogów; {0}% szansy na lodowy pocisk
 T21e37ebb1210: "{0}% szansy na przeskok na wrogów: {1}"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Trzy losowe błogosławieństwa na to zejście.
 T48d395e4fcc7: "{0} zyskuje pełny poziom udoskonalenia."
 Td06d4ee29f28: Broń z głębszego etapu: {0}.
 Tb44cd9ded716: "{0} od razu ewoluuje w: {1} (udoskonalenie wraca do +0; rzadkość i runy zostają)."
-T81b422005fcc: "{0} zyskuje dwa poziomy udoskonalenia."
 Tef2bf99322bc: Pięć losowych błogosławieństw na to zejście.
 T0fe43ec1aacf: Legendarna runa.
 T53cad3602589: "{0} (piętro {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Każdy poziom udoskonalenia kosztuje więcej odłamków niż popr
 T5dfd90f40534: Szansa wpisania: {0}  (porażka roztrzaskuje runę)
 Tf84cee6fe708: W sprzedaży: {0}
 Tf02ba6ee31d9: Wpisz ją w kuźni run w posiadłości (kosztuje złoto)
-T63d5320c6148: Zachowana, jeśli wrócisz żywy; tracona, jeśli zginiesz
-T4d8eb74c1d2a: Noś 3 identyczne runy, by połączyć je w wyższą rzadkość (zachowuje najlepszą szansę, +6%)
 Te6f94846717e: Runa pancerza:
 T18bb6fcc1ed4: Wpisz ją w pancerz w kuźni run (kosztuje złoto)
 Tea9cebfd42b9: Kliknij prawym, by otworzyć: losowa runa, do broni lub pancerza, dowolnej rzadkości i szansy
@@ -946,7 +942,6 @@ T63a69a41dd51: Nie sprzedaję broni. Dobre się znajduje, łączy i na nie zarab
 Td016232d6dd0: Kuźnia
 T4a7c75cc174d: Mój towar wędruje z nićmi: sześć run, nigdy dwa razy tych samych. Wróć po następnym zejściu, a wszystko się zmieni.
 T834ef3c6bf52: Czujesz, że masz szczęście? Zapieczętowana sakwa zawiera jedną runę. Może pospolity ochłap, a może legenda z idealną szansą.
-Tfc44e485de3c: Noś trzy runy jednego rodzaju i rzadkości, a połączą się w coś rzadszego i pewniejszego: połączona runa zachowuje najlepszą szansę z trzech.
 T5f24e3fe97e9: Sklep
 T61cf07ca9985: Mikstury, bandaże, porządna reprymenda. Pierwsze dwa kosztują.
 T9e612b1496c3: Dzięki ulepszeniu Zestaw polowy pakuję mikstury dla każdego dziedzica, za darmo. Nie ma za co.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Kliknij prawym ponownie, by wrócić do domu z łupami
 Tb11aafcbf910: 1 na runę, masz {0}
 Teccf537b7cec: Uwalnianie wyciąga runy z naczynia losowo: jeden Odłamek drogi za każdą runę.
 T759d6fef85b9: Uwalnianie wyciąga losowo {0} {^0:runę;runy;run} i kosztuje {0} {^0:Odłamek drogi;Odłamki drogi;Odłamków drogi}. Masz {1}.
+Tdee603061271: " Strażnicy walczą atakami z trybu mistrza."
+T6f2640702582: Dystans
+Tbf0baf87ac8c: Magia
+Teba84af2d5da: Przywoływanie
+Tfc2e510485db: Wręcz
+T87664f3e5617: "  Runy {1} razem ({0}): {2}"
+Tc7b038489eb8: Wystrzeliwuje dodatkowe pociski: {0} ({1}% obrażeń każdy); broń do walki wręcz, której cios nie może się rozdzielić, zamiast tego rzuca promień miecza
+T5eb308b90453: "{0} od razu ewoluuje (udoskonalenie wraca do +0; rzadkość i runy zostają)."
+Tee3e2e94a880: Skarbiec run jest pełny ({0}/{1}). Węzeł Skarbiec run w rodowym drzewku umiejętności robi miejsce.
+Tbcecbb76c843: Brak miejsca w ekwipunku.
+T32eb95768d01: Rodowy sejf przechowuje teraz tylko pieniądze. Przeniesiono do nowego skarbca run przy kuźni run: {0} {^0:runa;runy;run}. Tam runy przetrwają każdego dziedzica.
+T2477aa91e773: Skrzynia wymiany: zostaw tu przedmioty, które weźmie inny gracz. To, co zostawi twój dziedzic, przepada, jeśli zginie lub przejdzie na emeryturę, zanim ktoś to weźmie. Monety, elementy wyglądu i barwniki są zawsze bezpieczne.
+T28144eed07fd: Mikstura gotowa
+Teffee4b91c25: Skrzynia wymiany
+T98e96a3e4994: To, co twój dziedzic zostawił w skrzyni wymiany, odeszło razem z nim.
+Tdf4c35100b13: Zostawione przez: {0}. Przepada, jeśli ten dziedzic zginie, zanim ktoś to weźmie.
+Td78456480da9: Zostawione przez: {0}.
+T14ce331f3a91: Skarbiec run
+T59d8a7edc0d4: +6 miejsc w skarbcu run na poziom (na start mieści 10). Runy w skarbcu, przy kuźni run, przetrwają każdego dziedzica
+T934826e2c366: Zachowana, jeśli wrócisz żywy; tracona, jeśli zginiesz. Skarbiec run przy kuźni run chroni ją przed każdą śmiercią
+T65e7fe6a92a8: Kliknij prawym, niosąc 3 identyczne runy, by połączyć je w wyższą rzadkość (zachowuje najlepszą szansę, +6%)
+T5233199d16b4: Trzy runy jednego rodzaju i jednej rzadkości łączą się w coś rzadszego i pewniejszego, kiedy zechcesz: kliknij jedną prawym. Połączona runa zachowuje najlepszą szansę z trzech.
+T7ff963d628ca: Dwie runy tego samego rodzaju na jednej broni działają teraz razem. Dwa ognie palą mocniej niż jeden.
+T0b88e9d94740: Skarbiec run przy kuźni chroni runy przed każdą śmiercią. Sejf? Dziś tylko na pieniądze.
+Tc9b9342e9870: NIESIONE RUNY
+T9dcd12097f71: SKARBIEC RUN
+T49e066d5cb89: Skarbiec run: tylko w domu
+Tc7a6f4f69aa7: Wróć do kuźni
+T7e54dd2ee544: Skarbiec run ({0}/{1})
+Ta21bc84a58ce: "{0}% szansy  |  kliknij, by schować"
+T2a265e9d6315: Kliknij, by schować
+T7b9cf11caecf: Nie masz przy sobie run.
+Te8ea933c8736: "{0}% szansy  |  kliknij, by wyjąć"
+T316170d28767: Kliknij, by wyjąć
+T5a6e702fcd09: Skarbiec jest pusty. Kliknij niesioną runę, by ją tu schować.
+T5631a8bfb387: Runy tutaj przetrwają śmierć każdego dziedzica, jak monety w sejfie.
+Tc931f4e42809: Kliknij niesioną runę, by ją schować, a schowaną, by ją wyjąć.
+Tb27132a88d1c: Ponad pojemność (runy przeniesione ze starego sejfu): wyjmij kilka, zanim schowasz więcej.
+Tc77cb25709b3: Węzeł Skarbiec run w rodowym drzewku umiejętności dodaje miejsca na każdy poziom: {0}.

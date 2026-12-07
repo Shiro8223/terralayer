@@ -140,7 +140,7 @@ namespace Terralayer.Content.NPCs
 		}
 	}
 
-	/// <summary>Rune Sanctum. Sells common runes; three identical runes fuse into a rarer one.</summary>
+	/// <summary>Rune Sanctum. Sells common runes; three identical runes fuse into a rarer one (right-click, 1.3.5).</summary>
 	[AutoloadHead]
 	public class Runeweaver : LegacyTownNPC
 	{
@@ -152,7 +152,9 @@ namespace Terralayer.Content.NPCs
 		public override string GetChat() => Pick(
 			Loc.T("My stock travels with the threads: six runes, never the same twice. Come back after your next descent and it'll all have changed."),
 			Loc.T("Feeling lucky? A sealed pouch holds one rune. Could be a common scrap, could be a legend with perfect odds."),
-			Loc.T("Carry three runes of one kind and one rarity and they'll fuse into something rarer, and steadier: the fused rune keeps the best odds of the three."));
+			Loc.T("Three runes of one kind and one rarity fuse into something rarer, and steadier, when you will it: right-click one. The fused rune keeps the best odds of the three."),
+			Loc.T("Two runes of one kind on one weapon work together now. Two fires burn hotter than one."),
+			Loc.T("The Rune Vault by the forge keeps runes through any death. The safe? Money only, these days."));
 
 		public override void SetChatButtons(ref string button, ref string button2) => button = ShopButton;
 

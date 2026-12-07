@@ -10,5 +10,5 @@ Available in English, German, Spanish, French, Italian, Polish, Portuguese (BR),
 - Weapons have rarities and refinement levels; duplicates merge and can evolve. Refine and merge gear at the Smithy, and inscribe runes at the Runeforge.
 - Take quests from the Herald's board to earn gold, runes and Adventurer Rank, which unlocks more quest slots, harder quests and richer rewards.
 - Buy floor charts from the Cartographer, or pin the Atlas of Fixed Ways to keep the same layout every descent.
-- Every coin survives death. Gear doesn't, except the coins and runes you lock in the safe.
+- Every coin survives death. Gear doesn't, except the runes you lock in the Rune Vault.
 - Every descent starts in the family's Trophy Room, where each guardian you fell is mounted on the wall.

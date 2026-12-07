@@ -1,0 +1,39 @@
+1354| I guardiani combattono con i loro attacchi della modalità Maestro.
+1355|Distanza
+1356|Magia
+1357|Evocazione
+1358|Mischia
+1359|  {0} rune di tipo {1} insieme: {2}
+1360|Spara {0} proiettile/i extra ({1}% danni ciascuno); le armi da mischia il cui fendente non può dividersi lanciano invece un raggio di spada
+1361|La tua {0} evolve subito (l'affinamento torna a +0; rarità e rune restano).
+1362|Il caveau runico è pieno ({0}/{1}). Il nodo Caveau runico dell'albero delle abilità di famiglia fa spazio.
+1363|Non c'è spazio nell'inventario.
+1364|La cassaforte di famiglia ora custodisce solo denaro. Trasferimento nel nuovo caveau runico della forgia runica: {0} {^0:runa;rune}. Lì le rune sopravvivono a ogni erede.
+1365|Il baule degli scambi: lascia qui oggetti che un altro giocatore potrà prendere. Ciò che lascia il tuo erede va perso se muore o si ritira prima che qualcuno lo prenda. Monete, oggetti estetici e tinture sono sempre al sicuro.
+1366|Pozione pronta
+1367|Baule degli scambi
+1368|Ciò che il tuo erede ha lasciato nel baule degli scambi se n'è andato con lui.
+1369|Lasciato qui da {0}. Va perso se il suo erede muore prima che qualcuno lo prenda.
+1370|Lasciato qui da {0}.
+1371|Caveau runico
+1372|+6 di capienza del caveau runico per livello (all'inizio ne contiene 10). Le rune nel caveau, alla forgia runica, sopravvivono a ogni erede
+1373|Conservata se torni a casa vivo; persa se muori. Il caveau runico della forgia runica la conserva dopo qualsiasi morte
+1374|Clic destro mentre porti 3 rune identiche per fonderle in una rarità superiore (mantiene la probabilità migliore, +6%)
+1375|Tre rune di un tipo e di una rarità si fondono in qualcosa di più raro, e più saldo, quando lo vuoi tu: clic destro su una. La runa fusa mantiene la probabilità migliore delle tre.
+1376|Due rune dello stesso tipo su un'arma ora agiscono insieme. Due fuochi bruciano più di uno.
+1377|Il caveau runico vicino alla forgia conserva le rune dopo qualsiasi morte. La cassaforte? Solo denaro, di questi tempi.
+1378|RUNE CHE PORTI
+1379|CAVEAU RUNICO
+1380|Caveau runico: solo a casa
+1381|Torna alla forgia
+1382|Caveau runico ({0}/{1})
+1383|{0}% di probabilità  |  clic per riporre
+1384|Clic per riporre
+1385|Non porti rune.
+1386|{0}% di probabilità  |  clic per prendere
+1387|Clic per prendere
+1388|Il caveau è vuoto. Clicca su una runa che porti per riporla qui.
+1389|Le rune qui sopravvivono alla morte di ogni erede, come le monete nella cassaforte.
+1390|Clicca su una runa che porti per riporla, su una riposta per riprenderla.
+1391|Oltre la capienza (rune spostate dalla vecchia cassaforte): prendine alcune prima di riporne altre.
+1392|Il nodo Caveau runico dell'albero delle abilità di famiglia aggiunge {0} posti per livello.

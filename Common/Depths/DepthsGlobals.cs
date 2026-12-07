@@ -398,6 +398,8 @@ namespace Terralayer.Common.Depths
 		}
 
 		// ---- 1.3.3: guardians fight with their Expert / Master attacks on harder descents ----
+		// 1.3.5: one step up. Expert descents bring vanilla's Master Mode attacks (Master descents too, until they get
+		// mechanics of their own). Their strength (2x / 4x life and damage) is unchanged, in DifficultyDefs.
 		// Vanilla bosses choose their moves from Main.expertMode / masterMode, i.e. the world's own difficulty, and a
 		// Terralayer world is a Normal world. Around a guardian's AI, vanilla's own per-frame override (the one Journey
 		// mode's difficulty slider uses) is switched on, then put back: the world file is never touched, and vanilla
@@ -504,7 +506,7 @@ namespace Terralayer.Common.Depths
 			savedExpert = ExpertOverride.GetValue(null);
 			savedMaster = MasterOverride.GetValue(null);
 			ExpertOverride.SetValue(null, (bool?)true);
-			MasterOverride.SetValue(null, (bool?)(d == DungeonDifficulty.Master));
+			MasterOverride.SetValue(null, (bool?)DifficultyDefs.MasterAI(d));
 			modeSwapped = true;
 			return true;
 		}

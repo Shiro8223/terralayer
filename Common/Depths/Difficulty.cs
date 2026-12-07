@@ -51,11 +51,18 @@ namespace Terralayer.Common.Depths
 			_ => 1f
 		};
 
+		/// <summary>
+		/// 1.3.5: guardians fight with vanilla's Master Mode attacks on Expert descents as well as Master ones (Expert
+		/// used to bring vanilla's Expert attacks).
+		/// </summary>
+		public static bool MasterAI(DungeonDifficulty d) => d >= DungeonDifficulty.Expert;
+
 		public static string Tag(DungeonDifficulty d) => $"[c/{Color(d).Hex3()}:{Name(d)}]";
 
 		public static string Describe(DungeonDifficulty d) => d == DungeonDifficulty.Normal
 			? Loc.T("Normal: the Depths as they come.")
-			: Loc.T("{0}: enemies and guardians have {1:0}x life and hit {2:0}x as hard; every coin pays {3:0.##}x.", Name(d), Strength(d), Strength(d), Gold(d));
+			: Loc.T("{0}: enemies and guardians have {1:0}x life and hit {2:0}x as hard; every coin pays {3:0.##}x.", Name(d), Strength(d), Strength(d), Gold(d))
+				+ (MasterAI(d) ? Loc.T(" Guardians fight with their Master Mode attacks.") : "");
 
 		public static DungeonDifficulty Next(DungeonDifficulty d) => (DungeonDifficulty)(((int)d + 1) % (int)DungeonDifficulty.Count);
 	}

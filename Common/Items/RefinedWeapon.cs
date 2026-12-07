@@ -30,7 +30,11 @@ namespace Terralayer.Common.Items
 	/// </summary>
 	public class RefinedWeapon : GlobalItem
 	{
-		public const int MaxLevel = 10;
+		/// <summary>
+		/// 1.3.5: max refinement is +10 (level 11; the game shows level - 1). It was +9. "Max refinement" requirements
+		/// (the Legend Shrine and capstones to come) mean this.
+		/// </summary>
+		public const int MaxLevel = 11;
 
 		public int Level = 1;
 		/// <summary>The highest refinement this weapon has ever reached (its mastery).</summary>
@@ -74,7 +78,7 @@ namespace Terralayer.Common.Items
 
 		public float DamageMultiplier => (1f + RefineBonus(Level)) * (1f + RarityDefs.DamageBonus(Rarity));
 
-		/// <summary>Diminishing returns: +6% per level to Lv4, +4% to Lv7, +2% to Lv10 (max +36%).</summary>
+		/// <summary>Diminishing returns: +6% per level to Lv4, +4% to Lv7, +2% from Lv8 on (max +38% at Lv11, i.e. +10).</summary>
 		public static float RefineBonus(int level)
 		{
 			float b = 0f;
@@ -280,6 +284,10 @@ namespace Terralayer.Common.Items
 				tooltips.Add(new TooltipLine(Mod, "Starter", Loc.T("Starter weapon: your heir's own. Can't be sold.")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
 			foreach (RuneSocket rune in Runes)
 				tooltips.Add(new TooltipLine(Mod, "Rune", Loc.T("  {0} Rune ({1}): {2}", RuneDefs.Get(rune.Type).Name, RarityDefs.Name(rune.Rarity), RuneDefs.Describe(rune))) { OverrideColor = RarityDefs.Color(rune.Rarity) });
+			// 1.3.5: duplicates stack. Show what each stack does as a whole.
+			foreach (RuneGroup g in RuneGroup.Of(Runes))
+				if (g.Count > 1)
+					tooltips.Add(new TooltipLine(Mod, "RuneStack", Loc.T("  {0} {1} runes together: {2}", g.Count, RuneDefs.Get(g.Type).Name, RuneDefs.Describe(g))) { OverrideColor = RuneDefs.Get(g.Type).Color });
 			for (int i = Runes.Count; i < RuneSlots; i++)
 				tooltips.Add(new TooltipLine(Mod, "EmptySocket", Loc.T("  Empty rune socket")) { OverrideColor = new Microsoft.Xna.Framework.Color(140, 140, 150) });
 			tooltips.Add(new TooltipLine(Mod, "MergeHint", Loc.T("Pick up a found copy to merge it (+1 refinement)")) { OverrideColor = new Microsoft.Xna.Framework.Color(150, 150, 170) });
@@ -304,7 +312,8 @@ namespace Terralayer.Common.Items
 		public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			if (TerralayerWorld.Active && Runes.Count > 0 && player.whoAmI == Main.myPlayer)
-				RuneEffects.OnHit(player, target, damageDone, player.GetWeaponDamage(item), Runes);
+				RuneEffects.OnHit(player, target, damageDone, player.GetWeaponDamage(item), Runes,
+					new RuneHit { Proc = RuneEffects.UseProc(player, item, swing: true), Class = item.DamageType, From = player.Center });
 		}
 
 		// ------------------------------------------------------------------ persistence
@@ -374,6 +383,10 @@ namespace Terralayer.Common.Items
 
 		public List<RuneSocket> Runes;
 		public int WeaponDamage;
+		/// <summary>1.3.5: the proc coefficient of this projectile's hits (see <see cref="RuneHit"/>).</summary>
+		public float Proc = 1f;
+		/// <summary>1.3.5: the weapon's damage class, which the rune effects this projectile triggers deal.</summary>
+		public DamageClass WeaponClass;
 
 		public override void OnSpawn(Projectile projectile, IEntitySource source)
 		{
@@ -385,18 +398,42 @@ namespace Terralayer.Common.Items
 				if (r != null && r.Runes.Count > 0) {
 					Runes = new List<RuneSocket>(r.Runes);
 					WeaponDamage = projectile.damage;
+					WeaponClass = use.Item.DamageType;
+					Proc = projectile.minion || projectile.sentry ? RuneEffects.MinionProc
+						: use.Entity is Player owner ? RuneEffects.UseProc(owner, use.Item, swing: false) : 1f;
 				}
 			}
 			else if (source is EntitySource_Parent parent && parent.Entity is Projectile p && p.TryGetGlobalProjectile(out RuneProjectile pr) && pr.Runes != null) {
+				// What a projectile spawns (a minion's shots, a held bow's arrows) hits as its parent does.
 				Runes = pr.Runes;
 				WeaponDamage = pr.WeaponDamage;
+				WeaponClass = pr.WeaponClass;
+				Proc = pr.Proc;
 			}
+		}
+
+		/// <summary>
+		/// 1.3.5: a Splitting shot or sword beam just spawned from the weapon's own source (so it carries the weapon's
+		/// runes): it counts as an extra shot. Its rune effects still scale from the full shot's damage.
+		/// </summary>
+		public static void MarkExtra(int index, int shotDamage, DamageClass cls)
+		{
+			if (index < 0 || index >= Main.maxProjectiles || !Main.projectile[index].TryGetGlobalProjectile(out RuneProjectile pr))
+				return;
+			pr.Proc = Math.Min(pr.Proc, RuneEffects.SplitProc);
+			pr.WeaponDamage = shotDamage;
+			pr.WeaponClass ??= cls;
 		}
 
 		public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			if (Runes != null && projectile.owner == Main.myPlayer)
-				RuneEffects.OnHit(Main.player[projectile.owner], target, damageDone, Math.Max(WeaponDamage, projectile.damage), Runes);
+				RuneEffects.OnHit(Main.player[projectile.owner], target, damageDone, Math.Max(WeaponDamage, projectile.damage), Runes, new RuneHit {
+					Proc = Proc,
+					Class = WeaponClass ?? projectile.DamageType,
+					From = projectile.Center,
+					Minion = projectile.minion || projectile.sentry || ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type],
+				});
 		}
 	}
 }

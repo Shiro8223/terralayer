@@ -13,7 +13,8 @@ namespace Terralayer.Content.Items
 {
 	/// <summary>
 	/// A rune stone. Carry it home and inscribe it at the Runeforge onto your heir's weapon or armor.
-	/// Three identical runes (same type and rarity) fuse into one of the next rarity automatically.
+	/// Three identical runes (same type and rarity) fuse into one of the next rarity when right-clicked (1.3.5; it used
+	/// to happen by itself).
 	/// </summary>
 	public abstract class RuneItem : ModItem
 	{
@@ -81,10 +82,17 @@ namespace Terralayer.Content.Items
 			if (ShopStock >= 0)
 				tooltips.Add(new TooltipLine(Mod, "Stock", Loc.T("In stock: {0}", ShopStock)) { OverrideColor = ShopStock <= 1 ? new Color(255, 150, 90) : new Color(200, 190, 230) });
 			tooltips.Add(new TooltipLine(Mod, "How", Loc.T("Inscribe it at the Runeforge on the homestead (costs gold)")));
-			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die")) { OverrideColor = new Color(150, 150, 170) });
+			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die. The Rune Vault at the Runeforge keeps it through any death")) { OverrideColor = new Color(150, 150, 170) });
 			if (Rarity < Rarity.Legendary)
-				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Right-click while carrying 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
 		}
+
+		// 1.3.5: fusing is on purpose now (see LegacyPlayer.FuseRune); duplicates are worth keeping, since they stack.
+		public override bool CanRightClick() => Main.LocalPlayer.GetModPlayer<Common.Players.LegacyPlayer>().CanFuseRune(Item);
+
+		public override void RightClick(Player player) => player.GetModPlayer<Common.Players.LegacyPlayer>().FuseRune(Item);
+
+		public override bool ConsumeItem(Player player) => false;
 
 		public override void SaveData(TagCompound tag)
 		{
@@ -192,10 +200,17 @@ namespace Terralayer.Content.Items
 			if (ShopStock >= 0)
 				tooltips.Add(new TooltipLine(Mod, "Stock", Loc.T("In stock: {0}", ShopStock)) { OverrideColor = ShopStock <= 1 ? new Color(255, 150, 90) : new Color(200, 190, 230) });
 			tooltips.Add(new TooltipLine(Mod, "How", Loc.T("Inscribe it onto armor at a Runeforge (costs gold)")));
-			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die")) { OverrideColor = new Color(150, 150, 170) });
+			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die. The Rune Vault at the Runeforge keeps it through any death")) { OverrideColor = new Color(150, 150, 170) });
 			if (Rarity < Rarity.Legendary)
-				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Right-click while carrying 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
 		}
+
+		// 1.3.5: fusing is on purpose now (see LegacyPlayer.FuseRune); duplicates are worth keeping, since they stack.
+		public override bool CanRightClick() => Main.LocalPlayer.GetModPlayer<Common.Players.LegacyPlayer>().CanFuseRune(Item);
+
+		public override void RightClick(Player player) => player.GetModPlayer<Common.Players.LegacyPlayer>().FuseRune(Item);
+
+		public override bool ConsumeItem(Player player) => false;
 
 		public override void SaveData(TagCompound tag)
 		{

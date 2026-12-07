@@ -479,7 +479,6 @@ Tb5da0d24aea0: Treffer vergolden Feinde: Sie lassen mehr Gold fallen
 Td275e1c0f8be: Beben
 Tf597f82eeee5: Jeder 4. Treffer bricht in einer Explosion aus
 T9d1e0ad9dd28: Angriffe schleudern eine Dämonensense ({0} % Schaden)
-T65c4fe797bc1: Feuert {0} zusätzliche(s) Geschoss(e) ({1} % Schaden)
 T4508cff20e2e: Entzündet Feinde; {0} % Chance auf einen Feuerball
 T162cc943d8f9: Frostbrand und Verlangsamung; {0} % Chance auf einen Eisblitz
 T21e37ebb1210: "{0} % Chance, auf {1} Feinde überzuspringen"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Drei zufällige Segen für diesen Abstieg.
 T48d395e4fcc7: Deine {0} erhält eine volle Verfeinerungsstufe.
 Td06d4ee29f28: Eine Waffe aus einer tieferen Stufe: {0}.
 Tb44cd9ded716: Deine {0} entwickelt sich sofort zu {1} (Verfeinerung wird auf +0 gesetzt; Seltenheit und Runen bleiben).
-T81b422005fcc: Deine {0} erhält zwei Verfeinerungsstufen.
 Tef2bf99322bc: Fünf zufällige Segen für diesen Abstieg.
 T0fe43ec1aacf: Eine legendäre Rune.
 T53cad3602589: "{0} (Ebene {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Jede Verfeinerungsstufe kostet mehr Splitter als die vorige
 T5dfd90f40534: Einschreibechance: {0}  (ein Fehlschlag zerschmettert die Rune)
 Tf84cee6fe708: Auf Lager: {0}
 Tf02ba6ee31d9: Schreibe sie an der Runenschmiede der Heimstatt ein (kostet Gold)
-T63d5320c6148: Bleibt erhalten, wenn du lebend heimkehrst; geht verloren, wenn du stirbst
-T4d8eb74c1d2a: Trage 3 identische Runen, um sie zu höherer Seltenheit zu verschmelzen (behält die beste Chance, +6 %)
 Te6f94846717e: Rüstungsrune:
 T18bb6fcc1ed4: Schreibe sie an einer Runenschmiede in Rüstung ein (kostet Gold)
 Tea9cebfd42b9: Rechtsklick zum Öffnen: eine zufällige Rune, für Waffe oder Rüstung, jeder Seltenheit und jeder Chance
@@ -946,7 +942,6 @@ T63a69a41dd51: Ich verkaufe keine Waffen. Die guten werden gefunden, verschmolze
 Td016232d6dd0: Schmiede
 T4a7c75cc174d: Mein Bestand reist mit den Fäden: sechs Runen, nie zweimal dieselben. Komm nach deinem nächsten Abstieg wieder, dann hat sich alles geändert.
 T834ef3c6bf52: Glück im Spiel? Ein versiegelter Beutel enthält eine Rune. Könnte ein gewöhnlicher Fetzen sein, könnte eine Legende mit perfekter Chance sein.
-Tfc44e485de3c: Trag drei Runen einer Art und einer Seltenheit, und sie verschmelzen zu etwas Seltenerem und Stetigerem: Die verschmolzene Rune behält die beste Chance der drei.
 T5f24e3fe97e9: Laden
 T61cf07ca9985: Tränke, Verbände, eine Standpauke. Die ersten beiden kosten Geld.
 T9e612b1496c3: Dank der Feldausrüstung packe ich jedem Erben kostenlos Tränke ein. Gern geschehen.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Erneut rechtsklicken, um mit deiner Beute heimzukehren
 Tb11aafcbf910: 1 pro Rune, du hast {0}
 Teccf537b7cec: Das Lösen zieht Runen zufällig aus dem Gefäß: ein Wegsplitter pro Rune.
 T759d6fef85b9: Das Lösen zieht {0} {^0:Rune;Runen} zufällig heraus und kostet {0} {^0:Wegsplitter;Wegsplitter}. Du hast {1}.
+Tdee603061271: " Wächter kämpfen mit ihren Angriffen aus dem Meistermodus."
+T6f2640702582: Fernkampf
+Tbf0baf87ac8c: Magie
+Teba84af2d5da: Beschwörung
+Tfc2e510485db: Nahkampf
+T87664f3e5617: "  {0} {1}-Runen zusammen: {2}"
+Tc7b038489eb8: Feuert {0} zusätzliche(s) Geschoss(e) (je {1} % Schaden); Nahkampfwaffen, deren Schwung sich nicht teilen kann, werfen stattdessen einen Schwertstrahl
+T5eb308b90453: Deine {0} entwickelt sich sofort weiter (Verfeinerung wird auf +0 gesetzt; Seltenheit und Runen bleiben).
+Tee3e2e94a880: Das Runengewölbe ist voll ({0}/{1}). Der Knoten Runengewölbe im Familien-Fähigkeitenbaum schafft Platz.
+Tbcecbb76c843: Kein Platz in deinem Inventar.
+T32eb95768d01: Der Familientresor fasst jetzt nur noch Geld. Ins neue Runengewölbe an der Runenschmiede verschoben: {0} {^0:Rune;Runen}. Runen dort überdauern jeden Erben.
+T2477aa91e773: Die Tauschtruhe: Lege hier Gegenstände ab, die ein anderer Spieler nehmen kann. Was dein Erbe hinterlässt, geht verloren, wenn er stirbt oder sich zur Ruhe setzt, bevor jemand es nimmt. Münzen, Kosmetik und Färbemittel sind immer sicher.
+T28144eed07fd: Trank bereit
+Teffee4b91c25: Tauschtruhe
+T98e96a3e4994: Was dein Erbe in der Tauschtruhe hinterlassen hat, ist mit ihm vergangen.
+Tdf4c35100b13: Hinterlassen von {0}. Geht verloren, wenn dessen Erbe stirbt, bevor jemand es nimmt.
+Td78456480da9: Hinterlassen von {0}.
+T14ce331f3a91: Runengewölbe
+T59d8a7edc0d4: +6 Platz im Runengewölbe pro Stufe (anfangs 10). Runen im Gewölbe an der Runenschmiede überdauern jeden Erben
+T934826e2c366: Bleibt erhalten, wenn du lebend heimkehrst; geht verloren, wenn du stirbst. Das Runengewölbe an der Runenschmiede bewahrt sie über jeden Tod hinweg
+T65e7fe6a92a8: Rechtsklick, während du 3 identische Runen trägst, um sie zu höherer Seltenheit zu verschmelzen (behält die beste Chance, +6 %)
+T5233199d16b4: Drei Runen einer Art und einer Seltenheit verschmelzen zu etwas Seltenerem und Beständigerem, wenn du es willst: Rechtsklick auf eine. Die verschmolzene Rune behält die beste Chance der drei.
+T7ff963d628ca: Zwei Runen einer Art auf einer Waffe wirken jetzt zusammen. Zwei Feuer brennen heißer als eines.
+T0b88e9d94740: Das Runengewölbe bei der Schmiede bewahrt Runen über jeden Tod hinweg. Der Tresor? Heutzutage nur noch für Geld.
+Tc9b9342e9870: GETRAGENE RUNEN
+T9dcd12097f71: RUNENGEWÖLBE
+T49e066d5cb89: Runengewölbe: nur zu Hause
+Tc7a6f4f69aa7: Zurück zur Schmiede
+T7e54dd2ee544: Runengewölbe ({0}/{1})
+Ta21bc84a58ce: "{0} % Chance  |  Klicken zum Einlagern"
+T2a265e9d6315: Klicken zum Einlagern
+T7b9cf11caecf: Du trägst keine Runen.
+Te8ea933c8736: "{0} % Chance  |  Klicken zum Herausnehmen"
+T316170d28767: Klicken zum Herausnehmen
+T5a6e702fcd09: Das Gewölbe ist leer. Klicke auf eine getragene Rune, um sie hier einzulagern.
+T5631a8bfb387: Runen hier überdauern den Tod jedes Erben, wie Münzen im Tresor.
+Tc931f4e42809: Klicke auf eine getragene Rune, um sie einzulagern, auf eine gelagerte, um sie zurückzunehmen.
+Tb27132a88d1c: Über der Kapazität (Runen aus dem alten Tresor): Nimm einige heraus, bevor du mehr einlagerst.
+Tc77cb25709b3: Der Knoten Runengewölbe im Familien-Fähigkeitenbaum gibt pro Stufe {0} Platz mehr.

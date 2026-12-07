@@ -337,7 +337,7 @@ namespace Terralayer.UI
 
 		// ------------------------------------------------------------------ layout (world space)
 
-		private static Vector2 UpgradePos(UpgradeInfo info) => new((info.Col - 2) * 175f, -200f - info.Row * 132f);
+		private static Vector2 UpgradePos(UpgradeInfo info) => new((info.Col + info.Shift - 2) * 175f, -200f - info.Row * 132f);
 		private static Vector2 ClassPos(ClassKit k) => new((k.Col - 3.5f) * 150f, 220f + k.Tier * 122f);
 		private static Vector2 SecretPos(int tier, int index) => new(760f + index * 112f, -300f + (tier - 1) * 150f);
 

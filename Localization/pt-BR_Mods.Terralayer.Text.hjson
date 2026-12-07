@@ -479,7 +479,6 @@ Tb5da0d24aea0: Os golpes douram inimigos: eles soltam mais ouro
 Td275e1c0f8be: Tremor
 Tf597f82eeee5: Cada 4º golpe irrompe em uma explosão
 T9d1e0ad9dd28: Os ataques arremessam uma foice demoníaca ({0}% do dano)
-T65c4fe797bc1: Dispara {0} projétil(eis) extra(s) ({1}% do dano)
 T4508cff20e2e: Incendeia inimigos; {0}% de chance de uma bola de fogo
 T162cc943d8f9: Congela e desacelera inimigos; {0}% de chance de um raio de gelo
 T21e37ebb1210: "{0}% de chance de saltar para {1} inimigos"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Três bênçãos aleatórias para esta descida.
 T48d395e4fcc7: Sua {0} ganha um nível completo de refinamento.
 Td06d4ee29f28: Uma arma de um estágio mais fundo: {0}.
 Tb44cd9ded716: Sua {0} evolui agora mesmo para {1} (o refinamento volta a +0; raridade e runas continuam).
-T81b422005fcc: Sua {0} ganha dois níveis de refinamento.
 Tef2bf99322bc: Cinco bênçãos aleatórias para esta descida.
 T0fe43ec1aacf: Uma runa lendária.
 T53cad3602589: "{0} (andar {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Cada nível de refinamento custa mais fragmentos que o anterior
 T5dfd90f40534: Chance de inscrição: {0}  (uma falha despedaça a runa)
 Tf84cee6fe708: Em estoque: {0}
 Tf02ba6ee31d9: Inscreva-a na forja rúnica da herdade (custa ouro)
-T63d5320c6148: Mantida se você voltar vivo para casa; perdida se morrer
-T4d8eb74c1d2a: Carregue 3 runas idênticas para fundi-las numa raridade maior (mantém a melhor chance, +6%)
 Te6f94846717e: Runa de armadura:
 T18bb6fcc1ed4: Inscreva-a numa armadura em uma forja rúnica (custa ouro)
 Tea9cebfd42b9: Clique com o botão direito para abrir: uma runa aleatória, de arma ou armadura, de qualquer raridade e chance
@@ -946,7 +942,6 @@ T63a69a41dd51: Não vendo armas. As boas são encontradas, fundidas e conquistad
 Td016232d6dd0: Forja
 T4a7c75cc174d: Meu estoque viaja com os fios: seis runas, nunca as mesmas duas vezes. Volte depois da sua próxima descida e tudo terá mudado.
 T834ef3c6bf52: Se sentindo com sorte? Uma bolsa lacrada guarda uma runa. Pode ser uma sucata comum, pode ser uma lenda com chance perfeita.
-Tfc44e485de3c: Carregue três runas do mesmo tipo e raridade e elas se fundem em algo mais raro e mais firme: a runa fundida mantém a melhor chance das três.
 T5f24e3fe97e9: Loja
 T61cf07ca9985: Poções, curativos e um sermão. Os dois primeiros custam dinheiro.
 T9e612b1496c3: Com a melhoria Kit de campanha, preparo poções para cada herdeiro, de graça. De nada.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Clique com o botão direito de novo para voltar para casa com o s
 Tb11aafcbf910: 1 por runa, você tem {0}
 Teccf537b7cec: Desvincular tira runas do recipiente ao acaso: um fragmento de passagem por runa.
 T759d6fef85b9: Desvincular tira {0} {^0:runa;runas} ao acaso e custa {0} {^0:fragmento de passagem;fragmentos de passagem}. Você tem {1}.
+Tdee603061271: " Os guardiões lutam com seus ataques do modo Mestre."
+T6f2640702582: À distância
+Tbf0baf87ac8c: Magia
+Teba84af2d5da: Invocação
+Tfc2e510485db: Corpo a corpo
+T87664f3e5617: "  {0} runas de {1} juntas: {2}"
+Tc7b038489eb8: Dispara {0} projétil(eis) extra(s) ({1}% do dano cada); armas corpo a corpo cujo golpe não pode se dividir lançam um raio de espada no lugar
+T5eb308b90453: Sua {0} evolui agora mesmo (o refinamento volta a +0; raridade e runas continuam).
+Tee3e2e94a880: A câmara de runas está cheia ({0}/{1}). O nó Câmara de runas da árvore de habilidades da família abre espaço.
+Tbcecbb76c843: Não há espaço no seu inventário.
+T32eb95768d01: O cofre da família agora guarda só dinheiro. Movido para a nova câmara de runas da forja rúnica: {0} {^0:runa;runas}. Lá, as runas sobrevivem a todo herdeiro.
+T2477aa91e773: O baú de trocas: deixe aqui itens para outro jogador pegar. O que seu herdeiro deixar se perde se ele morrer ou se aposentar antes que alguém pegue. Moedas, aparência e tinturas estão sempre a salvo.
+T28144eed07fd: Poção pronta
+Teffee4b91c25: Baú de trocas
+T98e96a3e4994: O que seu herdeiro deixou no baú de trocas se foi com ele.
+Tdf4c35100b13: Deixado aqui por {0}. Perdido se o herdeiro dele morrer antes que alguém o pegue.
+Td78456480da9: Deixado aqui por {0}.
+T14ce331f3a91: Câmara de runas
+T59d8a7edc0d4: +6 de capacidade da câmara de runas por nível (começa com 10). Runas na câmara, na forja rúnica, sobrevivem a todo herdeiro
+T934826e2c366: Mantida se você voltar vivo para casa; perdida se morrer. A câmara de runas da forja rúnica a guarda após qualquer morte
+T65e7fe6a92a8: Clique com o botão direito carregando 3 runas idênticas para fundi-las numa raridade maior (mantém a melhor chance, +6%)
+T5233199d16b4: Três runas de um tipo e uma raridade se fundem em algo mais raro, e mais firme, quando você quiser: clique com o botão direito em uma. A runa fundida mantém a melhor chance das três.
+T7ff963d628ca: Duas runas do mesmo tipo numa arma agora agem juntas. Dois fogos queimam mais que um.
+T0b88e9d94740: A câmara de runas junto à forja guarda runas após qualquer morte. O cofre? Só dinheiro, hoje em dia.
+Tc9b9342e9870: RUNAS CARREGADAS
+T9dcd12097f71: CÂMARA DE RUNAS
+T49e066d5cb89: Câmara de runas: só em casa
+Tc7a6f4f69aa7: Voltar à forja
+T7e54dd2ee544: Câmara de runas ({0}/{1})
+Ta21bc84a58ce: "{0}% de chance  |  clique para guardar"
+T2a265e9d6315: Clique para guardar
+T7b9cf11caecf: Você não carrega runas.
+Te8ea933c8736: "{0}% de chance  |  clique para pegar"
+T316170d28767: Clique para pegar
+T5a6e702fcd09: A câmara está vazia. Clique numa runa carregada para guardá-la aqui.
+T5631a8bfb387: As runas aqui sobrevivem à morte de todo herdeiro, como as moedas no cofre.
+Tc931f4e42809: Clique numa runa carregada para guardá-la, numa guardada para pegá-la de volta.
+Tb27132a88d1c: Acima da capacidade (runas trazidas do antigo cofre): pegue algumas antes de guardar mais.
+Tc77cb25709b3: O nó Câmara de runas da árvore de habilidades da família adiciona {0} de espaço por nível.

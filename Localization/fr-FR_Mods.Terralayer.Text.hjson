@@ -479,7 +479,6 @@ Tb5da0d24aea0: Les coups dorent les ennemis : ils lâchent plus d'or
 Td275e1c0f8be: Séisme
 Tf597f82eeee5: Chaque 4e coup déclenche une explosion
 T9d1e0ad9dd28: Les attaques lancent une faux démoniaque ({0} % des dégâts)
-T65c4fe797bc1: Tire {0} projectile(s) supplémentaire(s) ({1} % des dégâts)
 T4508cff20e2e: Enflamme les ennemis ; {0} % de chances de lancer une boule de feu
 T162cc943d8f9: Gèle et ralentit les ennemis ; {0} % de chances d'un éclair de glace
 T21e37ebb1210: "{0} % de chances de se propager à {1} ennemis"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Trois bienfaits aléatoires pour cette descente.
 T48d395e4fcc7: Votre {0} gagne un niveau d'affinage complet.
 Td06d4ee29f28: Une arme d'un palier plus profond : {0}.
 Tb44cd9ded716: Votre {0} évolue immédiatement en {1} (l'affinage revient à +0 ; rareté et runes restent).
-T81b422005fcc: Votre {0} gagne deux niveaux d'affinage.
 Tef2bf99322bc: Cinq bienfaits aléatoires pour cette descente.
 T0fe43ec1aacf: Une rune légendaire.
 T53cad3602589: "{0} (étage {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Chaque niveau d'affinage coûte plus d'éclats que le précédent
 T5dfd90f40534: Chances d'inscription : {0}  (un échec brise la rune)
 Tf84cee6fe708: En stock : {0}
 Tf02ba6ee31d9: Inscrivez-la à la forge runique du domaine (coûte de l'or)
-T63d5320c6148: Conservée si vous rentrez vivant ; perdue si vous mourez
-T4d8eb74c1d2a: Portez 3 runes identiques pour les fusionner en une rareté supérieure (garde les meilleures chances, +6 %)
 Te6f94846717e: Rune d'armure :
 T18bb6fcc1ed4: Inscrivez-la sur une armure à une forge runique (coûte de l'or)
 Tea9cebfd42b9: Clic droit pour ouvrir : une rune aléatoire, d'arme ou d'armure, de n'importe quelle rareté et chance
@@ -946,7 +942,6 @@ T63a69a41dd51: Je ne vends pas d'armes. Les bonnes se trouvent, se fusionnent et
 Td016232d6dd0: Forge
 T4a7c75cc174d: Mon stock voyage avec les fils : six runes, jamais deux fois les mêmes. Revenez après votre prochaine descente et tout aura changé.
 T834ef3c6bf52: Vous vous sentez chanceux ? Une bourse scellée contient une rune. Ça peut être un débris commun, ou une légende aux chances parfaites.
-Tfc44e485de3c: Portez trois runes d'un même type et d'une même rareté et elles fusionneront en quelque chose de plus rare et de plus sûr : la rune fusionnée garde les meilleures chances des trois.
 T5f24e3fe97e9: Boutique
 T61cf07ca9985: Des potions, des bandages et un bon sermon. Les deux premiers coûtent de l'argent.
 T9e612b1496c3: Grâce à l'amélioration Trousse de campagne, je prépare des potions pour chaque héritier, gratuitement. Pas de quoi.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Clic droit à nouveau pour rentrer avec votre butin
 Tb11aafcbf910: 1 par rune, vous en avez {0}
 Teccf537b7cec: Délier extrait des runes du réceptacle au hasard : un éclat de voie par rune.
 T759d6fef85b9: Délier extrait {0} {^0:rune;runes} au hasard et coûte {0} {^0:éclat de voie;éclats de voie}. Vous en avez {1}.
+Tdee603061271: " Les gardiens combattent avec leurs attaques du mode Maître."
+T6f2640702582: Distance
+Tbf0baf87ac8c: Magie
+Teba84af2d5da: Invocation
+Tfc2e510485db: Mêlée
+T87664f3e5617: "  {0} runes de {1} ensemble : {2}"
+Tc7b038489eb8: Tire {0} projectile(s) supplémentaire(s) ({1} % des dégâts chacun) ; les armes de mêlée dont le coup ne peut se diviser lancent un rayon d'épée à la place
+T5eb308b90453: Votre {0} évolue immédiatement (l'affinage revient à +0 ; rareté et runes restent).
+Tee3e2e94a880: Le caveau des runes est plein ({0}/{1}). Le nœud Caveau des runes de l'arbre de compétences familial fait de la place.
+Tbcecbb76c843: Pas de place dans votre inventaire.
+T32eb95768d01: Le coffre-fort familial ne garde plus que l'argent. Déplacé vers le nouveau caveau des runes de la forge runique : {0} {^0:rune;runes}. Là-bas, les runes survivent à chaque héritier.
+T2477aa91e773: Le coffre d'échange : déposez ici des objets qu'un autre joueur pourra prendre. Ce que votre héritier laisse est perdu s'il meurt ou prend sa retraite avant que quelqu'un ne le prenne. Les pièces, l'apparence et les teintures sont toujours en sécurité.
+T28144eed07fd: Potion prête
+Teffee4b91c25: Coffre d'échange
+T98e96a3e4994: Ce que votre héritier a laissé dans le coffre d'échange a disparu avec lui.
+Tdf4c35100b13: Laissé ici par {0}. Perdu si son héritier meurt avant que quelqu'un ne le prenne.
+Td78456480da9: Laissé ici par {0}.
+T14ce331f3a91: Caveau des runes
+T59d8a7edc0d4: +6 de capacité du caveau des runes par niveau (10 au départ). Les runes du caveau, à la forge runique, survivent à chaque héritier
+T934826e2c366: Conservée si vous rentrez vivant ; perdue si vous mourez. Le caveau des runes de la forge runique la garde après toute mort
+T65e7fe6a92a8: Clic droit en portant 3 runes identiques pour les fusionner en une rareté supérieure (garde les meilleures chances, +6 %)
+T5233199d16b4: Trois runes d'un même type et d'une même rareté fusionnent en quelque chose de plus rare, et de plus sûr, quand vous le voulez : clic droit sur l'une d'elles. La rune fusionnée garde les meilleures chances des trois.
+T7ff963d628ca: Deux runes d'un même type sur une arme agissent désormais ensemble. Deux feux brûlent plus fort qu'un seul.
+T0b88e9d94740: Le caveau des runes près de la forge garde les runes après toute mort. Le coffre-fort ? Rien que l'argent, de nos jours.
+Tc9b9342e9870: RUNES PORTÉES
+T9dcd12097f71: CAVEAU DES RUNES
+T49e066d5cb89: Caveau des runes : au domaine seulement
+Tc7a6f4f69aa7: Retour à la forge
+T7e54dd2ee544: Caveau des runes ({0}/{1})
+Ta21bc84a58ce: "{0} % de chances  |  clic pour ranger"
+T2a265e9d6315: Clic pour ranger
+T7b9cf11caecf: Vous ne portez aucune rune.
+Te8ea933c8736: "{0} % de chances  |  clic pour reprendre"
+T316170d28767: Clic pour reprendre
+T5a6e702fcd09: Le caveau est vide. Cliquez sur une rune portée pour l'y ranger.
+T5631a8bfb387: Les runes d'ici survivent à la mort de chaque héritier, comme les pièces du coffre-fort.
+Tc931f4e42809: Cliquez sur une rune portée pour la ranger, sur une rune rangée pour la reprendre.
+Tb27132a88d1c: Capacité dépassée (runes venues de l'ancien coffre-fort) : retirez-en avant d'en ranger d'autres.
+Tc77cb25709b3: Le nœud Caveau des runes de l'arbre de compétences familial ajoute {0} places par niveau.

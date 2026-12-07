@@ -45,12 +45,16 @@ namespace Terralayer.Common.Players
 		private static bool CanImprove(CardType t, Item w, RefinedWeapon r) => t switch {
 			CardType.Refine or CardType.DoubleRefine or CardType.Masterwork => r.Level < RefinedWeapon.MaxLevel,
 			CardType.Reforge => true,
-			CardType.Ascension => Loot.EvolutionOf(w.type) > 0 || r.Level < RefinedWeapon.MaxLevel,
+			// 1.3.5: a rare roll, only for a weapon refined to +5 or more that can still evolve (no refinement fallback).
+			CardType.Ascension => Loot.EvolutionOf(w.type) > 0 && r.Level >= AscensionLevel,
 			// Hone needs a step of rarity to climb; Exalt two whole steps (it never wastes one).
 			CardType.Hone => r.Rarity < Rarity.Legendary,
 			CardType.Exalt => r.Rarity <= Rarity.Rare,
 			_ => false
 		};
+
+		/// <summary>1.3.5: the Ascension card only rolls for a weapon at refinement +5 (level 6) or more.</summary>
+		public const int AscensionLevel = 6;
 
 		/// <summary>Every carried Terralayer weapon (not a spare) a card of type <paramref name="t"/> could improve.</summary>
 		private List<Item> WeaponsFor(CardType t)
@@ -168,10 +172,10 @@ namespace Terralayer.Common.Players
 					break;
 				}
 				case CardType.Charm:
-					card.Item = Loot.RollAccessory(Depth, rng).type;
+					card.Item = Loot.RollAccessory(Depth, rng, Class).type;
 					break;
 				case CardType.Trinket:
-					card.Item = Loot.RollAccessory(Depth + 1, rng).type;
+					card.Item = Loot.RollAccessory(Depth + 1, rng, Class).type;
 					break;
 			}
 		}
@@ -217,7 +221,7 @@ namespace Terralayer.Common.Players
 
 				CardType.Ascension => w != null && Loot.EvolutionOf(w.type) > 0
 					? Loc.T("Your {0} evolves into {1} right now (refinement resets to +0; rarity and runes stay).", weapon, Lang.GetItemNameValue(Loot.EvolutionOf(w.type)))
-					: Loc.T("Your {0} gains two refinement levels.", weapon),
+					: Loc.T("Your {0} evolves right now (refinement resets to +0; rarity and runes stay).", weapon),
 				CardType.LineBlessing => Loc.T("Five random Boons for this descent."),
 				CardType.LegendaryRune => Loc.T("A Legendary rune."),
 				CardType.Hone => RarityUpText(c, 1),
@@ -476,16 +480,13 @@ namespace Terralayer.Common.Players
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
 				return;
+			// 1.3.5: evolving is all it does now (it used to fall back to two refinement levels).
 			Item evolved = Loot.EvolutionOf(w.type) > 0 ? RefinedWeapon.Evolve(w) : null;
 			string from = w.Name;
 			if (evolved != null && Replace(w, evolved)) {
 				SoundEngine.PlaySound(SoundID.Item119, Player.Center);
 				Main.NewText(Loc.T("{0} ascends into {1}!", from, evolved.Name), RarityDefs.Color(Rarity.Legendary));
 				Player.GetModPlayer<Quests.QuestPlayer>().OnEvolved();
-			}
-			else {
-				r.AddFusions(r.Level - r.Fusion);
-				r.AddFusions(r.Level - r.Fusion);
 			}
 		}
 
@@ -501,7 +502,7 @@ namespace Terralayer.Common.Players
 				Main.NewText(Loc.T("The cache holds a {0}!", rune.Name), c);
 			}
 			else if (roll < 0.50) {
-				Item acc = Loot.RollAccessory(Depth + 1, rng);
+				Item acc = Loot.RollAccessory(Depth + 1, rng, Class);
 				Give(acc);
 				Main.NewText(Loc.T("The cache holds {0}!", acc.Name), c);
 			}
