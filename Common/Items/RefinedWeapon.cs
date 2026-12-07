@@ -8,6 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Microsoft.Xna.Framework;
 using Terralayer.Common.Utilities;
 
 namespace Terralayer.Common.Items
@@ -16,11 +17,16 @@ namespace Terralayer.Common.Items
 	{
 		public RuneType Type;
 		public Rarity Rarity;
+		/// <summary>1.4: lent by a Rune Charm relic, at <see cref="CharmPotency"/> of its potency. Never saved.</summary>
+		public bool Charm;
 
-		public RuneSocket(RuneType type, Rarity rarity)
+		public const float CharmPotency = 0.5f;
+
+		public RuneSocket(RuneType type, Rarity rarity, bool charm = false)
 		{
 			Type = type;
 			Rarity = rarity;
+			Charm = charm;
 		}
 	}
 
@@ -55,6 +61,11 @@ namespace Terralayer.Common.Items
 		/// <summary>1.3.3: the weapon an heir starts with (or retrains into). It can't be sold; merging and evolving keep the mark.</summary>
 		public bool Starter;
 
+		/// <summary>1.4: a Legendary capstone (crafted at the Smith). Its damage is scaled in Terralayer worlds; it has a Signature socket.</summary>
+		public bool Capstone;
+		/// <summary>1.4: the unique rune in a capstone's Signature socket.</summary>
+		public UniqueRune Signature;
+
 		/// <summary>Can this weapon go to a shop? Never a spare or a starter.</summary>
 		public static bool CanSell(Item item) => Of(item) is not RefinedWeapon r || !r.Spare && !r.Starter;
 
@@ -62,7 +73,7 @@ namespace Terralayer.Common.Items
 
 		public static bool IsWeapon(Item item) =>
 			item.damage > 0 && item.maxStack == 1 && !item.accessory && item.useStyle != ItemUseStyleID.None &&
-			item.ammo == AmmoID.None && !item.consumable && (item.pick == 0 && item.axe == 0 && item.hammer == 0 || Loot.IsLineWeapon(item.type)) &&
+			item.ammo == AmmoID.None && !item.consumable && (item.pick == 0 && item.axe == 0 && item.hammer == 0 || Loot.IsLineWeapon(item.type) || Capstones.IsCapstoneType(item.type)) &&
 			item.createTile < 0 && item.headSlot < 0 && item.bodySlot < 0 && item.legSlot < 0;
 
 		public override bool AppliesToEntity(Item entity, bool lateInstantiation) => lateInstantiation && IsWeapon(entity);
@@ -170,6 +181,9 @@ namespace Terralayer.Common.Items
 			t.AddFusions(1 + o.TotalFusions);
 			t.Peak = Math.Max(t.Peak, o.Peak);
 			t.Starter |= o.Starter;
+			t.Capstone |= o.Capstone;
+			if (t.Signature == UniqueRune.None)
+				t.Signature = o.Signature;
 			if (o.Rarity > t.Rarity)
 				t.Rarity = o.Rarity;
 			foreach (RuneSocket rune in o.Runes) {
@@ -233,11 +247,21 @@ namespace Terralayer.Common.Items
 				r.Bought = f.Bought;
 				r.Spare = f.Spare;
 				r.Starter = f.Starter;
+				r.Capstone = f.Capstone;
+				r.Signature = f.Signature;
 				r.Runes = new List<RuneSocket>(f.Runes);
 				item.rare = RarityDefs.Vanilla(f.Rarity);
 			}
 			return item;
 		}
+
+		/// <summary>1.4: does a rune of this class work on this weapon? (Summon runes need a summon weapon or a whip.)</summary>
+		public static bool Fits(Item item, Attunement cls) => cls switch {
+			Attunement.Melee => item.CountsAsClass(DamageClass.Melee),
+			Attunement.Ranged => item.CountsAsClass(DamageClass.Ranged),
+			Attunement.Magic => item.CountsAsClass(DamageClass.Magic),
+			_ => item.CountsAsClass(DamageClass.Summon) || item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot],
+		};
 
 		public bool TrySocket(RuneSocket rune)
 		{
@@ -252,7 +276,7 @@ namespace Terralayer.Common.Items
 		public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
 		{
 			if (TerralayerWorld.Active)
-				damage *= DamageMultiplier;
+				damage *= DamageMultiplier * (Capstone ? Capstones.Scale(item.type) : 1f);
 		}
 
 		public override void ModifyWeaponCrit(Item item, Player player, ref float crit)
@@ -303,38 +327,73 @@ namespace Terralayer.Common.Items
 				tooltips.Add(new TooltipLine(Mod, "Spare", Loc.T("Spare: put away when your own copy turns up. Can't be fused or sold.")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
 			else if (Starter)
 				tooltips.Add(new TooltipLine(Mod, "Starter", Loc.T("Starter weapon: your heir's own. Can't be sold.")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });
-			foreach (RuneSocket rune in Runes)
+			foreach (RuneSocket rune in Runes) {
 				tooltips.Add(new TooltipLine(Mod, "Rune", Loc.T("  {0} Rune ({1}): {2}", RuneDefs.Get(rune.Type).Name, RarityDefs.Name(rune.Rarity), RuneDefs.Describe(rune))) { OverrideColor = RarityDefs.Color(rune.Rarity) });
+				// 1.4: a class rune on another class's weapon does nothing.
+				if (RuneDefs.ClassOf(rune.Type) is Attunement cls && !Fits(item, cls))
+					tooltips.Add(new TooltipLine(Mod, "RuneIdle", Loc.T("    ({0}: no effect on this weapon)", RuneDefs.ClassName(cls))) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 130, 130) });
+			}
+			// 1.4: the Rune Charm's rune, and the synergies the runes make.
+			List<RuneSocket> active = Main.LocalPlayer?.GetModPlayer<Players.LegacyPlayer>().RunesFor(Runes) ?? Runes;
+			if (active.Count > Runes.Count && active[^1].Charm)
+				tooltips.Add(new TooltipLine(Mod, "CharmRune", Loc.T("  + {0} Rune from your Rune Charm (half potency)", RuneDefs.Get(active[^1].Type).Name)) { OverrideColor = RuneDefs.Get(active[^1].Type).Color });
+			foreach (string syn in RuneEffects.Synergies(active))
+				tooltips.Add(new TooltipLine(Mod, "Synergy", Loc.T("  Synergy: {0}", syn)) { OverrideColor = new Microsoft.Xna.Framework.Color(255, 200, 120) });
 			// 1.3.5: duplicates stack. Show what each stack does as a whole.
 			foreach (RuneGroup g in RuneGroup.Of(Runes))
 				if (g.Count > 1)
 					tooltips.Add(new TooltipLine(Mod, "RuneStack", Loc.T("  {0} {1} runes together: {2}", g.Count, RuneDefs.Get(g.Type).Name, RuneDefs.Describe(g))) { OverrideColor = RuneDefs.Get(g.Type).Color });
 			for (int i = Runes.Count; i < RuneSlots; i++)
 				tooltips.Add(new TooltipLine(Mod, "EmptySocket", Loc.T("  Empty rune socket")) { OverrideColor = new Microsoft.Xna.Framework.Color(140, 140, 150) });
+			if (Capstone) {
+				tooltips.Add(Signature == UniqueRune.None
+					? new TooltipLine(Mod, "Signature", Loc.T("  Empty Signature socket (unique runes only: right-click one to set it)")) { OverrideColor = new Microsoft.Xna.Framework.Color(200, 170, 110) }
+					: new TooltipLine(Mod, "Signature", Loc.T("  Signature: {0}: {1}", UniqueRuneDefs.Name(Signature), UniqueRuneDefs.Summary(Signature))) { OverrideColor = UniqueRuneDefs.Color(Signature) });
+				tooltips.Add(new TooltipLine(Mod, "Capstone", Loc.T("Legendary capstone: damage scaled to {0}% in Terralayer worlds", (int)Math.Round(100 * Capstones.Scale(item.type)))) { OverrideColor = new Microsoft.Xna.Framework.Color(255, 175, 40) });
+			}
 			tooltips.Add(new TooltipLine(Mod, "MergeHint", Loc.T("Pick up a found copy to merge it (+1 refinement)")) { OverrideColor = new Microsoft.Xna.Framework.Color(150, 150, 170) });
 		}
 
 		// ------------------------------------------------------------------ runes
 
+		/// <summary>1.4: the runes this weapon fights with in <paramref name="player"/>'s hands (its own plus a Rune Charm's).</summary>
+		public List<RuneSocket> ActiveRunes(Player player) => player.GetModPlayer<Players.LegacyPlayer>().RunesFor(Runes);
+
 		public override bool? UseItem(Item item, Player player)
 		{
-			if (TerralayerWorld.Active && Runes.Count > 0 && player.whoAmI == Main.myPlayer)
-				RuneEffects.OnUse(player, item, Runes);
+			if (TerralayerWorld.Active && player.whoAmI == Main.myPlayer && ActiveRunes(player) is { Count: > 0 } runes)
+				RuneEffects.OnUse(player, item, runes);
 			return null;
 		}
 
 		public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Microsoft.Xna.Framework.Vector2 position, Microsoft.Xna.Framework.Vector2 velocity, int type, int damage, float knockback)
 		{
-			if (TerralayerWorld.Active && Runes.Count > 0 && player.whoAmI == Main.myPlayer)
-				RuneEffects.OnShoot(player, item, Runes, source, position, velocity, type, damage, knockback);
+			if (TerralayerWorld.Active && player.whoAmI == Main.myPlayer && ActiveRunes(player) is { Count: > 0 } runes)
+				RuneEffects.OnShoot(player, item, runes, source, position, velocity, type, damage, knockback);
+			if (TerralayerWorld.Active && player.whoAmI == Main.myPlayer)
+				RelicEffects.OnShoot(player, item, position, velocity, damage, knockback); // 1.4: Prism Lens
 			return true;
+		}
+
+		public override void ModifyHitNPC(Item item, Player player, NPC target, ref NPC.HitModifiers modifiers)
+		{
+			if (TerralayerWorld.Active && player.whoAmI == Main.myPlayer && ActiveRunes(player) is { Count: > 0 } runes)
+				RuneEffects.ModifyHit(player, target, runes, ref modifiers, new RuneHit { Proc = 1f, Class = item.DamageType, From = player.Center });
 		}
 
 		public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			if (TerralayerWorld.Active && Runes.Count > 0 && player.whoAmI == Main.myPlayer)
-				RuneEffects.OnHit(player, target, damageDone, player.GetWeaponDamage(item), Runes,
-					new RuneHit { Proc = RuneEffects.UseProc(player, item, swing: true), Class = item.DamageType, From = player.Center });
+			if (TerralayerWorld.Active && player.whoAmI == Main.myPlayer && (ActiveRunes(player) is { Count: > 0 } || Signature != UniqueRune.None))
+				RuneEffects.OnHit(player, target, damageDone, player.GetWeaponDamage(item), ActiveRunes(player),
+					new RuneHit { Proc = RuneEffects.UseProc(player, item, swing: true), Class = item.DamageType, From = player.Center, Signature = Signature });
+		}
+
+		/// <summary>1.4, Cleave: melee swings grow.</summary>
+		public override void ModifyItemScale(Item item, Player player, ref float scale)
+		{
+			if (TerralayerWorld.Active && item.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing && !item.noMelee
+				&& RuneEffects.GroupOf(ActiveRunes(player), RuneType.Cleave) is RuneGroup g)
+				scale *= 1f + RuneEffects.CleaveScale(g);
 		}
 
 		// ------------------------------------------------------------------ persistence
@@ -351,6 +410,10 @@ namespace Terralayer.Common.Items
 				tag["starter"] = true;
 			tag["rarity"] = (byte)Rarity;
 			tag["runes"] = Runes.Select(r => (int)r.Type * 16 + (int)r.Rarity).ToList();
+			if (Capstone)
+				tag["capstone"] = true;
+			if (Signature != UniqueRune.None)
+				tag["signature"] = (byte)Signature;
 		}
 
 		public override void LoadData(Item item, TagCompound tag)
@@ -362,7 +425,9 @@ namespace Terralayer.Common.Items
 			Spare = tag.ContainsKey("spare");
 			Starter = tag.ContainsKey("starter");
 			Rarity = (Rarity)tag.GetByte("rarity");
-			Runes = tag.GetList<int>("runes").Select(v => new RuneSocket((RuneType)(v / 16), (Rarity)(v % 16))).ToList();
+			Runes = tag.GetList<int>("runes").Select(v => new RuneSocket((RuneType)(v / 16), (Rarity)(v % 16))).Where(r => r.Type < RuneType.Count).ToList();
+			Capstone = tag.ContainsKey("capstone");
+			Signature = (UniqueRune)Math.Min(tag.GetByte("signature"), (byte)(UniqueRune.Count - 1));
 		}
 
 		public override void NetSend(Item item, BinaryWriter writer)
@@ -379,6 +444,8 @@ namespace Terralayer.Common.Items
 				writer.Write((byte)r.Type);
 				writer.Write((byte)r.Rarity);
 			}
+			writer.Write(Capstone);
+			writer.Write((byte)Signature);
 		}
 
 		public override void NetReceive(Item item, BinaryReader reader)
@@ -394,6 +461,8 @@ namespace Terralayer.Common.Items
 			Runes = new List<RuneSocket>();
 			for (int i = 0; i < n; i++)
 				Runes.Add(new RuneSocket((RuneType)reader.ReadByte(), (Rarity)reader.ReadByte()));
+			Capstone = reader.ReadBoolean();
+			Signature = (UniqueRune)reader.ReadByte();
 		}
 	}
 
@@ -416,17 +485,38 @@ namespace Terralayer.Common.Items
 
 			if (source is EntitySource_ItemUse use) {
 				var r = RefinedWeapon.Of(use.Item);
-				if (r != null && r.Runes.Count > 0) {
-					Runes = new List<RuneSocket>(r.Runes);
+				List<RuneSocket> runes = r == null ? null : use.Entity is Player holder ? r.ActiveRunes(holder) : r.Runes;
+				if (r != null)
+					Signature = r.Signature;
+				if (runes != null && (runes.Count > 0 || Signature != UniqueRune.None)) {
+					Runes = new List<RuneSocket>(runes);
 					WeaponDamage = projectile.damage;
 					WeaponClass = use.Item.DamageType;
 					Proc = projectile.minion || projectile.sentry ? RuneEffects.MinionProc
 						: use.Entity is Player owner ? RuneEffects.UseProc(owner, use.Item, swing: false) : 1f;
+					// 1.4, Sentinel: sentries proc as often as a split shot.
+					if (projectile.sentry && RuneEffects.Has(Runes, RuneType.Sentinel))
+						Proc = RuneEffects.SplitProc;
+					// 1.4, Piercing: fired shots pierce more foes (each foe once, so a slow shot can't hit one twice).
+					if (use.Item.CountsAsClass(DamageClass.Ranged) && !projectile.minion && !projectile.sentry && projectile.penetrate > 0 && RuneEffects.GroupOf(Runes, RuneType.Piercing) is RuneGroup pg
+						&& RuneEffects.Splittable(use.Item, projectile.type)) {
+						projectile.penetrate += RuneEffects.ExtraPierce(pg);
+						projectile.maxPenetrate = projectile.penetrate;
+						if (!projectile.usesLocalNPCImmunity && !projectile.usesIDStaticNPCImmunity) {
+							projectile.usesLocalNPCImmunity = true;
+							projectile.localNPCHitCooldown = -1;
+						}
+					}
+					if (use.Item.CountsAsClass(DamageClass.Ranged) && RuneEffects.GroupOf(Runes, RuneType.Ricochet) is RuneGroup rg && RuneEffects.Splittable(use.Item, projectile.type))
+						Bounces = RuneEffects.RicochetBounces(rg);
+					bool ranged = use.Item.CountsAsClass(DamageClass.Ranged);
+					Tint = (byte)(!ranged ? 0 : RuneEffects.Has(Runes, RuneType.Ichor) ? 1 : RuneEffects.Has(Runes, RuneType.Cursed) ? 2 : 0);
 				}
 			}
 			else if (source is EntitySource_Parent parent && parent.Entity is Projectile p && p.TryGetGlobalProjectile(out RuneProjectile pr) && pr.Runes != null) {
 				// What a projectile spawns (a minion's shots, a held bow's arrows) hits as its parent does.
 				Runes = pr.Runes;
+				Signature = pr.Signature;
 				WeaponDamage = pr.WeaponDamage;
 				WeaponClass = pr.WeaponClass;
 				Proc = pr.Proc;
@@ -446,15 +536,96 @@ namespace Terralayer.Common.Items
 			pr.WeaponClass ??= cls;
 		}
 
-		public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+		/// <summary>1.4: the weapon's Signature rune.</summary>
+		public UniqueRune Signature;
+		/// <summary>1.4, Ricochet: bounces left (fired shots only).</summary>
+		public int Bounces;
+		/// <summary>1.4: the shot's trail tint (1 Ichor, 2 Cursed): ammo runes tint the shot rather than swap it.</summary>
+		public byte Tint;
+		/// <summary>1.4 synergy, Hive + Venom: a rune bee that envenoms.</summary>
+		public bool VenomBee;
+		/// <summary>1.4, Sentinel: banked extra sentry updates.</summary>
+		private float haste;
+		private bool hasting;
+
+		private bool IsMinionHit(Projectile p) => p.minion || p.sentry || ProjectileID.Sets.MinionShot[p.type] || ProjectileID.Sets.SentryShot[p.type];
+
+		private RuneHit HitOf(Projectile projectile, NPC target, bool spend)
+		{
+			bool minion = IsMinionHit(projectile);
+			var hit = new RuneHit {
+				Proc = Proc,
+				Class = WeaponClass ?? projectile.DamageType,
+				From = projectile.Center,
+				Minion = minion,
+				Whip = ProjectileID.Sets.IsAWhip[projectile.type],
+				Signature = Signature,
+			};
+			// 1.4, Tagmaster: the first minion hits on a marked foe proc for sure.
+			if (minion && spend)
+				hit.Sure = Main.player[projectile.owner].GetModPlayer<Players.LegacyPlayer>().TakeTagmaster(target);
+			return hit;
+		}
+
+		public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
 		{
 			if (Runes != null && projectile.owner == Main.myPlayer)
-				RuneEffects.OnHit(Main.player[projectile.owner], target, damageDone, Math.Max(WeaponDamage, projectile.damage), Runes, new RuneHit {
-					Proc = Proc,
-					Class = WeaponClass ?? projectile.DamageType,
-					From = projectile.Center,
-					Minion = projectile.minion || projectile.sentry || ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type],
-				});
+				RuneEffects.ModifyHit(Main.player[projectile.owner], target, Runes, ref modifiers, HitOf(projectile, target, spend: false));
+		}
+
+		public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+		{
+			if (projectile.owner != Main.myPlayer)
+				return;
+			if (VenomBee)
+				target.AddBuff(BuffID.Venom, 180);
+			if (Runes == null)
+				return;
+			RuneEffects.OnHit(Main.player[projectile.owner], target, damageDone, Math.Max(WeaponDamage, projectile.damage), Runes, HitOf(projectile, target, spend: true));
+			// 1.4, Ricochet: turn toward the nearest other foe instead of stopping (each bounce keeps 75% damage).
+			if (Bounces > 0 && projectile.penetrate is 1 or > 1) {
+				NPC next = null;
+				float best = 30 * 16;
+				foreach (NPC n in Main.ActiveNPCs) {
+					if (n.whoAmI == target.whoAmI || n.friendly || n.dontTakeDamage || n.lifeMax <= 5 || !n.CanBeChasedBy(projectile))
+						continue;
+					float d = Vector2.Distance(n.Center, projectile.Center);
+					if (d < best && Collision.CanHitLine(projectile.Center, 1, 1, n.Center, 1, 1)) {
+						best = d;
+						next = n;
+					}
+				}
+				if (next != null) {
+					Bounces--;
+					float speed = Math.Max(8f, projectile.velocity.Length());
+					projectile.velocity = Vector2.Normalize(next.Center - projectile.Center) * speed;
+					projectile.penetrate++;
+					projectile.damage = Math.Max(1, (int)(projectile.damage * RuneEffects.RicochetKeep));
+					projectile.netUpdate = true;
+				}
+			}
+		}
+
+		public override void PostAI(Projectile projectile)
+		{
+			if (Runes == null)
+				return;
+			if (Tint > 0 && Main.rand.NextBool(3) && !Main.dedServ) {
+				Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, Tint == 1 ? DustID.Ichor : DustID.CursedTorch, 0f, 0f, 100, default, 0.9f);
+				d.noGravity = true;
+				d.velocity *= 0.3f;
+			}
+			// 1.4, Sentinel: a sentry runs its AI again now and then (its timers, so it fires faster). Not movement:
+			// that happens outside AI.
+			if (projectile.sentry && !hasting && RuneEffects.GroupOf(Runes, RuneType.Sentinel) is RuneGroup g) {
+				haste += RuneEffects.SentinelHaste(g);
+				if (haste >= 1f) {
+					haste -= 1f;
+					hasting = true;
+					projectile.AI();
+					hasting = false;
+				}
+			}
 		}
 	}
 }

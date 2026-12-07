@@ -137,6 +137,8 @@ namespace Terralayer.Common.Players
 		public bool HoverForge;
 		public bool HoverMoonPortal;
 		public bool HoverCourtPortal, HoverCourtReturn;
+		/// <summary>1.4: the Colosseum's portal in the white cave, and its way back.</summary>
+		public bool HoverColosseum, HoverColosseumReturn;
 		public bool HoverMoonReturn;
 		public bool HoverSea;
 		public bool HoverSeaReturn;
@@ -264,6 +266,7 @@ namespace Terralayer.Common.Players
 			tag["roomsExplored"] = RoomsExplored.ToList();
 			tag["kindsSeen"] = KindsSeen.ToList();
 			tag["runeSold"] = RuneStockSold;
+			tag["demonHeart"] = DemonHeart;
 			SaveVault(tag);
 		}
 
@@ -307,6 +310,7 @@ namespace Terralayer.Common.Players
 				RoomsExplored[i] = explored[i];
 			KindsSeen = Safe(() => tag.GetList<int>("kindsSeen").ToHashSet(), new HashSet<int>());
 			RuneStockSold = Safe(() => tag.GetList<int>("runeSold").ToList(), new List<int>());
+			DemonHeart = Safe(() => tag.GetBool("demonHeart"), false);
 			if (RuneStockSeed == 0)
 				RefreshRuneStock(quiet: true);
 			LoadVault(tag);
@@ -350,7 +354,7 @@ namespace Terralayer.Common.Players
 		private byte SecretFlags()
 		{
 			var sp = Player.GetModPlayer<Secrets.SecretPlayer>();
-			return (byte)((sp.MetAngler ? 1 : 0) | (sp.RodOfDiscord ? 2 : 0));
+			return (byte)((sp.MetAngler ? 1 : 0) | (sp.RodOfDiscord ? 2 : 0) | (DemonHeart ? 4 : 0)); // 1.4: the Demon Heart's slot
 		}
 
 		private byte lastSecretFlags;
@@ -370,6 +374,7 @@ namespace Terralayer.Common.Players
 			var sp = Player.GetModPlayer<Secrets.SecretPlayer>();
 			sp.MetAngler = (secrets & 1) != 0;
 			sp.RodOfDiscord = (secrets & 2) != 0;
+			DemonHeart = (secrets & 4) != 0;
 			// The server keeps the first id a client gives for its slot (the Exchange Chest purges by it).
 			if (Main.netMode != NetmodeID.Server || string.IsNullOrEmpty(CharacterId))
 				CharacterId = id;
@@ -516,6 +521,8 @@ namespace Terralayer.Common.Players
 					Player.DelBuff(b);
 			// 1.3.6: Wardrobe looks unlock per heir.
 			Player.GetModPlayer<ArmourSets>().Wardrobe.Clear();
+			// 1.4: the Demon Heart's extra slot is the heir's, lost with everything else (its contents went above).
+			DemonHeart = false;
 		}
 
 		/// <summary>
@@ -537,7 +544,7 @@ namespace Terralayer.Common.Players
 
 		/// <summary>Weapon runes, armour runes and sealed Rune Pouches: what the Rune Vault holds (and the safe did, before 1.3.5).</summary>
 		/// <summary>What the Rune Vault keeps and a living heir carries home: runes, pouches, and (1.3.6) Sigils and Essence.</summary>
-		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch
+		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch || i.ModItem is UniqueRuneItem
 			|| i.ModItem is SigilItem || i.ModItem is RuneEssence);
 
 		/// <summary>Extra accessory slots added by other mods live outside the vanilla arrays.</summary>
@@ -634,6 +641,7 @@ namespace Terralayer.Common.Players
 			GoldFind = 1f;
 			ArmorGoldBonus = 0f;
 			ArmourChargeBonus = 0f;
+			ResetTrials();
 		}
 
 		public override void PostUpdateEquips()
@@ -725,7 +733,8 @@ namespace Terralayer.Common.Players
 		/// <summary>
 		/// 1.3: during a descent nothing but a champion can one-shot you. A regular room enemy (or its projectile) takes
 		/// at most the floor's hit share of your max life (30% on floor 1 up to 55% on floor 5); guardians, their
-		/// minions, traps and lava at most the floor's boss share (50-65%). Champions are exempt. Returns 0 for no cap.
+		/// minions, traps and lava at most the floor's boss share (50-65%). Champions are exempt (not the Colosseum's
+		/// Paladins, which take the boss share). Returns 0 for no cap.
 		/// </summary>
 		private float HitCap(PlayerDeathReason source)
 		{
@@ -740,7 +749,9 @@ namespace Terralayer.Common.Players
 			if (source.SourceNPCIndex >= 0 && source.SourceNPCIndex < Main.maxNPCs) {
 				NPC npc = Main.npc[source.SourceNPCIndex];
 				var g = npc.GetGlobalNPC<DepthsNPC>();
-				if (g.Champion)
+				// 1.4: a Master Destroyer's head kills on touch. The Colosseum's Paladins are champions with a
+				// guardian's cap: they'd otherwise kill in one hit, with six of them at once.
+				if (g.Champion && !g.Gladiator || MasterGuardian.OneShot(npc))
 					return 0f;
 				return g.FromDepths && !g.Guardian && !g.Mimic ? band.HitCap : band.BossHitCap;
 			}
@@ -825,6 +836,7 @@ namespace Terralayer.Common.Players
 			UpdateAbilities();
 			UpdateHooks();
 			UpdateExchange();
+			UpdateTrials();
 			if (Content.Buffs.LineBlessing.Shown(this))
 				Player.AddBuff(ModContent.BuffType<Content.Buffs.LineBlessing>(), 2);
 			if (Main.GameUpdateCount % 15 == 0)
@@ -1725,6 +1737,7 @@ namespace Terralayer.Common.Players
 			HoverRift = null;
 			HoverShrine = HoverForge = HoverMoonPortal = HoverMoonReturn = HoverSea = HoverSeaReturn = false;
 			HoverCourtPortal = HoverCourtReturn = false;
+			HoverColosseum = HoverColosseumReturn = false;
 			InteractInRange = false;
 			if (Player.dead || Main.mapFullscreen || Main.drawingPlayerChat || Player.talkNPC >= 0 || Main.playerInventory && Player.mouseInterface)
 				return true;
@@ -1765,6 +1778,22 @@ namespace Terralayer.Common.Players
 				if (rightPressed && InteractInRange) {
 					Player.RemoveAllGrapplingHooks();
 					GoHome();
+					return false;
+				}
+				return true;
+			}
+			// 1.4: the Colosseum's way back to the white cave, once its last Paladin falls.
+			var colosseum = Secrets.Colosseum.Instance;
+			if (colosseum.Built && colosseum.State == Secrets.Colosseum.Phase.Won && Secrets.Colosseum.InArena(Player.Center)
+				&& Hover(Homestead.PortalArea(Secrets.Colosseum.ReturnPortal), ItemID.MagicMirror)) {
+				HoverColosseumReturn = true;
+				if (rightPressed && InteractInRange && riftCooldown <= 0) {
+					riftCooldown = 30;
+					Vector2 back = colosseum.ReturnTo(Player);
+					if (back == Vector2.Zero || !InRun)
+						GoHome();
+					else
+						Teleport(back, TeleportationStyleID.TeleporterTile);
 					return false;
 				}
 				return true;
@@ -1816,6 +1845,20 @@ namespace Terralayer.Common.Players
 				HoverMoonPortal = true;
 				if (rightPressed && InteractInRange && riftCooldown <= 0) {
 					EnterMoonFight();
+					return false;
+				}
+				return true;
+			}
+
+			// 1.4: the Colosseum's portal, once the white cave's torches are lit and its rifts blasted awake.
+			if (Secrets.Colosseum.PortalIn(room) && Hover(Homestead.PortalArea(Secrets.Colosseum.Instance.Portal), ItemID.PaladinsHammer)) {
+				HoverColosseum = true;
+				if (rightPressed && InteractInRange && riftCooldown <= 0) {
+					riftCooldown = 30;
+					if (Main.netMode == NetmodeID.MultiplayerClient)
+						TerralayerNet.SendTrialsEvent(TrialsEvent.EnterColosseum, 0);
+					else
+						Teleport(Secrets.Colosseum.Instance.Enter(Player), TeleportationStyleID.TeleporterTile);
 					return false;
 				}
 				return true;

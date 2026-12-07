@@ -42,71 +42,106 @@
 42|Buhonero
 43|Heraldo
 44|Pescador
-45|Orbe arcano
-46|Lobo espiritual
-47|Presagio de oleada
-48|Bolsa de runas sellada
-49|Fragmento de refinamiento
-50|Fragmento de senda
-51|Cédula del espeleólogo
-52|Runa de fortaleza
-53|Runa de vigor
-54|Runa de rapidez
-55|Runa de protección
-56|Runa de renovación
-57|Runa de furia
-58|Runa de céfiro
-59|Runa de concentración
-60|Runa de fortuna
-61|Runa de espinas
-62|Runa de siega
-63|Runa de división
-64|Runa de ascua
-65|Runa de escarcha
-66|Runa de tormenta
-67|Runa vampírica
-68|Runa de lluvia de estrellas
-69|Runa de colmena
-70|Runa de veneno
-71|Runa de Midas
-72|Runa de temblor
-73|Mapa de piso
-74|Escrito de clase
-75|Hierro antiguo
-76|Fibra de raíz viva
-77|Lingote de ceniza
-78|Fragmento de prisma
-79|Reliquia del templo
-80|Sello cuerpo a cuerpo
-81|Sello a distancia
-82|Sello mágico
-83|Sello de invocación
-84|Sello de la marea
-85|Base de casco
-86|Base de pechera
-87|Base de grebas
-88|Esencia rúnica
-89|Casco ligero
-90|Casco medio
-91|Casco pesado
-92|Pechera ligera
-93|Pechera media
-94|Pechera pesada
-95|Grebas ligeras
-96|Grebas medias
-97|Grebas pesadas
-98|Runa de carcaj
-99|Runa de correa
-100|Runa de flujo
-101|Runa de filo
-102|Bendiciones del linaje
-103|Bendiciones de la familia para un descenso
-104|Firme
-105|Agudo
-106|Certero
-107|Lúcido
-108|Arcano
-109|Sabio
-110|Leal
-111|Devoto
-112|Soberano
+45|Abeja de enjambre
+46|Orbe arcano
+47|Lobo espiritual
+48|Presagio de oleada
+49|Llama del guardián
+50|Bola de fuego
+51|Carámbano
+52|Púa del templo
+53|Gel dorado
+54|Estrella fugaz
+55|Nube venenosa
+56|Rayo ocular
+57|Ráfaga de alas
+58|Bolsa de runas sellada
+59|Fragmento de refinamiento
+60|Fragmento de senda
+61|Cédula del espeleólogo
+62|Runa de fortaleza
+63|Runa de vigor
+64|Runa de rapidez
+65|Runa de protección
+66|Runa de renovación
+67|Runa de furia
+68|Runa de céfiro
+69|Runa de concentración
+70|Runa de fortuna
+71|Runa de espinas
+72|Runa de siega
+73|Runa de división
+74|Runa de ascua
+75|Runa de escarcha
+76|Runa de tormenta
+77|Runa vampírica
+78|Runa de lluvia de estrellas
+79|Runa de colmena
+80|Runa de veneno
+81|Runa de Midas
+82|Runa de temblor
+83|Mapa de piso
+84|Escrito de clase
+85|Hierro antiguo
+86|Fibra de raíz viva
+87|Lingote de ceniza
+88|Fragmento de prisma
+89|Reliquia del templo
+90|Sello cuerpo a cuerpo
+91|Sello a distancia
+92|Sello mágico
+93|Sello de invocación
+94|Sello de la marea
+95|Base de casco
+96|Base de pechera
+97|Base de grebas
+98|Esencia rúnica
+99|Casco ligero
+100|Casco medio
+101|Casco pesado
+102|Pechera ligera
+103|Pechera media
+104|Pechera pesada
+105|Grebas ligeras
+106|Grebas medias
+107|Grebas pesadas
+108|Runa de carcaj
+109|Runa de correa
+110|Runa de flujo
+111|Runa de filo
+112|Antorcha de las Salas
+113|Antorcha frondosa
+114|Antorcha de ceniza
+115|Antorcha prismática
+116|Antorcha del templo
+117|Baratija
+118|Amuleto rúnico
+119|Corazón ceniciento
+120|Lente prismática
+121|Batuta del director
+122|Marca del cazador
+123|Reloj de arena agrietado
+124|Runa de icor
+125|Runa maldita
+126|Runa de rebote
+127|Runa perforante
+128|Runa de contraataque
+129|Runa de tajo
+130|Runa de eco
+131|Runa de desbordamiento
+132|Runa de táctica de manada
+133|Runa de marcador
+134|Runa centinela
+135|Runa Dogmere
+136|Runa de fuego azul
+137|Bendiciones del linaje
+138|Bendiciones de la familia para un descenso
+139|Firme
+140|Agudo
+141|Certero
+142|Lúcido
+143|Arcano
+144|Sabio
+145|Leal
+146|Devoto
+147|Soberano

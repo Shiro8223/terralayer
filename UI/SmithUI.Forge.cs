@@ -25,7 +25,8 @@ namespace Terralayer.UI
 	/// </summary>
 	public partial class SmithUI
 	{
-		public enum ArmouryMode { Craft, Salvage, Reattune }
+		/// <summary>1.4 adds Relics (set a rune or Sigil into a Trinket) and Capstone (forge a Legendary capstone).</summary>
+		public enum ArmouryMode { Craft, Salvage, Reattune, Relics, Capstone }
 
 		public static ArmouryMode Mode;
 		/// <summary>The chosen piece: an inventory slot, or 100 + an equipment slot (armour 0-2, accessories 3-9).</summary>
@@ -94,6 +95,10 @@ namespace Terralayer.UI
 
 		private void BuildArmoury()
 		{
+			if (Mode >= ArmouryMode.Relics) {
+				BuildTrialsMode();
+				return;
+			}
 			string title = Mode switch {
 				ArmouryMode.Craft => Loc.T("ARMOUR BASES"),
 				ArmouryMode.Salvage => Loc.T("FOUND ARMOUR"),
@@ -130,22 +135,7 @@ namespace Terralayer.UI
 			scene.Height.Set(0, 1f);
 			page.Append(scene);
 
-			// The three services, as chips across the top of the scene.
-			string[] modes = { Loc.T("Craft"), Loc.T("Salvage"), Loc.T("Re-attune") };
-			for (int i = 0; i < 3; i++) {
-				var m = (ArmouryMode)i;
-				var chip = new ModeChip(modes[i], () => Mode == m, () => {
-					Mode = m;
-					PiecePick = -1;
-					SigilPick = -1;
-					needsRebuild = true;
-				});
-				chip.Width.Set(120, 0);
-				chip.Height.Set(28, 0);
-				chip.Left.Set(-186 + i * 126, 0.5f);
-				chip.Top.Set(8, 0);
-				scene.Append(chip);
-			}
+			AppendModeChips(scene);
 
 			ArmourSlot? slot = SlotOfPick();
 			bool sigils = Mode != ArmouryMode.Salvage;
@@ -212,6 +202,26 @@ namespace Terralayer.UI
 				go.Left.Set(-160, 0.5f);
 				go.Top.Set(-54, 1f);
 				scene.Append(go);
+			}
+		}
+
+		/// <summary>The Armoury's services, as chips across the top of the scene.</summary>
+		private void AppendModeChips(UIElement scene)
+		{
+			string[] modes = { Loc.T("Craft"), Loc.T("Salvage"), Loc.T("Re-attune"), Loc.T("Relics"), Loc.T("Capstone") };
+			for (int i = 0; i < modes.Length; i++) {
+				var m = (ArmouryMode)i;
+				var chip = new ModeChip(modes[i], () => Mode == m, () => {
+					Mode = m;
+					PiecePick = -1;
+					SigilPick = -1;
+					needsRebuild = true;
+				});
+				chip.Width.Set(100, 0);
+				chip.Height.Set(28, 0);
+				chip.Left.Set(-258 + i * 104, 0.5f);
+				chip.Top.Set(8, 0);
+				scene.Append(chip);
 			}
 		}
 
@@ -659,6 +669,10 @@ namespace Terralayer.UI
 		{
 			Rectangle r = GetDimensions().ToRectangle();
 			Backdrop(sb, r, out Rectangle stand);
+			if (SmithUI.Mode >= SmithUI.ArmouryMode.Relics) {
+				SmithUI.DrawTrialsScene(sb, r, stand);
+				return;
+			}
 			Item item = SmithUI.At(SmithUI.PiecePick);
 			Vector2 c = stand.Center.ToVector2();
 			float tx = r.Center.X;

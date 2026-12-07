@@ -129,7 +129,10 @@ namespace Terralayer.Common.Items
 						player.noFallDmg = true;
 					break;
 				case ArmorRuneType.Focus: player.statManaMax2 += (int)(15 * p); player.manaRegenBonus += (int)(10 * p); break;
-				case ArmorRuneType.Fortune: player.GetModPlayer<LegacyPlayer>().ArmorGoldBonus += 0.05f * p; break;
+				case ArmorRuneType.Fortune:
+					player.GetModPlayer<LegacyPlayer>().ArmorGoldBonus += 0.05f * p;
+					player.GetModPlayer<LegacyPlayer>().FortuneWorn = true;
+					break;
 				case ArmorRuneType.Thorns: player.thorns += 0.3f * p; break;
 				case ArmorRuneType.Quiver:
 					sets.AmmoSave += 0.08f * p;

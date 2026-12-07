@@ -42,71 +42,106 @@
 42|Venditore ambulante
 43|Araldo
 44|Pescatore
-45|Sfera arcana
-46|Lupo spirituale
-47|Presagio dell'ondata
-48|Sacchetto di rune sigillato
-49|Scheggia di affinamento
-50|Scheggia di via
-51|Licenza dello speleologo
-52|Runa della tenacia
-53|Runa del vigore
-54|Runa della rapidità
-55|Runa della protezione
-56|Runa del rinnovamento
-57|Runa della furia
-58|Runa dello zefiro
-59|Runa della concentrazione
-60|Runa della fortuna
-61|Runa delle spine
-62|Runa della mietitura
-63|Runa della scissione
-64|Runa della brace
-65|Runa del gelo
-66|Runa della tempesta
-67|Runa vampirica
-68|Runa della pioggia di stelle
-69|Runa dell'alveare
-70|Runa del veleno
-71|Runa di Mida
-72|Runa del terremoto
-73|Mappa del piano
-74|Atto di classe
-75|Ferro antico
-76|Fibra di radice viva
-77|Lingotto di brace
-78|Scheggia di prisma
-79|Reliquia del tempio
-80|Sigillo da mischia
-81|Sigillo a distanza
-82|Sigillo magico
-83|Sigillo d'evocazione
-84|Sigillo della marea
-85|Base per elmo
-86|Base per corazza
-87|Base per gambali
-88|Essenza runica
-89|Elmo leggero
-90|Elmo medio
-91|Elmo pesante
-92|Corazza leggera
-93|Corazza media
-94|Corazza pesante
-95|Gambali leggeri
-96|Gambali medi
-97|Gambali pesanti
-98|Runa della faretra
-99|Runa del guinzaglio
-100|Runa del flusso
-101|Runa del filo
-102|Benedizioni della stirpe
-103|Benefici della famiglia per una discesa
-104|Saldo
-105|Acuto
-106|Infallibile
-107|Lucido
-108|Arcano
-109|Saggio
-110|Leale
-111|Devoto
-112|Sovrano
+45|Ape dello sciame
+46|Sfera arcana
+47|Lupo spirituale
+48|Presagio dell'ondata
+49|Fiamma del guardiano
+50|Palla di fuoco
+51|Ghiacciolo
+52|Spuntone del tempio
+53|Gel dorato
+54|Stella cadente
+55|Nube velenosa
+56|Raggio oculare
+57|Raffica d'ali
+58|Sacchetto di rune sigillato
+59|Scheggia di affinamento
+60|Scheggia di via
+61|Licenza dello speleologo
+62|Runa della tenacia
+63|Runa del vigore
+64|Runa della rapidità
+65|Runa della protezione
+66|Runa del rinnovamento
+67|Runa della furia
+68|Runa dello zefiro
+69|Runa della concentrazione
+70|Runa della fortuna
+71|Runa delle spine
+72|Runa della mietitura
+73|Runa della scissione
+74|Runa della brace
+75|Runa del gelo
+76|Runa della tempesta
+77|Runa vampirica
+78|Runa della pioggia di stelle
+79|Runa dell'alveare
+80|Runa del veleno
+81|Runa di Mida
+82|Runa del terremoto
+83|Mappa del piano
+84|Atto di classe
+85|Ferro antico
+86|Fibra di radice viva
+87|Lingotto di brace
+88|Scheggia di prisma
+89|Reliquia del tempio
+90|Sigillo da mischia
+91|Sigillo a distanza
+92|Sigillo magico
+93|Sigillo d'evocazione
+94|Sigillo della marea
+95|Base per elmo
+96|Base per corazza
+97|Base per gambali
+98|Essenza runica
+99|Elmo leggero
+100|Elmo medio
+101|Elmo pesante
+102|Corazza leggera
+103|Corazza media
+104|Corazza pesante
+105|Gambali leggeri
+106|Gambali medi
+107|Gambali pesanti
+108|Runa della faretra
+109|Runa del guinzaglio
+110|Runa del flusso
+111|Runa del filo
+112|Torcia delle Sale
+113|Torcia verdeggiante
+114|Torcia di cenere
+115|Torcia prismatica
+116|Torcia del tempio
+117|Ninnolo
+118|Amuleto runico
+119|Cuore cinereo
+120|Lente prismatica
+121|Bacchetta del direttore
+122|Marchio del cacciatore
+123|Clessidra incrinata
+124|Runa d'icore
+125|Runa maledetta
+126|Runa di rimbalzo
+127|Runa perforante
+128|Runa di contrattacco
+129|Runa fendente
+130|Runa d'eco
+131|Runa di traboccamento
+132|Runa di tattica del branco
+133|Runa del marchiatore
+134|Runa sentinella
+135|Runa Dogmere
+136|Runa di fuoco blu
+137|Benedizioni della stirpe
+138|Benefici della famiglia per una discesa
+139|Saldo
+140|Acuto
+141|Infallibile
+142|Lucido
+143|Arcano
+144|Saggio
+145|Leale
+146|Devoto
+147|Sovrano

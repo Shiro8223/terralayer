@@ -140,12 +140,22 @@ NPCs: {
 	Peddler.DisplayName: 小贩
 	Herald.DisplayName: 传令官
 	LostAngler.DisplayName: 渔夫
+	SwarmBee.DisplayName: 群蜂
 }
 
 Projectiles: {
 	ArcaneOrb.DisplayName: 奥术法球
 	SpiritWolf.DisplayName: 幽灵狼
 	WaveOmen.DisplayName: 浪潮预兆
+	MasterFlame.DisplayName: 守护者之焰
+	MasterFireball.DisplayName: 火球
+	MasterIcicle.DisplayName: 冰锥
+	MasterSpike.DisplayName: 神庙尖刺
+	GoldGel.DisplayName: 金色凝胶
+	MasterStar.DisplayName: 坠星
+	PoisonCloud.DisplayName: 毒云
+	WallBeam.DisplayName: 邪眼光束
+	WingGust.DisplayName: 翼风
 }
 
 Items: {
@@ -416,6 +426,131 @@ Items: {
 
 	EdgeRune: {
 		DisplayName: 锋刃符文
+		Tooltip: ""
+	}
+
+	HallsTorch: {
+		DisplayName: 殿堂火把
+		Tooltip: ""
+	}
+
+	VerdantTorch: {
+		DisplayName: 翠绿火把
+		Tooltip: ""
+	}
+
+	CinderTorch: {
+		DisplayName: 余烬火把
+		Tooltip: ""
+	}
+
+	PrismTorch: {
+		DisplayName: 棱彩火把
+		Tooltip: ""
+	}
+
+	TempleTorch: {
+		DisplayName: 神庙火把
+		Tooltip: ""
+	}
+
+	RelicTrinket: {
+		DisplayName: 饰物
+		Tooltip: ""
+	}
+
+	RuneCharm: {
+		DisplayName: 符文护符
+		Tooltip: ""
+	}
+
+	AshenHeart: {
+		DisplayName: 灰烬之心
+		Tooltip: ""
+	}
+
+	PrismLens: {
+		DisplayName: 棱彩透镜
+		Tooltip: ""
+	}
+
+	ConductorBaton: {
+		DisplayName: 指挥家的指挥棒
+		Tooltip: ""
+	}
+
+	HuntersMark: {
+		DisplayName: 猎人印记
+		Tooltip: ""
+	}
+
+	CrackedHourglass: {
+		DisplayName: 破裂的沙漏
+		Tooltip: ""
+	}
+
+	IchorRune: {
+		DisplayName: 灵液符文
+		Tooltip: ""
+	}
+
+	CursedRune: {
+		DisplayName: 诅咒符文
+		Tooltip: ""
+	}
+
+	RicochetRune: {
+		DisplayName: 弹射符文
+		Tooltip: ""
+	}
+
+	PiercingRune: {
+		DisplayName: 穿透符文
+		Tooltip: ""
+	}
+
+	RiposteRune: {
+		DisplayName: 反击符文
+		Tooltip: ""
+	}
+
+	CleaveRune: {
+		DisplayName: 横扫符文
+		Tooltip: ""
+	}
+
+	EchoRune: {
+		DisplayName: 回响符文
+		Tooltip: ""
+	}
+
+	OverflowRune: {
+		DisplayName: 溢流符文
+		Tooltip: ""
+	}
+
+	PackTacticsRune: {
+		DisplayName: 群狼战术符文
+		Tooltip: ""
+	}
+
+	TagmasterRune: {
+		DisplayName: 标记大师符文
+		Tooltip: ""
+	}
+
+	SentinelRune: {
+		DisplayName: 哨兵符文
+		Tooltip: ""
+	}
+
+	DogmereRune: {
+		DisplayName: 彩虹狗符文
+		Tooltip: ""
+	}
+
+	BluefireRune: {
+		DisplayName: 蓝焰符文
 		Tooltip: ""
 	}
 }

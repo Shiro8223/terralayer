@@ -140,12 +140,22 @@ NPCs: {
 	Peddler.DisplayName: Peddler
 	Herald.DisplayName: Herald
 	LostAngler.DisplayName: Angler
+	SwarmBee.DisplayName: Swarm Bee
 }
 
 Projectiles: {
 	ArcaneOrb.DisplayName: Arcane Orb
 	SpiritWolf.DisplayName: Spirit Wolf
 	WaveOmen.DisplayName: Wave Omen
+	MasterFlame.DisplayName: Guardian Flame
+	MasterFireball.DisplayName: Fireball
+	MasterIcicle.DisplayName: Icicle
+	MasterSpike.DisplayName: Temple Spike
+	GoldGel.DisplayName: Gold Gel
+	MasterStar.DisplayName: Falling Star
+	PoisonCloud.DisplayName: Poison Cloud
+	WallBeam.DisplayName: Eye Beam
+	WingGust.DisplayName: Wing Gust
 }
 
 Items: {
@@ -416,6 +426,131 @@ Items: {
 
 	EdgeRune: {
 		DisplayName: Edge Rune
+		Tooltip: ""
+	}
+
+	HallsTorch: {
+		DisplayName: Halls Torch
+		Tooltip: ""
+	}
+
+	VerdantTorch: {
+		DisplayName: Verdant Torch
+		Tooltip: ""
+	}
+
+	CinderTorch: {
+		DisplayName: Cinder Torch
+		Tooltip: ""
+	}
+
+	PrismTorch: {
+		DisplayName: Prism Torch
+		Tooltip: ""
+	}
+
+	TempleTorch: {
+		DisplayName: Temple Torch
+		Tooltip: ""
+	}
+
+	RelicTrinket: {
+		DisplayName: Trinket
+		Tooltip: ""
+	}
+
+	RuneCharm: {
+		DisplayName: Rune Charm
+		Tooltip: ""
+	}
+
+	AshenHeart: {
+		DisplayName: Ashen Heart
+		Tooltip: ""
+	}
+
+	PrismLens: {
+		DisplayName: Prism Lens
+		Tooltip: ""
+	}
+
+	ConductorBaton: {
+		DisplayName: Conductor's Baton
+		Tooltip: ""
+	}
+
+	HuntersMark: {
+		DisplayName: Hunter's Mark
+		Tooltip: ""
+	}
+
+	CrackedHourglass: {
+		DisplayName: Cracked Hourglass
+		Tooltip: ""
+	}
+
+	IchorRune: {
+		DisplayName: Ichor Rune
+		Tooltip: ""
+	}
+
+	CursedRune: {
+		DisplayName: Cursed Rune
+		Tooltip: ""
+	}
+
+	RicochetRune: {
+		DisplayName: Ricochet Rune
+		Tooltip: ""
+	}
+
+	PiercingRune: {
+		DisplayName: Piercing Rune
+		Tooltip: ""
+	}
+
+	RiposteRune: {
+		DisplayName: Riposte Rune
+		Tooltip: ""
+	}
+
+	CleaveRune: {
+		DisplayName: Cleave Rune
+		Tooltip: ""
+	}
+
+	EchoRune: {
+		DisplayName: Echo Rune
+		Tooltip: ""
+	}
+
+	OverflowRune: {
+		DisplayName: Overflow Rune
+		Tooltip: ""
+	}
+
+	PackTacticsRune: {
+		DisplayName: Pack Tactics Rune
+		Tooltip: ""
+	}
+
+	TagmasterRune: {
+		DisplayName: Tagmaster Rune
+		Tooltip: ""
+	}
+
+	SentinelRune: {
+		DisplayName: Sentinel Rune
+		Tooltip: ""
+	}
+
+	DogmereRune: {
+		DisplayName: Dogmere Rune
+		Tooltip: ""
+	}
+
+	BluefireRune: {
+		DisplayName: Bluefire Rune
 		Tooltip: ""
 	}
 }

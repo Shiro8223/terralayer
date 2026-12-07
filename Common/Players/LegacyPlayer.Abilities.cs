@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.Xna.Framework;
 using Terralayer.Common.Depths;
 using Terralayer.Common.Heirs;
+using Terralayer.Common.Items;
 using Terralayer.Common.Systems;
 using Terralayer.Common.World;
 using Terralayer.Content.Projectiles;
@@ -145,6 +146,7 @@ namespace Terralayer.Common.Players
 					return;
 				}
 				AbilityOn = true;
+				RelicEffects.OnAbility(this, ClassDefs.SustainMinimum); // 1.4: Cracked Hourglass
 			}
 			else {
 				if (Charge < info.Cost) {
@@ -170,6 +172,7 @@ namespace Terralayer.Common.Players
 				if (!used)
 					return;
 				Charge -= info.Cost;
+				RelicEffects.OnAbility(this, info.Cost); // 1.4: Cracked Hourglass
 			}
 			Announce(info);
 		}
@@ -445,6 +448,7 @@ namespace Terralayer.Common.Players
 				?? depths.Plan.Rifts.FirstOrDefault(r => r.Room == id);
 			Point at = landing?.Pos ?? depths.Plan.Rooms[id].Feature;
 			Charge -= info.Cost;
+			RelicEffects.OnAbility(this, info.Cost); // 1.4: Cracked Hourglass
 			Teleport(FloorPlan.StandPosition(at, Player), TeleportationStyleID.TeleporterTile);
 			Player.immune = true;
 			Player.immuneTime = Math.Max(Player.immuneTime, 60);
@@ -611,6 +615,8 @@ namespace Terralayer.Common.Players
 		/// <summary>A hit breaks a Wayshard's channel (the shard isn't spent).</summary>
 		public override void OnHurt(Player.HurtInfo info)
 		{
+			if (Player.whoAmI == Main.myPlayer)
+				TrialsHurt();
 			if (Player.whoAmI == Main.myPlayer && wayshardChannel > 0)
 				CancelWayshard(Loc.T("Hit! The rift collapses"));
 		}

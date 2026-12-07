@@ -1591,3 +1591,156 @@ T6c74b090b206: The modifier is replaced by the new family's at the same stage. T
 T71758a1b1970: Armoury
 Tc1ab3f682690: At +{0} it can evolve into {1} here (evolving resets it to +0).
 T535fe5156f83: Costs {0} refinement shards and {1}   |   the parts are used up; the result keeps the best forge stage among them
+Tcb21969a1da4: The Wall's heart still beats among its hoard. A Demon Heart!
+Tc0aa49d72c2f: King Slime's crown dissolves into it. It hardens into gold!
+Tf56648de135b: Frost creeps into the Eye. Its fire burns blue...
+Te1e5071d1083: Skeletron grows four new arms, each burning with a rune!
+T5faad5980d66: The Eye's blue flame gutters out, leaving a rune behind: Bluefire!
+Tee36fae0af94: "{0}: Back to the white cave"
+T1d3b4d490b71: The Colosseum (won)
+T0edbae22df82: The Colosseum
+T439f221e939a: Dogmere
+Td61b391304d1: Bluefire
+T789f7b640d22: Meowmere's cats become dogs. Same bite, better boys
+Teb40731ebe5e: Hits sear foes with blue fire: they burn and frostburn at once, which sets off Thermal Shock
+Te1b7040e8aa7: not a stage-5 weapon with a capstone
+Tecfc9245420e: spares can't be forged
+T25b7e320f0ac: needs refinement +{0}
+Tcf6f096eb6f3: "    ({0}: no effect on this weapon)"
+T78ad252d30f2: "  + {0} Rune from your Rune Charm (half potency)"
+T14600263088e: "  Synergy: {0}"
+Tdd3c746fe781: "  Empty Signature socket (unique runes only: right-click one to set it)"
+Tce96be567280: "  Signature: {0}: {1}"
+T604511c910a3: Legendary capstone: damage scaled to {0}% in Terralayer worlds
+Tb2f0fd2a0400: Marked!
+T246d47f2b13f: Crumble
+Taa586e8aa35d: Fragment
+T1124f59c1b89: Slab
+Td32b70c8b1bd: Rune
+T2f3c1580a845: Glyph
+T67dd3b99d64e: Ichor
+T3256edf51c52: Shots may splash foes with Ichor
+T224eb08cc2c3: Cursed
+Te6d1a953c61e: Shots may set foes alight with Cursed Inferno
+T144c9c2fa924: Ricochet
+T4258011404fd: Shots bounce to a nearby foe
+T34049915a5ae: Piercing
+Te7ae9131eb0a: Shots pierce more foes
+T5cec84f804c1: Riposte
+T04df12dca391: Hits right after you are hurt deal bonus damage
+T1fb78576e109: Cleave
+T5eb677f4c0c6: Swings hit in a wider arc
+Te66c2774b544: Echo
+Tea05835832a4: Casts may repeat at half damage
+T1effbbb6498b: Overflow
+Ta2057ac3338f: Kills refund mana
+T53fe1ae62079: Pack Tactics
+Te70a1122872a: Minions hit harder for each minion you have out
+Tf5b66ed3c951: Tagmaster
+T6e56c7e03569: Whip tags make your minions' next hits proc runes for sure
+Teb47f022234d: Sentinel
+T68498e847020: Sentries fire faster and proc runes more often
+T932906fb6411: Melee rune
+T2772083de36e: Ranged rune
+T1024661e42cc: Magic rune
+T0af45f237a06: Summon rune
+T6896e2a7fd6f: "{0}% chance a hit applies Ichor (lower defense)"
+T3e6942d8ea03: "{0}% chance a hit applies Cursed Inferno"
+Tbbf009b859f3: Shots bounce to {0} more foe(s) ({1}% damage per bounce)
+T7eb40fd874a1: Shots pierce {0} more foe(s)
+Tb1219234fa83: +{0}% damage for {1}s after you are hurt
+T78360d2d41d6: +{0}% swing size
+T713ba7b6e140: "{0}% chance a cast repeats at 50% damage"
+T6e84a096cbc0: Kills refund {0}% of the spell's mana cost (at least {1} mana)
+T9920d1dd226b: Minions deal +{0:0.#}% damage per minion slot in use (up to +{1}%)
+T7e389511301c: A whip hit makes your minions' next {0} hit(s) on that foe proc runes for sure
+Tae3bebbb1e43: Sentries act {0}% faster; their hits proc runes as often as a split shot
+T8030dd68fe70: Thermal Shock (Ember + Frost): a burning, frostburnt foe takes a burst of bonus damage
+Tdabab18241fa: Hive + Venom: bees inflict Venom
+Tc98b9dd8ea46: Storm + Frost: lightning leaps further between frostburnt foes
+T276098f364f4: Splitting: split shots carry the other runes at half the proc chance
+T2ce0d6b89e05: Heart of the Wall
+T149f72019a93: They say the Wall of Flesh keeps its heart for those who come the whole way down at their worst. Choose {0} at the Gate, start on floor 1, and slay the Wall on floor 3 without going home. Reward: a Demon Heart from its hoard (one extra accessory slot for the heir who eats it, lost on death), with Legendary runes besides. Every later {0} descent from floor 1 that slays the Wall leaves another Demon Heart.
+T014363958254: The Prism Torch (Colosseum torch 4 of 5)
+Td84f05511aec: This torch belongs somewhere in the Depths.
+T0842a1c1d2ae: It won't light here. It wants the Forgotten Halls, on a {0} descent.
+Te76b09b2c714: It won't light here. It wants the white cave (the Marble Cave).
+T04024879c42e: Clear the cave first.
+T1bc67ed6ad37: The way is already open.
+Tbfb672e61600: That torch already burns here.
+Te1a7035a6d4d: The torches only take if you carry the whole set: all five Colosseum torches.
+T1b569f63dd3f: Stand on firm ground to set it down.
+Tc9c480451f6e: All five torches burn in the white cave. Its rifts hum, as if a blast might wake them...
+T642c055f7e8f: A Colosseum torch burns in the white cave ({0} of 5).
+Tc5c94b25bd0e: The blast shakes the white cave. The torches flare and burn out... and a portal opens onto sand and marble.
+T4579adeac175: Sand underfoot, marble all around. The Colosseum's gates grind open...
+T06a7c3071ba5: The Colosseum's gates close on an empty arena. The portal waits.
+T0f66af723068: Wave {0} falls. The crowd that isn't there roars. The next wave is stronger...
+Tf6eb1cbe2dd4: The last Paladin steps onto the sand, every champion's mark upon it!
+T2239181b06a4: Wave {0}: {1} Paladin champions, {2} {^2:mark;marks} each!
+Ta09258a0d5de: The Colosseum falls silent. A Paladin's Hammer lies on the sand, and beside it a rune that barks: Dogmere! The way back waits at the west end.
+T879c0b8e9e80: a rare Hoplite drop on floor 1
+T0e0609d8ebfa: sold by the Peddler on floor 2
+T2ae0cb6bb0bb: a rare reward for clearing a room on floor 3
+T34657ad262f5: a reward for some floor 4 quests
+T438e0319c93f: dropped by the Golem on floor 5
+T61700eacec93: Colosseum torch {0} of 5 ({1}).
+Tf37c255b96ff: A Paladin's Hammer is said to wait behind the white cave of the Forgotten Halls, for a {0} descent that lights all five torches there and wakes its rifts with a blast.
+T750568604014: Demon Heart slot: this heir's extra accessory
+T7b27229c9d5b: The Demon Heart beats with yours. {0} has an extra accessory slot (for this heir only).
+T44d33192d9b0: This heir already carries a Demon Heart's slot.
+T67f74126c98e: Right-click to eat: one extra accessory slot for this heir. Lost on death, like everything else.
+T086d621687b3: "{0} ({1})"
+Taa67ce51f7c9: "{0} Sigil"
+T5f1ce51cc3ff: A relic setting. At the Smith's Armoury (Relics), set a rune or a Sigil into it to make a Relic
+T3c73ce35891c: Found in guardian hoards
+T3846395ff17d: Lends its rune to whichever weapon you use, at half potency. Only one Rune Charm works at a time
+T39633879d976: When you are hurt, your heart spits embers: nearby foes ignite and fireballs fly at them
+Tda98a8839330: Every 10th magic shot also fires a rainbow beam
+T5be363954274: Whip tags spread to foes near the tagged one
+T8ed341daf996: Ranged hits on a foe you have hit 5 times in a row deal +15% damage
+T4b610056a80f: Using your ability refunds 20% of its charge
+T5aa90c4bc4b0: a weapon rune (its rune and rarity carry over)
+T70f2ba776ca7: a Summon Sigil
+T033facf83ab7: a Ranged Sigil
+Tda688a17310d: an Epic or Legendary Sigil
+Te6f92eb70c26: found in the Cinder Keep guardian's hoard
+Td3195e2edd2a: found in the Prism Spire guardian's hoard
+T4f54c555d3cc: Relic
+T39f7ad25e10a: Only works in a Terralayer world
+Ta96f22018317: "{0} ({1} {2})"
+T446950769922: "  {0} Rune at half potency: {1}"
+T15f3c1490aba: "{0} {1}"
+Tc5c47a06a939: You carry no Legendary capstone to set it in.
+T3446670c8047: That Signature socket already holds {0}.
+Taa2b56cae25b: Signature: {0}
+Tead192bf3b82: Unique rune
+Tb6ace93b1df3: Only fits a Legendary capstone's Signature socket. Right-click with a capstone in your pack to set it
+T8c0b50d6cd8d: Relics
+Tf903b5ec2a78: Capstone
+T3265264a736d: RELICS
+Tcbc717fce63e: STAGE-5 WEAPONS
+T06223ebdd027: Trinket + {0}
+T5fe6db61e468: The Ashen Heart and the Prism Lens can't be made: they lie in the Cinder Keep and Prism Spire guardians' hoards.
+T326cccefd103: Weapon rune
+T9789c878e7cb: Nothing in your pack fits: it needs {0}.
+Tfbf18590cba8: SET RELIC
+T8f7714c7f20a: Relic made: {0}!
+T7090d35008a8: -> {0}
+T8fda71b9bb31: True Excalibur, Terra Blade and the Horseman's Blade at +10, and a Meowmere
+T210c3205447f: You carry no stage-5 weapon of a class with a capstone. Evolve a weapon to its line's last stage and refine it to +10.
+Ta20fd65f38f8: Legendary {0} Sigil
+Tb7909531a607: No Legendary {0} Sigil in your pack. Merge Epic ones at the Runeforge, or find one in the Sunken Temple guardian's hoard.
+T4c7a96321349: FORGE THE ZENITH
+Te625a103ef6d: FORGE CAPSTONE
+T47508f7b6c87: "[c/E6D2B4:the four weapons become one]"
+T8d58458f6385: "{0} forges the Legendary {1}!"
+T3f4d227bf8d2: Lends a {0} {1} Rune at half potency. The rune is set for good.
+T7a3d2a86be43: The Trinket and what you set in it are used up.
+T0535f9de683e: Every blade you carried this far, made one. The Meowmere's runes and Signature carry over.
+T3bbfac01e38a: Choose a weapon from the list.
+T5152b4e7fd80: Legendary {0}
+T0fabd64c228e: Ready.
+Tfe91049202b2: Not yet: {0}.
+Tdb4db62d7e91: Runes and mastery carry over, refinement resets to +0, and it gains a Signature socket for a unique rune.
+Tbde72452b14d: Needs a Legendary {0} Sigil, {1} of each floor's material and {2}.

@@ -33,6 +33,17 @@ namespace Terralayer.Common.Net
 		NeedTiles,      // client -> server (1.3.4.1): x, y. Send me the tiles where I just teleported
 		TilesReady,     // server -> client (1.3.4.1): they're sent (and arrive before this)
 		ExchangePurge,  // client -> server (1.3.5): keepFrom, character id. My heirs before this generation are gone; clear their Exchange Chest deposits
+		TrialsEvent,    // client -> server (1.4): kind, arg. Something only the attacker saw (a Frost rune on the Eye)
+	}
+
+	/// <summary>1.4: what a <see cref="PacketType.TrialsEvent"/> reports.</summary>
+	public enum TrialsEvent : byte
+	{
+		FrostEye, // arg: the Eye of Cthulhu's NPC index. A Frost rune struck it
+		ColosseumBomb, // arg: y * 9000 + x, the tile a bomb went off at (see Colosseum)
+		Spent,    // arg: NPC index. A kamikaze (champion bee, Master probe) spent itself on me
+		PlantTorch, // arg: ((y * 9000) + x) * 8 + torch kind. A Colosseum torch planted at tile (x, y)
+		EnterColosseum, // arg: unused. Let me through the Colosseum's portal (the reply is a teleport)
 	}
 
 	/// <summary>1.3.4.1: quest progress shared by everyone on a descent (see QuestPlayer.OnSharedEvent).</summary>
@@ -48,7 +59,13 @@ namespace Terralayer.Common.Net
 		TogglePin,
 		SetMaxFloor,
 		BuildAll,
-		ToggleAllBosses
+		ToggleAllBosses,
+		// 1.4 test commands (/tl colosseum, /tl marble clear, /tl bluefire): append only.
+		ColosseumOpen,  // arg: room id
+		ColosseumSkip,
+		ColosseumReset,
+		ClearRoom,      // arg: room id
+		Bluefire
 	}
 
 	public static class TerralayerNet
@@ -140,6 +157,38 @@ namespace Terralayer.Common.Net
 					if (string.IsNullOrEmpty(sender.CharacterId))
 						sender.CharacterId = id;
 					ExchangeChest.Purge(sender.CharacterId, keepFrom);
+					break;
+				}
+
+				case PacketType.TrialsEvent: {
+					var kind = (TrialsEvent)reader.ReadByte();
+					int arg = reader.ReadInt32();
+					if (Main.netMode != NetmodeID.Server)
+						break;
+					if (kind == TrialsEvent.FrostEye && arg >= 0 && arg < Main.maxNPCs)
+						MasterGuardian.FrostTouch(Main.npc[arg]);
+					else if (kind == TrialsEvent.ColosseumBomb)
+						Secrets.Colosseum.Instance.Bomb(new Vector2(arg % 9000 * 16 + 8, arg / 9000 * 16 + 8));
+					else if (kind == TrialsEvent.PlantTorch && arg >= 0) {
+						int tile = arg / 8;
+						Secrets.Colosseum.Instance.Plant((Content.Items.TorchKind)(arg % 8), new Point(tile % 9000, tile / 9000));
+					}
+					else if (kind == TrialsEvent.EnterColosseum && Secrets.Colosseum.PortalIn(DepthsSystem.Instance.RoomOf(Main.player[whoAmI]))) {
+						Vector2 pos = Secrets.Colosseum.Instance.Enter(Main.player[whoAmI]);
+						PushTiles(whoAmI, pos);
+						ModPacket reply = Mod.GetPacket();
+						reply.Write((byte)PacketType.MoonArrive); // just a teleport
+						reply.Write(pos.X);
+						reply.Write(pos.Y);
+						reply.Send(whoAmI);
+					}
+					else if (kind == TrialsEvent.Spent && arg >= 0 && arg < Main.maxNPCs && Main.npc[arg].active) {
+						NPC n = Main.npc[arg];
+						if (n.type == NPCID.Probe)
+							MasterGuardian.SpendProbe(n);
+						else
+							DepthsNPC.SpendOnServer(n);
+					}
 					break;
 				}
 
@@ -249,6 +298,15 @@ namespace Terralayer.Common.Net
 			p.Write((byte)PacketType.ExchangePurge);
 			p.Write(keepFrom);
 			p.Write(characterId ?? "");
+			p.Send();
+		}
+
+		public static void SendTrialsEvent(TrialsEvent kind, int arg)
+		{
+			ModPacket p = Mod.GetPacket();
+			p.Write((byte)PacketType.TrialsEvent);
+			p.Write((byte)kind);
+			p.Write(arg);
 			p.Send();
 		}
 

@@ -108,7 +108,7 @@ namespace Terralayer.Common.Depths
 			}
 			float strength = Depths.DepthsSystem.Instance.DifficultyStrength;
 			if (g.Champion) {
-				FromChampion = true;
+				FromChampion = !g.Gladiator; // 1.4: a Colosseum Paladin's hammer takes the boss share, like its touch
 				return;
 			}
 			if (g.Guardian && strength > 1f) {

@@ -42,6 +42,35 @@ namespace Terralayer.Common.Depths
 		public bool Mimic;
 		public bool Trial;
 		public ChampionAffix Affix;
+		/// <summary>1.4: more affixes stacked on top of <see cref="Affix"/> (bit per affix): the Colosseum's Paladins.</summary>
+		public byte Affixes;
+		/// <summary>1.4: a Paladin of the Colosseum. Never despawns; the Colosseum removes them itself.</summary>
+		public bool Gladiator;
+
+		/// <summary>Does this champion carry the affix (as its own or stacked)?</summary>
+		public bool Has(ChampionAffix a) => Champion && (Affix == a || (Affixes & (1 << (int)a)) != 0);
+
+		/// <summary>Every affix this champion carries, its own first.</summary>
+		public IEnumerable<ChampionAffix> AllAffixes()
+		{
+			if (!Champion)
+				yield break;
+			yield return Affix;
+			for (int i = 0; i < (int)ChampionAffix.Count; i++)
+				if (i != (int)Affix && (Affixes & (1 << i)) != 0)
+					yield return (ChampionAffix)i;
+		}
+
+		/// <summary>The aura colour: a stacked champion cycles through its affixes' colours.</summary>
+		public Color AuraColor()
+		{
+			if (Affixes == 0)
+				return AffixColor(Affix);
+			var all = new List<ChampionAffix>(AllAffixes());
+			float t = Main.GlobalTimeWrappedHourly * 1.5f % all.Count;
+			int i = (int)t;
+			return Color.Lerp(AffixColor(all[i]), AffixColor(all[(i + 1) % all.Count]), t - i);
+		}
 		/// <summary>Secret quests: a pirate of the siege; the rare Hallowed Mimic that carries the Key of Light.</summary>
 		public bool Pirate;
 		public bool HallowedMimic;
@@ -140,6 +169,8 @@ namespace Terralayer.Common.Depths
 			g.Mimic = old.Mimic;
 			g.Trial = old.Trial;
 			g.Affix = old.Affix;
+			g.Affixes = old.Affixes;
+			g.Gladiator = old.Gladiator;
 			g.Pirate = old.Pirate;
 			g.HallowedMimic = old.HallowedMimic;
 			g.SpawnValue = old.SpawnValue;
@@ -204,7 +235,7 @@ namespace Terralayer.Common.Depths
 				return true;
 			if (CourtPhase > 0)
 				return !Secrets.EmpressCourt.Instance.Active; // the Court removes her itself
-			if (FromDepths && !Guardian)
+			if (FromDepths && !Guardian || Gladiator)
 				return false;
 			if (npc.type == NPCID.DukeFishron)
 				return !Secrets.SecretEvents.SomeoneAtSea();
@@ -248,7 +279,7 @@ namespace Terralayer.Common.Depths
 			if (Kamikaze(npc))
 				typeName = Loc.T("{0} Kamikaze {1}", AffixName(Affix), typeName);
 			else if (Champion)
-				typeName = Loc.T("{0} Champion {1}", AffixName(Affix), typeName);
+				typeName = Loc.T("{0} Champion {1}", string.Join(" ", System.Linq.Enumerable.Select(AllAffixes(), AffixName)), typeName);
 		}
 
 		/// <summary>1.3.3: no champion can be hurt by other NPCs (vanilla bees sting everything they touch). Its prize is yours to win.</summary>
@@ -280,7 +311,7 @@ namespace Terralayer.Common.Depths
 			if (!Champion || !Main.rand.NextBool(2))
 				return;
 			Vector2 at = npc.Center + Main.rand.NextVector2CircularEdge(npc.width * 0.7f, npc.height * 0.6f);
-			Dust d = Dust.NewDustPerfect(at, DustID.RainbowMk2, new Vector2(0f, -Main.rand.NextFloat(0.6f, 1.6f)), 0, AffixColor(Affix), 1.1f);
+			Dust d = Dust.NewDustPerfect(at, DustID.RainbowMk2, new Vector2(0f, -Main.rand.NextFloat(0.6f, 1.6f)), 0, AuraColor(), 1.1f);
 			d.noGravity = true;
 			d.fadeIn = 0.5f;
 		}
@@ -291,7 +322,7 @@ namespace Terralayer.Common.Depths
 			if (!Champion)
 				return true;
 			Texture2D glow = UI.GenTextures.Glow;
-			Color c = AffixColor(Affix);
+			Color c = AuraColor();
 			float pulse = 0.75f + 0.25f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 4f + npc.whoAmI);
 			float size = Math.Max(npc.width, npc.height) * 2.6f / glow.Width;
 			Vector2 at = npc.Center - screenPos + new Vector2(0f, npc.gfxOffY);
@@ -308,7 +339,7 @@ namespace Terralayer.Common.Depths
 				modifiers.HideCombatText();
 				modifiers.DisableKnockback();
 			}
-			if (Champion && Affix == ChampionAffix.Armored)
+			if (Has(ChampionAffix.Armored))
 				modifiers.FinalDamage *= 0.8f;
 		}
 
@@ -318,7 +349,7 @@ namespace Terralayer.Common.Depths
 				Detonate(npc);
 				return;
 			}
-			if (!Champion || Affix != ChampionAffix.Vampiric || Main.netMode == NetmodeID.MultiplayerClient)
+			if (!Has(ChampionAffix.Vampiric) || Main.netMode == NetmodeID.MultiplayerClient)
 				return;
 			int heal = Math.Max(1, npc.lifeMax / 12);
 			npc.life = Math.Min(npc.lifeMax, npc.life + heal);
@@ -338,12 +369,27 @@ namespace Terralayer.Common.Depths
 					d.velocity = Main.rand.NextVector2Circular(5f, 5f);
 					d.noGravity = true;
 				}
-			if (Main.netMode == NetmodeID.MultiplayerClient)
+			// 1.4 fix: stings land on the stung player's machine, so in multiplayer the server never heard of it and
+			// the bee lived on. Now that client tells the server.
+			if (Main.netMode == NetmodeID.MultiplayerClient) {
+				Net.TerralayerNet.SendTrialsEvent(Net.TrialsEvent.Spent, npc.whoAmI);
 				return;
+			}
 			npc.life = 0;
 			npc.active = false;
 			if (Main.netMode == NetmodeID.Server)
 				NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
+		}
+
+		/// <summary>The server's half of a kamikaze bee's sting, reported by the client it stung.</summary>
+		public static void SpendOnServer(NPC npc)
+		{
+			if (!npc.TryGetGlobalNPC(out DepthsNPC g) || !g.Kamikaze(npc) || g.Spent)
+				return;
+			g.Spent = true;
+			npc.life = 0;
+			npc.active = false;
+			NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
 		}
 
 		private int stuckTicks;
@@ -539,7 +585,7 @@ namespace Terralayer.Common.Depths
 				npc.ai[1] = 0;
 				npc.netUpdate = true;
 			}
-			if (!Champion || Affix != ChampionAffix.Regenerating || Main.netMode == NetmodeID.MultiplayerClient)
+			if (!Has(ChampionAffix.Regenerating) || Main.netMode == NetmodeID.MultiplayerClient)
 				return;
 			if (npc.life < npc.lifeMax && (Main.GameUpdateCount + npc.whoAmI) % 60 == 0) {
 				int heal = Math.Max(1, npc.lifeMax / 240);
@@ -552,8 +598,10 @@ namespace Terralayer.Common.Depths
 		public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
 		{
 			bitWriter.WriteBit(Champion);
-			if (Champion)
+			if (Champion) {
 				binaryWriter.Write((byte)Affix);
+				binaryWriter.Write(Affixes);
+			}
 		}
 
 		public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -563,8 +611,15 @@ namespace Terralayer.Common.Depths
 				return;
 			Champion = true;
 			Affix = (ChampionAffix)binaryReader.ReadByte();
+			Affixes = binaryReader.ReadByte();
 			Grow(npc, ChampionScale);
 		}
+
+		/// <summary>1.4: Midas + Fortune's chance per gilded kill to drop Refinement Shards.</summary>
+		public const double MidasShardChance = 0.35;
+
+		/// <summary>1.4: a Hoplite's chance to drop the floor-1 Colosseum torch.</summary>
+		public const double HopliteTorchChance = 0.04;
 
 		public override void OnKill(NPC npc)
 		{
@@ -592,6 +647,9 @@ namespace Terralayer.Common.Depths
 			// 1.3.6: Duke Fishron alone carries the secret Tide Sigil.
 			if (npc.type == NPCID.DukeFishron)
 				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, Content.Items.SigilItem.Create(SigilKind.Tide, RarityDefs.Roll(1)));
+			// 1.4: the Colosseum's floor-5 torch comes from the Golem guardian.
+			if (Guardian && npc.type == NPCID.Golem)
+				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, Content.Items.ColosseumTorch.TypeFor(Content.Items.TorchKind.Temple));
 			if (HallowedMimic) {
 				Item.NewItem(new EntitySource_Misc("TerralayerSecret"), npc.Hitbox, ItemID.LightKey);
 				Net.Chat.Announce(Loc.T("The Hallowed Mimic drops a Key of Light. Something, somewhere, is waiting to be unlocked..."), new Color(255, 180, 255));
@@ -617,7 +675,7 @@ namespace Terralayer.Common.Depths
 
 			var rng = new Random(Main.rand.Next());
 			var source = new EntitySource_Misc("Terralayer");
-			if (Champion)
+			if (Champion && !Gladiator)
 				Item.NewItem(source, npc.Hitbox, Trial ? Loot.RollWeapon(Floor, cls, 2, rng) : Loot.RollMain(Floor, cls, 1, rng, 0.5, 0.25));
 			// 1.3.6: the floor's material: 10% from an enemy, 2-3 from a champion.
 			if (FromDepths && !Guardian && Floor >= 1) {
@@ -625,6 +683,12 @@ namespace Terralayer.Common.Depths
 				if (mats > 0)
 					Item.NewItem(source, npc.Hitbox, Content.Items.FloorMaterial.Create(Floor, mats));
 			}
+			// 1.4 secret synergy, Midas + Fortune: a gilded foe slain by an heir wearing a Fortune rune may drop shards.
+			if (FromDepths && npc.HasBuff(BuffID.Midas) && npc.lastInteraction is >= 0 and < Main.maxPlayers && Main.player[npc.lastInteraction].active
+				&& Main.player[npc.lastInteraction].GetModPlayer<LegacyPlayer>().FortuneWorn && rng.NextDouble() < MidasShardChance)
+				Item.NewItem(source, npc.Hitbox, Loot.Shards(Champion || Guardian ? 3 : 1));
+			if (FromDepths && npc.type == NPCID.GreekSkeleton && rng.NextDouble() < HopliteTorchChance)
+				Item.NewItem(source, npc.Hitbox, Content.Items.ColosseumTorch.TypeFor(Content.Items.TorchKind.Halls));
 			if (Kamikaze(npc) && !Spent && rng.NextDouble() < FlowerCrownChance)
 				Item.NewItem(source, npc.Hitbox, ItemID.GarlandHat);
 			if (FromDepths)
