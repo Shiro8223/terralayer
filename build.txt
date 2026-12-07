@@ -1,5 +1,5 @@
 displayName = Terralayer
 author = Elven
-version = 1.3.4.1
+version = 1.3.5
 side = Both
 buildIgnore = *.md, *.py, *.ps1, *.sh, *.bat, *.log, *.psd, *.ase, *.aseprite, devlog\*, tools\*, .gitignore, .gitattributes, .git\*, .github\*, .claude\*, .vs\*, .vscode\*, .idea\*, *.csproj, *.sln, *.user, obj\*, bin\*

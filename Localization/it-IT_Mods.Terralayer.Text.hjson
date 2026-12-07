@@ -479,7 +479,6 @@ Tb5da0d24aea0: I colpi indorano i nemici: lasciano più oro
 Td275e1c0f8be: Terremoto
 Tf597f82eeee5: Ogni 4° colpo esplode
 T9d1e0ad9dd28: Gli attacchi scagliano una falce demoniaca ({0}% danni)
-T65c4fe797bc1: Spara {0} proiettile/i extra ({1}% danni)
 T4508cff20e2e: Incendia i nemici; {0}% di probabilità di una palla di fuoco
 T162cc943d8f9: Congela e rallenta i nemici; {0}% di probabilità di un dardo di ghiaccio
 T21e37ebb1210: "{0}% di probabilità di propagarsi a {1} nemici"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Tre benefici casuali per questa discesa.
 T48d395e4fcc7: La tua {0} guadagna un livello di affinamento completo.
 Td06d4ee29f28: Un'arma di uno stadio più profondo: {0}.
 Tb44cd9ded716: La tua {0} evolve subito in {1} (l'affinamento torna a +0; rarità e rune restano).
-T81b422005fcc: La tua {0} guadagna due livelli di affinamento.
 Tef2bf99322bc: Cinque benefici casuali per questa discesa.
 T0fe43ec1aacf: Una runa leggendaria.
 T53cad3602589: "{0} (piano {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Ogni livello di affinamento costa più schegge del precedente
 T5dfd90f40534: Probabilità di incisione: {0}  (un fallimento frantuma la runa)
 Tf84cee6fe708: In negozio: {0}
 Tf02ba6ee31d9: Incidila alla forgia runica della tenuta (costa oro)
-T63d5320c6148: Conservata se torni a casa vivo; persa se muori
-T4d8eb74c1d2a: Porta 3 rune identiche per fonderle in una rarità superiore (mantiene la probabilità migliore, +6%)
 Te6f94846717e: Runa per armature:
 T18bb6fcc1ed4: Incidila su un'armatura in una forgia runica (costa oro)
 Tea9cebfd42b9: Clic destro per aprire: una runa casuale, per armi o armature, di qualsiasi rarità e probabilità
@@ -946,7 +942,6 @@ T63a69a41dd51: Non vendo armi. Quelle buone si trovano, si fondono e si guadagna
 Td016232d6dd0: Forgia
 T4a7c75cc174d: Le mie scorte viaggiano coi fili: sei rune, mai le stesse due volte. Torna dopo la tua prossima discesa e sarà tutto cambiato.
 T834ef3c6bf52: Ti senti fortunato? Un sacchetto sigillato contiene una runa. Potrebbe essere un rottame comune, o una leggenda con probabilità perfetta.
-Tfc44e485de3c: Porta tre rune dello stesso tipo e rarità e si fonderanno in qualcosa di più raro e più stabile: la runa fusa mantiene la probabilità migliore delle tre.
 T5f24e3fe97e9: Negozio
 T61cf07ca9985: Pozioni, bende e una bella ramanzina. Le prime due si pagano.
 T9e612b1496c3: Grazie al Kit da campo preparo pozioni per ogni erede, gratis. Prego.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Clic destro di nuovo per tornare a casa con il bottino
 Tb11aafcbf910: 1 per runa, ne hai {0}
 Teccf537b7cec: Slegare estrae le rune dal recipiente a caso: una scheggia di via per ogni runa.
 T759d6fef85b9: Slegare estrae {0} {^0:runa;rune} a caso e costa {0} {^0:scheggia di via;schegge di via}. Ne hai {1}.
+Tdee603061271: " I guardiani combattono con i loro attacchi della modalità Maestro."
+T6f2640702582: Distanza
+Tbf0baf87ac8c: Magia
+Teba84af2d5da: Evocazione
+Tfc2e510485db: Mischia
+T87664f3e5617: "  {0} rune di tipo {1} insieme: {2}"
+Tc7b038489eb8: Spara {0} proiettile/i extra ({1}% danni ciascuno); le armi da mischia il cui fendente non può dividersi lanciano invece un raggio di spada
+T5eb308b90453: La tua {0} evolve subito (l'affinamento torna a +0; rarità e rune restano).
+Tee3e2e94a880: Il caveau runico è pieno ({0}/{1}). Il nodo Caveau runico dell'albero delle abilità di famiglia fa spazio.
+Tbcecbb76c843: Non c'è spazio nell'inventario.
+T32eb95768d01: La cassaforte di famiglia ora custodisce solo denaro. Trasferimento nel nuovo caveau runico della forgia runica: {0} {^0:runa;rune}. Lì le rune sopravvivono a ogni erede.
+T2477aa91e773: Il baule degli scambi: lascia qui oggetti che un altro giocatore potrà prendere. Ciò che lascia il tuo erede va perso se muore o si ritira prima che qualcuno lo prenda. Monete, oggetti estetici e tinture sono sempre al sicuro.
+T28144eed07fd: Pozione pronta
+Teffee4b91c25: Baule degli scambi
+T98e96a3e4994: Ciò che il tuo erede ha lasciato nel baule degli scambi se n'è andato con lui.
+Tdf4c35100b13: Lasciato qui da {0}. Va perso se il suo erede muore prima che qualcuno lo prenda.
+Td78456480da9: Lasciato qui da {0}.
+T14ce331f3a91: Caveau runico
+T59d8a7edc0d4: +6 di capienza del caveau runico per livello (all'inizio ne contiene 10). Le rune nel caveau, alla forgia runica, sopravvivono a ogni erede
+T934826e2c366: Conservata se torni a casa vivo; persa se muori. Il caveau runico della forgia runica la conserva dopo qualsiasi morte
+T65e7fe6a92a8: Clic destro mentre porti 3 rune identiche per fonderle in una rarità superiore (mantiene la probabilità migliore, +6%)
+T5233199d16b4: Tre rune di un tipo e di una rarità si fondono in qualcosa di più raro, e più saldo, quando lo vuoi tu: clic destro su una. La runa fusa mantiene la probabilità migliore delle tre.
+T7ff963d628ca: Due rune dello stesso tipo su un'arma ora agiscono insieme. Due fuochi bruciano più di uno.
+T0b88e9d94740: Il caveau runico vicino alla forgia conserva le rune dopo qualsiasi morte. La cassaforte? Solo denaro, di questi tempi.
+Tc9b9342e9870: RUNE CHE PORTI
+T9dcd12097f71: CAVEAU RUNICO
+T49e066d5cb89: Caveau runico: solo a casa
+Tc7a6f4f69aa7: Torna alla forgia
+T7e54dd2ee544: Caveau runico ({0}/{1})
+Ta21bc84a58ce: "{0}% di probabilità  |  clic per riporre"
+T2a265e9d6315: Clic per riporre
+T7b9cf11caecf: Non porti rune.
+Te8ea933c8736: "{0}% di probabilità  |  clic per prendere"
+T316170d28767: Clic per prendere
+T5a6e702fcd09: Il caveau è vuoto. Clicca su una runa che porti per riporla qui.
+T5631a8bfb387: Le rune qui sopravvivono alla morte di ogni erede, come le monete nella cassaforte.
+Tc931f4e42809: Clicca su una runa che porti per riporla, su una riposta per riprenderla.
+Tb27132a88d1c: Oltre la capienza (rune spostate dalla vecchia cassaforte): prendine alcune prima di riporne altre.
+Tc77cb25709b3: Il nodo Caveau runico dell'albero delle abilità di famiglia aggiunge {0} posti per livello.

@@ -479,7 +479,6 @@ Tb5da0d24aea0: Los golpes doran a los enemigos: sueltan más oro
 Td275e1c0f8be: Temblor
 Tf597f82eeee5: Cada 4.º golpe estalla en una explosión
 T9d1e0ad9dd28: Los ataques lanzan una guadaña demoníaca ({0} % de daño)
-T65c4fe797bc1: Dispara {0} proyectil(es) extra ({1} % de daño)
 T4508cff20e2e: Prende fuego a los enemigos; {0} % de prob. de lanzar una bola de fuego
 T162cc943d8f9: Congela y ralentiza a los enemigos; {0} % de prob. de un rayo de hielo
 T21e37ebb1210: "{0} % de prob. de encadenar a {1} enemigos"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Tres bendiciones aleatorias para este descenso.
 T48d395e4fcc7: Tu {0} gana un nivel completo de refinamiento.
 Td06d4ee29f28: Un arma de una etapa más profunda: {0}.
 Tb44cd9ded716: Tu {0} evoluciona ahora mismo a {1} (el refinamiento vuelve a +0; la rareza y las runas se mantienen).
-T81b422005fcc: Tu {0} gana dos niveles de refinamiento.
 Tef2bf99322bc: Cinco bendiciones aleatorias para este descenso.
 T0fe43ec1aacf: Una runa legendaria.
 T53cad3602589: "{0} (piso {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Cada nivel de refinamiento cuesta más fragmentos que el anterior
 T5dfd90f40534: Probabilidad de inscripción: {0}  (un fallo hace añicos la runa)
 Tf84cee6fe708: En existencia: {0}
 Tf02ba6ee31d9: Inscríbela en la forja rúnica de la hacienda (cuesta oro)
-T63d5320c6148: Se conserva si vuelves a casa con vida; se pierde si mueres
-T4d8eb74c1d2a: Lleva 3 runas idénticas para fusionarlas en una rareza superior (conserva la mejor probabilidad, +6 %)
 Te6f94846717e: Runa de armadura:
 T18bb6fcc1ed4: Inscríbela en una armadura en una forja rúnica (cuesta oro)
 Tea9cebfd42b9: Clic derecho para abrir: una runa aleatoria, de arma o armadura, de cualquier rareza y probabilidad
@@ -946,7 +942,6 @@ T63a69a41dd51: No vendo armas. Las buenas se encuentran, se fusionan y se ganan.
 Td016232d6dd0: Forja
 T4a7c75cc174d: Mis existencias viajan con los hilos: seis runas, nunca las mismas dos veces. Vuelve tras tu próximo descenso y todo habrá cambiado.
 T834ef3c6bf52: ¿Te sientes con suerte? Una bolsa sellada contiene una runa. Puede ser un retal común o una leyenda con probabilidad perfecta.
-Tfc44e485de3c: Lleva tres runas de un mismo tipo y rareza y se fusionarán en algo más raro y más estable: la runa fusionada conserva la mejor probabilidad de las tres.
 T5f24e3fe97e9: Tienda
 T61cf07ca9985: Pociones, vendas y un buen sermón. Las dos primeras cuestan dinero.
 T9e612b1496c3: Gracias a la mejora Kit de campaña, preparo pociones para cada heredero, gratis. De nada.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Haz clic derecho otra vez para volver a casa con tu botín
 Tb11aafcbf910: 1 por runa, tienes {0}
 Teccf537b7cec: Desligar extrae runas del recipiente al azar: un fragmento de senda por cada runa.
 T759d6fef85b9: Desligar extrae {0} {^0:runa;runas} al azar y cuesta {0} {^0:fragmento de senda;fragmentos de senda}. Tienes {1}.
+Tdee603061271: " Los guardianes luchan con sus ataques del modo Maestro."
+T6f2640702582: A distancia
+Tbf0baf87ac8c: Magia
+Teba84af2d5da: Invocación
+Tfc2e510485db: Cuerpo a cuerpo
+T87664f3e5617: "  {0} runas de {1} juntas: {2}"
+Tc7b038489eb8: Dispara {0} proyectil(es) extra ({1} % de daño cada uno); las armas cuerpo a cuerpo cuyo golpe no puede dividirse lanzan un haz de espada en su lugar
+T5eb308b90453: Tu {0} evoluciona ahora mismo (el refinamiento vuelve a +0; la rareza y las runas se mantienen).
+Tee3e2e94a880: La bóveda rúnica está llena ({0}/{1}). El nodo Bóveda rúnica del árbol de habilidades familiar hace sitio.
+Tbcecbb76c843: No hay sitio en tu inventario.
+T32eb95768d01: La caja fuerte familiar ahora solo guarda dinero. Trasladado a la nueva bóveda rúnica de la forja rúnica: {0} {^0:runa;runas}. Allí las runas sobreviven a todo heredero.
+T2477aa91e773: El cofre de intercambio: deja aquí objetos para que otro jugador los tome. Lo que deje tu heredero se pierde si muere o se retira antes de que alguien lo tome. Las monedas, los objetos de aspecto y los tintes siempre están a salvo.
+T28144eed07fd: Poción lista
+Teffee4b91c25: Cofre de intercambio
+T98e96a3e4994: Lo que tu heredero dejó en el cofre de intercambio se ha ido con él.
+Tdf4c35100b13: Dejado aquí por {0}. Se pierde si su heredero muere antes de que alguien lo tome.
+Td78456480da9: Dejado aquí por {0}.
+T14ce331f3a91: Bóveda rúnica
+T59d8a7edc0d4: +6 de capacidad de la bóveda rúnica por nivel (al principio guarda 10). Las runas de la bóveda, en la forja rúnica, sobreviven a todo heredero
+T934826e2c366: Se conserva si vuelves a casa con vida; se pierde si mueres. La bóveda rúnica de la forja rúnica la conserva tras cualquier muerte
+T65e7fe6a92a8: Haz clic derecho llevando 3 runas idénticas para fusionarlas en una rareza superior (conserva la mejor probabilidad, +6 %)
+T5233199d16b4: Tres runas de un tipo y una rareza se funden en algo más raro y más firme cuando tú lo quieras: haz clic derecho en una. La runa fusionada conserva la mejor probabilidad de las tres.
+T7ff963d628ca: Dos runas del mismo tipo en un arma ahora obran juntas. Dos fuegos arden más que uno.
+T0b88e9d94740: La bóveda rúnica junto a la forja guarda las runas tras cualquier muerte. ¿La caja fuerte? Hoy en día, solo dinero.
+Tc9b9342e9870: RUNAS QUE LLEVAS
+T9dcd12097f71: BÓVEDA RÚNICA
+T49e066d5cb89: Bóveda rúnica: solo en casa
+Tc7a6f4f69aa7: Volver a la forja
+T7e54dd2ee544: Bóveda rúnica ({0}/{1})
+Ta21bc84a58ce: "{0} % de probabilidad  |  clic para guardar"
+T2a265e9d6315: Clic para guardar
+T7b9cf11caecf: No llevas runas.
+Te8ea933c8736: "{0} % de probabilidad  |  clic para sacar"
+T316170d28767: Clic para sacar
+T5a6e702fcd09: La bóveda está vacía. Haz clic en una runa que lleves para guardarla aquí.
+T5631a8bfb387: Las runas de aquí sobreviven a la muerte de todo heredero, como las monedas de la caja fuerte.
+Tc931f4e42809: Haz clic en una runa que lleves para guardarla, o en una guardada para recuperarla.
+Tb27132a88d1c: Por encima de la capacidad (runas traídas de la antigua caja fuerte): saca algunas antes de guardar más.
+Tc77cb25709b3: El nodo Bóveda rúnica del árbol de habilidades familiar añade {0} de espacio por nivel.

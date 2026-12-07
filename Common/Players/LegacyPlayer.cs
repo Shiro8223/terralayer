@@ -111,7 +111,7 @@ namespace Terralayer.Common.Players
 		public bool AbilityOn;
 		public float GoldFind = 1f;
 		public float ArmorGoldBonus;
-		public int QuakeCounter;
+		public float QuakeCounter;
 		public bool PendingWipeConfirm;
 		public int PendingEvolutionSlot = -1;
 
@@ -234,6 +234,7 @@ namespace Terralayer.Common.Players
 			tag["roomsExplored"] = RoomsExplored.ToList();
 			tag["kindsSeen"] = KindsSeen.ToList();
 			tag["runeSold"] = RuneStockSold;
+			SaveVault(tag);
 		}
 
 		public override void LoadData(TagCompound tag)
@@ -274,6 +275,7 @@ namespace Terralayer.Common.Players
 			RuneStockSold = Safe(() => tag.GetList<int>("runeSold").ToList(), new List<int>());
 			if (RuneStockSeed == 0)
 				RefreshRuneStock(quiet: true);
+			LoadVault(tag);
 		}
 
 		private T Safe<T>(Func<T> read, T fallback)
@@ -357,6 +359,9 @@ namespace Terralayer.Common.Players
 				return;
 			string id = TerralayerWorld.Instance.WorldId;
 			if (InitializedWorlds.Contains(id)) {
+				MoveSafeRunesToVault(); // 1.3.5: the safe holds money only
+				// 1.3.5: heirs who died or retired while away (another world, a lost packet) lose their Exchange Chest deposits.
+				ExchangeChest.HeirsGone(Player, PendingHeirChoice ? Generation + 1 : Generation);
 				// 1.3.3: arriving without a weapon used to hand out the whole kit again (weapon, armor, potions): a free
 				// kit, fusable and sellable, every time you rejoined. Now it's just the spare weapon (RearmIfEmptyHanded).
 				if (Heir != null && !PendingHeirChoice && !Player.inventory.Any(i => RefinedWeapon.Of(i) != null))
@@ -427,12 +432,14 @@ namespace Terralayer.Common.Players
 			foreach (Item i in Player.miscDyes)
 				if (!Keep(i))
 					i.TurnToAir(fullReset: true);
-			// The safe is the family vault: coins and runes stashed there survive every heir (and vanity and dyes, with
-			// keepCosmetics). Anything else in it doesn't.
+			// The safe keeps the family's coins through every heir (and vanity and dyes, with keepCosmetics). Anything else
+			// in it doesn't. 1.3.5: runes no longer survive in the safe; the Rune Vault at the Runeforge keeps them.
 			foreach (Item[] bank in Coins.Banks(Player))
 				foreach (Item i in bank)
-					if (!keepBankCoins || Coins.ValueOf(i) == 0 && !IsRune(i) && !Keep(i))
+					if (!keepBankCoins || Coins.ValueOf(i) == 0 && !Keep(i))
 						i.TurnToAir(fullReset: true);
+			if (!keepBankCoins)
+				RuneVault.Clear(); // a new world starts the family over: the vault goes with the safe
 			foreach (EquipmentLoadout loadout in Player.Loadouts)
 				WipeEquipment(loadout.Armor, loadout.Dye, Keep);
 			ClearModdedAccessorySlots(keepCosmetics);
@@ -466,7 +473,7 @@ namespace Terralayer.Common.Players
 		/// <summary>Vanity clothing, vanity accessories, dyes and hair dyes.</summary>
 		public static bool IsCosmetic(Item i) => i != null && !i.IsAir && (i.vanity || i.dye > 0 || i.hairDye >= 0);
 
-		/// <summary>Weapon runes, armour runes and sealed Rune Pouches: what the safe keeps for the family besides coins.</summary>
+		/// <summary>Weapon runes, armour runes and sealed Rune Pouches: what the Rune Vault holds (and the safe did, before 1.3.5).</summary>
 		public static bool IsRune(Item i) => i != null && !i.IsAir && (i.ModItem is RuneItem || i.ModItem is ArmorRuneItem || i.ModItem is RunePouch);
 
 		/// <summary>Extra accessory slots added by other mods live outside the vanilla arrays.</summary>
@@ -752,6 +759,7 @@ namespace Terralayer.Common.Players
 
 			UpdateAbilities();
 			UpdateHooks();
+			UpdateExchange();
 			if (Main.GameUpdateCount % 15 == 0)
 				MergeInventory();
 			if (Main.GameUpdateCount % 60 == 0)
@@ -759,6 +767,35 @@ namespace Terralayer.Common.Players
 			if (PendingRoomRewards > 0 && !RewardOffered && !Player.dead)
 				RollRoomReward();
 			TrackRun();
+		}
+
+		/// <summary>
+		/// 1.3.5: the homestead runs like asphalt (vanilla's powerrun: 3.5x top speed, twice the braking) on any ground at
+		/// home, so crossing the valley between buildings doesn't take a minute. Not on a run, not in the Moon arena,
+		/// and not stacked on real asphalt.
+		/// </summary>
+		public override void PostUpdateRunSpeeds()
+		{
+			if (!TerralayerWorld.Active || InRun || Player.powerrun || Player.sticky || Player.velocity.Y != 0f || Player.mount.Active)
+				return;
+			if (!TerralayerWorld.Instance.OnHomestead(Player.Bottom.ToTileCoordinates()))
+				return;
+			Player.maxRunSpeed *= 3.5f;
+			Player.runSlowdown *= 2f;
+		}
+
+		private bool exchangeHinted;
+
+		/// <summary>1.3.5: the Exchange Chest is open: tag what we put in, and explain the rule once a session.</summary>
+		private void UpdateExchange()
+		{
+			if (!ExchangeChest.Is(Player.chest))
+				return;
+			if (!exchangeHinted) {
+				exchangeHinted = true;
+				Main.NewText(Loc.T("The Exchange Chest: leave items here for another player to take. Whatever your heir leaves is lost if they die or retire before someone takes it. Coins, vanity and dyes are always safe."), new Color(230, 200, 140));
+			}
+			ExchangeChest.TagDeposits(Player, PendingHeirChoice ? Generation + 1 : Generation);
 		}
 
 		/// <summary>
@@ -843,8 +880,7 @@ namespace Terralayer.Common.Players
 				}
 			}
 
-			FuseRunes();
-			MergeAccessories();
+			MergeAccessories(); // 1.3.5: runes no longer fuse by themselves (see FuseRune)
 		}
 
 		/// <summary>
@@ -901,41 +937,47 @@ namespace Terralayer.Common.Players
 			}
 		}
 
-		private void FuseRunes()
+		/// <summary>
+		/// 1.3.5: runes no longer fuse by themselves in the inventory: that ate duplicates a player wanted to stack on a
+		/// weapon. Right-clicking a rune fuses it with two identical carried runes (same type and rarity) instead.
+		/// Returns the inventory slots of every identical carried rune, or null if there aren't three.
+		/// </summary>
+		private List<int> FuseSet(Item clicked, out int slot, out Rarity rarity)
 		{
-			var weapon = new Dictionary<(RuneType, Rarity), List<int>>();
-			var armor = new Dictionary<(ArmorRuneType, Rarity), List<int>>();
-			for (int i = 0; i < 58; i++) {
-				if (Player.inventory[i].ModItem is RuneItem r && r.Rarity < Rarity.Legendary) {
-					if (!weapon.TryGetValue((r.Kind, r.Rarity), out var list))
-						weapon[(r.Kind, r.Rarity)] = list = new List<int>();
-					list.Add(i);
-				}
-				else if (Player.inventory[i].ModItem is ArmorRuneItem a && a.Rarity < Rarity.Legendary) {
-					if (!armor.TryGetValue((a.Kind, a.Rarity), out var list))
-						armor[(a.Kind, a.Rarity)] = list = new List<int>();
-					list.Add(i);
-				}
+			slot = Array.IndexOf(Player.inventory, clicked);
+			rarity = clicked?.ModItem is RuneItem r ? r.Rarity : clicked?.ModItem is ArmorRuneItem a ? a.Rarity : Rarity.Legendary;
+			if (slot < 0 || slot >= Main.InventorySlotsTotal || rarity >= Rarity.Legendary)
+				return null;
+			var same = new List<int>();
+			for (int i = 0; i < Main.InventorySlotsTotal; i++) {
+				Item it = Player.inventory[i];
+				if (it.type == clicked.type && (it.ModItem is RuneItem ri ? ri.Rarity : it.ModItem is ArmorRuneItem ai ? ai.Rarity : Rarity.Legendary) == rarity)
+					same.Add(i);
 			}
-			// The three runes with the best odds fuse; the result keeps the best of them, plus a little.
-			foreach (var pair in weapon.Where(p => p.Value.Count >= 3)) {
-				var used = pair.Value.OrderByDescending(i => (Player.inventory[i].ModItem as RuneItem).Chance).Take(3).ToList();
-				int best = (Player.inventory[used[0]].ModItem as RuneItem).Chance;
-				Rarity next = pair.Key.Item2 + 1;
-				foreach (int i in used)
-					Player.inventory[i].TurnToAir(fullReset: true);
-				Player.inventory[used[0]] = RuneItem.Create(pair.Key.Item1, next, chance: RuneOdds.Fused(next, best));
-				CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), Loc.T("Runes fused! ({0}% odds)", RuneOdds.Fused(next, best)), true);
-			}
-			foreach (var pair in armor.Where(p => p.Value.Count >= 3)) {
-				var used = pair.Value.OrderByDescending(i => (Player.inventory[i].ModItem as ArmorRuneItem).Chance).Take(3).ToList();
-				int best = (Player.inventory[used[0]].ModItem as ArmorRuneItem).Chance;
-				Rarity next = pair.Key.Item2 + 1;
-				foreach (int i in used)
-					Player.inventory[i].TurnToAir(fullReset: true);
-				Player.inventory[used[0]] = ArmorRuneItem.Create(pair.Key.Item1, next, chance: RuneOdds.Fused(next, best));
-				CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), Loc.T("Runes fused! ({0}% odds)", RuneOdds.Fused(next, best)), true);
-			}
+			return same.Count >= 3 ? same : null;
+		}
+
+		public bool CanFuseRune(Item clicked) => TerralayerWorld.Active && FuseSet(clicked, out _, out _) != null;
+
+		/// <summary>The clicked rune and the two identical ones with the best odds fuse; the result keeps the best odds, plus a little.</summary>
+		public void FuseRune(Item clicked)
+		{
+			List<int> same = FuseSet(clicked, out int slot, out Rarity rarity);
+			if (same == null)
+				return;
+			static int Odds(Item i) => i.ModItem is RuneItem r ? r.Chance : i.ModItem is ArmorRuneItem a ? a.Chance : 0;
+			var used = same.Where(i => i != slot).OrderByDescending(i => Odds(Player.inventory[i])).Take(2).Append(slot).ToList();
+			int best = used.Max(i => Odds(Player.inventory[i]));
+			Rarity next = rarity + 1;
+			int odds = RuneOdds.Fused(next, best);
+			Item result = clicked.ModItem is RuneItem w
+				? RuneItem.Create(w.Kind, next, chance: odds)
+				: ArmorRuneItem.Create(((ArmorRuneItem)clicked.ModItem).Kind, next, chance: odds);
+			foreach (int i in used)
+				Player.inventory[i].TurnToAir(fullReset: true);
+			Player.inventory[slot] = result;
+			CombatText.NewText(Player.Hitbox, RarityDefs.Color(next), Loc.T("Runes fused! ({0}% odds)", odds), true);
+			SoundEngine.PlaySound(SoundID.Item37, Player.Center);
 		}
 
 		public void AcceptEvolution()
@@ -1104,6 +1146,7 @@ namespace Terralayer.Common.Players
 						Ancestors.RemoveRange(15, Ancestors.Count - 15);
 				}
 				Wipe(keepCoins: false, keepCosmetics: true);
+				ExchangeChest.HeirsGone(Player, Generation + 1); // 1.3.5: and what they left in the Exchange Chest
 			}
 			catch (Exception e) {
 				Mod.Logger.Error("Error while handling an heir's death", e);
@@ -1964,6 +2007,12 @@ namespace Terralayer.Common.Players
 				return;
 			PendingRoomRewards++;
 			RunRoomsCleared++;
+			// 1.3.5: clearing a room settles the stomach. The potion cooldown resets, so every fight starts with a heal.
+			if (Player.potionDelay > 0 || Player.HasBuff(BuffID.PotionSickness)) {
+				Player.potionDelay = 0;
+				Player.ClearBuff(BuffID.PotionSickness);
+				CombatText.NewText(Player.getRect(), new Color(255, 120, 150), Loc.T("Potion ready"));
+			}
 		}
 
 		private void ClearRunRewards()

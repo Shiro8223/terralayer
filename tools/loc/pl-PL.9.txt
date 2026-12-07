@@ -1,0 +1,39 @@
+1354| Strażnicy walczą atakami z trybu mistrza.
+1355|Dystans
+1356|Magia
+1357|Przywoływanie
+1358|Wręcz
+1359|  Runy {1} razem ({0}): {2}
+1360|Wystrzeliwuje dodatkowe pociski: {0} ({1}% obrażeń każdy); broń do walki wręcz, której cios nie może się rozdzielić, zamiast tego rzuca promień miecza
+1361|{0} od razu ewoluuje (udoskonalenie wraca do +0; rzadkość i runy zostają).
+1362|Skarbiec run jest pełny ({0}/{1}). Węzeł Skarbiec run w rodowym drzewku umiejętności robi miejsce.
+1363|Brak miejsca w ekwipunku.
+1364|Rodowy sejf przechowuje teraz tylko pieniądze. Przeniesiono do nowego skarbca run przy kuźni run: {0} {^0:runa;runy;run}. Tam runy przetrwają każdego dziedzica.
+1365|Skrzynia wymiany: zostaw tu przedmioty, które weźmie inny gracz. To, co zostawi twój dziedzic, przepada, jeśli zginie lub przejdzie na emeryturę, zanim ktoś to weźmie. Monety, elementy wyglądu i barwniki są zawsze bezpieczne.
+1366|Mikstura gotowa
+1367|Skrzynia wymiany
+1368|To, co twój dziedzic zostawił w skrzyni wymiany, odeszło razem z nim.
+1369|Zostawione przez: {0}. Przepada, jeśli ten dziedzic zginie, zanim ktoś to weźmie.
+1370|Zostawione przez: {0}.
+1371|Skarbiec run
+1372|+6 miejsc w skarbcu run na poziom (na start mieści 10). Runy w skarbcu, przy kuźni run, przetrwają każdego dziedzica
+1373|Zachowana, jeśli wrócisz żywy; tracona, jeśli zginiesz. Skarbiec run przy kuźni run chroni ją przed każdą śmiercią
+1374|Kliknij prawym, niosąc 3 identyczne runy, by połączyć je w wyższą rzadkość (zachowuje najlepszą szansę, +6%)
+1375|Trzy runy jednego rodzaju i jednej rzadkości łączą się w coś rzadszego i pewniejszego, kiedy zechcesz: kliknij jedną prawym. Połączona runa zachowuje najlepszą szansę z trzech.
+1376|Dwie runy tego samego rodzaju na jednej broni działają teraz razem. Dwa ognie palą mocniej niż jeden.
+1377|Skarbiec run przy kuźni chroni runy przed każdą śmiercią. Sejf? Dziś tylko na pieniądze.
+1378|NIESIONE RUNY
+1379|SKARBIEC RUN
+1380|Skarbiec run: tylko w domu
+1381|Wróć do kuźni
+1382|Skarbiec run ({0}/{1})
+1383|{0}% szansy  |  kliknij, by schować
+1384|Kliknij, by schować
+1385|Nie masz przy sobie run.
+1386|{0}% szansy  |  kliknij, by wyjąć
+1387|Kliknij, by wyjąć
+1388|Skarbiec jest pusty. Kliknij niesioną runę, by ją tu schować.
+1389|Runy tutaj przetrwają śmierć każdego dziedzica, jak monety w sejfie.
+1390|Kliknij niesioną runę, by ją schować, a schowaną, by ją wyjąć.
+1391|Ponad pojemność (runy przeniesione ze starego sejfu): wyjmij kilka, zanim schowasz więcej.
+1392|Węzeł Skarbiec run w rodowym drzewku umiejętności dodaje miejsca na każdy poziom: {0}.

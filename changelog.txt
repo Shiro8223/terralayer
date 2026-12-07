@@ -1,3 +1,30 @@
+Terralayer v1.3.5 (in development: GitHub only, not published to the Steam Workshop)
+
+Quality of life
+- Clearing a room ends Potion Sickness and resets the potion cooldown
+- At the homestead your heir runs as if on asphalt (no tiles needed; not in the Moon arena)
+- Exchange Chest on the plaza, left of spawn, for swapping items with other players. What an heir leaves there is destroyed if that heir dies or retires before someone takes it (coins, vanity and dyes are always safe)
+
+Runes
+- Duplicate runes on a weapon stack: chances combine (two 20% runes = 36%), damage adds up, Splitting's extra shots add up (at most 6, each a little weaker past two)
+- Proc coefficients: direct hits and shots 1.0 (scaled by use time, 0.5-1.5), yoyos, flails, held beams, split shots and sword beams 0.5, minions 0.3. Rune effects never trigger runes
+- Rune projectiles deal the weapon's damage type and start at the point of impact (Frost bolts, Hive bees)
+- Splitting only splits fired shots: no more duplicate minions, spears, yoyos, flails, whips or boomerangs. Splits now carry the weapon's other runes. Melee weapons throw sword beams instead (now in the tooltip)
+- Reaping on a summon staff fires from your minions' hits, not the staff's swing
+- Two Quake runes erupt every 4th hit (was every 2nd)
+- Runes no longer fuse by themselves: right-click one of three identical carried runes to fuse them
+
+Rune Vault
+- New Rune Vault at the homestead Runeforge: runes in it survive every heir's death. Holds 10 to start
+- New skill-tree node, Rune Vault (Arcane, after Rune Affinity): +6 capacity per level, 5 levels
+- The family safe holds money only now. Runes already in your safe move to the vault when you load in
+
+Balance
+- Max refinement is +10 (was +9)
+- The Ascension card only rolls for a weapon at +5 or more that can still evolve, and always evolves it
+- Expert and Master guardians use their Master Mode attacks (life and damage multipliers unchanged)
+- Half of accessory drops come from your heir's own damage classes
+
 Terralayer v1.3.4.1
 
 Fixes

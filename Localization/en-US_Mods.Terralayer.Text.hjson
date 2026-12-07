@@ -479,7 +479,6 @@ Tb5da0d24aea0: Hits gild foes: they drop more gold
 Td275e1c0f8be: Quake
 Tf597f82eeee5: Every 4th hit erupts in an explosion
 T9d1e0ad9dd28: Attacks hurl a demon scythe ({0}% damage)
-T65c4fe797bc1: Fires {0} extra projectile(s) ({1}% damage)
 T4508cff20e2e: Ignites foes; {0}% chance to burst a fireball
 T162cc943d8f9: Frostburns and slows foes; {0}% chance of an ice bolt
 T21e37ebb1210: "{0}% chance to arc to {1} foes"
@@ -548,7 +547,6 @@ T7023ff40eb9e: Three random Boons for this descent.
 T48d395e4fcc7: Your {0} gains a full refinement level.
 Td06d4ee29f28: A weapon from a stage deeper: {0}.
 Tb44cd9ded716: Your {0} evolves into {1} right now (refinement resets to +0; rarity and runes stay).
-T81b422005fcc: Your {0} gains two refinement levels.
 Tef2bf99322bc: Five random Boons for this descent.
 T0fe43ec1aacf: A Legendary rune.
 T53cad3602589: "{0} (floor {1})"
@@ -876,8 +874,6 @@ Tdf766025b84b: Each refinement level costs more shards than the last
 T5dfd90f40534: Inscription odds: {0}  (a failure shatters the rune)
 Tf84cee6fe708: In stock: {0}
 Tf02ba6ee31d9: Inscribe it at the Runeforge on the homestead (costs gold)
-T63d5320c6148: Kept if you return home alive; lost if you die
-T4d8eb74c1d2a: Carry 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)
 Te6f94846717e: "Armor rune: "
 T18bb6fcc1ed4: Inscribe it onto armor at a Runeforge (costs gold)
 Tea9cebfd42b9: Right-click to open: one random rune, weapon or armor, of any rarity and any odds
@@ -946,7 +942,6 @@ T63a69a41dd51: I don't sell weapons. The good ones are found, fused and earned.
 Td016232d6dd0: Forge
 T4a7c75cc174d: My stock travels with the threads: six runes, never the same twice. Come back after your next descent and it'll all have changed.
 T834ef3c6bf52: Feeling lucky? A sealed pouch holds one rune. Could be a common scrap, could be a legend with perfect odds.
-Tfc44e485de3c: Carry three runes of one kind and one rarity and they'll fuse into something rarer, and steadier: the fused rune keeps the best odds of the three.
 T5f24e3fe97e9: Shop
 T61cf07ca9985: Potions, bandages, a stern talking-to. The first two cost money.
 T9e612b1496c3: The Field Kit upgrade means I pack potions for every heir, free. You're welcome.
@@ -1380,3 +1375,42 @@ T5329951a3c6f: Right-click again to go home with your spoils
 Tb11aafcbf910: 1 per rune, you have {0}
 Teccf537b7cec: Unbinding draws runes out of the vessel at random: one Wayshard for each rune.
 T759d6fef85b9: Unbinding draws {0} {^0:rune;runes} out at random and takes {0} {^0:Wayshard;Wayshards}. You have {1}.
+Tdee603061271: " Guardians fight with their Master Mode attacks."
+T6f2640702582: Ranged
+Tbf0baf87ac8c: Magic
+Teba84af2d5da: Summon
+Tfc2e510485db: Melee
+T87664f3e5617: "  {0} {1} runes together: {2}"
+Tc7b038489eb8: Fires {0} extra projectile(s) ({1}% damage each); melee weapons whose swing can't split throw a sword beam instead
+T5eb308b90453: Your {0} evolves right now (refinement resets to +0; rarity and runes stay).
+Tee3e2e94a880: The Rune Vault is full ({0}/{1}). The Rune Vault node in the family skill tree makes room.
+Tbcecbb76c843: No room in your inventory.
+T32eb95768d01: The family safe holds money only now. The {0} {^0:rune;runes} in it went to the new Rune Vault at the Runeforge, where they survive every heir.
+T2477aa91e773: The Exchange Chest: leave items here for another player to take. Whatever your heir leaves is lost if they die or retire before someone takes it. Coins, vanity and dyes are always safe.
+T28144eed07fd: Potion ready
+Teffee4b91c25: Exchange Chest
+T98e96a3e4994: What your heir left in the Exchange Chest is gone with them.
+Tdf4c35100b13: Left here by {0}. Lost if their heir dies before someone takes it.
+Td78456480da9: Left here by {0}.
+T14ce331f3a91: Rune Vault
+T59d8a7edc0d4: +6 Rune Vault capacity per level (it holds 10 to start). Runes in the vault, at the Runeforge, survive every heir
+T934826e2c366: Kept if you return home alive; lost if you die. The Rune Vault at the Runeforge keeps it through any death
+T65e7fe6a92a8: Right-click while carrying 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)
+T5233199d16b4: Three runes of one kind and one rarity fuse into something rarer, and steadier, when you will it: right-click one. The fused rune keeps the best odds of the three.
+T7ff963d628ca: Two runes of one kind on one weapon work together now. Two fires burn hotter than one.
+T0b88e9d94740: The Rune Vault by the forge keeps runes through any death. The safe? Money only, these days.
+Tc9b9342e9870: CARRIED RUNES
+T9dcd12097f71: RUNE VAULT
+T49e066d5cb89: Rune Vault: at home only
+Tc7a6f4f69aa7: Back to the forge
+T7e54dd2ee544: Rune Vault ({0}/{1})
+Ta21bc84a58ce: "{0}% odds  |  click to store"
+T2a265e9d6315: Click to store
+T7b9cf11caecf: You carry no runes.
+Te8ea933c8736: "{0}% odds  |  click to take"
+T316170d28767: Click to take
+T5a6e702fcd09: The vault is empty. Click a carried rune to store it here.
+T5631a8bfb387: Runes here survive every heir's death, like coins in the safe.
+Tc931f4e42809: Click a carried rune to store it, a stored one to take it back.
+Tb27132a88d1c: Over capacity (runes moved from the old safe): take some out before storing more.
+Tc77cb25709b3: The Rune Vault node in the family skill tree adds {0} room per level.

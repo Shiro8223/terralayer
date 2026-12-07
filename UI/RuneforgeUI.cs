@@ -72,6 +72,8 @@ namespace Terralayer.UI
 		private UIList vessels, runes;
 		private bool needsRebuild;
 		private bool field;
+		/// <summary>1.3.5: showing the Rune Vault (home only) instead of the inscription circle.</summary>
+		private bool vault;
 		private int selected;
 		private int runeSlot = -1;
 
@@ -123,6 +125,24 @@ namespace Terralayer.UI
 
 			vessels = SideList(Loc.T("VESSELS"), 0f, 250);
 			runes = SideList(Loc.T("RUNES"), 1f, 270);
+			((ArcanePanel)vessels.Parent).Title = () => vault ? Loc.T("CARRIED RUNES") : Loc.T("VESSELS");
+			((ArcanePanel)runes.Parent).Title = () => vault ? Loc.T("RUNE VAULT") : Loc.T("RUNES");
+
+			// 1.3.5: the Rune Vault, at the homestead forge only.
+			var vaultButton = new ArcaneButton(Loc.T("RUNE VAULT"), () => {
+				vault = !vault;
+				needsRebuild = true;
+				SoundEngine.PlaySound(SoundID.MenuOpen);
+			}, () => !field && !Ritual, false) {
+				Label = () => field ? Loc.T("Rune Vault: at home only")
+					: vault ? Loc.T("Back to the forge")
+					: Loc.T("Rune Vault ({0}/{1})", Main.LocalPlayer.GetModPlayer<LegacyPlayer>().VaultCount, Main.LocalPlayer.GetModPlayer<LegacyPlayer>().VaultCapacity),
+			};
+			vaultButton.Width.Set(210, 0);
+			vaultButton.Height.Set(28, 0);
+			vaultButton.Left.Set(-262, 1f); // top right, beside the close button (the title is centred)
+			vaultButton.Top.Set(16, 0);
+			root.Append(vaultButton);
 
 			circle = new RitualCircle(this);
 			circle.Left.Set(270, 0);
@@ -259,6 +279,7 @@ namespace Terralayer.UI
 			if (field != inField)
 				selected = 0;
 			field = inField;
+			vault = false;
 			runeSlot = -1;
 			root.Field = inField;
 			Rebuild();
@@ -339,6 +360,11 @@ namespace Terralayer.UI
 			runes.Clear();
 			staged.Clear(); // a new vessel, or runes just spent: stage afresh
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+			if (vault && !field) {
+				RebuildVault(lp);
+				return;
+			}
+			vault = false;
 			List<Target> targets = Targets(lp);
 			target = null;
 			rune = null;
@@ -392,6 +418,52 @@ namespace Terralayer.UI
 			if (choices.Count == 0)
 				runes.Add(Note(Loc.T("You carry no {0} runes. Find them in the Depths, or buy them from the Runeweaver or a Peddler.", (target.Armor ? Loc.T("armour") : Loc.T("weapon")))));
 			BuildControls();
+		}
+
+		/// <summary>A rune item's display name and colour, whichever kind.</summary>
+		private static (string name, Color color, int chance) Describe(Item item) => item.ModItem switch {
+			RuneItem w => (Loc.T("{0} {1} Rune", RarityDefs.Name(w.Rarity), RuneDefs.Get(w.Kind).Name), RarityDefs.Color(w.Rarity), w.Chance),
+			ArmorRuneItem a => (Loc.T("{0} {1} Rune", RarityDefs.Name(a.Rarity), ArmorRuneDefs.Get(a.Kind).Name), RarityDefs.Color(a.Rarity), a.Chance),
+			_ => (item.stack > 1 ? $"{item.Name} x{item.stack}" : item.Name, new Color(220, 180, 255), -1)
+		};
+
+		/// <summary>1.3.5: the Rune Vault. Carried runes on the left (click to store), the vault on the right (click to take).</summary>
+		private void RebuildVault(LegacyPlayer lp)
+		{
+			target = null;
+			rune = null;
+			controls.RemoveAllChildren();
+			Item[] inv = Main.LocalPlayer.inventory;
+			for (int i = 0; i < Main.InventorySlotsTotal; i++) {
+				if (!LegacyPlayer.IsRune(inv[i]))
+					continue;
+				int slot = i;
+				var (name, color, chance) = Describe(inv[i]);
+				vessels.Add(new ArcaneTile(inv[i], name, chance >= 0 ? Loc.T("{0}% odds  |  click to store", chance) : Loc.T("Click to store"), color, () => false, () => {
+					if (lp.StoreInVault(slot) > 0)
+						needsRebuild = true;
+				}));
+			}
+			if (vessels.Count == 0)
+				vessels.Add(Note(Loc.T("You carry no runes.")));
+
+			var order = Enumerable.Range(0, lp.RuneVault.Count)
+				.OrderBy(i => lp.RuneVault[i].ModItem is RuneItem ? 0 : lp.RuneVault[i].ModItem is ArmorRuneItem ? 1 : 2)
+				.ThenByDescending(i => lp.RuneVault[i].rare)
+				.ThenBy(i => lp.RuneVault[i].type)
+				.ToList();
+			foreach (int i in order) {
+				Item stored = lp.RuneVault[i];
+				var (name, color, chance) = Describe(stored);
+				runes.Add(new ArcaneTile(stored, name, chance >= 0 ? Loc.T("{0}% odds  |  click to take", chance) : Loc.T("Click to take"), color, () => false, () => {
+					int index = lp.RuneVault.IndexOf(stored);
+					if (lp.TakeFromVault(index))
+						needsRebuild = true;
+				}));
+			}
+			if (lp.RuneVault.Count == 0)
+				runes.Add(Note(Loc.T("The vault is empty. Click a carried rune to store it here.")));
+			controls.Recalculate();
 		}
 
 		/// <summary>What INSCRIBE would seal: everything staged, else the chosen rune in the next free socket.</summary>
@@ -555,6 +627,34 @@ namespace Terralayer.UI
 				return -1;
 			}
 
+			/// <summary>1.3.5: the vault's fill as a ring, the count inside, and how it works beneath.</summary>
+			private static void DrawVault(SpriteBatch sb, Rectangle r, Vector2 c, float radius)
+			{
+				var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+				int count = lp.VaultCount, cap = lp.VaultCapacity;
+				const int segs = 48;
+				float ringR = radius * 0.62f;
+				for (int i = 0; i < segs; i++) {
+					float a0 = -MathHelper.PiOver2 + MathHelper.TwoPi * i / segs;
+					float a1 = -MathHelper.PiOver2 + MathHelper.TwoPi * (i + 0.8f) / segs;
+					bool filled = i < Math.Min(1f, count / (float)Math.Max(1, cap)) * segs;
+					D.Line(sb, c + new Vector2((float)Math.Cos(a0), (float)Math.Sin(a0)) * ringR, c + new Vector2((float)Math.Cos(a1), (float)Math.Sin(a1)) * ringR,
+						filled ? (count > cap ? new Color(255, 140, 90) : Aether) : Arcane * 0.35f, 4f);
+				}
+				Royal.Text(sb, Loc.T("RUNE VAULT"), new Vector2(c.X, c.Y - 30), new Color(220, 200, 255), 0.8f, 0.5f);
+				Royal.Text(sb, $"{count} / {cap}", new Vector2(c.X, c.Y - 6), count >= cap ? new Color(255, 170, 110) : Color.White, 1.1f, 0.5f);
+				float y = c.Y + radius + 26;
+				foreach (string line in new[] {
+					Loc.T("Runes here survive every heir's death, like coins in the safe."),
+					Loc.T("Click a carried rune to store it, a stored one to take it back."),
+					count > cap ? Loc.T("Over capacity (runes moved from the old safe): take some out before storing more.")
+						: Loc.T("The Rune Vault node in the family skill tree adds {0} room per level.", LegacyPlayer.VaultPerLevel),
+				}) {
+					Royal.Text(sb, line, new Vector2(c.X, y), Mist, 0.7f, 0.5f, r.Width - 30);
+					y += 22;
+				}
+			}
+
 			private static void OddsRing(SpriteBatch sb, Vector2 at, float ringR, int chance, float thickness)
 			{
 				const int segs = 40;
@@ -588,6 +688,12 @@ namespace Terralayer.UI
 					float a = -spin * 0.8f + i * MathHelper.TwoPi / 10f;
 					var p = c + new Vector2((float)Math.Cos(a), (float)Math.Sin(a)) * radius * 1.08f;
 					Royal.Glow(sb, new Rectangle((int)p.X - 8, (int)p.Y - 8, 16, 16), i % 2 == 0 ? Arcane : Aether, 0.8f);
+				}
+
+				if (ui.vault) {
+					sockets = Array.Empty<Vector2>();
+					DrawVault(sb, r, c, radius);
+					return;
 				}
 
 				Target target = ui.target;
@@ -793,8 +899,10 @@ namespace Terralayer.UI
 	public class ArcanePanel : UIElement
 	{
 		private readonly string titleRaw;
+		/// <summary>1.3.5: a title that changes (the Rune Vault reuses the vessel and rune panels).</summary>
+		public Func<string> Title;
 		/// <summary>1.3.4: read in the current language each time (labels made while the mod loads, or before a language change).</summary>
-		private string title => Loc.T(titleRaw);
+		private string title => Title?.Invoke() ?? Loc.T(titleRaw);
 		public ArcanePanel(string title) => this.titleRaw = title;
 
 		protected override void DrawSelf(SpriteBatch sb)
@@ -885,8 +993,10 @@ namespace Terralayer.UI
 	public class ArcaneButton : UIElement
 	{
 		private readonly string textRaw;
+		/// <summary>1.3.5: a label that changes.</summary>
+		public Func<string> Label;
 		/// <summary>1.3.4: read in the current language each time (labels made while the mod loads, or before a language change).</summary>
-		private string text => Loc.T(textRaw);
+		private string text => Label?.Invoke() ?? Loc.T(textRaw);
 		private readonly Func<bool> enabled;
 		private readonly bool main;
 		/// <summary>A price shown on the button with a coin (red when you can't afford it).</summary>

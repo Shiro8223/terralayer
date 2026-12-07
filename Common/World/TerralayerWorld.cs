@@ -76,6 +76,9 @@ namespace Terralayer.Common.World
 
 		public bool InLobby(Point tile) => IsTerralayerWorld && Math.Abs(tile.X - LobbyCenterX) <= LobbyHalfWidth && tile.Y < LobbyGroundY + 40;
 
+		/// <summary>1.3.5: on the homestead's own ground (the lobby, but not the Moon arena high above it).</summary>
+		public bool OnHomestead(Point tile) => InLobby(tile) && tile.Y > LobbyGroundY - 100;
+
 		/// <summary>The Runeforge stands on the plaza, a few tiles left of spawn (bottom-center tile).</summary>
 		public Point RuneforgePos => new(LobbyCenterX - 8, LobbyGroundY);
 
@@ -218,6 +221,22 @@ namespace Terralayer.Common.World
 					NPC.downedPlantBoss = false;
 				}
 			};
+			// 1.3.5: quick stack never fills the Exchange Chest. Deposits there are tagged by the client that has the
+			// chest open (see ExchangeChest); a quick-stacked one would land untagged and outlive the heir who left it.
+			// For the one call the chest is hidden from the scan, then put back.
+			On_Chest.PutItemInNearbyChest += (orig, item, position) => {
+				int exchange = Active ? ExchangeChest.Index : -1;
+				if (exchange < 0)
+					return orig(item, position);
+				Chest hidden = Main.chest[exchange];
+				Main.chest[exchange] = null;
+				try {
+					return orig(item, position);
+				}
+				finally {
+					Main.chest[exchange] = hidden;
+				}
+			};
 			// No armor set bonuses in Terralayer worlds: each piece is judged on its own stats (and its rune), so a
 			// better piece from a chest is always worth wearing. Individual armor stats are untouched.
 			// Expert mode lets enemies scoop up coins on the ground and drop them later; with gold-find bonuses on top
@@ -257,6 +276,7 @@ namespace Terralayer.Common.World
 					Structures.EnsureSign(Structures.All[i], Structures.PlotCenter(i, LobbyCenterX), LobbyGroundY);
 			if (!CreditSign)
 				CreditSign = Homestead.PlaceCreditSign(this);
+			ExchangeChest.Ensure(this); // 1.3.5
 		}
 
 		// ------------------------------------------------------------------ guardians, relics and the secret
@@ -515,6 +535,7 @@ namespace Terralayer.Common.World
 			ShrineRemoved = true; // 1.3: no Shrine of Guardians; trophies hang in floor 1's Trophy Room
 			Homestead.PlaceDummies(this);
 			CreditSign = Homestead.PlaceCreditSign(this);
+			ExchangeChest.Ensure(this);
 		}
 
 		// ------------------------------------------------------------------ global rules

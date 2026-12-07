@@ -1,0 +1,39 @@
+1354| Wächter kämpfen mit ihren Angriffen aus dem Meistermodus.
+1355|Fernkampf
+1356|Magie
+1357|Beschwörung
+1358|Nahkampf
+1359|  {0} {1}-Runen zusammen: {2}
+1360|Feuert {0} zusätzliche(s) Geschoss(e) (je {1} % Schaden); Nahkampfwaffen, deren Schwung sich nicht teilen kann, werfen stattdessen einen Schwertstrahl
+1361|Deine {0} entwickelt sich sofort weiter (Verfeinerung wird auf +0 gesetzt; Seltenheit und Runen bleiben).
+1362|Das Runengewölbe ist voll ({0}/{1}). Der Knoten Runengewölbe im Familien-Fähigkeitenbaum schafft Platz.
+1363|Kein Platz in deinem Inventar.
+1364|Der Familientresor fasst jetzt nur noch Geld. Ins neue Runengewölbe an der Runenschmiede verschoben: {0} {^0:Rune;Runen}. Runen dort überdauern jeden Erben.
+1365|Die Tauschtruhe: Lege hier Gegenstände ab, die ein anderer Spieler nehmen kann. Was dein Erbe hinterlässt, geht verloren, wenn er stirbt oder sich zur Ruhe setzt, bevor jemand es nimmt. Münzen, Kosmetik und Färbemittel sind immer sicher.
+1366|Trank bereit
+1367|Tauschtruhe
+1368|Was dein Erbe in der Tauschtruhe hinterlassen hat, ist mit ihm vergangen.
+1369|Hinterlassen von {0}. Geht verloren, wenn dessen Erbe stirbt, bevor jemand es nimmt.
+1370|Hinterlassen von {0}.
+1371|Runengewölbe
+1372|+6 Platz im Runengewölbe pro Stufe (anfangs 10). Runen im Gewölbe an der Runenschmiede überdauern jeden Erben
+1373|Bleibt erhalten, wenn du lebend heimkehrst; geht verloren, wenn du stirbst. Das Runengewölbe an der Runenschmiede bewahrt sie über jeden Tod hinweg
+1374|Rechtsklick, während du 3 identische Runen trägst, um sie zu höherer Seltenheit zu verschmelzen (behält die beste Chance, +6 %)
+1375|Drei Runen einer Art und einer Seltenheit verschmelzen zu etwas Seltenerem und Beständigerem, wenn du es willst: Rechtsklick auf eine. Die verschmolzene Rune behält die beste Chance der drei.
+1376|Zwei Runen einer Art auf einer Waffe wirken jetzt zusammen. Zwei Feuer brennen heißer als eines.
+1377|Das Runengewölbe bei der Schmiede bewahrt Runen über jeden Tod hinweg. Der Tresor? Heutzutage nur noch für Geld.
+1378|GETRAGENE RUNEN
+1379|RUNENGEWÖLBE
+1380|Runengewölbe: nur zu Hause
+1381|Zurück zur Schmiede
+1382|Runengewölbe ({0}/{1})
+1383|{0} % Chance  |  Klicken zum Einlagern
+1384|Klicken zum Einlagern
+1385|Du trägst keine Runen.
+1386|{0} % Chance  |  Klicken zum Herausnehmen
+1387|Klicken zum Herausnehmen
+1388|Das Gewölbe ist leer. Klicke auf eine getragene Rune, um sie hier einzulagern.
+1389|Runen hier überdauern den Tod jedes Erben, wie Münzen im Tresor.
+1390|Klicke auf eine getragene Rune, um sie einzulagern, auf eine gelagerte, um sie zurückzunehmen.
+1391|Über der Kapazität (Runen aus dem alten Tresor): Nimm einige heraus, bevor du mehr einlagerst.
+1392|Der Knoten Runengewölbe im Familien-Fähigkeitenbaum gibt pro Stufe {0} Platz mehr.

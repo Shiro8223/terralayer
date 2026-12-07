@@ -1,0 +1,39 @@
+1354| Los guardianes luchan con sus ataques del modo Maestro.
+1355|A distancia
+1356|Magia
+1357|Invocación
+1358|Cuerpo a cuerpo
+1359|  {0} runas de {1} juntas: {2}
+1360|Dispara {0} proyectil(es) extra ({1} % de daño cada uno); las armas cuerpo a cuerpo cuyo golpe no puede dividirse lanzan un haz de espada en su lugar
+1361|Tu {0} evoluciona ahora mismo (el refinamiento vuelve a +0; la rareza y las runas se mantienen).
+1362|La bóveda rúnica está llena ({0}/{1}). El nodo Bóveda rúnica del árbol de habilidades familiar hace sitio.
+1363|No hay sitio en tu inventario.
+1364|La caja fuerte familiar ahora solo guarda dinero. Trasladado a la nueva bóveda rúnica de la forja rúnica: {0} {^0:runa;runas}. Allí las runas sobreviven a todo heredero.
+1365|El cofre de intercambio: deja aquí objetos para que otro jugador los tome. Lo que deje tu heredero se pierde si muere o se retira antes de que alguien lo tome. Las monedas, los objetos de aspecto y los tintes siempre están a salvo.
+1366|Poción lista
+1367|Cofre de intercambio
+1368|Lo que tu heredero dejó en el cofre de intercambio se ha ido con él.
+1369|Dejado aquí por {0}. Se pierde si su heredero muere antes de que alguien lo tome.
+1370|Dejado aquí por {0}.
+1371|Bóveda rúnica
+1372|+6 de capacidad de la bóveda rúnica por nivel (al principio guarda 10). Las runas de la bóveda, en la forja rúnica, sobreviven a todo heredero
+1373|Se conserva si vuelves a casa con vida; se pierde si mueres. La bóveda rúnica de la forja rúnica la conserva tras cualquier muerte
+1374|Haz clic derecho llevando 3 runas idénticas para fusionarlas en una rareza superior (conserva la mejor probabilidad, +6 %)
+1375|Tres runas de un tipo y una rareza se funden en algo más raro y más firme cuando tú lo quieras: haz clic derecho en una. La runa fusionada conserva la mejor probabilidad de las tres.
+1376|Dos runas del mismo tipo en un arma ahora obran juntas. Dos fuegos arden más que uno.
+1377|La bóveda rúnica junto a la forja guarda las runas tras cualquier muerte. ¿La caja fuerte? Hoy en día, solo dinero.
+1378|RUNAS QUE LLEVAS
+1379|BÓVEDA RÚNICA
+1380|Bóveda rúnica: solo en casa
+1381|Volver a la forja
+1382|Bóveda rúnica ({0}/{1})
+1383|{0} % de probabilidad  |  clic para guardar
+1384|Clic para guardar
+1385|No llevas runas.
+1386|{0} % de probabilidad  |  clic para sacar
+1387|Clic para sacar
+1388|La bóveda está vacía. Haz clic en una runa que lleves para guardarla aquí.
+1389|Las runas de aquí sobreviven a la muerte de todo heredero, como las monedas de la caja fuerte.
+1390|Haz clic en una runa que lleves para guardarla, o en una guardada para recuperarla.
+1391|Por encima de la capacidad (runas traídas de la antigua caja fuerte): saca algunas antes de guardar más.
+1392|El nodo Bóveda rúnica del árbol de habilidades familiar añade {0} de espacio por nivel.
