@@ -362,8 +362,8 @@ namespace Terralayer.Common.Items
 		public static Item RollRune(int rarityBias, Random rng) => RuneOfRarity(RarityDefs.Roll(rarityBias, rng), rng);
 
 		/// <summary>A random weapon or armor rune of exactly this rarity. (Cards and pouches promise a rune, so never a Sigil.)</summary>
-		public static Item RuneOfRarity(Rarity r, Random rng) => rng.NextDouble() < 0.5
-			? RuneItem.Create((RuneType)rng.Next((int)RuneType.Count), r, rng)
+		public static Item RuneOfRarity(Rarity r, Random rng, HeirClass? favored = null) => rng.NextDouble() < 0.5
+			? RuneItem.Create(RuneDefs.RollType(rng, favored), r, rng)
 			: ArmorRuneItem.Create((ArmorRuneType)rng.Next((int)ArmorRuneType.Count), r, rng);
 
 		/// <summary>1.3.6: the share of chest runes that come as a Sigil instead.</summary>
@@ -373,7 +373,7 @@ namespace Terralayer.Common.Items
 		public static Item RollRuneOrSigil(int rarityBias, Random rng, HeirClass? favored = null)
 		{
 			Rarity r = RarityDefs.Roll(rarityBias, rng);
-			return rng.NextDouble() < ChestSigilShare ? RollSigil(r, rng, favored) : RuneOfRarity(r, rng);
+			return rng.NextDouble() < ChestSigilShare ? RollSigil(r, rng, favored) : RuneOfRarity(r, rng, favored);
 		}
 
 		/// <summary>1.3.6: floor materials in a chest: wooden 1-2, gold 2-4, champion 3-5, guardian hoard 10-15.</summary>
@@ -453,6 +453,16 @@ namespace Terralayer.Common.Items
 						items.Add(ArmourBase.Roll(ClampTier(floor), rng));
 					if (rng.NextDouble() < 0.35)
 						items.Add(RollSigil(RarityDefs.Roll(0, rng), rng, favored));
+					// 1.4: Relics. A Trinket to set one in; the Cinder Keep and Prism Spire guardians guard their own
+					// relics, and the Sunken Temple's now and then a Legendary Sigil (for a capstone).
+					if (rng.NextDouble() < TrinketChance)
+						items.Add(new Item(Terraria.ModLoader.ModContent.ItemType<RelicTrinket>()));
+					if (floor == 3 && rng.NextDouble() < GuardianRelicChance)
+						items.Add(RelicDefs.Create(RelicKind.AshenHeart));
+					if (floor == 4 && rng.NextDouble() < GuardianRelicChance)
+						items.Add(RelicDefs.Create(RelicKind.PrismLens));
+					if (floor >= 5 && rng.NextDouble() < LegendarySigilChance)
+						items.Add(RollSigil(Rarity.Legendary, rng, favored));
 					items.Add(Healing(floor, 2));
 					AddGold(items, (long)(goldBase * (6 + rng.NextDouble() * 3) * goldMult));
 					break;
@@ -460,6 +470,9 @@ namespace Terralayer.Common.Items
 			AddAmmo(items, endless: kind is ChestKind.Champion or ChestKind.Guardian);
 			return items;
 		}
+
+		/// <summary>1.4: a guardian hoard's odds of a Trinket, of its own relic (floors 3 and 4) and of a Legendary Sigil (floor 5).</summary>
+		public const double TrinketChance = 0.5, GuardianRelicChance = 0.3, LegendarySigilChance = 0.1;
 
 		/// <summary>1.3.2: chests sometimes hold a Wayshard (wooden 5%, gold 12%, champion 20%).</summary>
 		public const double WayshardWooden = 0.05, WayshardGold = 0.12, WayshardChampion = 0.20;

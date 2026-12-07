@@ -342,6 +342,8 @@ namespace Terralayer.Content.NPCs
 		/// <summary>The shop must exist for vanilla to open it; its contents are replaced every visit (see ModifyActiveShop).</summary>
 		public override void AddShops() => new NPCShop(Type, "Shop").Add(ItemID.LesserHealingPotion).Register();
 
+		public const int VerdantTorchGold = 25;
+
 		/// <summary>Everything a Peddler might carry: (minimum floor, weight, how to make it).</summary>
 		private static readonly (int floor, int weight, Func<int, Random, Item> make)[] Pool = {
 			// Potions
@@ -350,6 +352,7 @@ namespace Terralayer.Content.NPCs
 			(1, 3, (f, r) => Priced(ItemID.IronskinPotion, 2)),
 			(1, 3, (f, r) => Priced(ItemID.RegenerationPotion, 2)),
 			(1, 3, (f, r) => Priced(ItemID.SwiftnessPotion, 2)),
+			(1, 2, (f, r) => Priced(ItemID.Bomb, 1, 3)), // 1.4: they can't break the Depths, but they can wake things
 			(2, 2, (f, r) => Priced(ItemID.ArcheryPotion, 2)),
 			(2, 2, (f, r) => Priced(ItemID.MagicPowerPotion, 2)),
 			(2, 2, (f, r) => Priced(ItemID.SummoningPotion, 2)),
@@ -375,7 +378,7 @@ namespace Terralayer.Content.NPCs
 			(1, 2, (f, r) => Priced(ItemID.EndlessQuiver, 10)),
 			(1, 2, (f, r) => Priced(ItemID.EndlessMusketPouch, 10)),
 			// Runes and refinement
-			(1, 3, (f, r) => { Item i = RuneItem.Create((RuneType)r.Next((int)RuneType.Count), r.NextDouble() < 0.25 ? Rarity.Rare : Rarity.Uncommon, r, shop: true); i.shopCustomPrice = Item.buyPrice(gold: 10); return i; }),
+			(1, 3, (f, r) => { Item i = RuneItem.Create(RuneDefs.RollType(r), r.NextDouble() < 0.25 ? Rarity.Rare : Rarity.Uncommon, r, shop: true); i.shopCustomPrice = Item.buyPrice(gold: 10); return i; }),
 			(1, 3, (f, r) => { Item i = ArmorRuneItem.Create((ArmorRuneType)r.Next((int)ArmorRuneType.Count), r.NextDouble() < 0.25 ? Rarity.Rare : Rarity.Uncommon, r, shop: true); i.shopCustomPrice = Item.buyPrice(gold: 10); return i; }),
 			(1, 2, (f, r) => new Item(ModContent.ItemType<RunePouch>()) { shopCustomPrice = (int)RunePouch.Price }),
 			(1, 2, (f, r) => { var i = new Item(ModContent.ItemType<RefinementShard>(), 2); i.shopCustomPrice = Item.buyPrice(gold: 3); return i; }),
@@ -408,6 +411,9 @@ namespace Terralayer.Content.NPCs
 			int slot = 0;
 			items[slot++] = options[0].make(floor, rng); // healing potions, always
 			options.RemoveAt(0);
+			// 1.4: on floor 2, always the Colosseum's Verdant Torch.
+			if (floor == 2)
+				items[slot++] = new Item(ModContent.ItemType<VerdantTorch>()) { shopCustomPrice = Item.buyPrice(gold: VerdantTorchGold) };
 			while (slot < StockSize && slot < items.Length && options.Count > 0) {
 				int total = options.Sum(o => o.weight);
 				int roll = rng.Next(total);

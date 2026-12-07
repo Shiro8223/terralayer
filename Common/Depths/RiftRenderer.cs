@@ -144,6 +144,9 @@ namespace Terralayer.Common.Depths
 				DrawPortal(sb, tex, Secrets.OceanArena.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverSeaReturn, Loc.T("{0}: Return home", prompt), lp.InteractInRange);
 			if (Secrets.EmpressCourt.Instance.Built)
 				DrawPortal(sb, tex, Secrets.EmpressCourt.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverCourtReturn, Loc.T("{0}: Return home", prompt), lp.InteractInRange);
+			// 1.4: the Colosseum's way back, once won.
+			if (Secrets.Colosseum.Instance.Built && Secrets.Colosseum.Instance.State == Secrets.Colosseum.Phase.Won)
+				DrawPortal(sb, tex, Secrets.Colosseum.ReturnPortal, view, frame, pulse, new Color(255, 215, 70), lp.HoverColosseumReturn, Loc.T("{0}: Back to the white cave", prompt), lp.InteractInRange);
 
 			if (depths.Plan == null) {
 				sb.End();
@@ -174,6 +177,13 @@ namespace Terralayer.Common.Depths
 					if (lp.HoverMoonPortal)
 						Utils.DrawBorderString(sb, $"{prompt}: ???", at - new Vector2(0, 64), lp.InteractInRange ? new Color(90, 255, 200) : Color.Gray, 0.9f, 0.5f, 1f);
 				}
+			}
+
+			// 1.4: the Colosseum's portal in the white cave.
+			var colosseum = Secrets.Colosseum.Instance;
+			if (colosseum.State != Secrets.Colosseum.Phase.Idle && colosseum.Seed == depths.Plan.Seed) {
+				string what = colosseum.State == Secrets.Colosseum.Phase.Won ? Loc.T("The Colosseum (won)") : Loc.T("The Colosseum");
+				DrawPortal(sb, tex, colosseum.Portal, view, frame, pulse * 1.3f, new Color(255, 240, 200), lp.HoverColosseum, $"{prompt}: {what}", lp.InteractInRange);
 			}
 
 			// 1.3.3: the prismatic rift to the Empress's Court (floor 5, for a chart-holder with the Rod of Discord).

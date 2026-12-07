@@ -42,71 +42,106 @@
 42|Hausierer
 43|Herold
 44|Angler
-45|Arkane Kugel
-46|Geisterwolf
-47|Wellenomen
-48|Versiegelter Runenbeutel
-49|Verfeinerungssplitter
-50|Wegsplitter
-51|Freibrief des Höhlenforschers
-52|Standhaftigkeitsrune
-53|Lebenskraftrune
-54|Schnelligkeitsrune
-55|Abwehrrune
-56|Erneuerungsrune
-57|Zornrune
-58|Zephyrrune
-59|Fokusrune
-60|Glücksrune
-61|Dornenrune
-62|Ernterune
-63|Spaltungsrune
-64|Glutrune
-65|Frostrune
-66|Sturmrune
-67|Vampirrune
-68|Sternenfallrune
-69|Stockrune
-70|Giftrune
-71|Midasrune
-72|Bebenrune
-73|Ebenenkarte
-74|Klassenschreiben
-75|Uraltes Eisen
-76|Lebenswurzelfaser
-77|Glutbarren
-78|Prismasplitter
-79|Tempelrelikt
-80|Nahkampfsiegel
-81|Fernkampfsiegel
-82|Magiesiegel
-83|Beschwörungssiegel
-84|Gezeitensiegel
-85|Helmrohling
-86|Brustrohling
-87|Beinrohling
-88|Runenessenz
-89|Leichter Helm
-90|Mittlerer Helm
-91|Schwerer Helm
-92|Leichter Brustpanzer
-93|Mittlerer Brustpanzer
-94|Schwerer Brustpanzer
-95|Leichte Beinschienen
-96|Mittlere Beinschienen
-97|Schwere Beinschienen
-98|Köcherrune
-99|Leinenrune
-100|Flussrune
-101|Klingenrune
-102|Segen der Linie
-103|Segen der Familie für einen Abstieg
-104|Ruhig
-105|Scharfsichtig
-106|Treffsicher
-107|Klar
-108|Arkan
-109|Weise
-110|Treu
-111|Ergeben
-112|Souverän
+45|Schwarmbiene
+46|Arkane Kugel
+47|Geisterwolf
+48|Wellenomen
+49|Wächterflamme
+50|Feuerball
+51|Eiszapfen
+52|Tempelstachel
+53|Goldglibber
+54|Sternschnuppe
+55|Giftwolke
+56|Augenstrahl
+57|Flügelböe
+58|Versiegelter Runenbeutel
+59|Verfeinerungssplitter
+60|Wegsplitter
+61|Freibrief des Höhlenforschers
+62|Standhaftigkeitsrune
+63|Lebenskraftrune
+64|Schnelligkeitsrune
+65|Abwehrrune
+66|Erneuerungsrune
+67|Zornrune
+68|Zephyrrune
+69|Fokusrune
+70|Glücksrune
+71|Dornenrune
+72|Ernterune
+73|Spaltungsrune
+74|Glutrune
+75|Frostrune
+76|Sturmrune
+77|Vampirrune
+78|Sternenfallrune
+79|Stockrune
+80|Giftrune
+81|Midasrune
+82|Bebenrune
+83|Ebenenkarte
+84|Klassenschreiben
+85|Uraltes Eisen
+86|Lebenswurzelfaser
+87|Glutbarren
+88|Prismasplitter
+89|Tempelrelikt
+90|Nahkampfsiegel
+91|Fernkampfsiegel
+92|Magiesiegel
+93|Beschwörungssiegel
+94|Gezeitensiegel
+95|Helmrohling
+96|Brustrohling
+97|Beinrohling
+98|Runenessenz
+99|Leichter Helm
+100|Mittlerer Helm
+101|Schwerer Helm
+102|Leichter Brustpanzer
+103|Mittlerer Brustpanzer
+104|Schwerer Brustpanzer
+105|Leichte Beinschienen
+106|Mittlere Beinschienen
+107|Schwere Beinschienen
+108|Köcherrune
+109|Leinenrune
+110|Flussrune
+111|Klingenrune
+112|Hallenfackel
+113|Laubfackel
+114|Glutfackel
+115|Prismafackel
+116|Tempelfackel
+117|Schmuckstück
+118|Runenamulett
+119|Aschenherz
+120|Prismalinse
+121|Taktstock des Dirigenten
+122|Mal des Jägers
+123|Gesprungene Sanduhr
+124|Ichorrune
+125|Fluchrune
+126|Abprallrune
+127|Durchschlagrune
+128|Ripostenrune
+129|Spaltrune
+130|Echorune
+131|Überflussrune
+132|Rudeltaktikrune
+133|Markiermeisterrune
+134|Wächterrune
+135|Dogmere-Rune
+136|Blaufeuerrune
+137|Segen der Linie
+138|Segen der Familie für einen Abstieg
+139|Ruhig
+140|Scharfsichtig
+141|Treffsicher
+142|Klar
+143|Arkan
+144|Weise
+145|Treu
+146|Ergeben
+147|Souverän

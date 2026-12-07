@@ -42,71 +42,106 @@
 42|Colporteur
 43|Héraut
 44|Pêcheur
-45|Orbe arcanique
-46|Loup spirituel
-47|Présage de vague
-48|Bourse à rune scellée
-49|Éclat d'affinage
-50|Éclat de voie
-51|Charte du spéléologue
-52|Rune de fermeté
-53|Rune de vigueur
-54|Rune de rapidité
-55|Rune de protection
-56|Rune de renouveau
-57|Rune de fureur
-58|Rune de zéphyr
-59|Rune de concentration
-60|Rune de fortune
-61|Rune d'épines
-62|Rune de moisson
-63|Rune de division
-64|Rune de braise
-65|Rune de givre
-66|Rune de tempête
-67|Rune vampirique
-68|Rune de pluie d'étoiles
-69|Rune de ruche
-70|Rune de venin
-71|Rune de Midas
-72|Rune de séisme
-73|Carte d'étage
-74|Acte de classe
-75|Fer ancien
-76|Fibre de racine vive
-77|Lingot de cendre
-78|Éclat de prisme
-79|Relique du temple
-80|Sceau de mêlée
-81|Sceau à distance
-82|Sceau magique
-83|Sceau d'invocation
-84|Sceau des marées
-85|Base de casque
-86|Base de plastron
-87|Base de jambières
-88|Essence runique
-89|Casque léger
-90|Casque intermédiaire
-91|Casque lourd
-92|Plastron léger
-93|Plastron intermédiaire
-94|Plastron lourd
-95|Jambières légères
-96|Jambières intermédiaires
-97|Jambières lourdes
-98|Rune du carquois
-99|Rune de la laisse
-100|Rune du flux
-101|Rune du tranchant
-102|Bénédictions de la lignée
-103|Des bienfaits de la famille pour une descente
-104|Stable
-105|Perçant
-106|Infaillible
-107|Lucide
-108|Arcanique
-109|Sage
-110|Loyal
-111|Dévoué
-112|Souverain
+45|Abeille d'essaim
+46|Orbe arcanique
+47|Loup spirituel
+48|Présage de vague
+49|Flamme du gardien
+50|Boule de feu
+51|Glaçon
+52|Pointe du temple
+53|Gel doré
+54|Étoile filante
+55|Nuage toxique
+56|Rayon oculaire
+57|Rafale d'ailes
+58|Bourse à rune scellée
+59|Éclat d'affinage
+60|Éclat de voie
+61|Charte du spéléologue
+62|Rune de fermeté
+63|Rune de vigueur
+64|Rune de rapidité
+65|Rune de protection
+66|Rune de renouveau
+67|Rune de fureur
+68|Rune de zéphyr
+69|Rune de concentration
+70|Rune de fortune
+71|Rune d'épines
+72|Rune de moisson
+73|Rune de division
+74|Rune de braise
+75|Rune de givre
+76|Rune de tempête
+77|Rune vampirique
+78|Rune de pluie d'étoiles
+79|Rune de ruche
+80|Rune de venin
+81|Rune de Midas
+82|Rune de séisme
+83|Carte d'étage
+84|Acte de classe
+85|Fer ancien
+86|Fibre de racine vive
+87|Lingot de cendre
+88|Éclat de prisme
+89|Relique du temple
+90|Sceau de mêlée
+91|Sceau à distance
+92|Sceau magique
+93|Sceau d'invocation
+94|Sceau des marées
+95|Base de casque
+96|Base de plastron
+97|Base de jambières
+98|Essence runique
+99|Casque léger
+100|Casque intermédiaire
+101|Casque lourd
+102|Plastron léger
+103|Plastron intermédiaire
+104|Plastron lourd
+105|Jambières légères
+106|Jambières intermédiaires
+107|Jambières lourdes
+108|Rune du carquois
+109|Rune de la laisse
+110|Rune du flux
+111|Rune du tranchant
+112|Torche des Salles
+113|Torche verdoyante
+114|Torche de cendres
+115|Torche prismatique
+116|Torche du temple
+117|Babiole
+118|Charme runique
+119|Cœur cendreux
+120|Lentille prismatique
+121|Baguette du chef d'orchestre
+122|Marque du chasseur
+123|Sablier fêlé
+124|Rune d'ichor
+125|Rune maudite
+126|Rune de ricochet
+127|Rune perforante
+128|Rune de riposte
+129|Rune de fauche
+130|Rune d'écho
+131|Rune de débordement
+132|Rune de tactique de meute
+133|Rune de marquage
+134|Rune de sentinelle
+135|Rune Dogmere
+136|Rune de feu bleu
+137|Bénédictions de la lignée
+138|Des bienfaits de la famille pour une descente
+139|Stable
+140|Perçant
+141|Infaillible
+142|Lucide
+143|Arcanique
+144|Sage
+145|Loyal
+146|Dévoué
+147|Souverain

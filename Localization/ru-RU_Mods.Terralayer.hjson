@@ -140,12 +140,22 @@ NPCs: {
 	Peddler.DisplayName: Торговец
 	Herald.DisplayName: Герольд
 	LostAngler.DisplayName: Рыбак
+	SwarmBee.DisplayName: Роевая пчела
 }
 
 Projectiles: {
 	ArcaneOrb.DisplayName: Тайная сфера
 	SpiritWolf.DisplayName: Призрачный волк
 	WaveOmen.DisplayName: Знамение волны
+	MasterFlame.DisplayName: Пламя стража
+	MasterFireball.DisplayName: Огненный шар
+	MasterIcicle.DisplayName: Сосулька
+	MasterSpike.DisplayName: Храмовый шип
+	GoldGel.DisplayName: Золотой гель
+	MasterStar.DisplayName: Падающая звезда
+	PoisonCloud.DisplayName: Ядовитое облако
+	WallBeam.DisplayName: Луч глаза
+	WingGust.DisplayName: Порыв крыльев
 }
 
 Items: {
@@ -416,6 +426,131 @@ Items: {
 
 	EdgeRune: {
 		DisplayName: Руна лезвия
+		Tooltip: ""
+	}
+
+	HallsTorch: {
+		DisplayName: Факел Залов
+		Tooltip: ""
+	}
+
+	VerdantTorch: {
+		DisplayName: Цветущий факел
+		Tooltip: ""
+	}
+
+	CinderTorch: {
+		DisplayName: Пепельный факел
+		Tooltip: ""
+	}
+
+	PrismTorch: {
+		DisplayName: Призматический факел
+		Tooltip: ""
+	}
+
+	TempleTorch: {
+		DisplayName: Храмовый факел
+		Tooltip: ""
+	}
+
+	RelicTrinket: {
+		DisplayName: Безделушка
+		Tooltip: ""
+	}
+
+	RuneCharm: {
+		DisplayName: Рунный амулет
+		Tooltip: ""
+	}
+
+	AshenHeart: {
+		DisplayName: Пепельное сердце
+		Tooltip: ""
+	}
+
+	PrismLens: {
+		DisplayName: Призматическая линза
+		Tooltip: ""
+	}
+
+	ConductorBaton: {
+		DisplayName: Дирижёрская палочка
+		Tooltip: ""
+	}
+
+	HuntersMark: {
+		DisplayName: Метка охотника
+		Tooltip: ""
+	}
+
+	CrackedHourglass: {
+		DisplayName: Треснувшие песочные часы
+		Tooltip: ""
+	}
+
+	IchorRune: {
+		DisplayName: Руна ихора
+		Tooltip: ""
+	}
+
+	CursedRune: {
+		DisplayName: Проклятая руна
+		Tooltip: ""
+	}
+
+	RicochetRune: {
+		DisplayName: Руна рикошета
+		Tooltip: ""
+	}
+
+	PiercingRune: {
+		DisplayName: Руна пробивания
+		Tooltip: ""
+	}
+
+	RiposteRune: {
+		DisplayName: Руна контрудара
+		Tooltip: ""
+	}
+
+	CleaveRune: {
+		DisplayName: Руна рассечения
+		Tooltip: ""
+	}
+
+	EchoRune: {
+		DisplayName: Руна эха
+		Tooltip: ""
+	}
+
+	OverflowRune: {
+		DisplayName: Руна избытка
+		Tooltip: ""
+	}
+
+	PackTacticsRune: {
+		DisplayName: Руна стайной тактики
+		Tooltip: ""
+	}
+
+	TagmasterRune: {
+		DisplayName: Руна метки
+		Tooltip: ""
+	}
+
+	SentinelRune: {
+		DisplayName: Руна часового
+		Tooltip: ""
+	}
+
+	DogmereRune: {
+		DisplayName: Руна Dogmere
+		Tooltip: ""
+	}
+
+	BluefireRune: {
+		DisplayName: Руна синего пламени
 		Tooltip: ""
 	}
 }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terralayer.Common.Items;
 using Terraria;
 using Terraria.Audio;
@@ -65,18 +66,47 @@ namespace Terralayer.Content.Items
 			RuneType.Hive => ModContent.ItemType<HiveRune>(),
 			RuneType.Venom => ModContent.ItemType<VenomRune>(),
 			RuneType.Midas => ModContent.ItemType<MidasRune>(),
+			// 1.4: the class runes.
+			RuneType.Ichor => ModContent.ItemType<IchorRune>(),
+			RuneType.Cursed => ModContent.ItemType<CursedRune>(),
+			RuneType.Ricochet => ModContent.ItemType<RicochetRune>(),
+			RuneType.Piercing => ModContent.ItemType<PiercingRune>(),
+			RuneType.Riposte => ModContent.ItemType<RiposteRune>(),
+			RuneType.Cleave => ModContent.ItemType<CleaveRune>(),
+			RuneType.Echo => ModContent.ItemType<EchoRune>(),
+			RuneType.Overflow => ModContent.ItemType<OverflowRune>(),
+			RuneType.PackTactics => ModContent.ItemType<PackTacticsRune>(),
+			RuneType.Tagmaster => ModContent.ItemType<TagmasterRune>(),
+			RuneType.Sentinel => ModContent.ItemType<SentinelRune>(),
 			_ => ModContent.ItemType<QuakeRune>()
 		};
 
 		public override void UpdateInventory(Player player) => Item.rare = RarityDefs.Vanilla(Rarity);
 
+		// 1.4: drawn as its form (by rarity) with its glyph on top.
+		public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+		{
+			RuneForms.Draw(spriteBatch, RuneFamily.Weapon, Kind.ToString(), Rarity, RuneDefs.Get(Kind).Color, position, scale, 0f, drawColor);
+			return false;
+		}
+
+		public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
+		{
+			RuneForms.Draw(spriteBatch, RuneFamily.Weapon, Kind.ToString(), Rarity, RuneDefs.Get(Kind).Color, RuneForms.WorldCenter(Item), scale, rotation, lightColor);
+			return false;
+		}
+
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			TooltipLine name = tooltips.Find(t => t.Name == "ItemName" && t.Mod == "Terraria");
 			if (name != null) {
-				name.Text = $"{RarityDefs.Name(Rarity)} {name.Text}";
+				// 1.4: the name gives the form, which shows the rarity ("Ember Slab").
+				name.Text = Loc.T("{0} {1}", RuneDefs.Get(Kind).Name, RuneForms.Form(Rarity));
 				name.OverrideColor = RarityDefs.Color(Rarity);
 			}
+			tooltips.Add(new TooltipLine(Mod, "Rarity", Loc.T("{0} weapon rune", RarityDefs.Name(Rarity))) { OverrideColor = RarityDefs.Color(Rarity) });
+			if (RuneDefs.ClassOf(Kind) is Attunement cls)
+				tooltips.Add(new TooltipLine(Mod, "Class", RuneDefs.ClassName(cls)) { OverrideColor = SigilDefs.Color(SigilDefs.Of(cls)) });
 			tooltips.Add(new TooltipLine(Mod, "Effect", RuneDefs.Describe(Socket)) { OverrideColor = RuneDefs.Get(Kind).Color });
 			tooltips.Add(new TooltipLine(Mod, "Odds", Loc.T("Inscription odds: {0}  (a failure shatters the rune)", RuneOdds.Tag(Chance))));
 			if (ShopStock >= 0)
@@ -125,6 +155,18 @@ namespace Terralayer.Content.Items
 	public class VenomRune : RuneItem { public override RuneType Kind => RuneType.Venom; }
 	public class MidasRune : RuneItem { public override RuneType Kind => RuneType.Midas; }
 	public class QuakeRune : RuneItem { public override RuneType Kind => RuneType.Quake; }
+	// 1.4: class runes.
+	public class IchorRune : RuneItem { public override RuneType Kind => RuneType.Ichor; }
+	public class CursedRune : RuneItem { public override RuneType Kind => RuneType.Cursed; }
+	public class RicochetRune : RuneItem { public override RuneType Kind => RuneType.Ricochet; }
+	public class PiercingRune : RuneItem { public override RuneType Kind => RuneType.Piercing; }
+	public class RiposteRune : RuneItem { public override RuneType Kind => RuneType.Riposte; }
+	public class CleaveRune : RuneItem { public override RuneType Kind => RuneType.Cleave; }
+	public class EchoRune : RuneItem { public override RuneType Kind => RuneType.Echo; }
+	public class OverflowRune : RuneItem { public override RuneType Kind => RuneType.Overflow; }
+	public class PackTacticsRune : RuneItem { public override RuneType Kind => RuneType.PackTactics; }
+	public class TagmasterRune : RuneItem { public override RuneType Kind => RuneType.Tagmaster; }
+	public class SentinelRune : RuneItem { public override RuneType Kind => RuneType.Sentinel; }
 }
 
 namespace Terralayer.Content.Items
@@ -188,13 +230,26 @@ namespace Terralayer.Content.Items
 
 		public override void UpdateInventory(Player player) => Item.rare = RarityDefs.Vanilla(Rarity);
 
+		public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+		{
+			RuneForms.Draw(spriteBatch, RuneFamily.Armour, Kind.ToString(), Rarity, ArmorRuneDefs.Get(Kind).Color, position, scale, 0f, drawColor);
+			return false;
+		}
+
+		public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
+		{
+			RuneForms.Draw(spriteBatch, RuneFamily.Armour, Kind.ToString(), Rarity, ArmorRuneDefs.Get(Kind).Color, RuneForms.WorldCenter(Item), scale, rotation, lightColor);
+			return false;
+		}
+
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			TooltipLine name = tooltips.Find(t => t.Name == "ItemName" && t.Mod == "Terraria");
 			if (name != null) {
-				name.Text = $"{RarityDefs.Name(Rarity)} {name.Text}";
+				name.Text = Loc.T("{0} {1}", ArmorRuneDefs.Get(Kind).Name, RuneForms.Form(Rarity));
 				name.OverrideColor = RarityDefs.Color(Rarity);
 			}
+			tooltips.Add(new TooltipLine(Mod, "Rarity", Loc.T("{0} armor rune", RarityDefs.Name(Rarity))) { OverrideColor = RarityDefs.Color(Rarity) });
 			tooltips.Add(new TooltipLine(Mod, "Effect", Loc.T("Armor rune: ") + ArmorRuneDefs.Describe(Socket)) { OverrideColor = ArmorRuneDefs.Get(Kind).Color });
 			tooltips.Add(new TooltipLine(Mod, "Odds", Loc.T("Inscription odds: {0}  (a failure shatters the rune)", RuneOdds.Tag(Chance))));
 			if (ShopStock >= 0)

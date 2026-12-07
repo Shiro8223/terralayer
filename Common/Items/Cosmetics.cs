@@ -228,3 +228,35 @@ namespace Terralayer.Common.Items
 		}
 	}
 }
+
+namespace Terralayer.Common.Items
+{
+	/// <summary>
+	/// 1.4, Dogmere (a Signature rune): a Meowmere capstone's cats become dogs. Same projectile and behaviour, a puppy
+	/// drawn in its place. Read from the owner's held weapon, which every client knows, so everyone sees the dogs.
+	/// </summary>
+	public class DogmereProjectile : GlobalProjectile
+	{
+		public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => entity.type == ProjectileID.Meowmere;
+
+		public static bool Dogs(Projectile p) =>
+			p.owner >= 0 && p.owner < Main.maxPlayers && RefinedWeapon.Of(Main.player[p.owner].HeldItem) is { Signature: UniqueRune.Dogmere };
+
+		public override bool PreDraw(Projectile projectile, ref Microsoft.Xna.Framework.Color lightColor)
+		{
+			if (!Dogs(projectile))
+				return true;
+			Main.instance.LoadProjectile(ProjectileID.Puppy);
+			var tex = Terraria.GameContent.TextureAssets.Projectile[ProjectileID.Puppy].Value;
+			int frames = Math.Max(1, Main.projFrames[ProjectileID.Puppy]);
+			int h = tex.Height / frames;
+			// Running frames, faster when the dog flies faster.
+			int frame = 1 + (int)(Main.GlobalTimeWrappedHourly * (8f + projectile.velocity.Length())) % Math.Max(1, Math.Min(6, frames - 1));
+			var src = new Rectangle(0, frame * h, tex.Width, h);
+			var fx = projectile.velocity.X < 0 ? Microsoft.Xna.Framework.Graphics.SpriteEffects.FlipHorizontally : Microsoft.Xna.Framework.Graphics.SpriteEffects.None;
+			Main.EntitySpriteDraw(tex, projectile.Center - Main.screenPosition, src, lightColor, projectile.velocity.Y * 0.04f * (projectile.velocity.X < 0 ? -1 : 1),
+				new Vector2(tex.Width / 2f, h / 2f), projectile.scale, fx);
+			return false;
+		}
+	}
+}

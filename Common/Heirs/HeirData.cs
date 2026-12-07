@@ -174,7 +174,7 @@ namespace Terralayer.Common.Heirs
 					WeaponLevel = startLevel,
 				};
 				if (rng.NextDouble() < runeAffinity)
-					heir.Runes.Add(new RuneSocket((RuneType)rng.Next((int)RuneType.Count), Rarity.Common));
+					heir.Runes.Add(new RuneSocket((RuneType)rng.Next(RuneDefs.GeneralCount), Rarity.Common)); // 1.4: a rune any weapon can use
 				result.Add(heir);
 			}
 			return result;

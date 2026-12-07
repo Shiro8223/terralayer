@@ -267,6 +267,30 @@ namespace Terralayer.Common.Depths
 		}
 
 		/// <summary>Is the player's current room still sealed (so only back-travel works)?</summary>
+		/// <summary>
+		/// /tl marble clear (and the like): kills the room's enemies so it clears as if fought (with its reward, once
+		/// someone is inside), or marks a room nobody has entered yet as cleared. Never the guardian's arena.
+		/// </summary>
+		public void DevClearRoom(int id)
+		{
+			if (Plan == null || id < 0 || id >= Rooms.Length || id == Plan.BossRoom)
+				return;
+			RoomState s = Rooms[id];
+			bool fresh = s.Wave == 0;
+			s.Incoming.Clear();
+			if (Plan.Rooms[id].Kind == RoomKind.Ambush)
+				s.Wave = Math.Max(s.Wave, 2); // no second wave
+			foreach (int n in s.Alive.ToList())
+				if (Main.npc[n].active)
+					Main.npc[n].StrikeInstantKill();
+			if (fresh) {
+				s.Entered = true;
+				s.Cleared = true;
+				s.Locked = false;
+				Sync();
+			}
+		}
+
 		public bool RoomSealed(RoomPlan room) => room != null && room.Id < Rooms.Length && Rooms[room.Id].Locked;
 
 		/// <summary>Combat and ambush rooms not yet cleared (shown on the HUD; no longer gates the guardian).</summary>
@@ -305,12 +329,19 @@ namespace Terralayer.Common.Depths
 
 		// ------------------------------------------------------------------ runs
 
+		/// <summary>1.4: a cleared room's chance, on floor 3, to give the Colosseum's Cinder Torch.</summary>
+		public const double CinderTorchChance = 0.05;
+
+		/// <summary>1.4: the floor this descent began on (server). Heart of the Wall wants floor 1.</summary>
+		public int RunStartFloor;
+
 		/// <summary>Builds (or joins) the Depths for a player starting a descent. Returns where to stand.</summary>
 		public Vector2 StartRun(int floor, Player player, HeirClass cls, float goldMult, float lifeMult = 1f, DungeonDifficulty difficulty = DungeonDifficulty.Normal)
 		{
 			floor = Math.Clamp(floor, 1, TerralayerWorld.Instance.MaxFloorUnlocked);
-			if (Plan == null || PlayersInDepths(player.whoAmI).Count == 0) {
+			if (Plan == null || PlayersInDepths(player.whoAmI).Count == 0 && !Secrets.Colosseum.AnyoneInside(player.whoAmI)) {
 				Streak = 0;
+				RunStartFloor = floor;
 				runClass = cls;
 				runGoldMult = goldMult;
 				RunLifeMult = Math.Max(1f, lifeMult);
@@ -715,8 +746,8 @@ namespace Terralayer.Common.Depths
 		public static void ApplyChampionStats(NPC npc, int floor)
 		{
 			var g = npc.GetGlobalNPC<DepthsNPC>();
-			npc.damage = (int)(npc.damage * 1.5f * (g.Affix == ChampionAffix.Brutal ? 1.35f : 1f));
-			npc.defense += 6 + 4 * floor + (g.Affix == ChampionAffix.Armored ? 15 : 0);
+			npc.damage = (int)(npc.damage * 1.5f * (g.Has(ChampionAffix.Brutal) ? 1.35f : 1f));
+			npc.defense += 6 + 4 * floor + (g.Has(ChampionAffix.Armored) ? 15 : 0);
 			npc.defDefense = npc.defense;
 			npc.knockBackResist = 0f;
 			if (DepthsNPC.IsBee(npc.type)) {
@@ -740,7 +771,8 @@ namespace Terralayer.Common.Depths
 		/// </summary>
 		private void SweepStrays()
 		{
-			bool anyoneDown = Plan != null && PlayersInDepths().Count > 0;
+			// 1.4: heirs in the Colosseum are still on the descent: the floor waits for them.
+			bool anyoneDown = Plan != null && (PlayersInDepths().Count > 0 || Secrets.Colosseum.AnyoneInside());
 			var rng = new Random(Main.rand.Next());
 			for (int i = 0; i < Main.maxNPCs; i++) {
 				NPC npc = Main.npc[i];
@@ -915,6 +947,9 @@ namespace Terralayer.Common.Depths
 					Coins.Drop(trigger.GetSource_Misc("Terralayer"), trigger.Hitbox, bonus);
 					Chat.Float(trigger.Hitbox, new Color(255, 215, 80), Loc.T("Room cleared!"), true);
 				}
+				// 1.4: now and then a room on floor 3 gives up the Colosseum's Cinder Torch.
+				if (Floor == 3 && trigger != null && room.Kind != RoomKind.Ambush && Main.rand.NextDouble() < CinderTorchChance)
+					Item.NewItem(trigger.GetSource_Misc("TerralayerSecret"), trigger.Hitbox, Content.Items.ColosseumTorch.TypeFor(Content.Items.TorchKind.Cinder));
 				// Everyone who fought here picks a reward: refine, boon, or the mystery cache.
 				foreach (var (p, r) in inside)
 					if (r.Id == i)
@@ -996,7 +1031,9 @@ namespace Terralayer.Common.Depths
 				int x = bridge ? arena.Feature.X * 16 : centerX * 16 + (i - (pick.Length - 1) / 2) * 20 * 16;
 				int y = bridge ? (global::Terralayer.Common.Depths.Rooms.HellBridgeRoom.BridgeY(arena) - 14) * 16 : (I.Center.Y - 6) * 16;
 				Spawning = true;
-				int index = NPC.NewNPC(NPC.GetBossSpawnSource(target.whoAmI), x, y, pick[i], Target: target.whoAmI);
+				// Start: 1, as vanilla's own boss summons do: a Destroyer head in slot 0 kills its body (its segments
+				// read a parent index of 0 as "none").
+				int index = NPC.NewNPC(NPC.GetBossSpawnSource(target.whoAmI), x, y, pick[i], Start: 1, Target: target.whoAmI);
 				Spawning = false;
 				if (index >= Main.maxNPCs)
 					continue;
@@ -1033,6 +1070,14 @@ namespace Terralayer.Common.Depths
 			int chestX = inArena.Count > 0 ? (int)(inArena[0].Center.X / 16) + 3 : arena.Feature.X;
 			if (DungeonBuilder.PlaceLootChest(chestX, floorY, ChestKind.Guardian, arena.Interior) < 0)
 				DungeonBuilder.DropLoot(new Rectangle(chestX * 16, (floorY - 4) * 16, 32, 32), ChestKind.Guardian, Floor, runClass, runGoldMult * GoldBonus);
+
+			// 1.4, Heart of the Wall: a Master descent begun on floor 1 that slays the Wall leaves a Demon Heart for each of
+			// the party (an extra accessory slot for the heir who eats it).
+			if (lastGuardian == NPCID.WallofFlesh && Difficulty == DungeonDifficulty.Master && RunStartFloor == 1) {
+				foreach (Player p in RunParty())
+					Item.NewItem(new Terraria.DataStructures.EntitySource_Misc("TerralayerHeart"), new Rectangle(chestX * 16 - 16, (floorY - 4) * 16, 32, 32), ItemID.DemonHeart);
+				Chat.Announce(Loc.T("The Wall's heart still beats among its hoard. A Demon Heart!"), new Color(255, 80, 120));
+			}
 
 			if (lastGuardian == NPCID.HallowBoss) {
 				// Secret: an empty hallowed chest. A Key of Light placed inside becomes the Rod of Discord.

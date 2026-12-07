@@ -140,12 +140,22 @@ NPCs: {
 	Peddler.DisplayName: Mascate
 	Herald.DisplayName: Arauto
 	LostAngler.DisplayName: Pescador
+	SwarmBee.DisplayName: Abelha do enxame
 }
 
 Projectiles: {
 	ArcaneOrb.DisplayName: Orbe arcano
 	SpiritWolf.DisplayName: Lobo espiritual
 	WaveOmen.DisplayName: Presságio de onda
+	MasterFlame.DisplayName: Chama do guardião
+	MasterFireball.DisplayName: Bola de fogo
+	MasterIcicle.DisplayName: Pingente de gelo
+	MasterSpike.DisplayName: Espinho do templo
+	GoldGel.DisplayName: Gel dourado
+	MasterStar.DisplayName: Estrela cadente
+	PoisonCloud.DisplayName: Nuvem venenosa
+	WallBeam.DisplayName: Raio ocular
+	WingGust.DisplayName: Rajada de asas
 }
 
 Items: {
@@ -416,6 +426,131 @@ Items: {
 
 	EdgeRune: {
 		DisplayName: Runa do Fio
+		Tooltip: ""
+	}
+
+	HallsTorch: {
+		DisplayName: Tocha dos Salões
+		Tooltip: ""
+	}
+
+	VerdantTorch: {
+		DisplayName: Tocha verdejante
+		Tooltip: ""
+	}
+
+	CinderTorch: {
+		DisplayName: Tocha de cinzas
+		Tooltip: ""
+	}
+
+	PrismTorch: {
+		DisplayName: Tocha prismática
+		Tooltip: ""
+	}
+
+	TempleTorch: {
+		DisplayName: Tocha do templo
+		Tooltip: ""
+	}
+
+	RelicTrinket: {
+		DisplayName: Bugiganga
+		Tooltip: ""
+	}
+
+	RuneCharm: {
+		DisplayName: Amuleto rúnico
+		Tooltip: ""
+	}
+
+	AshenHeart: {
+		DisplayName: Coração cinzento
+		Tooltip: ""
+	}
+
+	PrismLens: {
+		DisplayName: Lente prismática
+		Tooltip: ""
+	}
+
+	ConductorBaton: {
+		DisplayName: Batuta do maestro
+		Tooltip: ""
+	}
+
+	HuntersMark: {
+		DisplayName: Marca do caçador
+		Tooltip: ""
+	}
+
+	CrackedHourglass: {
+		DisplayName: Ampulheta rachada
+		Tooltip: ""
+	}
+
+	IchorRune: {
+		DisplayName: Runa de icor
+		Tooltip: ""
+	}
+
+	CursedRune: {
+		DisplayName: Runa amaldiçoada
+		Tooltip: ""
+	}
+
+	RicochetRune: {
+		DisplayName: Runa de ricochete
+		Tooltip: ""
+	}
+
+	PiercingRune: {
+		DisplayName: Runa perfurante
+		Tooltip: ""
+	}
+
+	RiposteRune: {
+		DisplayName: Runa de contra-ataque
+		Tooltip: ""
+	}
+
+	CleaveRune: {
+		DisplayName: Runa de talho
+		Tooltip: ""
+	}
+
+	EchoRune: {
+		DisplayName: Runa de eco
+		Tooltip: ""
+	}
+
+	OverflowRune: {
+		DisplayName: Runa de transbordamento
+		Tooltip: ""
+	}
+
+	PackTacticsRune: {
+		DisplayName: Runa de tática de matilha
+		Tooltip: ""
+	}
+
+	TagmasterRune: {
+		DisplayName: Runa de marcação
+		Tooltip: ""
+	}
+
+	SentinelRune: {
+		DisplayName: Runa sentinela
+		Tooltip: ""
+	}
+
+	DogmereRune: {
+		DisplayName: Runa Dogmere
+		Tooltip: ""
+	}
+
+	BluefireRune: {
+		DisplayName: Runa de fogo azul
 		Tooltip: ""
 	}
 }

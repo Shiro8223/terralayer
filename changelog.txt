@@ -1,3 +1,37 @@
+Terralayer v1.4 "Trials" (in development: GitHub only, not published to the Steam Workshop)
+
+Runes
+- Eleven class runes that only work on their class's weapons: Ichor, Cursed, Ricochet, Piercing (Ranged); Riposte, Cleave (Melee); Echo, Overflow (Magic); Pack Tactics, Tagmaster, Sentinel (Summon). Drops lean towards your heir's class
+- Synergies: Thermal Shock (Ember + Frost: a burning, frostburnt foe takes a burst of damage), Hive + Venom (bees inflict Venom), Storm + Frost (lightning leaps further between frostburnt foes). Split shots carry a weapon's other runes at half the proc chance. Midas with Fortune armour sometimes drops Refinement Shards
+- Rune forms: each rarity has its own stone shape (Crumble, Fragment, Slab, Runestone, Glyph) with the rune's glyph on top, so rarities read without colour. Names follow the form ("Frost Slab")
+
+Relics
+- Six Terralayer accessories: Rune Charm (lends its rune to any weapon at half strength; one at a time), Ashen Heart, Prism Lens, Conductor's Baton, Hunter's Mark, Cracked Hourglass
+- Relic Trinkets in about half of guardian hoards. Set a rune or Sigil into one at the Smith's Armoury (new Relics tab). The Ashen Heart (floor 3) and Prism Lens (floor 4) are guardian finds
+
+Legendary capstones
+- At the Smith's Armoury (new Capstone tab): a stage-5 weapon at +10, a Legendary Sigil of its class, 10 of each floor's material and 100g forge the class's capstone (Meowmere, S.D.M.G., Last Prism, Terrarian, Daybreak, Stardust Dragon Staff, Nebula Blaze, Lunar Flare, Piranha Gun, Solar Flare Drill). Runes and mastery carry over; damage is scaled to about 1.3x the class's best stage-5 weapon
+- The Zenith: True Excalibur, Terra Blade and The Horseman's Blade at +10 plus a Meowmere (about 1.5x)
+- Capstones have a Signature socket for unique runes: Dogmere (Meowmere fires dogs) and Bluefire (hits burn and frostburn at once). Right-click a unique rune to set it
+
+Master guardians
+- On Master descents every guardian has new attacks in its arena: King Slime turns gold, the Eye breathes fire, Queen Bee's swarm and wing gusts, Deerclops' falling icicles, Skeletron's four rune arms, the Wall's sickles, fire rain and eye beam, the Destroyer's deadly head and three kinds of probe, Prime's laser ring, the Twins' electric line, Spazmatism's bouncing flames and ring, Retinazer's spread and orbit, Queen Slime's sticky ground, Plantera's gas, vines and armoured sides, the Golem's spikes and spinning head, the Empress healing in the Sun Dance
+- Secret: hit the Eye of Cthulhu with a Frost rune proc on Master and its fire turns blue; it then drops Bluefire
+
+Heart of the Wall
+- A Master quest on the Herald's board: start from floor 1 and slay the Wall of Flesh on floor 3. Beating the Wall that way drops a Demon Heart for each party member: eat it for an extra accessory slot (per heir)
+
+The Paladin Colosseum (secret)
+- Five Colosseum torches, one per floor (Hoplites, the Peddler, floor 3 rooms, floor 4 quests, the Golem). On a Master descent, clear floor 1's Marble Cave, plant all five and set off a bomb at a rift: a portal opens to an arena with three waves of Paladin champions (6 with one affix, 3 with two, 1 with all four). The prize is a Paladin's Hammer and the Dogmere rune
+- The Peddler sometimes sells Bombs
+
+Dev commands
+- /tl help trials: newrunes, synergy, forms, unique, relic, capstone, zenith, signature, difficulty, master, guardian, bluefire, heart, torches, marble, colosseum
+
+Fixes
+- The Destroyer guardian could lose its whole body at once when its head took the first NPC slot
+- Multiplayer: a kamikaze bee that stung a player lived on (and kept stinging) on the server
+
 Terralayer v1.3.6 "The Forge" (in development: GitHub only, not published to the Steam Workshop)
 
 Armour

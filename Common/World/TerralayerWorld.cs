@@ -416,6 +416,23 @@ namespace Terralayer.Common.World
 					while (NextStructure != null)
 						ApplyAction(WorldAction.Build, 0, NextStructure.Key);
 					break;
+				// 1.4 test commands.
+				case WorldAction.ColosseumOpen:
+					if (Depths.DepthsSystem.Instance.Plan is { } plan && arg >= 0 && arg < plan.Rooms.Count)
+						Secrets.Colosseum.Instance.DevOpen(plan.Rooms[arg]);
+					break;
+				case WorldAction.ColosseumSkip:
+					Secrets.Colosseum.Instance.DevSkipWave();
+					break;
+				case WorldAction.ColosseumReset:
+					Secrets.Colosseum.Instance.DevReset();
+					break;
+				case WorldAction.ClearRoom:
+					Depths.DepthsSystem.Instance.DevClearRoom(arg);
+					break;
+				case WorldAction.Bluefire:
+					Depths.MasterGuardian.DevBluefire();
+					break;
 			}
 			Sync();
 		}

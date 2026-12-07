@@ -106,13 +106,28 @@ namespace Terralayer.Content.Items
 
 		public override void UpdateInventory(Player player) => Item.rare = RarityDefs.Vanilla(Rarity);
 
+		// 1.4: drawn as its form (by rarity) with the class glyph on top.
+		public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+		{
+			RuneForms.Draw(spriteBatch, RuneFamily.Sigil, Kind.ToString(), Rarity, SigilDefs.Color(Kind), position, scale, 0f, drawColor);
+			return false;
+		}
+
+		public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
+		{
+			RuneForms.Draw(spriteBatch, RuneFamily.Sigil, Kind.ToString(), Rarity, SigilDefs.Color(Kind), RuneForms.WorldCenter(Item), scale, rotation, lightColor);
+			return false;
+		}
+
 		public override void ModifyTooltips(List<TooltipLine> tooltips)
 		{
 			TooltipLine name = tooltips.Find(t => t.Name == "ItemName" && t.Mod == "Terraria");
 			if (name != null) {
-				name.Text = $"{RarityDefs.Name(Rarity)} {name.Text}";
+				// 1.4: the name gives the form ("Melee Sigil (Slab)").
+				name.Text = Loc.T("{0} ({1})", name.Text, RuneForms.Form(Rarity));
 				name.OverrideColor = RarityDefs.Color(Rarity);
 			}
+			tooltips.Add(new TooltipLine(Mod, "Rarity", Loc.T("{0} Sigil", RarityDefs.Name(Rarity))) { OverrideColor = RarityDefs.Color(Rarity) });
 			int pct = (int)Math.Round(SigilDefs.PieceDamage(Rarity) * 100);
 			int sockets = SigilDefs.Sockets(Rarity);
 			string what = Kind == SigilKind.Tide

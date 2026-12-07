@@ -34,6 +34,7 @@ namespace Terralayer.Common.Quests
 		// Unique (1.3.3): never rolled; posted once each, tracked without accepting, rainbow five stars.
 		EmpressCourt, // the Empress's Court: defeat the Empress of Light by night and by day
 		PrismaticSet, // defeat the daytime Empress as each of her four classes
+		HeartOfTheWall, // 1.4: on Master, from floor 1, slay the Wall of Flesh in the same descent
 		Count
 	}
 
@@ -44,7 +45,8 @@ namespace Terralayer.Common.Quests
 		ArmorRune,      // an armor rune of Rarity
 		Potions,        // Amount healing potions for the next descent
 		Tempering,      // Amount refinement levels on the current heir's weapon (kept while the heir lives)
-		Blessing        // Amount random boons at the start of the next descent
+		Blessing,       // Amount random boons at the start of the next descent
+		Torch           // 1.4: the Colosseum's Prism Torch (floor-4 quests, now and then)
 	}
 
 	public struct QuestReward
@@ -108,6 +110,7 @@ namespace Terralayer.Common.Quests
 		public const int BoardSize = 5;
 		public const int MaxActive = 3;
 		public const long RerollCost = 2 * Utilities.Coins.Gold;
+		public const double PrismTorchChance = 0.3;
 
 		private static readonly int[] HoarderGold = { 25, 60, 120, 250 };
 		private static readonly int[] SlayerCounts = { 3, 6, 10 };
@@ -153,13 +156,14 @@ namespace Terralayer.Common.Quests
 			QuestType.DeepDive => Loc.T("Deep Dive"),
 			QuestType.EmpressCourt => Loc.T("The Empress's Court"),
 			QuestType.PrismaticSet => Loc.T("The Prismatic Set"),
+			QuestType.HeartOfTheWall => Loc.T("Heart of the Wall"),
 			_ => "?"
 		};
 
 		// ------------------------------------------------------------------ unique quests (1.3.3)
 
 		/// <summary>Unique quests: posted once each, tracked without accepting, shown with rainbow stars.</summary>
-		public static bool IsUnique(Quest q) => q.Type is QuestType.EmpressCourt or QuestType.PrismaticSet;
+		public static bool IsUnique(Quest q) => q.Type is QuestType.EmpressCourt or QuestType.PrismaticSet or QuestType.HeartOfTheWall;
 
 		public static string TierOf(Quest q) => IsUnique(q) ? Loc.T("Unique") : Tier(q.Stars);
 
@@ -194,11 +198,13 @@ namespace Terralayer.Common.Quests
 					+ Step(sp.EmpressSlain, Loc.T("Find the prismatic rift it reveals; defeat the Empress of Light by night, then by day."))
 					+ Loc.T(" Reward: the Empress's classes.");
 			}
+			if (q.Type == QuestType.HeartOfTheWall)
+				return Loc.T("They say the Wall of Flesh keeps its heart for those who come the whole way down at their worst. Choose {0} at the Gate, start on floor 1, and slay the Wall on floor 3 without going home. Reward: a Demon Heart from its hoard (one extra accessory slot for the heir who eats it, lost on death), with Legendary runes besides. Every later {0} descent from floor 1 that slays the Wall leaves another Demon Heart.", DifficultyDefs.Tag(DungeonDifficulty.Master));
 			var names = Heirs.SecretClasses.EmpressKits.Select(k => Step(sp.EmpressVictories.Contains(k), Heirs.ClassKits.Get(k).Name));
 			return Loc.T("Defeat the daytime Empress as each of her four classes: ") + string.Join("  ", names) + Loc.T(". Reward: the Terraprisma Sovereign.");
 		}
 
-		public static List<QuestReward> UniqueRewards(QuestType type) => type == QuestType.EmpressCourt
+		public static List<QuestReward> UniqueRewards(QuestType type) => type is QuestType.EmpressCourt or QuestType.HeartOfTheWall
 			? new List<QuestReward> { new(RewardKind.Gold, 300), new(RewardKind.WeaponRune, 1, Rarity.Legendary), new(RewardKind.ArmorRune, 1, Rarity.Legendary), new(RewardKind.Blessing, 3) }
 			: new List<QuestReward> { new(RewardKind.Gold, 500), new(RewardKind.WeaponRune, 1, Rarity.Legendary), new(RewardKind.Tempering, 3), new(RewardKind.Blessing, 5) };
 
@@ -313,6 +319,9 @@ namespace Terralayer.Common.Quests
 				if (q.Stars > ri.MaxStars || taken.Any(t => t.Same(q)))
 					continue;
 				q.Rewards = RollRewards(q.Stars, rng, rank);
+				// 1.4: some floor-4 quests also pay the Colosseum's Prism Torch.
+				if (CanBeHarder(q.Type) && q.Param == 4 && rng.NextDouble() < PrismTorchChance)
+					q.Rewards.Add(new QuestReward(RewardKind.Torch, 1));
 				if (q.Difficulty != DungeonDifficulty.Normal)
 					for (int i = 0; i < q.Rewards.Count; i++)
 						if (q.Rewards[i].Kind == RewardKind.Gold)
@@ -354,6 +363,7 @@ namespace Terralayer.Common.Quests
 			RewardKind.Potions => ItemID.HealingPotion,
 			RewardKind.Tempering => ItemID.IronAnvil,
 			RewardKind.Blessing => ItemID.FallenStar,
+			RewardKind.Torch => ItemID.PinkTorch,
 			_ => ItemID.None
 		};
 
@@ -371,6 +381,7 @@ namespace Terralayer.Common.Quests
 			RewardKind.Gold => new Color(255, 215, 90),
 			RewardKind.WeaponRune or RewardKind.ArmorRune => RarityDefs.Color(r.Rarity),
 			RewardKind.Blessing => new Color(255, 215, 140),
+			RewardKind.Torch => new Color(255, 120, 210),
 			_ => new Color(230, 230, 230)
 		};
 
@@ -384,6 +395,7 @@ namespace Terralayer.Common.Quests
 			RewardKind.Potions => Loc.T("{0} healing potions for your next descent", r.Amount),
 			RewardKind.Tempering => Loc.T("+{0} refinement on your heir's weapon, kept while the heir lives (gold instead if it's maxed)", r.Amount),
 			RewardKind.Blessing => Loc.T("{0} random {^1:Boon;Boons} at the start of your next descent", r.Amount, r.Amount),
+			RewardKind.Torch => Loc.T("The Prism Torch (Colosseum torch 4 of 5)"),
 			_ => ""
 		};
 	}

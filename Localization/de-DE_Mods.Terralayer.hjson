@@ -140,12 +140,22 @@ NPCs: {
 	Peddler.DisplayName: Hausierer
 	Herald.DisplayName: Herold
 	LostAngler.DisplayName: Angler
+	SwarmBee.DisplayName: Schwarmbiene
 }
 
 Projectiles: {
 	ArcaneOrb.DisplayName: Arkane Kugel
 	SpiritWolf.DisplayName: Geisterwolf
 	WaveOmen.DisplayName: Wellenomen
+	MasterFlame.DisplayName: Wächterflamme
+	MasterFireball.DisplayName: Feuerball
+	MasterIcicle.DisplayName: Eiszapfen
+	MasterSpike.DisplayName: Tempelstachel
+	GoldGel.DisplayName: Goldglibber
+	MasterStar.DisplayName: Sternschnuppe
+	PoisonCloud.DisplayName: Giftwolke
+	WallBeam.DisplayName: Augenstrahl
+	WingGust.DisplayName: Flügelböe
 }
 
 Items: {
@@ -416,6 +426,131 @@ Items: {
 
 	EdgeRune: {
 		DisplayName: Klingenrune
+		Tooltip: ""
+	}
+
+	HallsTorch: {
+		DisplayName: Hallenfackel
+		Tooltip: ""
+	}
+
+	VerdantTorch: {
+		DisplayName: Laubfackel
+		Tooltip: ""
+	}
+
+	CinderTorch: {
+		DisplayName: Glutfackel
+		Tooltip: ""
+	}
+
+	PrismTorch: {
+		DisplayName: Prismafackel
+		Tooltip: ""
+	}
+
+	TempleTorch: {
+		DisplayName: Tempelfackel
+		Tooltip: ""
+	}
+
+	RelicTrinket: {
+		DisplayName: Schmuckstück
+		Tooltip: ""
+	}
+
+	RuneCharm: {
+		DisplayName: Runenamulett
+		Tooltip: ""
+	}
+
+	AshenHeart: {
+		DisplayName: Aschenherz
+		Tooltip: ""
+	}
+
+	PrismLens: {
+		DisplayName: Prismalinse
+		Tooltip: ""
+	}
+
+	ConductorBaton: {
+		DisplayName: Taktstock des Dirigenten
+		Tooltip: ""
+	}
+
+	HuntersMark: {
+		DisplayName: Mal des Jägers
+		Tooltip: ""
+	}
+
+	CrackedHourglass: {
+		DisplayName: Gesprungene Sanduhr
+		Tooltip: ""
+	}
+
+	IchorRune: {
+		DisplayName: Ichorrune
+		Tooltip: ""
+	}
+
+	CursedRune: {
+		DisplayName: Fluchrune
+		Tooltip: ""
+	}
+
+	RicochetRune: {
+		DisplayName: Abprallrune
+		Tooltip: ""
+	}
+
+	PiercingRune: {
+		DisplayName: Durchschlagrune
+		Tooltip: ""
+	}
+
+	RiposteRune: {
+		DisplayName: Ripostenrune
+		Tooltip: ""
+	}
+
+	CleaveRune: {
+		DisplayName: Spaltrune
+		Tooltip: ""
+	}
+
+	EchoRune: {
+		DisplayName: Echorune
+		Tooltip: ""
+	}
+
+	OverflowRune: {
+		DisplayName: Überflussrune
+		Tooltip: ""
+	}
+
+	PackTacticsRune: {
+		DisplayName: Rudeltaktikrune
+		Tooltip: ""
+	}
+
+	TagmasterRune: {
+		DisplayName: Markiermeisterrune
+		Tooltip: ""
+	}
+
+	SentinelRune: {
+		DisplayName: Wächterrune
+		Tooltip: ""
+	}
+
+	DogmereRune: {
+		DisplayName: Dogmere-Rune
+		Tooltip: ""
+	}
+
+	BluefireRune: {
+		DisplayName: Blaufeuerrune
 		Tooltip: ""
 	}
 }

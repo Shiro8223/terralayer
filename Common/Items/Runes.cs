@@ -8,6 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terralayer.Common.Utilities;
+using Terralayer.Common.Heirs;
 
 namespace Terralayer.Common.Items
 {
@@ -24,6 +25,18 @@ namespace Terralayer.Common.Items
 		Venom,
 		Midas,
 		Quake,
+		// 1.4: class runes (see RuneDefs.ClassOf). Append only: saved runes are stored by number.
+		Ichor,
+		Cursed,
+		Ricochet,
+		Piercing,
+		Riposte,
+		Cleave,
+		Echo,
+		Overflow,
+		PackTactics,
+		Tagmaster,
+		Sentinel,
 		Count
 	}
 
@@ -47,7 +60,57 @@ namespace Terralayer.Common.Items
 			new(Loc.N("Venom"), Loc.N("Hits poison foes"), new Color(120, 230, 80)),
 			new(Loc.N("Midas"), Loc.N("Hits gild foes: they drop more gold"), new Color(255, 210, 60)),
 			new(Loc.N("Quake"), Loc.N("Every 4th hit erupts in an explosion"), new Color(200, 140, 90)),
+			// 1.4: class runes.
+			new(Loc.N("Ichor"), Loc.N("Shots may splash foes with Ichor"), new Color(255, 220, 60)),
+			new(Loc.N("Cursed"), Loc.N("Shots may set foes alight with Cursed Inferno"), new Color(150, 255, 60)),
+			new(Loc.N("Ricochet"), Loc.N("Shots bounce to a nearby foe"), new Color(255, 180, 120)),
+			new(Loc.N("Piercing"), Loc.N("Shots pierce more foes"), new Color(200, 230, 255)),
+			new(Loc.N("Riposte"), Loc.N("Hits right after you are hurt deal bonus damage"), new Color(255, 120, 120)),
+			new(Loc.N("Cleave"), Loc.N("Swings hit in a wider arc"), new Color(255, 90, 60)),
+			new(Loc.N("Echo"), Loc.N("Casts may repeat at half damage"), new Color(170, 140, 255)),
+			new(Loc.N("Overflow"), Loc.N("Kills refund mana"), new Color(90, 160, 255)),
+			new(Loc.N("Pack Tactics"), Loc.N("Minions hit harder for each minion you have out"), new Color(190, 150, 110)),
+			new(Loc.N("Tagmaster"), Loc.N("Whip tags make your minions' next hits proc runes for sure"), new Color(240, 120, 220)),
+			new(Loc.N("Sentinel"), Loc.N("Sentries fire faster and proc runes more often"), new Color(120, 230, 200)),
 		};
+
+		/// <summary>
+		/// 1.4: the class a rune is about (null: it works for every class). Class runes do nothing on other weapons:
+		/// Ricochet needs shots, Riposte and Cleave a melee weapon, Echo and Overflow a magic one, the summon runes
+		/// minions, sentries or whips.
+		/// </summary>
+		public static Attunement? ClassOf(RuneType t) => t switch {
+			RuneType.Ichor or RuneType.Cursed or RuneType.Ricochet or RuneType.Piercing => Attunement.Ranged,
+			RuneType.Riposte or RuneType.Cleave => Attunement.Melee,
+			RuneType.Echo or RuneType.Overflow => Attunement.Magic,
+			RuneType.PackTactics or RuneType.Tagmaster or RuneType.Sentinel => Attunement.Summon,
+			_ => null
+		};
+
+		public static string ClassName(Attunement a) => a switch {
+			Attunement.Melee => Loc.T("Melee rune"),
+			Attunement.Ranged => Loc.T("Ranged rune"),
+			Attunement.Magic => Loc.T("Magic rune"),
+			_ => Loc.T("Summon rune")
+		};
+
+		/// <summary>
+		/// 1.4: a random rune type. Half the time (when the heir is known) from the general runes plus the heir's own
+		/// class runes, so class runes for other classes turn up less; otherwise any type.
+		/// </summary>
+		public static RuneType RollType(Random rng, HeirClass? favored = null)
+		{
+			if (favored.HasValue && rng.NextDouble() < 0.5) {
+				Attunement mine = Loot.RollAttunement(favored.Value, rng);
+				var pool = Enumerable.Range(0, (int)RuneType.Count).Select(i => (RuneType)i)
+					.Where(t => ClassOf(t) is not Attunement a || a == mine).ToArray();
+				return pool[rng.Next(pool.Length)];
+			}
+			return (RuneType)rng.Next((int)RuneType.Count);
+		}
+
+		/// <summary>The runes from before 1.4, which work on any weapon (a new heir's starting rune is one of these).</summary>
+		public const int GeneralCount = (int)RuneType.Ichor;
 
 		public static RuneInfo Get(RuneType t) => Infos[(int)t];
 
@@ -69,6 +132,17 @@ namespace Terralayer.Common.Items
 				RuneType.Venom => g.Best >= 1.7f ? Loc.T("Envenoms foes") : Loc.T("Poisons foes"),
 				RuneType.Midas => Loc.T("Gilds foes for {0}s (more coins)", (int)(5 * g.Total)),
 				RuneType.Quake => Loc.T("Every 4th hit explodes ({0}% damage)", (int)(100 * RuneEffects.QuakeDamage(g))),
+				RuneType.Ichor => Loc.T("{0}% chance a hit applies Ichor (lower defense)", Pct(RuneEffects.IchorChance(g))),
+				RuneType.Cursed => Loc.T("{0}% chance a hit applies Cursed Inferno", Pct(RuneEffects.IchorChance(g))),
+				RuneType.Ricochet => Loc.T("Shots bounce to {0} more foe(s) ({1}% damage per bounce)", RuneEffects.RicochetBounces(g), (int)(100 * RuneEffects.RicochetKeep)),
+				RuneType.Piercing => Loc.T("Shots pierce {0} more foe(s)", RuneEffects.ExtraPierce(g)),
+				RuneType.Riposte => Loc.T("+{0}% damage for {1}s after you are hurt", (int)(100 * RuneEffects.RiposteBonus(g)), RuneEffects.RiposteTicks / 60),
+				RuneType.Cleave => Loc.T("+{0}% swing size", (int)(100 * RuneEffects.CleaveScale(g))),
+				RuneType.Echo => Loc.T("{0}% chance a cast repeats at 50% damage", Pct(RuneEffects.EchoChance(g))),
+				RuneType.Overflow => Loc.T("Kills refund {0}% of the spell's mana cost (at least {1} mana)", (int)(100 * RuneEffects.OverflowShare(g)), RuneEffects.OverflowMin),
+				RuneType.PackTactics => Loc.T("Minions deal +{0:0.#}% damage per minion slot in use (up to +{1}%)", 100 * RuneEffects.PackPerSlot(g), (int)(100 * RuneEffects.PackCap)),
+				RuneType.Tagmaster => Loc.T("A whip hit makes your minions' next {0} hit(s) on that foe proc runes for sure", RuneEffects.TagCharges(g)),
+				RuneType.Sentinel => Loc.T("Sentries act {0}% faster; their hits proc runes as often as a split shot", (int)(100 * RuneEffects.SentinelHaste(g))),
 				_ => ""
 			};
 		}
@@ -119,7 +193,8 @@ namespace Terralayer.Common.Items
 				if (groups.Exists(g => g.Type == r.Type))
 					continue;
 				var mine = runes.Where(x => x.Type == r.Type).ToList();
-				groups.Add(new RuneGroup(r.Type, mine.Select(x => RarityDefs.Potency(x.Rarity)).ToArray(), mine.Sum(x => Shots(x.Rarity))));
+				groups.Add(new RuneGroup(r.Type, mine.Select(x => RarityDefs.Potency(x.Rarity) * (x.Charm ? RuneSocket.CharmPotency : 1f)).ToArray(),
+					mine.Sum(x => x.Charm ? 1 : Shots(x.Rarity))));
 			}
 			return groups;
 		}
@@ -140,6 +215,14 @@ namespace Terralayer.Common.Items
 		public Vector2 From;
 		/// <summary>A minion or sentry hit: Reaping fires from these, since a summon staff's own swing doesn't throw it.</summary>
 		public bool Minion;
+		/// <summary>1.4: a whip's hit (Tagmaster marks the foe).</summary>
+		public bool Whip;
+		/// <summary>1.4: Tagmaster's sure proc: every chance roll of this hit succeeds (cooldowns still apply).</summary>
+		public bool Sure;
+		/// <summary>1.4: the weapon's Signature rune (capstones only).</summary>
+		public UniqueRune Signature;
+
+		public bool Roll(float chance) => Sure || Main.rand.NextFloat() < chance * Proc;
 	}
 
 	/// <summary>What runes actually do. Called on the attacking player's own client.</summary>
@@ -179,6 +262,43 @@ namespace Terralayer.Common.Items
 		public static float StarfallChance(RuneGroup g) => g.Combined(p => Math.Min(0.6f, 0.15f * p));
 		public static float HiveChance(RuneGroup g) => g.Combined(p => Math.Min(0.7f, 0.25f * p));
 		public static float QuakeDamage(RuneGroup g) => 0.8f * g.Total;
+
+		// 1.4: class runes.
+		public static float IchorChance(RuneGroup g) => g.Combined(p => Math.Min(0.6f, 0.15f * p));
+		public const float RicochetKeep = 0.75f;
+		public static int RicochetBounces(RuneGroup g) => Math.Min(4, Math.Max(1, (int)(g.Total * 0.75f + 0.5f)));
+		public static int ExtraPierce(RuneGroup g) => Math.Min(6, Math.Max(1, (int)(g.Total + 0.25f)));
+		public const int RiposteTicks = 120;
+		public static float RiposteBonus(RuneGroup g) => Math.Min(1f, 0.2f * g.Total);
+		public static float CleaveScale(RuneGroup g) => Math.Min(0.6f, 0.12f * g.Total);
+		public static float EchoChance(RuneGroup g) => g.Combined(p => Math.Min(0.5f, 0.12f * p));
+		public const int OverflowMin = 5;
+		public static float OverflowShare(RuneGroup g) => Math.Min(4f, 1f * g.Total);
+		public const float PackCap = 0.6f;
+		public static float PackPerSlot(RuneGroup g) => 0.025f * g.Total;
+		public static int TagCharges(RuneGroup g) => Math.Min(5, Math.Max(1, (int)g.Total));
+		public static float SentinelHaste(RuneGroup g) => Math.Min(0.6f, 0.1f * g.Total);
+		public const int EchoDelay = 12;
+
+		// 1.4: synergies (hand-picked pairs on one weapon). Midas + Fortune lives in the loot code and stays unlisted.
+		public static bool ThermalShock(List<RuneSocket> runes) => Has(runes, RuneType.Ember) && Has(runes, RuneType.Frost);
+		public static bool VenomBees(List<RuneSocket> runes) => Has(runes, RuneType.Hive) && Has(runes, RuneType.Venom);
+		public static bool FrozenArcs(List<RuneSocket> runes) => Has(runes, RuneType.Storm) && Has(runes, RuneType.Frost);
+		public static bool Has(List<RuneSocket> runes, RuneType t) => runes != null && runes.Exists(r => r.Type == t);
+		public static RuneGroup GroupOf(List<RuneSocket> runes, RuneType t) => runes == null ? null : RuneGroup.Of(runes).Find(g => g.Type == t);
+
+		/// <summary>The synergies these runes make, for tooltips.</summary>
+		public static IEnumerable<string> Synergies(List<RuneSocket> runes)
+		{
+			if (ThermalShock(runes))
+				yield return Loc.T("Thermal Shock (Ember + Frost): a burning, frostburnt foe takes a burst of bonus damage");
+			if (VenomBees(runes))
+				yield return Loc.T("Hive + Venom: bees inflict Venom");
+			if (FrozenArcs(runes))
+				yield return Loc.T("Storm + Frost: lightning leaps further between frostburnt foes");
+			if (Has(runes, RuneType.Splitting) && runes.Exists(r => r.Type != RuneType.Splitting))
+				yield return Loc.T("Splitting: split shots carry the other runes at half the proc chance");
+		}
 
 		/// <summary>
 		/// Can Splitting copy this shot? Only fired projectiles: not minions or sentries, not channelled ones (yoyos,
@@ -260,6 +380,8 @@ namespace Terralayer.Common.Items
 					RuneProjectile.MarkExtra(index, damage, weapon.DamageType);
 				}
 			}
+			// 1.4: Echo repeats the cast a moment later.
+			TryEcho(player, weapon, runes, position - player.Center, velocity, type, damage, knockback);
 		}
 
 		public static void OnHit(Player player, NPC target, int damageDone, int weaponDamage, List<RuneSocket> runes, RuneHit hit)
@@ -285,21 +407,22 @@ namespace Terralayer.Common.Items
 
 					case RuneType.Ember:
 						target.AddBuff(g.Best >= 1.7f ? BuffID.OnFire3 : BuffID.OnFire, 180);
-						if (Main.rand.NextFloat() < EmberChance(g) * proc && lp.RuneReady(RuneType.Ember, 15))
+						if (hit.Roll(EmberChance(g)) && lp.RuneReady(RuneType.Ember, 15))
 							Spawn(player, cls, target.Center, Main.rand.NextVector2Circular(4, 4), ProjectileID.BallofFire, (int)(baseDmg * 0.5f * g.Best), 1f);
 						break;
 
 					case RuneType.Frost:
 						target.AddBuff(g.Best >= 1.7f ? BuffID.Frostburn2 : BuffID.Frostburn, 180);
+						Depths.MasterGuardian.FrostTouch(target); // 1.4 secret: the Eye's fire turns blue
 						if (!target.boss)
 							target.velocity *= 0.85f;
-						if (Main.rand.NextFloat() < FrostChance(g) * proc && lp.RuneReady(RuneType.Frost, 15))
+						if (hit.Roll(FrostChance(g)) && lp.RuneReady(RuneType.Frost, 15))
 							Spawn(player, cls, target.Center, dir * 10f, ProjectileID.FrostBoltSword, (int)(baseDmg * 0.5f * g.Best), 1f);
 						break;
 
 					case RuneType.Storm:
-						if (Main.rand.NextFloat() < StormChance(g) * proc && lp.RuneReady(RuneType.Storm, 10))
-							ChainLightning(player, target, StormJumps(g), (int)(baseDmg * 0.5f * g.Best), cls);
+						if (hit.Roll(StormChance(g)) && lp.RuneReady(RuneType.Storm, 10))
+							ChainLightning(player, target, StormJumps(g), (int)(baseDmg * 0.5f * g.Best), cls, FrozenArcs(runes));
 						break;
 
 					case RuneType.Vampiric:
@@ -310,17 +433,22 @@ namespace Terralayer.Common.Items
 						break;
 
 					case RuneType.Starfall:
-						if (Main.rand.NextFloat() < StarfallChance(g) * proc && lp.RuneReady(RuneType.Starfall, 20)) {
+						if (hit.Roll(StarfallChance(g)) && lp.RuneReady(RuneType.Starfall, 20)) {
 							Vector2 from = target.Center + new Vector2(Main.rand.Next(-120, 121), -600);
 							Spawn(player, cls, from, Vector2.Normalize(target.Center - from) * 16f, ProjectileID.Starfury, (int)(baseDmg * 0.7f * g.Best), 2f);
 						}
 						break;
 
 					case RuneType.Hive:
-						if (Main.rand.NextFloat() < HiveChance(g) * proc && lp.RuneReady(RuneType.Hive, 20)) {
+						if (hit.Roll(HiveChance(g)) && lp.RuneReady(RuneType.Hive, 20)) {
 							int count = 1 + Main.rand.Next(1 + Math.Min(6, (int)g.Total));
-							for (int i = 0; i < count; i++)
-								Spawn(player, cls, target.Center, Main.rand.NextVector2Circular(3, 3), g.Best >= 2.2f ? ProjectileID.GiantBee : ProjectileID.Bee, (int)(baseDmg * 0.3f * g.Best), 0f);
+							bool venom = VenomBees(runes);
+							for (int i = 0; i < count; i++) {
+								int bee = Spawn(player, cls, target.Center, Main.rand.NextVector2Circular(3, 3), g.Best >= 2.2f ? ProjectileID.GiantBee : ProjectileID.Bee, (int)(baseDmg * 0.3f * g.Best), 0f);
+								// 1.4 synergy: Hive + Venom bees inflict Venom.
+								if (venom && bee >= 0 && bee < Main.maxProjectiles && Main.projectile[bee].TryGetGlobalProjectile(out RuneProjectile rp))
+									rp.VenomBee = true;
+							}
 						}
 						break;
 
@@ -344,25 +472,111 @@ namespace Terralayer.Common.Items
 							Spawn(player, cls, target.Center, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, (int)(baseDmg * QuakeDamage(g)), 6f, 0f, 0.85f + Main.rand.NextFloat() * 1.15f);
 						}
 						break;
+
+					// ---- 1.4: class runes
+					case RuneType.Ichor:
+						if (cls.CountsAsClass(DamageClass.Ranged) && hit.Roll(IchorChance(g)))
+							target.AddBuff(BuffID.Ichor, 300);
+						break;
+
+					case RuneType.Cursed:
+						if (cls.CountsAsClass(DamageClass.Ranged) && hit.Roll(IchorChance(g)))
+							target.AddBuff(BuffID.CursedInferno, 240);
+						break;
+
+					case RuneType.Overflow:
+						// Kills refund mana: a share of the held spell's cost, at least a few points, at most 40% of max mana.
+						if (target.life <= 0 && cls.CountsAsClass(DamageClass.Magic) && lp.RuneReady(RuneType.Overflow, 6)) {
+							int cost = Math.Max(0, player.HeldItem?.mana ?? 0);
+							int back = Math.Min((int)(player.statManaMax2 * 0.4f), Math.Max(OverflowMin, (int)(cost * OverflowShare(g))));
+							if (back > 0 && player.statMana < player.statManaMax2) {
+								player.statMana = Math.Min(player.statManaMax2, player.statMana + back);
+								player.ManaEffect(back);
+							}
+						}
+						break;
+
+					case RuneType.Tagmaster:
+						// A whip carrying Tagmaster marks the foe: the minions' next hits on it proc for sure.
+						if (hit.Whip) {
+							lp.TagmasterTarget = target.whoAmI;
+							lp.TagmasterCharges = TagCharges(g);
+						}
+						break;
+				}
+			}
+
+			// 1.4, Bluefire (a Signature rune): blue flame burns and frostburns at once.
+			bool bluefire = hit.Signature == UniqueRune.Bluefire;
+			if (bluefire) {
+				target.AddBuff(BuffID.OnFire3, 240);
+				target.AddBuff(BuffID.Frostburn2, 240);
+				for (int i = 0; i < 4; i++)
+					Dust.NewDustDirect(target.position, target.width, target.height, DustID.BlueTorch, 0f, -2f, 100, default, 1.5f).noGravity = true;
+			}
+
+			// 1.4 synergy: Thermal Shock. A foe both burning and frostburnt takes a burst, once a second at most.
+			if ((ThermalShock(runes) || bluefire) && Burning(target) && Frostburnt(target) && lp.SynergyReady(0, 60)) {
+				float pot = bluefire ? RarityDefs.Potency(Rarity.Legendary) : (GroupOf(runes, RuneType.Ember).Best + GroupOf(runes, RuneType.Frost).Best) / 2f;
+				target.SimpleStrikeNPC(Math.Max(1, (int)(baseDmg * 0.6f * pot)), Math.Sign(target.Center.X - player.Center.X), damageType: cls);
+				for (int i = 0; i < 18; i++) {
+					Dust d = Dust.NewDustPerfect(target.Center, i % 2 == 0 ? DustID.Torch : DustID.IceTorch, Main.rand.NextVector2Circular(5, 5), Scale: 1.4f);
+					d.noGravity = true;
 				}
 			}
 		}
 
-		private static void ChainLightning(Player player, NPC origin, int jumps, int damage, DamageClass cls)
+		public static bool Burning(NPC n) => n.HasBuff(BuffID.OnFire) || n.HasBuff(BuffID.OnFire3);
+		public static bool Frostburnt(NPC n) => n.HasBuff(BuffID.Frostburn) || n.HasBuff(BuffID.Frostburn2);
+
+		/// <summary>
+		/// 1.4: runes that change a hit's damage before it lands: Riposte (after you are hurt, melee), Pack Tactics
+		/// (minion hits, per minion slot in use).
+		/// </summary>
+		public static void ModifyHit(Player player, NPC target, List<RuneSocket> runes, ref NPC.HitModifiers modifiers, RuneHit hit)
+		{
+			if (runes == null || runes.Count == 0 || target.friendly)
+				return;
+			var lp = player.GetModPlayer<LegacyPlayer>();
+			foreach (RuneGroup g in RuneGroup.Of(runes)) {
+				switch (g.Type) {
+					case RuneType.Riposte:
+						if (!hit.Minion && (hit.Class ?? DamageClass.Generic).CountsAsClass(DamageClass.Melee) && Main.GameUpdateCount < lp.RiposteUntil)
+							modifiers.SourceDamage *= 1f + RiposteBonus(g);
+						break;
+					case RuneType.PackTactics:
+						if (hit.Minion)
+							modifiers.SourceDamage *= 1f + Math.Min(PackCap, PackPerSlot(g) * Math.Max(1f, player.slotsMinions));
+						break;
+				}
+			}
+		}
+
+		/// <summary>1.4, Echo: a magic shot may repeat a moment later at half damage (from the player, aimed as the first was).</summary>
+		public static void TryEcho(Player player, Item weapon, List<RuneSocket> runes, Vector2 offset, Vector2 velocity, int type, int damage, float knockback)
+		{
+			RuneGroup g = GroupOf(runes, RuneType.Echo);
+			if (g == null || !weapon.CountsAsClass(DamageClass.Magic) || !Splittable(weapon, type) || Main.rand.NextFloat() >= EchoChance(g) * UseProc(player, weapon, false))
+				return;
+			player.GetModPlayer<LegacyPlayer>().QueueEcho(weapon, offset, velocity, type, Math.Max(1, damage / 2), knockback);
+		}
+
+		private static void ChainLightning(Player player, NPC origin, int jumps, int damage, DamageClass cls, bool frozenArcs = false)
 		{
 			var hit = new HashSet<int> { origin.whoAmI };
 			NPC from = origin;
 			for (int j = 0; j < jumps; j++) {
 				NPC next = null;
-				float best = 22 * 16;
+				// 1.4 synergy, Storm + Frost: from a frostburnt foe, lightning reaches 60% further to another one.
+				const float best = 22 * 16;
+				float reach = frozenArcs && Frostburnt(from) ? 35 * 16 : best;
 				foreach (NPC n in Main.ActiveNPCs) {
 					if (hit.Contains(n.whoAmI) || n.friendly || n.dontTakeDamage || n.lifeMax <= 5)
 						continue;
 					float d = Vector2.Distance(n.Center, from.Center);
-					if (d < best) {
-						best = d;
+					float limit = reach > best && Frostburnt(n) ? reach : best;
+					if (d < limit && (next == null || d < Vector2.Distance(next.Center, from.Center)))
 						next = n;
-					}
 				}
 				if (next == null)
 					return;

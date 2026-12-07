@@ -42,71 +42,106 @@
 42|Domokrążca
 43|Herold
 44|Wędkarz
-45|Arkanowa kula
-46|Duchowy wilk
-47|Omen fali
-48|Zapieczętowana sakwa z runą
-49|Odłamek udoskonalenia
-50|Odłamek drogi
-51|Przywilej grotołaza
-52|Runa hartu
-53|Runa witalności
-54|Runa chyżości
-55|Runa osłony
-56|Runa odnowy
-57|Runa furii
-58|Runa zefiru
-59|Runa skupienia
-60|Runa fortuny
-61|Runa cierni
-62|Runa żniw
-63|Runa rozszczepienia
-64|Runa żaru
-65|Runa mrozu
-66|Runa burzy
-67|Runa wampiryczna
-68|Runa gwiezdnego upadku
-69|Runa ula
-70|Runa jadu
-71|Runa Midasa
-72|Runa wstrząsu
-73|Mapa piętra
-74|Pismo klasowe
-75|Pradawne żelazo
-76|Włókno żywego korzenia
-77|Sztabka żaru
-78|Odłamek pryzmatu
-79|Relikt świątyni
-80|Pieczęć walki wręcz
-81|Pieczęć dystansowa
-82|Pieczęć magii
-83|Pieczęć przywołania
-84|Pieczęć przypływu
-85|Podstawa hełmu
-86|Podstawa napierśnika
-87|Podstawa nagolenników
-88|Esencja run
-89|Lekki hełm
-90|Średni hełm
-91|Ciężki hełm
-92|Lekki napierśnik
-93|Średni napierśnik
-94|Ciężki napierśnik
-95|Lekkie nagolenniki
-96|Średnie nagolenniki
-97|Ciężkie nagolenniki
-98|Runa kołczanu
-99|Runa smyczy
-100|Runa przepływu
-101|Runa ostrza
-102|Błogosławieństwa rodu
-103|Błogosławieństwa rodziny na zejście
-104|Pewny
-105|Bystry
-106|Celny
-107|Jasny
-108|Tajemny
-109|Mędrczy
-110|Lojalny
-111|Oddany
-112|Władczy
+45|Pszczoła roju
+46|Arkanowa kula
+47|Duchowy wilk
+48|Omen fali
+49|Płomień strażnika
+50|Kula ognia
+51|Sopel
+52|Kolec świątyni
+53|Złoty żel
+54|Spadająca gwiazda
+55|Trująca chmura
+56|Promień oka
+57|Podmuch skrzydeł
+58|Zapieczętowana sakwa z runą
+59|Odłamek udoskonalenia
+60|Odłamek drogi
+61|Przywilej grotołaza
+62|Runa hartu
+63|Runa witalności
+64|Runa chyżości
+65|Runa osłony
+66|Runa odnowy
+67|Runa furii
+68|Runa zefiru
+69|Runa skupienia
+70|Runa fortuny
+71|Runa cierni
+72|Runa żniw
+73|Runa rozszczepienia
+74|Runa żaru
+75|Runa mrozu
+76|Runa burzy
+77|Runa wampiryczna
+78|Runa gwiezdnego upadku
+79|Runa ula
+80|Runa jadu
+81|Runa Midasa
+82|Runa wstrząsu
+83|Mapa piętra
+84|Pismo klasowe
+85|Pradawne żelazo
+86|Włókno żywego korzenia
+87|Sztabka żaru
+88|Odłamek pryzmatu
+89|Relikt świątyni
+90|Pieczęć walki wręcz
+91|Pieczęć dystansowa
+92|Pieczęć magii
+93|Pieczęć przywołania
+94|Pieczęć przypływu
+95|Podstawa hełmu
+96|Podstawa napierśnika
+97|Podstawa nagolenników
+98|Esencja run
+99|Lekki hełm
+100|Średni hełm
+101|Ciężki hełm
+102|Lekki napierśnik
+103|Średni napierśnik
+104|Ciężki napierśnik
+105|Lekkie nagolenniki
+106|Średnie nagolenniki
+107|Ciężkie nagolenniki
+108|Runa kołczanu
+109|Runa smyczy
+110|Runa przepływu
+111|Runa ostrza
+112|Pochodnia Sal
+113|Pochodnia zieleni
+114|Pochodnia żaru
+115|Pochodnia pryzmatu
+116|Pochodnia świątyni
+117|Błyskotka
+118|Amulet runiczny
+119|Popielne serce
+120|Soczewka pryzmatu
+121|Batuta dyrygenta
+122|Znak łowcy
+123|Pęknięta klepsydra
+124|Runa ichoru
+125|Runa przeklęta
+126|Runa rykoszetu
+127|Runa przebicia
+128|Runa riposty
+129|Runa rozpłatania
+130|Runa echa
+131|Runa przepełnienia
+132|Runa taktyki stada
+133|Runa znakowania
+134|Runa wartownika
+135|Runa Dogmere
+136|Runa błękitnego ognia
+137|Błogosławieństwa rodu
+138|Błogosławieństwa rodziny na zejście
+139|Pewny
+140|Bystry
+141|Celny
+142|Jasny
+143|Tajemny
+144|Mędrczy
+145|Lojalny
+146|Oddany
+147|Władczy

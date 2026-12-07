@@ -42,71 +42,106 @@
 42|Mascate
 43|Arauto
 44|Pescador
-45|Orbe arcano
-46|Lobo espiritual
-47|Presságio de onda
-48|Bolsa de runa lacrada
-49|Fragmento de refinamento
-50|Fragmento de passagem
-51|Alvará do espeleólogo
-52|Runa da firmeza
-53|Runa do vigor
-54|Runa da rapidez
-55|Runa da proteção
-56|Runa da renovação
-57|Runa da fúria
-58|Runa do zéfiro
-59|Runa do foco
-60|Runa da fortuna
-61|Runa dos espinhos
-62|Runa da ceifa
-63|Runa da divisão
-64|Runa da brasa
-65|Runa da geada
-66|Runa da tempestade
-67|Runa vampírica
-68|Runa da chuva de estrelas
-69|Runa da colmeia
-70|Runa do veneno
-71|Runa de Midas
-72|Runa do tremor
-73|Mapa do andar
-74|Documento de classe
-75|Ferro Antigo
-76|Fibra de Raiz Viva
-77|Lingote de Brasa
-78|Fragmento de Prisma
-79|Relíquia do Templo
-80|Selo Corpo a Corpo
-81|Selo à Distância
-82|Selo Mágico
-83|Selo de Invocação
-84|Selo da Maré
-85|Base de Elmo
-86|Base de Peitoral
-87|Base de Grevas
-88|Essência Rúnica
-89|Elmo Leve
-90|Elmo Médio
-91|Elmo Pesado
-92|Peitoral Leve
-93|Peitoral Médio
-94|Peitoral Pesado
-95|Grevas Leves
-96|Grevas Médias
-97|Grevas Pesadas
-98|Runa da Aljava
-99|Runa da Coleira
-100|Runa do Fluxo
-101|Runa do Fio
-102|Bênçãos da linhagem
-103|Bênçãos da família para uma descida
-104|Firme
-105|Aguçado
-106|Certeiro
-107|Lúcido
-108|Arcano
-109|Sábio
-110|Leal
-111|Devotado
-112|Soberano
+45|Abelha do enxame
+46|Orbe arcano
+47|Lobo espiritual
+48|Presságio de onda
+49|Chama do guardião
+50|Bola de fogo
+51|Pingente de gelo
+52|Espinho do templo
+53|Gel dourado
+54|Estrela cadente
+55|Nuvem venenosa
+56|Raio ocular
+57|Rajada de asas
+58|Bolsa de runa lacrada
+59|Fragmento de refinamento
+60|Fragmento de passagem
+61|Alvará do espeleólogo
+62|Runa da firmeza
+63|Runa do vigor
+64|Runa da rapidez
+65|Runa da proteção
+66|Runa da renovação
+67|Runa da fúria
+68|Runa do zéfiro
+69|Runa do foco
+70|Runa da fortuna
+71|Runa dos espinhos
+72|Runa da ceifa
+73|Runa da divisão
+74|Runa da brasa
+75|Runa da geada
+76|Runa da tempestade
+77|Runa vampírica
+78|Runa da chuva de estrelas
+79|Runa da colmeia
+80|Runa do veneno
+81|Runa de Midas
+82|Runa do tremor
+83|Mapa do andar
+84|Documento de classe
+85|Ferro Antigo
+86|Fibra de Raiz Viva
+87|Lingote de Brasa
+88|Fragmento de Prisma
+89|Relíquia do Templo
+90|Selo Corpo a Corpo
+91|Selo à Distância
+92|Selo Mágico
+93|Selo de Invocação
+94|Selo da Maré
+95|Base de Elmo
+96|Base de Peitoral
+97|Base de Grevas
+98|Essência Rúnica
+99|Elmo Leve
+100|Elmo Médio
+101|Elmo Pesado
+102|Peitoral Leve
+103|Peitoral Médio
+104|Peitoral Pesado
+105|Grevas Leves
+106|Grevas Médias
+107|Grevas Pesadas
+108|Runa da Aljava
+109|Runa da Coleira
+110|Runa do Fluxo
+111|Runa do Fio
+112|Tocha dos Salões
+113|Tocha verdejante
+114|Tocha de cinzas
+115|Tocha prismática
+116|Tocha do templo
+117|Bugiganga
+118|Amuleto rúnico
+119|Coração cinzento
+120|Lente prismática
+121|Batuta do maestro
+122|Marca do caçador
+123|Ampulheta rachada
+124|Runa de icor
+125|Runa amaldiçoada
+126|Runa de ricochete
+127|Runa perfurante
+128|Runa de contra-ataque
+129|Runa de talho
+130|Runa de eco
+131|Runa de transbordamento
+132|Runa de tática de matilha
+133|Runa de marcação
+134|Runa sentinela
+135|Runa Dogmere
+136|Runa de fogo azul
+137|Bênçãos da linhagem
+138|Bênçãos da família para uma descida
+139|Firme
+140|Aguçado
+141|Certeiro
+142|Lúcido
+143|Arcano
+144|Sábio
+145|Leal
+146|Devotado
+147|Soberano

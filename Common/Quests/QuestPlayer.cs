@@ -183,6 +183,9 @@ namespace Terralayer.Common.Quests
 			Active.RemoveAll(q => q.Type == QuestType.EmpressCourt && !q.Complete);
 			if (sp.EmpressSlain && !Has(QuestType.PrismaticSet))
 				Post(QuestType.PrismaticSet);
+			// 1.4: Heart of the Wall, once Master quests are open to you and the Wall has fallen once (any difficulty).
+			if (RankInfo.Master && TerralayerWorld.Instance.BossesSlain.Contains(NPCID.WallofFlesh) && !Has(QuestType.HeartOfTheWall))
+				Post(QuestType.HeartOfTheWall, param: 3, DungeonDifficulty.Master);
 			int victories = Heirs.SecretClasses.EmpressVictories(Player);
 			foreach (Quest q in Unique.Concat(Active).Where(q => q.Type == QuestType.PrismaticSet))
 				q.Progress = Math.Min(victories, QuestDefs.Target(q));
@@ -190,11 +193,30 @@ namespace Terralayer.Common.Quests
 				Complete(q);
 		}
 
+		/// <summary>
+		/// /tl heart quest | complete: pins Heart of the Wall whatever your rank (again, if claimed before), and with
+		/// <paramref name="complete"/> accepts it and marks it done, ready to claim at the Herald.
+		/// </summary>
+		public void DevHeart(bool complete)
+		{
+			Quest q = Unique.Concat(Active).FirstOrDefault(x => x.Type == QuestType.HeartOfTheWall);
+			if (q == null) {
+				UniqueClaimed.Remove(QuestType.HeartOfTheWall);
+				Post(QuestType.HeartOfTheWall, param: 3, DungeonDifficulty.Master);
+				q = Unique[^1];
+			}
+			if (!complete)
+				return;
+			if (!Active.Contains(q))
+				Accept(q);
+			Complete(q);
+		}
+
 		private bool Has(QuestType t) => UniqueClaimed.Contains(t) || Unique.Any(q => q.Type == t) || Active.Any(q => q.Type == t);
 
-		private void Post(QuestType t)
+		private void Post(QuestType t, int param = 0, DungeonDifficulty difficulty = DungeonDifficulty.Normal)
 		{
-			Unique.Add(new Quest { Type = t, Stars = 5, Rewards = QuestDefs.UniqueRewards(t) });
+			Unique.Add(new Quest { Type = t, Stars = 5, Param = param, Difficulty = difficulty, Rewards = QuestDefs.UniqueRewards(t) });
 			Main.NewText(Loc.T("A unique notice is pinned to the Herald's board: {0}.", QuestDefs.Title(Unique[^1])), Main.DiscoColor);
 		}
 
@@ -209,7 +231,7 @@ namespace Terralayer.Common.Quests
 						Coins.PutInInventory(Player, r.Amount * Coins.Gold);
 						break;
 					case RewardKind.WeaponRune:
-						Give(Content.Items.RuneItem.Create((RuneType)rng.Next((int)RuneType.Count), r.Rarity, rng));
+						Give(Content.Items.RuneItem.Create(RuneDefs.RollType(rng, Player.GetModPlayer<Players.LegacyPlayer>().Class), r.Rarity, rng));
 						break;
 					case RewardKind.ArmorRune:
 						Give(Content.Items.ArmorRuneItem.Create((ArmorRuneType)rng.Next((int)ArmorRuneType.Count), r.Rarity, rng));
@@ -223,6 +245,9 @@ namespace Terralayer.Common.Quests
 						break;
 					case RewardKind.Blessing:
 						lp.PendingBlessings += r.Amount;
+						break;
+					case RewardKind.Torch:
+						Give(new Item(Content.Items.ColosseumTorch.TypeFor(Content.Items.TorchKind.Prism)));
 						break;
 				}
 				got.Add(QuestDefs.RewardText(r));
@@ -308,6 +333,7 @@ namespace Terralayer.Common.Quests
 					QuestType.Ascetic => !tookBoon,
 					QuestType.Sober => !drankPotion,
 					QuestType.Burdened => burdens >= 2,
+					QuestType.HeartOfTheWall => runStartFloor == 1, // floor 3 on Master: checked above
 					_ => false
 				};
 				if (done)
