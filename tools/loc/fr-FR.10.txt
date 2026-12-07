@@ -1,0 +1,12 @@
+1393|Béni par la lignée x{0}
+1394|Bénédictions de la lignée
+1395|Cette descente a commencé avec {0} {^1:bienfait;bienfaits} de la famille :
+1396|dont {0} grâce à la retraite de {1}
+1397|un ancêtre
+1398|{0} {^1:bienfait aléatoire vous accompagne;bienfaits aléatoires vous accompagnent} dans votre prochaine descente
+1399|{0} grâce à la retraite de {1}
+1400|{0} grâce aux récompenses de quêtes
+1401|+1 de plus grâce à la Bénédiction ancestrale du Reliquaire
+1402|Bénédictions de la lignée : {0}
+1403|Héritage : {0} {^1:bénédiction;bénédictions} pour la première descente ({2} grâce à la retraite de {3})
+1404|Héritage : {0} {^1:bénédiction;bénédictions} pour la première descente

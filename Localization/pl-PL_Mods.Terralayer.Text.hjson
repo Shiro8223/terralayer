@@ -1414,3 +1414,15 @@ T5631a8bfb387: Runy tutaj przetrwają śmierć każdego dziedzica, jak monety w 
 Tc931f4e42809: Kliknij niesioną runę, by ją schować, a schowaną, by ją wyjąć.
 Tb27132a88d1c: Ponad pojemność (runy przeniesione ze starego sejfu): wyjmij kilka, zanim schowasz więcej.
 Tc77cb25709b3: Węzeł Skarbiec run w rodowym drzewku umiejętności dodaje miejsca na każdy poziom: {0}.
+T57c6a0677ddd: Błogosławiony przez ród x{0}
+T2ca2bd767201: Błogosławieństwa rodu
+T8364db148030: To zejście zaczęło się od {0} {^1:błogosławieństwa;błogosławieństw;błogosławieństw} od rodziny:
+Ta2083ef76e2c: "{0} z nich dzięki odejściu {1} na spoczynek"
+Tc8fa215d1fef: przodka
+T9f955a2426ba: "{0} {^1:losowe błogosławieństwo towarzyszy;losowe błogosławieństwa towarzyszą;losowych błogosławieństw towarzyszy} ci w następnym zejściu"
+T8e45507f6701: "{0} dzięki odejściu {1} na spoczynek"
+T4af8e6d74579: "{0} z nagród za zadania"
+T34573e482ce3: +1 więcej z Błogosławieństwa przodków w Relikwiarzu
+Tdc72f75bddff: Błogosławieństwa rodu: {0}
+Tc982567a2539: Dziedzictwo: {0} {^1:błogosławieństwo;błogosławieństwa;błogosławieństw} na pierwsze zejście ({2} dzięki odejściu {3} na spoczynek)
+Ta469b176ee44: Dziedzictwo: {0} {^1:błogosławieństwo;błogosławieństwa;błogosławieństw} na pierwsze zejście

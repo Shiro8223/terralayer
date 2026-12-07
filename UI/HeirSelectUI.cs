@@ -110,6 +110,11 @@ namespace Terralayer.UI
 					? Loc.T("House {0} begins its descent. Choose the first heir to take up the blade.", lp.Player.name)
 					: Loc.T("Generation {0} of House {1}. The bloodline must descend again.", lp.Generation + 1, lp.Player.name);
 				stage.Fate = lp.Ancestors.Count > 0 ? Loc.T("Last heir: ") + lp.Ancestors[0].Fate : "";
+				// 1.3.5: what the new heir inherits, where the choice is made (a retirement's blessings were easy to miss).
+				stage.Inheritance = lp.PendingBlessings <= 0 ? ""
+					: lp.PendingRetireBlessings > 0
+						? Loc.T("Inheritance: {0} {^1:blessing;blessings} for the first descent ({2} from {3}'s retirement)", lp.PendingBlessings, lp.PendingBlessings, lp.PendingRetireBlessings, lp.RetiredBy)
+						: Loc.T("Inheritance: {0} {^1:blessing;blessings} for the first descent", lp.PendingBlessings, lp.PendingBlessings);
 			}
 
 			int count = Math.Max(1, lp.HeirOptions.Count);

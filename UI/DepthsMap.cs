@@ -494,6 +494,9 @@ namespace Terralayer.UI
 				Line(Loc.T("Chambers cleared: {0}/{1}", total - depths.ChambersRemaining(), total), new Color(220, 220, 230), 0.76f, 1f);
 				Line(Loc.T("Gold x{0:0.00}", lp.GoldFind * depths.StreakMultiplier) + (depths.FloorLifeMult > 1.001f ? Loc.T("   Foes x{0:0.00} life", depths.FloorLifeMult) : ""), new Color(255, 210, 120), 0.76f, 1f);
 				// (Boons show in the stat tiles above, as the green +X% on each.)
+				// 1.3.5: the share the family's blessings (a retirement's, quest rewards) gave this descent at the start.
+				if (lp.LineBoons.Any(b => b > 0))
+					Line(Loc.T("Blessings of the line: {0}", Boons.Summary(lp.LineBoons)), new Color(255, 215, 140), 0.72f, 1f);
 			}
 
 			var qp = lp.Player.GetModPlayer<QuestPlayer>();

@@ -1,0 +1,12 @@
+1393|Błogosławiony przez ród x{0}
+1394|Błogosławieństwa rodu
+1395|To zejście zaczęło się od {0} {^1:błogosławieństwa;błogosławieństw;błogosławieństw} od rodziny:
+1396|{0} z nich dzięki odejściu {1} na spoczynek
+1397|przodka
+1398|{0} {^1:losowe błogosławieństwo towarzyszy;losowe błogosławieństwa towarzyszą;losowych błogosławieństw towarzyszy} ci w następnym zejściu
+1399|{0} dzięki odejściu {1} na spoczynek
+1400|{0} z nagród za zadania
+1401|+1 więcej z Błogosławieństwa przodków w Relikwiarzu
+1402|Błogosławieństwa rodu: {0}
+1403|Dziedzictwo: {0} {^1:błogosławieństwo;błogosławieństwa;błogosławieństw} na pierwsze zejście ({2} dzięki odejściu {3} na spoczynek)
+1404|Dziedzictwo: {0} {^1:błogosławieństwo;błogosławieństwa;błogosławieństw} na pierwsze zejście

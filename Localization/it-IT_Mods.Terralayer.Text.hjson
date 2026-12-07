@@ -1414,3 +1414,15 @@ T5631a8bfb387: Le rune qui sopravvivono alla morte di ogni erede, come le monete
 Tc931f4e42809: Clicca su una runa che porti per riporla, su una riposta per riprenderla.
 Tb27132a88d1c: Oltre la capienza (rune spostate dalla vecchia cassaforte): prendine alcune prima di riporne altre.
 Tc77cb25709b3: Il nodo Caveau runico dell'albero delle abilità di famiglia aggiunge {0} posti per livello.
+T57c6a0677ddd: Benedetto dalla stirpe x{0}
+T2ca2bd767201: Benedizioni della stirpe
+T8364db148030: Questa discesa è iniziata con {0} {^1:beneficio;benefici} dalla famiglia:
+Ta2083ef76e2c: "{0} grazie al ritiro di {1}"
+Tc8fa215d1fef: un antenato
+T9f955a2426ba: "{0} {^1:beneficio casuale ti accompagna;benefici casuali ti accompagnano} nella prossima discesa"
+T8e45507f6701: "{0} dal ritiro di {1}"
+T4af8e6d74579: "{0} dalle ricompense delle missioni"
+T34573e482ce3: +1 in più dalla Benedizione ancestrale del Reliquiario
+Tdc72f75bddff: Benedizioni della stirpe: {0}
+Tc982567a2539: Eredità: {0} {^1:benedizione;benedizioni} per la prima discesa ({2} dal ritiro di {3})
+Ta469b176ee44: Eredità: {0} {^1:benedizione;benedizioni} per la prima discesa

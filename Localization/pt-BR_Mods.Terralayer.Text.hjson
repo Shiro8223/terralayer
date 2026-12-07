@@ -1414,3 +1414,15 @@ T5631a8bfb387: As runas aqui sobrevivem à morte de todo herdeiro, como as moeda
 Tc931f4e42809: Clique numa runa carregada para guardá-la, numa guardada para pegá-la de volta.
 Tb27132a88d1c: Acima da capacidade (runas trazidas do antigo cofre): pegue algumas antes de guardar mais.
 Tc77cb25709b3: O nó Câmara de runas da árvore de habilidades da família adiciona {0} de espaço por nível.
+T57c6a0677ddd: Abençoado pela linhagem x{0}
+T2ca2bd767201: Bênçãos da linhagem
+T8364db148030: Esta descida começou com {0} {^1:bênção;bênçãos} da família:
+Ta2083ef76e2c: "{0} delas pela aposentadoria de {1}"
+Tc8fa215d1fef: um ancestral
+T9f955a2426ba: "{0} {^1:bênção aleatória acompanha;bênçãos aleatórias acompanham} você na próxima descida"
+T8e45507f6701: "{0} pela aposentadoria de {1}"
+T4af8e6d74579: "{0} de recompensas de missões"
+T34573e482ce3: +1 a mais pela Bênção ancestral do Relicário
+Tdc72f75bddff: Bênçãos da linhagem: {0}
+Tc982567a2539: Herança: {0} {^1:bênção;bênçãos} para a primeira descida ({2} pela aposentadoria de {3})
+Ta469b176ee44: Herança: {0} {^1:bênção;bênçãos} para a primeira descida

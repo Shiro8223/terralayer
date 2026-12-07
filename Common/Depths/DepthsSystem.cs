@@ -161,6 +161,16 @@ namespace Terralayer.Common.Depths
 			writer.Write(RunLifeMult);
 			writer.Write((byte)Difficulty);
 			writer.Write((byte)Guardian);
+			// 1.3.5: the guardian and where every room went, so a client's plan is the server's (see FloorPlan.Generate).
+			writer.Write((byte)Plan.GuardianPick);
+			writer.Write((byte)Plan.Rooms.Count);
+			foreach (RoomPlan r in Plan.Rooms) {
+				writer.Write((short)r.Interior.X);
+				writer.Write((short)r.Interior.Y);
+				writer.Write((short)r.Interior.Width);
+				writer.Write((short)r.Interior.Height);
+				writer.Write((byte)r.Band);
+			}
 			writer.Write((byte)Rooms.Length);
 			foreach (RoomState s in Rooms)
 				writer.Write((byte)((s.Entered ? 1 : 0) | (s.Cleared ? 2 : 0) | (s.Locked ? 4 : 0) | (s.Sprung ? 8 : 0)));
@@ -179,9 +189,16 @@ namespace Terralayer.Common.Depths
 			RunLifeMult = reader.ReadSingle();
 			Difficulty = (DungeonDifficulty)reader.ReadByte();
 			Guardian = (GuardianState)reader.ReadByte();
-			if (Plan == null || Plan.Seed != seed || Floor != floor) {
+			int guardianPick = reader.ReadByte();
+			var placed = new FloorPlan.Placement[reader.ReadByte()];
+			for (int i = 0; i < placed.Length; i++)
+				placed[i] = new FloorPlan.Placement {
+					Interior = new Rectangle(reader.ReadInt16(), reader.ReadInt16(), reader.ReadInt16(), reader.ReadInt16()),
+					Band = (Band)reader.ReadByte()
+				};
+			if (Plan == null || Plan.Seed != seed || Floor != floor || Plan.GuardianPick != guardianPick || !SamePlacement(Plan, placed)) {
 				Floor = floor;
-				Plan = FloorPlan.Generate(seed, floor);
+				Plan = FloorPlan.Generate(seed, floor, guardianPick, placed);
 			}
 			int n = reader.ReadByte();
 			if (Rooms.Length != n)
@@ -193,6 +210,16 @@ namespace Terralayer.Common.Depths
 				Rooms[i].Locked = (b & 4) != 0;
 				Rooms[i].Sprung = (b & 8) != 0;
 			}
+		}
+
+		private static bool SamePlacement(FloorPlan plan, FloorPlan.Placement[] placed)
+		{
+			if (plan.Rooms.Count != placed.Length)
+				return false;
+			for (int i = 0; i < placed.Length; i++)
+				if (plan.Rooms[i].Interior != placed[i].Interior)
+					return false;
+			return true;
 		}
 
 		private static void Sync()
@@ -886,7 +913,7 @@ namespace Terralayer.Common.Depths
 				else if (trigger != null) {
 					long bonus = (long)(Plan.Info.EnemyValue * 2 * GoldBonus * TerralayerConfig.Instance.GoldMultiplier);
 					Coins.Drop(trigger.GetSource_Misc("Terralayer"), trigger.Hitbox, bonus);
-					CombatText.NewText(trigger.Hitbox, new Color(255, 215, 80), Loc.T("Room cleared!"), true);
+					Chat.Float(trigger.Hitbox, new Color(255, 215, 80), Loc.T("Room cleared!"), true);
 				}
 				// Everyone who fought here picks a reward: refine, boon, or the mystery cache.
 				foreach (var (p, r) in inside)

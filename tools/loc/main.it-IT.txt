@@ -72,3 +72,5 @@
 72|Runa del terremoto
 73|Mappa del piano
 74|Atto di classe
+75|Benedizioni della stirpe
+76|Benefici della famiglia per una discesa

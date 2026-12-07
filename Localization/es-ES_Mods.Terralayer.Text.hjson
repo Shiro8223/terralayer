@@ -1414,3 +1414,15 @@ T5631a8bfb387: Las runas de aquí sobreviven a la muerte de todo heredero, como 
 Tc931f4e42809: Haz clic en una runa que lleves para guardarla, o en una guardada para recuperarla.
 Tb27132a88d1c: Por encima de la capacidad (runas traídas de la antigua caja fuerte): saca algunas antes de guardar más.
 Tc77cb25709b3: El nodo Bóveda rúnica del árbol de habilidades familiar añade {0} de espacio por nivel.
+T57c6a0677ddd: Bendecido por el linaje x{0}
+T2ca2bd767201: Bendiciones del linaje
+T8364db148030: Este descenso empezó con {0} {^1:bendición;bendiciones} de la familia:
+Ta2083ef76e2c: "{0} de ellas por el retiro de {1}"
+Tc8fa215d1fef: un antepasado
+T9f955a2426ba: "{0} {^1:bendición aleatoria te acompaña;bendiciones aleatorias te acompañan} en tu próximo descenso"
+T8e45507f6701: "{0} por el retiro de {1}"
+T4af8e6d74579: "{0} por recompensas de misiones"
+T34573e482ce3: +1 más por la Bendición ancestral del Relicario
+Tdc72f75bddff: Bendiciones del linaje: {0}
+Tc982567a2539: Herencia: {0} {^1:bendición;bendiciones} para el primer descenso ({2} por el retiro de {3})
+Ta469b176ee44: Herencia: {0} {^1:bendición;bendiciones} para el primer descenso

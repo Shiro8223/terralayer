@@ -1,0 +1,12 @@
+1393|Gesegnet von der Linie x{0}
+1394|Segen der Linie
+1395|Dieser Abstieg begann mit {0} {^1:Segen;Segen} der Familie:
+1396|{0} davon aus dem Ruhestand von {1}
+1397|einem Ahnen
+1398|{0} {^1:zufälliger Segen begleitet;zufällige Segen begleiten} dich in deinen nächsten Abstieg
+1399|{0} aus dem Ruhestand von {1}
+1400|{0} aus Questbelohnungen
+1401|+1 weiterer durch den Segen der Ahnen der Reliquienhalle
+1402|Segen der Linie: {0}
+1403|Erbe: {0} {^1:Segen;Segen} für den ersten Abstieg ({2} aus dem Ruhestand von {3})
+1404|Erbe: {0} {^1:Segen;Segen} für den ersten Abstieg

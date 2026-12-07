@@ -193,6 +193,8 @@ namespace Terralayer.UI
 	{
 		public bool Visible;
 		public string Title = "", Subtitle = "", Fate = "";
+		/// <summary>1.3.5: what the new heir inherits (a retirement's blessings), in gold under the late heir's fate.</summary>
+		public string Inheritance = "";
 		public readonly List<Rectangle> Spots = new();
 		public Func<float> Opened = () => 1f;
 
@@ -253,6 +255,7 @@ namespace Terralayer.UI
 			Royal.Flourish(sb, cx, s.Y + 120, 220, t);
 			Royal.Text(sb, Subtitle, new Vector2(cx, s.Y + 128), Royal.Parchment * t, 0.84f, 0.5f, maxW);
 			Royal.Text(sb, Fate, new Vector2(cx, s.Y + 150), Royal.Muted * t, 0.74f, 0.5f, maxW);
+			Royal.Text(sb, Inheritance, new Vector2(cx, s.Y + 168), Royal.Gold * (t * pulse), 0.74f, 0.5f, maxW);
 		}
 
 		private void DrawMotes(SpriteBatch sb, Rectangle s, float o)

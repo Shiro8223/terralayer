@@ -1390,5 +1390,17 @@
 "Runes here survive every heir's death, like coins in the safe.",
 "Click a carried rune to store it, a stored one to take it back.",
 "Over capacity (runes moved from the old safe): take some out before storing more.",
-"The Rune Vault node in the family skill tree adds {0} room per level."
+"The Rune Vault node in the family skill tree adds {0} room per level.",
+"Blessed by the line x{0}",
+"Blessings of the Line",
+"This descent began with {0} {^1:Boon;Boons} from the family:",
+"{0} of them from {1}'s retirement",
+"an ancestor",
+"{0} random {^1:Boon;Boons} go with you into your next descent",
+"{0} from {1}'s retirement",
+"{0} from quest rewards",
+"+1 more from the Reliquary's Ancestral Blessing",
+"Blessings of the line: {0}",
+"Inheritance: {0} {^1:blessing;blessings} for the first descent ({2} from {3}'s retirement)",
+"Inheritance: {0} {^1:blessing;blessings} for the first descent"
 ]

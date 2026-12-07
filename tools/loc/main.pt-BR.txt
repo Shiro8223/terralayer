@@ -72,3 +72,5 @@
 72|Runa do tremor
 73|Mapa do andar
 74|Documento de classe
+75|Bênçãos da linhagem
+76|Bênçãos da família para uma descida

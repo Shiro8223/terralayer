@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: Segen der Linie
+		Description: Segen der Familie für einen Abstieg
+	}
+}

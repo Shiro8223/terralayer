@@ -72,3 +72,5 @@
 72|Rune de séisme
 73|Carte d'étage
 74|Acte de classe
+75|Bénédictions de la lignée
+76|Des bienfaits de la famille pour une descente

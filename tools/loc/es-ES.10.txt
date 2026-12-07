@@ -1,0 +1,12 @@
+1393|Bendecido por el linaje x{0}
+1394|Bendiciones del linaje
+1395|Este descenso empezó con {0} {^1:bendición;bendiciones} de la familia:
+1396|{0} de ellas por el retiro de {1}
+1397|un antepasado
+1398|{0} {^1:bendición aleatoria te acompaña;bendiciones aleatorias te acompañan} en tu próximo descenso
+1399|{0} por el retiro de {1}
+1400|{0} por recompensas de misiones
+1401|+1 más por la Bendición ancestral del Relicario
+1402|Bendiciones del linaje: {0}
+1403|Herencia: {0} {^1:bendición;bendiciones} para el primer descenso ({2} por el retiro de {3})
+1404|Herencia: {0} {^1:bendición;bendiciones} para el primer descenso

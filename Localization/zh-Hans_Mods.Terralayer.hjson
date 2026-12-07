@@ -284,3 +284,10 @@ Items: {
 		Tooltip: ""
 	}
 }
+
+Buffs: {
+	LineBlessing: {
+		DisplayName: 血脉的祝福
+		Description: 家族为一次下潜赐予的恩赐
+	}
+}

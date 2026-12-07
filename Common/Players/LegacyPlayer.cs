@@ -142,8 +142,33 @@ namespace Terralayer.Common.Players
 		private RunEnd? pendingEnd;
 		/// <summary>The fallen heir's epitaph, for the death screen. Not saved.</summary>
 		public DeathRecord LastDeath;
-		/// <summary>Random boons granted at the start of the next descent (quest rewards). Saved.</summary>
+		/// <summary>Random boons granted at the start of the next descent (quest rewards, retirement). Saved.</summary>
 		public int PendingBlessings;
+		/// <summary>1.3.5: how many of <see cref="PendingBlessings"/> a retirement left, and who retired. Saved.</summary>
+		public int PendingRetireBlessings;
+		public string RetiredBy = "";
+		/// <summary>1.3.5: the boons this descent started with from the family's blessings (shown apart from earned ones).</summary>
+		public int[] LineBoons = new int[(int)BoonStat.Count];
+		/// <summary>1.3.5: how many of <see cref="LineBoons"/> came from a retirement, and whose.</summary>
+		public int LineFromRetire;
+		public string LineRetiredBy = "";
+
+		/// <summary>
+		/// 1.3.5: a random id for this character, made once and saved with it. The Exchange Chest tags deposits with it,
+		/// so two characters who happen to share a name never share each other's deposits.
+		/// </summary>
+		public string CharacterId = "";
+
+		/// <summary>The local character's id, made on first use.</summary>
+		public string EnsureCharacterId()
+		{
+			if (string.IsNullOrEmpty(CharacterId))
+				CharacterId = Guid.NewGuid().ToString("N");
+			return CharacterId;
+		}
+
+		/// <summary>The first few characters of an id, to tell same-named characters apart in a tooltip.</summary>
+		public static string ShortId(string id) => string.IsNullOrEmpty(id) ? "" : "#" + id[..Math.Min(4, id.Length)];
 		public int RunRoomsCleared;
 		/// <summary>The Runeweaver's current travelling stock (a seed) and which of its runes are sold. Saved.</summary>
 		public int RuneStockSeed;
@@ -229,6 +254,9 @@ namespace Terralayer.Common.Players
 			tag["worlds"] = InitializedWorlds.ToList();
 			tag["revealNext"] = RevealNextFloor;
 			tag["blessings"] = PendingBlessings;
+			tag["retireBlessings"] = PendingRetireBlessings;
+			tag["retiredBy"] = RetiredBy ?? "";
+			tag["charId"] = EnsureCharacterId();
 			tag["runeStock"] = RuneStockSeed;
 			tag["rewardsMuted"] = RewardsMuted;
 			tag["roomsExplored"] = RoomsExplored.ToList();
@@ -266,6 +294,10 @@ namespace Terralayer.Common.Players
 			InitializedWorlds = new HashSet<string>(Safe(() => tag.GetList<string>("worlds"), (IList<string>)new List<string>()));
 			RevealNextFloor = Safe(() => tag.GetBool("revealNext"), false);
 			PendingBlessings = Safe(() => tag.GetInt("blessings"), 0);
+			PendingRetireBlessings = Math.Min(PendingBlessings, Safe(() => tag.GetInt("retireBlessings"), 0));
+			RetiredBy = Safe(() => tag.GetString("retiredBy"), "") ?? "";
+			CharacterId = Safe(() => tag.GetString("charId"), "") ?? "";
+			EnsureCharacterId();
 			RuneStockSeed = Safe(() => tag.GetInt("runeStock"), 0);
 			RewardsMuted = Safe(() => tag.GetBool("rewardsMuted"), false);
 			var explored = Safe(() => tag.GetList<int>("roomsExplored").ToList(), new List<int>());
@@ -303,8 +335,23 @@ namespace Terralayer.Common.Players
 			p.Write(InRun);
 			p.Write((byte)RunFloor);
 			p.Write(AbilityOn);
+			p.Write(CharacterId ?? "");
+			p.Write(SecretFlags());
 			p.Send(toWho, fromWho);
 		}
+
+		/// <summary>
+		/// 1.3.5: the secret milestones the server checks for other players (the Golden Bug Net's golden critters need
+		/// MetAngler; the prismatic rift needs the Rod of Discord). They used to stay on the owner's machine, so on a
+		/// server no golden critter ever appeared.
+		/// </summary>
+		private byte SecretFlags()
+		{
+			var sp = Player.GetModPlayer<Secrets.SecretPlayer>();
+			return (byte)((sp.MetAngler ? 1 : 0) | (sp.RodOfDiscord ? 2 : 0));
+		}
+
+		private byte lastSecretFlags;
 
 		public void ReceiveSync(BinaryReader r)
 		{
@@ -314,8 +361,16 @@ namespace Terralayer.Common.Players
 			bool inRun = r.ReadBoolean();
 			int floor = r.ReadByte();
 			bool on = r.ReadBoolean();
+			string id = r.ReadString();
+			byte secrets = r.ReadByte();
 			if (Player.whoAmI == Main.myPlayer)
 				return; // never let an echo overwrite our own state
+			var sp = Player.GetModPlayer<Secrets.SecretPlayer>();
+			sp.MetAngler = (secrets & 1) != 0;
+			sp.RodOfDiscord = (secrets & 2) != 0;
+			// The server keeps the first id a client gives for its slot (the Exchange Chest purges by it).
+			if (Main.netMode != NetmodeID.Server || string.IsNullOrEmpty(CharacterId))
+				CharacterId = id;
 			Heir ??= new HeirData();
 			Heir.Class = cls;
 			AbilityOverride = over < 0 ? null : (HeirClass)over;
@@ -335,13 +390,16 @@ namespace Terralayer.Common.Players
 			c.InRun = InRun;
 			c.RunFloor = RunFloor;
 			c.AbilityOn = AbilityOn;
+			c.CharacterId = CharacterId;
+			c.lastSecretFlags = SecretFlags();
 		}
 
 		public override void SendClientChanges(ModPlayer clientPlayer)
 		{
 			var c = (LegacyPlayer)clientPlayer;
 			if (c.Class != Class || c.AbilityOverride != AbilityOverride || Math.Abs(c.GoldFind - GoldFind) > 0.001f
-				|| c.InRun != InRun || c.RunFloor != RunFloor || c.AbilityOn != AbilityOn)
+				|| c.InRun != InRun || c.RunFloor != RunFloor || c.AbilityOn != AbilityOn || c.CharacterId != CharacterId
+				|| c.lastSecretFlags != SecretFlags())
 				SyncPlayer(-1, Main.myPlayer, false);
 		}
 
@@ -760,6 +818,8 @@ namespace Terralayer.Common.Players
 			UpdateAbilities();
 			UpdateHooks();
 			UpdateExchange();
+			if (Content.Buffs.LineBlessing.Shown(this))
+				Player.AddBuff(ModContent.BuffType<Content.Buffs.LineBlessing>(), 2);
 			if (Main.GameUpdateCount % 15 == 0)
 				MergeInventory();
 			if (Main.GameUpdateCount % 60 == 0)
@@ -1502,9 +1562,16 @@ namespace Terralayer.Common.Players
 					for (int i = 0; i < PendingBlessings; i++) {
 						BoonStat b = Boons.Random(rng);
 						RunBoons[(int)b]++;
+						LineBoons[(int)b]++;
 						names.Add($"{Boons.Get(b).Name} ({Boons.Get(b).PerStack})");
 					}
+					// 1.3.5: the line's blessings are easy to miss in chat, so they also show over the heir and as a buff.
+					LineFromRetire = PendingRetireBlessings;
+					LineRetiredBy = RetiredBy;
+					CombatText.NewText(Player.Hitbox, new Color(255, 215, 140), Loc.T("Blessed by the line x{0}", PendingBlessings), true);
 					PendingBlessings = 0;
+					PendingRetireBlessings = 0;
+					RetiredBy = "";
 					Main.NewText(Loc.T("Blessings go with you: ") + string.Join(", ", names), new Color(255, 215, 140));
 				}
 			}
@@ -2018,6 +2085,9 @@ namespace Terralayer.Common.Players
 		private void ClearRunRewards()
 		{
 			Array.Clear(RunBoons);
+			Array.Clear(LineBoons);
+			LineFromRetire = 0;
+			LineRetiredBy = "";
 			PendingRoomRewards = 0;
 			RewardOffered = false;
 			ClarityTicks = 0;
