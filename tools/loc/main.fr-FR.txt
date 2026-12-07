@@ -72,5 +72,41 @@
 72|Rune de séisme
 73|Carte d'étage
 74|Acte de classe
-75|Bénédictions de la lignée
-76|Des bienfaits de la famille pour une descente
+75|Fer ancien
+76|Fibre de racine vive
+77|Lingot de cendre
+78|Éclat de prisme
+79|Relique du temple
+80|Sceau de mêlée
+81|Sceau à distance
+82|Sceau magique
+83|Sceau d'invocation
+84|Sceau des marées
+85|Base de casque
+86|Base de plastron
+87|Base de jambières
+88|Essence runique
+89|Casque léger
+90|Casque intermédiaire
+91|Casque lourd
+92|Plastron léger
+93|Plastron intermédiaire
+94|Plastron lourd
+95|Jambières légères
+96|Jambières intermédiaires
+97|Jambières lourdes
+98|Rune du carquois
+99|Rune de la laisse
+100|Rune du flux
+101|Rune du tranchant
+102|Bénédictions de la lignée
+103|Des bienfaits de la famille pour une descente
+104|Stable
+105|Perçant
+106|Infaillible
+107|Lucide
+108|Arcanique
+109|Sage
+110|Loyal
+111|Dévoué
+112|Souverain

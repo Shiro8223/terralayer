@@ -72,5 +72,41 @@
 72|Runa do tremor
 73|Mapa do andar
 74|Documento de classe
-75|Bênçãos da linhagem
-76|Bênçãos da família para uma descida
+75|Ferro Antigo
+76|Fibra de Raiz Viva
+77|Lingote de Brasa
+78|Fragmento de Prisma
+79|Relíquia do Templo
+80|Selo Corpo a Corpo
+81|Selo à Distância
+82|Selo Mágico
+83|Selo de Invocação
+84|Selo da Maré
+85|Base de Elmo
+86|Base de Peitoral
+87|Base de Grevas
+88|Essência Rúnica
+89|Elmo Leve
+90|Elmo Médio
+91|Elmo Pesado
+92|Peitoral Leve
+93|Peitoral Médio
+94|Peitoral Pesado
+95|Grevas Leves
+96|Grevas Médias
+97|Grevas Pesadas
+98|Runa da Aljava
+99|Runa da Coleira
+100|Runa do Fluxo
+101|Runa do Fio
+102|Bênçãos da linhagem
+103|Bênçãos da família para uma descida
+104|Firme
+105|Aguçado
+106|Certeiro
+107|Lúcido
+108|Arcano
+109|Sábio
+110|Leal
+111|Devotado
+112|Soberano

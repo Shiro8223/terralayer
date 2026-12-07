@@ -1,3 +1,33 @@
+Terralayer v1.3.6 "The Forge" (in development: GitHub only, not published to the Steam Workshop)
+
+Armour
+- Every Depths armour piece has a tier (its floor) and a weight (Light, Medium or Heavy). Defence comes from those, not the vanilla item: a full set is 6/9/12 at tier 1 up to 28/42/56 at tier 5 (helm 30%, chest 40%, legs 30%)
+- Light: +3% move speed and +4% class damage per piece; full set +5% crit and faster dashes. Medium: +5% ability charge per piece; full set gives the chest one more rune socket. Heavy: -3% move speed per piece; full set is immune to knockback
+- Sigils (Melee, Ranged, Magic, Summon) give a piece its class: +3% to +8% of that class's damage per piece by rarity, and 1 armour-rune socket (2 from Epic)
+- Set bonuses by class: 2 pieces +5%; Pure (3 of one class) Melee Guard, Ranged empowered 6th shot, Magic +8% above 80% mana and mana back on kills, Summon +1 minion; Hybrid resonances (Skirmisher, Spellblade, Warlord, Arcane Archer, Huntmaster, Conjurer); Prism (3 classes) +4% to all. Your class's own set is 25% stronger
+- Duke Fishron drops the secret Tide Sigil, which joins whichever class your other pieces share
+- New class armour runes: Quiver (ammo saving, ranged crit), Leash (whip range and speed), Flow (mana cost), Edge (melee size and knockback). Every armour rune also gives a matched bonus while all your worn pieces carry it
+
+The Forge
+- Floor materials (Ancient Iron, Livingroot Fibre, Cinder Ingot, Prism Shard, Temple Relic) in every chest, a big batch in guardian hoards, and sometimes from enemies
+- The Smith's new Armoury tab: craft a piece from an Armour Base, a Sigil, materials and gold, choosing its look; salvage found armour back into its Base (with its runes, some material and its look); re-attune a crafted piece's Sigil for a Wayshard, or restyle it for free
+- Wardrobe: every vanilla armour piece you carry or wear unlocks its look for crafting, and guardians unlock sets the game leaves out (Gladiator, Meteor, Bee, Fossil, Spider, Obsidian, Hallowed, Chlorophyte, Beetle)
+- Found armour comes with a tier and weight, and 40% of the time a Sigil; some armour drops are Armour Bases instead
+
+Weapons
+- Evolving is chosen at the Smith's forge from refinement +3, for the next floor's material, Refinement Shards and gold. In the Depths a merge can still offer it from +5, at a quarter of the old odds
+- Hone and Exalt cards stop at Epic. The new Legend Shrine (floors 3-5, rare) raises an Epic weapon at +10 to Legendary for 5 of each floor's material and 50g
+
+Accessories
+- The Tinker's Bench keeps the better part's forge stage and family when it merges accessories
+- New "Attune with a Sigil" mode at the Tinker's Bench sets an accessory's modifier family. New modifiers: Steady / Keen / Deadeye (ranged crit; ammo saving at stage 3), Lucid / Arcane / Sage (max mana; lower mana cost at stage 3), Loyal / Devoted / Sovereign (summon damage; whip speed at stage 3). Without a Sigil, a merge picks defence, damage or speed (melee speed only from a Melee Sigil)
+
+Runes
+- New Rune Merger at either Runeforge, replacing right-click fusing: 4/5/6/7 identical runes plus Rune Essence (and a floor material from Rare up) and gold make the next rarity. Essence can stand in for up to half the runes. It never fails, and each extra rune fed in adds 4% to the result's odds
+- Break unwanted runes and Sigils down into Essence (1/2/4/8/16 by rarity). Sigils merge the same way
+- The Runeweaver sells two Sigils alongside her runes. A fifth of chest runes are Sigils
+- The Rune Vault keeps Sigils and Essence too (a stack of Essence takes one space)
+
 Terralayer v1.3.5 (in development: GitHub only, not published to the Steam Workshop)
 
 Quality of life

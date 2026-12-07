@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Escrito de clase
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Hierro antiguo
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Fibra de raíz viva
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Lingote de ceniza
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Fragmento de prisma
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Reliquia del templo
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Sello cuerpo a cuerpo
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Sello a distancia
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Sello mágico
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Sello de invocación
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Sello de la marea
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Base de casco
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Base de pechera
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Base de grebas
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Esencia rúnica
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Casco ligero
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Casco medio
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Casco pesado
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Pechera ligera
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Pechera media
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Pechera pesada
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Grebas ligeras
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Grebas medias
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Grebas pesadas
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Runa de carcaj
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Runa de correa
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Runa de flujo
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Runa de filo
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Bendiciones del linaje
 		Description: Bendiciones de la familia para un descenso
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Firme
+	Keen.DisplayName: Agudo
+	Deadeye.DisplayName: Certero
+	Lucid.DisplayName: Lúcido
+	Arcane.DisplayName: Arcano
+	Sage.DisplayName: Sabio
+	Loyal.DisplayName: Leal
+	Devoted.DisplayName: Devoto
+	Sovereign.DisplayName: Soberano
 }

@@ -105,6 +105,11 @@ namespace Terralayer.UI
 			}
 			Royal.Text(sb, Loc.T("Rarity and runes carry over.  Refinement resets to +0."), new Vector2(r.Center.X, r.Y + Top + PaneH + 12),
 				Royal.Parchment * 0.75f * a, 0.7f, 0.5f);
+			// 1.3.6: asked for at the Smithy, so say what accepting costs.
+			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+			if (lp.SmithyEvolve && lp.SmithyEvolveCost(lp.PendingEvolutionSlot) is var (mat, n, shards, price))
+				Royal.Text(sb, Loc.T("The Smith's price: {0} {1}, {2} Refinement Shards and {3}.", n, Lang.GetItemNameValue(mat), shards, Coins.FormatPlain(price)),
+					new Vector2(r.Center.X, r.Y + Top + PaneH + 32), new Color(255, 215, 120) * a, 0.7f, 0.5f);
 		}
 	}
 

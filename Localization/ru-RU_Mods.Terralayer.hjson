@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Классовая грамота
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Древнее железо
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Волокно живого корня
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Пепельный слиток
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Осколок призмы
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Реликвия храма
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Печать ближнего боя
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Печать дальнего боя
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Печать магии
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Печать призыва
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Печать прилива
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Основа шлема
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Основа нагрудника
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Основа поножей
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Рунная эссенция
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Лёгкий шлем
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Средний шлем
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Тяжёлый шлем
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Лёгкий нагрудник
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Средний нагрудник
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Тяжёлый нагрудник
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Лёгкие поножи
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Средние поножи
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Тяжёлые поножи
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Руна колчана
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Руна поводка
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Руна потока
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Руна лезвия
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Благословения рода
 		Description: Дары семьи на спуск
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Твёрдый
+	Keen.DisplayName: Зоркий
+	Deadeye.DisplayName: Меткий
+	Lucid.DisplayName: Ясный
+	Arcane.DisplayName: Тайный
+	Sage.DisplayName: Мудрый
+	Loyal.DisplayName: Верный
+	Devoted.DisplayName: Преданный
+	Sovereign.DisplayName: Владычный
 }

@@ -26,7 +26,7 @@ namespace Terralayer.UI
 	/// in a burst of its colour or shatters. At home it works on gear that lasts between descents; in a forge room in the
 	/// Depths the fees are 50% higher.
 	/// </summary>
-	public class RuneforgeUI : UIState
+	public partial class RuneforgeUI : UIState
 	{
 		public static long InscribeCost(Rarity r) => r switch {
 			Rarity.Common => 2 * Coins.Gold,
@@ -125,12 +125,29 @@ namespace Terralayer.UI
 
 			vessels = SideList(Loc.T("VESSELS"), 0f, 250);
 			runes = SideList(Loc.T("RUNES"), 1f, 270);
-			((ArcanePanel)vessels.Parent).Title = () => vault ? Loc.T("CARRIED RUNES") : Loc.T("VESSELS");
-			((ArcanePanel)runes.Parent).Title = () => vault ? Loc.T("RUNE VAULT") : Loc.T("RUNES");
+			((ArcanePanel)vessels.Parent).Title = () => merger ? Loc.T("MERGE") : vault ? Loc.T("CARRIED RUNES") : Loc.T("VESSELS");
+			((ArcanePanel)runes.Parent).Title = () => merger ? Loc.T("BREAK DOWN") : vault ? Loc.T("RUNE VAULT") : Loc.T("RUNES");
+
+			// 1.3.6: the rune merger, at either forge (top left, under the purse).
+			var mergerButton = new ArcaneButton(Loc.T("RUNE MERGER"), () => {
+				merger = !merger;
+				vault = false;
+				breakSlot = -1;
+				needsRebuild = true;
+				SoundEngine.PlaySound(SoundID.MenuOpen);
+			}, () => !Ritual, false) {
+				Label = () => merger ? Loc.T("Back to the forge") : Loc.T("Rune Merger"),
+			};
+			mergerButton.Width.Set(236, 0);
+			mergerButton.Height.Set(20, 0);
+			mergerButton.Left.Set(14, 0);
+			mergerButton.Top.Set(42, 0);
+			root.Append(mergerButton);
 
 			// 1.3.5: the Rune Vault, at the homestead forge only.
 			var vaultButton = new ArcaneButton(Loc.T("RUNE VAULT"), () => {
 				vault = !vault;
+				merger = false;
 				needsRebuild = true;
 				SoundEngine.PlaySound(SoundID.MenuOpen);
 			}, () => !field && !Ritual, false) {
@@ -280,6 +297,7 @@ namespace Terralayer.UI
 				selected = 0;
 			field = inField;
 			vault = false;
+			merger = false;
 			runeSlot = -1;
 			root.Field = inField;
 			Rebuild();
@@ -317,16 +335,17 @@ namespace Terralayer.UI
 				var ra = RunedArmor.Of(piece);
 				if (ra == null)
 					continue;
+				// 1.3.6: crafted pieces have one or two sockets (and a Medium chest one more in a full Medium set).
 				targets.Add(new Target {
 					Label = piece.Name,
 					Item = piece,
 					Armor = true,
-					Slots = 1,
-					Used = () => ra.HasRune ? 1 : 0,
-					Filled = () => ra.HasRune ? new List<(Color, string)> { (RarityDefs.Color(ra.Rune.Rarity), ArmorRuneDefs.Get(ra.Rune.Type).Name) } : new List<(Color, string)>(),
-					Add = o => { ra.HasRune = true; ra.Rune = (ArmorSocket)o; },
-					Clear = () => ra.HasRune = false,
-					RemoveAt = _ => ra.HasRune = false,
+					Slots = Math.Max(ra.Capacity(piece, p), ra.Runes.Count),
+					Used = () => ra.Runes.Count,
+					Filled = () => ra.Runes.Select(x => (RarityDefs.Color(x.Rarity), ArmorRuneDefs.Get(x.Type).Name)).ToList(),
+					Add = o => ra.Runes.Add((ArmorSocket)o),
+					Clear = () => ra.Runes.Clear(),
+					RemoveAt = i => { if (i >= 0 && i < ra.Runes.Count) ra.Runes.RemoveAt(i); },
 				});
 			}
 			return targets;
@@ -360,6 +379,10 @@ namespace Terralayer.UI
 			runes.Clear();
 			staged.Clear(); // a new vessel, or runes just spent: stage afresh
 			var lp = Main.LocalPlayer.GetModPlayer<LegacyPlayer>();
+			if (merger) {
+				RebuildMerger();
+				return;
+			}
 			if (vault && !field) {
 				RebuildVault(lp);
 				return;
@@ -690,6 +713,11 @@ namespace Terralayer.UI
 					Royal.Glow(sb, new Rectangle((int)p.X - 8, (int)p.Y - 8, 16, 16), i % 2 == 0 ? Arcane : Aether, 0.8f);
 				}
 
+				if (ui.merger) {
+					sockets = Array.Empty<Vector2>();
+					ui.DrawMerger(sb, r, c, radius);
+					return;
+				}
 				if (ui.vault) {
 					sockets = Array.Empty<Vector2>();
 					DrawVault(sb, r, c, radius);

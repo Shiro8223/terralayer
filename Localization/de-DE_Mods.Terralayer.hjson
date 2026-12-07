@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Klassenschreiben
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Uraltes Eisen
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Lebenswurzelfaser
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Glutbarren
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Prismasplitter
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Tempelrelikt
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Nahkampfsiegel
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Fernkampfsiegel
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Magiesiegel
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Beschwörungssiegel
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Gezeitensiegel
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Helmrohling
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Brustrohling
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Beinrohling
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Runenessenz
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Leichter Helm
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Mittlerer Helm
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Schwerer Helm
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Leichter Brustpanzer
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Mittlerer Brustpanzer
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Schwerer Brustpanzer
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Leichte Beinschienen
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Mittlere Beinschienen
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Schwere Beinschienen
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Köcherrune
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Leinenrune
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Flussrune
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Klingenrune
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Segen der Linie
 		Description: Segen der Familie für einen Abstieg
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Ruhig
+	Keen.DisplayName: Scharfsichtig
+	Deadeye.DisplayName: Treffsicher
+	Lucid.DisplayName: Klar
+	Arcane.DisplayName: Arkan
+	Sage.DisplayName: Weise
+	Loyal.DisplayName: Treu
+	Devoted.DisplayName: Ergeben
+	Sovereign.DisplayName: Souverän
 }

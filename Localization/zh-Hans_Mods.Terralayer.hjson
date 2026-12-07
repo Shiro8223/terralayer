@@ -283,6 +283,141 @@ Items: {
 		DisplayName: 职业文书
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: 远古铁
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: 活根纤维
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: 余烬锭
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: 棱镜碎片
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: 神庙遗物
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: 近战印记
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: 远程印记
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: 魔法印记
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: 召唤印记
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: 潮汐印记
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: 头盔基底
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: 胸甲基底
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: 护腿基底
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: 符文精华
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: 轻型头盔
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: 中型头盔
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: 重型头盔
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: 轻型胸甲
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: 中型胸甲
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: 重型胸甲
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: 轻型护腿
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: 中型护腿
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: 重型护腿
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: 箭袋符文
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: 牵引符文
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: 流动符文
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: 锋刃符文
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: 血脉的祝福
 		Description: 家族为一次下潜赐予的恩赐
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: 稳定的
+	Keen.DisplayName: 锐利的
+	Deadeye.DisplayName: 神射的
+	Lucid.DisplayName: 清明的
+	Arcane.DisplayName: 奥秘的
+	Sage.DisplayName: 贤者的
+	Loyal.DisplayName: 忠诚的
+	Devoted.DisplayName: 虔诚的
+	Sovereign.DisplayName: 至尊的
 }

@@ -33,6 +33,8 @@ namespace Terralayer.Common.Depths
 		public List<Point> ExtraExits = new();
 		/// <summary>Boss rooms: the guardian (NPC type) this arena is built for.</summary>
 		public int Guardian;
+		/// <summary>1.3.6: the floor this room is on (the Legend Shrine only appears from floor 3).</summary>
+		public int Floor;
 		public object Data;
 
 		public int FloorY => Interior.Bottom;
@@ -162,7 +164,7 @@ namespace Terralayer.Common.Depths
 			StartRoom = g.StartRoom;
 			BossRoom = g.BossRoom;
 			foreach (LayoutRoom lr in g.Rooms) {
-				var r = new RoomPlan { Id = lr.Id, Grid = new Point(lr.X, lr.Y), Kind = lr.Kind, Arch = lr.Arch, Seed = lr.Seed };
+				var r = new RoomPlan { Id = lr.Id, Grid = new Point(lr.X, lr.Y), Kind = lr.Kind, Arch = lr.Arch, Seed = lr.Seed, Floor = this.Floor };
 				for (int d = 0; d < 4; d++)
 					r.Links[d] = lr.Links[d];
 				Rooms.Add(r);

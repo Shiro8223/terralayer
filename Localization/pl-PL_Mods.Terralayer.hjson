@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Pismo klasowe
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Pradawne żelazo
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Włókno żywego korzenia
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Sztabka żaru
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Odłamek pryzmatu
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Relikt świątyni
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Pieczęć walki wręcz
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Pieczęć dystansowa
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Pieczęć magii
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Pieczęć przywołania
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Pieczęć przypływu
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Podstawa hełmu
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Podstawa napierśnika
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Podstawa nagolenników
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Esencja run
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Lekki hełm
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Średni hełm
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Ciężki hełm
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Lekki napierśnik
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Średni napierśnik
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Ciężki napierśnik
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Lekkie nagolenniki
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Średnie nagolenniki
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Ciężkie nagolenniki
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Runa kołczanu
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Runa smyczy
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Runa przepływu
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Runa ostrza
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Błogosławieństwa rodu
 		Description: Błogosławieństwa rodziny na zejście
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Pewny
+	Keen.DisplayName: Bystry
+	Deadeye.DisplayName: Celny
+	Lucid.DisplayName: Jasny
+	Arcane.DisplayName: Tajemny
+	Sage.DisplayName: Mędrczy
+	Loyal.DisplayName: Lojalny
+	Devoted.DisplayName: Oddany
+	Sovereign.DisplayName: Władczy
 }

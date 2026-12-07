@@ -447,9 +447,6 @@ T1f6c66b46e48: Épique
 Tc34ca920616a: Légendaire
 T7782d6a377fc: Affinage niv. {0}/{1}  (+{2} % de dégâts)  -  sommet de maîtrise niv. {3}
 Taaebcabe8952: Prochain affinage : {0}/{1} fusions
-Tffeedb68bd2f: "{0} % de chances par fusion"
-T8cce401eea51: nécessite un affinage +{0} ; l'affinage revient à +0 lors de l'évolution
-Tb7f04b91c9cc: Peut évoluer en {0} ({1})
 T4e3377ed1d67: Achetée en boutique : ne peut pas être fusionnée dans une autre arme
 T565e6fd2ecb6: De réserve : rangée quand votre propre exemplaire réapparaît. Ne peut être ni fusionnée ni vendue.
 T03c8766d1169: Arme de départ : celle de votre héritier. Ne peut pas être vendue.
@@ -578,7 +575,6 @@ T77d95f25df17: "{0} ramasse une {1} de réserve."
 Td149118b424c: Fusionnée ! {0} +{1} ({2})
 Tc338f47bddbe: Votre propre {0} est de retour : celle de réserve est rangée
 T97b985692e41: Forgé ! {0} (palier {1})
-Tda4a786b32b4: Runes fusionnées ! ({0} % de chances)
 T7586319f05f7: "{0} évolue en {1} !"
 T64556db54296: Tenez d'abord une arme de Terralayer (une des Profondeurs) dans votre barre d'accès rapide.
 T09748d333d16: "{0} est le dernier palier de sa lignée : rien vers quoi évoluer."
@@ -874,6 +870,7 @@ Tdf766025b84b: Chaque niveau d'affinage coûte plus d'éclats que le précédent
 T5dfd90f40534: Chances d'inscription : {0}  (un échec brise la rune)
 Tf84cee6fe708: En stock : {0}
 Tf02ba6ee31d9: Inscrivez-la à la forge runique du domaine (coûte de l'or)
+T63d5320c6148: Conservée si vous rentrez vivant ; perdue si vous mourez
 Te6f94846717e: Rune d'armure :
 T18bb6fcc1ed4: Inscrivez-la sur une armure à une forge runique (coûte de l'or)
 Tea9cebfd42b9: Clic droit pour ouvrir : une rune aléatoire, d'arme ou d'armure, de n'importe quelle rareté et chance
@@ -1314,12 +1311,10 @@ T96593f476d67: Choisissez une arme sur le râtelier.
 T39da9012296c: ENTIÈREMENT AFFINÉE
 Td7e1f0c1bfa5: Le forgeron n'a plus rien à apprendre à cette lame.
 T0c4ad925e939: Dégâts d'affinage +{0:0} %  ->  +{1:0} %
-T6aabad13b826: À +{0}, elle peut évoluer en {1} (évoluer la ramène à +0).
 Tc0a629d9cca2: "{0} éclats"
 T52773b53e442: "{0}/{1} éclats"
 T78bdeb94a2bb: "{0} (trop cher)"
 T4f81517e7221: Rien à bricoler pour l'instant : trouvez des accessoires qui se combinent.
-T113fc1ec6d9a: Coûte {0} éclats d'affinage et {1}   |   les pièces sont consommées ; le résultat reçoit un nouveau modificateur
 T575515939959: Il vous manque les pièces marquées en rouge.
 T8721d8eca6bf: NOUS ACHETONS ARMES, ARMURES ET ACCESSOIRES EN TROP
 Te608b9673238: Le forgeron les fusionne en {0}.
@@ -1395,8 +1390,6 @@ Td78456480da9: Laissé ici par {0}.
 T14ce331f3a91: Caveau des runes
 T59d8a7edc0d4: +6 de capacité du caveau des runes par niveau (10 au départ). Les runes du caveau, à la forge runique, survivent à chaque héritier
 T934826e2c366: Conservée si vous rentrez vivant ; perdue si vous mourez. Le caveau des runes de la forge runique la garde après toute mort
-T65e7fe6a92a8: Clic droit en portant 3 runes identiques pour les fusionner en une rareté supérieure (garde les meilleures chances, +6 %)
-T5233199d16b4: Trois runes d'un même type et d'une même rareté fusionnent en quelque chose de plus rare, et de plus sûr, quand vous le voulez : clic droit sur l'une d'elles. La rune fusionnée garde les meilleures chances des trois.
 T7ff963d628ca: Deux runes d'un même type sur une arme agissent désormais ensemble. Deux feux brûlent plus fort qu'un seul.
 T0b88e9d94740: Le caveau des runes près de la forge garde les runes après toute mort. Le coffre-fort ? Rien que l'argent, de nos jours.
 Tc9b9342e9870: RUNES PORTÉES

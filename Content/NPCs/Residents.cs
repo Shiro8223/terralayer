@@ -140,7 +140,7 @@ namespace Terralayer.Content.NPCs
 		}
 	}
 
-	/// <summary>Rune Sanctum. Sells common runes; three identical runes fuse into a rarer one (right-click, 1.3.5).</summary>
+	/// <summary>Rune Sanctum. Sells runes and (1.3.6) Sigils; identical runes merge into a rarer one at the Runeforge.</summary>
 	[AutoloadHead]
 	public class Runeweaver : LegacyTownNPC
 	{
@@ -152,7 +152,9 @@ namespace Terralayer.Content.NPCs
 		public override string GetChat() => Pick(
 			Loc.T("My stock travels with the threads: six runes, never the same twice. Come back after your next descent and it'll all have changed."),
 			Loc.T("Feeling lucky? A sealed pouch holds one rune. Could be a common scrap, could be a legend with perfect odds."),
-			Loc.T("Three runes of one kind and one rarity fuse into something rarer, and steadier, when you will it: right-click one. The fused rune keeps the best odds of the three."),
+			Loc.T("Runes of one kind and one rarity merge into something rarer at the Runeforge's merger. Feed it more than it asks and the new rune holds steadier."),
+			Loc.T("A rune you'll never use isn't wasted: break it down into Essence at the merger, and the Essence stands in for missing runes."),
+			Loc.T("Sigils give armour its class at the Smith, or an accessory its family at the Tinker's Bench. I keep a couple on the shelf."),
 			Loc.T("Two runes of one kind on one weapon work together now. Two fires burn hotter than one."),
 			Loc.T("The Rune Vault by the forge keeps runes through any death. The safe? Money only, these days."));
 
@@ -192,6 +194,8 @@ namespace Terralayer.Content.NPCs
 				r.ShopStock = left;
 			else if (item?.ModItem is ArmorRuneItem a)
 				a.ShopStock = left;
+			else if (item?.ModItem is SigilItem s)
+				s.ShopStock = left;
 		}
 
 		/// <summary>Gives each rune on sale fresh "unproven" odds (shop runes top out 20 points lower).</summary>

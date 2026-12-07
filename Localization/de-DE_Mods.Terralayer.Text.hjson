@@ -447,9 +447,6 @@ T1f6c66b46e48: Episch
 Tc34ca920616a: Legendär
 T7782d6a377fc: Verfeinerungsstufe {0}/{1}  (+{2} % Schaden)  –  Meisterschaftsspitze Stufe {3}
 Taaebcabe8952: Nächste Verfeinerung: {0}/{1} Verschmelzungen
-Tffeedb68bd2f: "{0} % Chance pro Verschmelzung"
-T8cce401eea51: benötigt Verfeinerung +{0}; die Verfeinerung wird beim Entwickeln auf +0 zurückgesetzt
-Tb7f04b91c9cc: Kann sich entwickeln zu {0} ({1})
 T4e3377ed1d67: Im Laden gekauft: kann nicht in eine andere Waffe verschmolzen werden
 T565e6fd2ecb6: Ersatz: wird weggelegt, wenn deine eigene Kopie auftaucht. Kann nicht verschmolzen oder verkauft werden.
 T03c8766d1169: Startwaffe: gehört deinem Erben. Kann nicht verkauft werden.
@@ -578,7 +575,6 @@ T77d95f25df17: "{0} hebt eine Ersatz-{1} auf."
 Td149118b424c: Verschmolzen! {0} +{1} ({2})
 Tc338f47bddbe: Deine eigene {0} ist zurück: Der Ersatz wird weggelegt
 T97b985692e41: Geschmiedet! {0} (Stufe {1})
-Tda4a786b32b4: Runen verschmolzen! ({0} % Chance)
 T7586319f05f7: "{0} entwickelt sich zu {1}!"
 T64556db54296: Halte zuerst eine Terralayer-Waffe (eine aus den Tiefen) in deiner Schnellleiste.
 T09748d333d16: "{0} ist die letzte Stufe seiner Linie: Es gibt nichts, wozu es sich entwickeln könnte."
@@ -874,6 +870,7 @@ Tdf766025b84b: Jede Verfeinerungsstufe kostet mehr Splitter als die vorige
 T5dfd90f40534: Einschreibechance: {0}  (ein Fehlschlag zerschmettert die Rune)
 Tf84cee6fe708: Auf Lager: {0}
 Tf02ba6ee31d9: Schreibe sie an der Runenschmiede der Heimstatt ein (kostet Gold)
+T63d5320c6148: Bleibt erhalten, wenn du lebend heimkehrst; geht verloren, wenn du stirbst
 Te6f94846717e: Rüstungsrune:
 T18bb6fcc1ed4: Schreibe sie an einer Runenschmiede in Rüstung ein (kostet Gold)
 Tea9cebfd42b9: Rechtsklick zum Öffnen: eine zufällige Rune, für Waffe oder Rüstung, jeder Seltenheit und jeder Chance
@@ -1314,12 +1311,10 @@ T96593f476d67: Wähle eine Waffe vom Ständer.
 T39da9012296c: VOLL VERFEINERT
 Td7e1f0c1bfa5: Der Schmied kann dieser Klinge nichts mehr beibringen.
 T0c4ad925e939: Verfeinerungsschaden +{0:0} %  ->  +{1:0} %
-T6aabad13b826: Bei +{0} kann sie sich zu {1} entwickeln (Entwickeln setzt sie auf +0 zurück).
 Tc0a629d9cca2: "{0} Splitter"
 T52773b53e442: "{0}/{1} Splitter"
 T78bdeb94a2bb: "{0} (zu teuer)"
 T4f81517e7221: Noch nichts zu basteln: Finde Accessoires, die sich kombinieren lassen.
-T113fc1ec6d9a: Kostet {0} Verfeinerungssplitter und {1}   |   die Teile werden verbraucht; das Ergebnis erhält einen neuen Modifikator
 T575515939959: Dir fehlen die rot markierten Teile.
 T8721d8eca6bf: WIR KAUFEN ÜBERZÄHLIGE WAFFEN, RÜSTUNGEN & ACCESSOIRES
 Te608b9673238: Der Schmied verschmilzt sie zu {0}.
@@ -1395,8 +1390,6 @@ Td78456480da9: Hinterlassen von {0}.
 T14ce331f3a91: Runengewölbe
 T59d8a7edc0d4: +6 Platz im Runengewölbe pro Stufe (anfangs 10). Runen im Gewölbe an der Runenschmiede überdauern jeden Erben
 T934826e2c366: Bleibt erhalten, wenn du lebend heimkehrst; geht verloren, wenn du stirbst. Das Runengewölbe an der Runenschmiede bewahrt sie über jeden Tod hinweg
-T65e7fe6a92a8: Rechtsklick, während du 3 identische Runen trägst, um sie zu höherer Seltenheit zu verschmelzen (behält die beste Chance, +6 %)
-T5233199d16b4: Drei Runen einer Art und einer Seltenheit verschmelzen zu etwas Seltenerem und Beständigerem, wenn du es willst: Rechtsklick auf eine. Die verschmolzene Rune behält die beste Chance der drei.
 T7ff963d628ca: Zwei Runen einer Art auf einer Waffe wirken jetzt zusammen. Zwei Feuer brennen heißer als eines.
 T0b88e9d94740: Das Runengewölbe bei der Schmiede bewahrt Runen über jeden Tod hinweg. Der Tresor? Heutzutage nur noch für Geld.
 Tc9b9342e9870: GETRAGENE RUNEN

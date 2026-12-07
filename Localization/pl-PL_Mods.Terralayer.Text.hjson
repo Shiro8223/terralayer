@@ -447,9 +447,6 @@ T1f6c66b46e48: Epicki
 Tc34ca920616a: Legendarny
 T7782d6a377fc: Udoskonalenie poz. {0}/{1}  (+{2}% obrażeń)  -  szczyt mistrzostwa poz. {3}
 Taaebcabe8952: Następne udoskonalenie: {0}/{1} połączeń
-Tffeedb68bd2f: "{0}% szansy na połączenie"
-T8cce401eea51: wymaga udoskonalenia +{0}; udoskonalenie wraca do +0 przy ewolucji
-Tb7f04b91c9cc: Może ewoluować w: {0} ({1})
 T4e3377ed1d67: Kupiona w sklepie: nie można jej połączyć z inną bronią
 T565e6fd2ecb6: Zapasowa: odkładana, gdy pojawi się twoja własna kopia. Nie można jej łączyć ani sprzedać.
 T03c8766d1169: Broń startowa: należy do twojego dziedzica. Nie można jej sprzedać.
@@ -578,7 +575,6 @@ T77d95f25df17: "{0} podnosi zapasową broń: {1}."
 Td149118b424c: Połączono! {0} +{1} ({2})
 Tc338f47bddbe: Twoja własna broń wróciła: {0} – zapasowa zostaje odłożona
 T97b985692e41: Wykuto! {0} (etap {1})
-Tda4a786b32b4: Runy połączone! ({0}% szansy)
 T7586319f05f7: "{0} ewoluuje w: {1}!"
 T64556db54296: Najpierw trzymaj na pasku szybkiego dostępu broń z Terralayer (z Głębin).
 T09748d333d16: "{0} to ostatni etap swojej linii: nie ma w co ewoluować."
@@ -874,6 +870,7 @@ Tdf766025b84b: Każdy poziom udoskonalenia kosztuje więcej odłamków niż popr
 T5dfd90f40534: Szansa wpisania: {0}  (porażka roztrzaskuje runę)
 Tf84cee6fe708: W sprzedaży: {0}
 Tf02ba6ee31d9: Wpisz ją w kuźni run w posiadłości (kosztuje złoto)
+T63d5320c6148: Zachowana, jeśli wrócisz żywy; tracona, jeśli zginiesz
 Te6f94846717e: Runa pancerza:
 T18bb6fcc1ed4: Wpisz ją w pancerz w kuźni run (kosztuje złoto)
 Tea9cebfd42b9: Kliknij prawym, by otworzyć: losowa runa, do broni lub pancerza, dowolnej rzadkości i szansy
@@ -1314,12 +1311,10 @@ T96593f476d67: Wybierz broń ze stojaka.
 T39da9012296c: W PEŁNI UDOSKONALONA
 Td7e1f0c1bfa5: Kowal nie nauczy już niczego tego ostrza.
 T0c4ad925e939: Obrażenia z udoskonalenia +{0:0}%  ->  +{1:0}%
-T6aabad13b826: Przy +{0} może ewoluować w: {1} (ewolucja przywraca +0).
 Tc0a629d9cca2: Odłamki: {0}
 T52773b53e442: Odłamki: {0}/{1}
 T78bdeb94a2bb: "{0} (nie stać cię)"
 T4f81517e7221: Na razie nic do majsterkowania: znajdź akcesoria, które się łączą.
-T113fc1ec6d9a: Kosztuje {0} odłamków udoskonalenia i {1}   |   części zostają zużyte; wynik dostaje nowy modyfikator
 T575515939959: Brakuje ci części zaznaczonych na czerwono.
 T8721d8eca6bf: SKUPUJEMY ZBĘDNĄ BROŃ, PANCERZE I AKCESORIA
 Te608b9673238: Kowal łączy je w: {0}.
@@ -1395,8 +1390,6 @@ Td78456480da9: Zostawione przez: {0}.
 T14ce331f3a91: Skarbiec run
 T59d8a7edc0d4: +6 miejsc w skarbcu run na poziom (na start mieści 10). Runy w skarbcu, przy kuźni run, przetrwają każdego dziedzica
 T934826e2c366: Zachowana, jeśli wrócisz żywy; tracona, jeśli zginiesz. Skarbiec run przy kuźni run chroni ją przed każdą śmiercią
-T65e7fe6a92a8: Kliknij prawym, niosąc 3 identyczne runy, by połączyć je w wyższą rzadkość (zachowuje najlepszą szansę, +6%)
-T5233199d16b4: Trzy runy jednego rodzaju i jednej rzadkości łączą się w coś rzadszego i pewniejszego, kiedy zechcesz: kliknij jedną prawym. Połączona runa zachowuje najlepszą szansę z trzech.
 T7ff963d628ca: Dwie runy tego samego rodzaju na jednej broni działają teraz razem. Dwa ognie palą mocniej niż jeden.
 T0b88e9d94740: Skarbiec run przy kuźni chroni runy przed każdą śmiercią. Sejf? Dziś tylko na pieniądze.
 Tc9b9342e9870: NIESIONE RUNY

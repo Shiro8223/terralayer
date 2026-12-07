@@ -72,5 +72,41 @@
 72|Bebenrune
 73|Ebenenkarte
 74|Klassenschreiben
-75|Segen der Linie
-76|Segen der Familie für einen Abstieg
+75|Uraltes Eisen
+76|Lebenswurzelfaser
+77|Glutbarren
+78|Prismasplitter
+79|Tempelrelikt
+80|Nahkampfsiegel
+81|Fernkampfsiegel
+82|Magiesiegel
+83|Beschwörungssiegel
+84|Gezeitensiegel
+85|Helmrohling
+86|Brustrohling
+87|Beinrohling
+88|Runenessenz
+89|Leichter Helm
+90|Mittlerer Helm
+91|Schwerer Helm
+92|Leichter Brustpanzer
+93|Mittlerer Brustpanzer
+94|Schwerer Brustpanzer
+95|Leichte Beinschienen
+96|Mittlere Beinschienen
+97|Schwere Beinschienen
+98|Köcherrune
+99|Leinenrune
+100|Flussrune
+101|Klingenrune
+102|Segen der Linie
+103|Segen der Familie für einen Abstieg
+104|Ruhig
+105|Scharfsichtig
+106|Treffsicher
+107|Klar
+108|Arkan
+109|Weise
+110|Treu
+111|Ergeben
+112|Souverän

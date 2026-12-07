@@ -15,11 +15,11 @@ using Terraria.ModLoader;
 namespace Terralayer.Common.Commands
 {
 	/// <summary>Testing shortcuts. Type /tl in chat.</summary>
-	public class TerralayerCommand : ModCommand
+	public partial class TerralayerCommand : ModCommand
 	{
 		public override CommandType Type => CommandType.Chat;
 		public override string Command => "tl";
-		public override string Usage => "/tl enter [floor] | home | heir | unlock <1-5> | secret [all | <tier or name>] | secret lock [all | <tier or name>] | court | empress [setup | win | all | reset] | coins <gold> | wayshards [amount] | shards [amount] | runes [amount] [rarity] | build | boss | boss all | classes | evolve | max | chart";
+		public override string Usage => "/tl enter [floor] | home | heir | unlock <1-5> | secret [all | <tier or name>] | secret lock [all | <tier or name>] | court | empress [setup | win | all | reset] | coins <gold> | wayshards [amount] | shards [amount] | runes [amount] [rarity] | build | boss | boss all | classes | evolve | max | chart | help forge | help trials";
 		public override string Description => "Terralayer testing commands.";
 
 		public override void Action(CommandCaller caller, string input, string[] args)
@@ -145,7 +145,9 @@ namespace Terralayer.Common.Commands
 					Secret(caller, lp, args.Skip(1).ToArray());
 					break;
 				default:
-					caller.Reply(Usage);
+					// 1.3.6 and 1.4 commands live in their own files (TerralayerCommand.Forge.cs, TerralayerCommand.Trials.cs).
+					if (!Forge(caller, lp, sub, args) && !Trials(caller, lp, sub, args))
+						caller.Reply(Usage);
 					break;
 			}
 		}

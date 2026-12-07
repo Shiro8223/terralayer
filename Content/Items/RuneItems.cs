@@ -13,8 +13,8 @@ namespace Terralayer.Content.Items
 {
 	/// <summary>
 	/// A rune stone. Carry it home and inscribe it at the Runeforge onto your heir's weapon or armor.
-	/// Three identical runes (same type and rarity) fuse into one of the next rarity when right-clicked (1.3.5; it used
-	/// to happen by itself).
+	/// Identical runes (same type and rarity) merge into one of the next rarity at the Runeforge's Rune Merger (1.3.6;
+	/// they fused on a right-click in 1.3.5, and by themselves before that).
 	/// </summary>
 	public abstract class RuneItem : ModItem
 	{
@@ -84,15 +84,10 @@ namespace Terralayer.Content.Items
 			tooltips.Add(new TooltipLine(Mod, "How", Loc.T("Inscribe it at the Runeforge on the homestead (costs gold)")));
 			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die. The Rune Vault at the Runeforge keeps it through any death")) { OverrideColor = new Color(150, 150, 170) });
 			if (Rarity < Rarity.Legendary)
-				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Right-click while carrying 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Merge {0} identical runes into a higher rarity at a Runeforge's Rune Merger, or break it down into Essence there", RuneMerger.RunesNeeded(Rarity))) { OverrideColor = new Color(150, 150, 170) });
 		}
 
-		// 1.3.5: fusing is on purpose now (see LegacyPlayer.FuseRune); duplicates are worth keeping, since they stack.
-		public override bool CanRightClick() => Main.LocalPlayer.GetModPlayer<Common.Players.LegacyPlayer>().CanFuseRune(Item);
-
-		public override void RightClick(Player player) => player.GetModPlayer<Common.Players.LegacyPlayer>().FuseRune(Item);
-
-		public override bool ConsumeItem(Player player) => false;
+		// 1.3.6: runes merge at the Runeforge's Rune Merger now (RuneMerger); right-clicking no longer fuses them.
 
 		public override void SaveData(TagCompound tag)
 		{
@@ -183,6 +178,11 @@ namespace Terralayer.Content.Items
 			ArmorRuneType.Zephyr => ModContent.ItemType<ZephyrRune>(),
 			ArmorRuneType.Focus => ModContent.ItemType<FocusRune>(),
 			ArmorRuneType.Fortune => ModContent.ItemType<FortuneRune>(),
+			// 1.3.6: the class armour runes.
+			ArmorRuneType.Quiver => ModContent.ItemType<QuiverRune>(),
+			ArmorRuneType.Leash => ModContent.ItemType<LeashRune>(),
+			ArmorRuneType.Flow => ModContent.ItemType<FlowRune>(),
+			ArmorRuneType.Edge => ModContent.ItemType<EdgeRune>(),
 			_ => ModContent.ItemType<ThornsRune>()
 		};
 
@@ -202,15 +202,10 @@ namespace Terralayer.Content.Items
 			tooltips.Add(new TooltipLine(Mod, "How", Loc.T("Inscribe it onto armor at a Runeforge (costs gold)")));
 			tooltips.Add(new TooltipLine(Mod, "Keep", Loc.T("Kept if you return home alive; lost if you die. The Rune Vault at the Runeforge keeps it through any death")) { OverrideColor = new Color(150, 150, 170) });
 			if (Rarity < Rarity.Legendary)
-				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Right-click while carrying 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)")) { OverrideColor = new Color(150, 150, 170) });
+				tooltips.Add(new TooltipLine(Mod, "Fuse", Loc.T("Merge {0} identical runes into a higher rarity at a Runeforge's Rune Merger, or break it down into Essence there", RuneMerger.RunesNeeded(Rarity))) { OverrideColor = new Color(150, 150, 170) });
 		}
 
-		// 1.3.5: fusing is on purpose now (see LegacyPlayer.FuseRune); duplicates are worth keeping, since they stack.
-		public override bool CanRightClick() => Main.LocalPlayer.GetModPlayer<Common.Players.LegacyPlayer>().CanFuseRune(Item);
-
-		public override void RightClick(Player player) => player.GetModPlayer<Common.Players.LegacyPlayer>().FuseRune(Item);
-
-		public override bool ConsumeItem(Player player) => false;
+		// 1.3.6: runes merge at the Runeforge's Rune Merger now (RuneMerger); right-clicking no longer fuses them.
 
 		public override void SaveData(TagCompound tag)
 		{
@@ -247,4 +242,8 @@ namespace Terralayer.Content.Items
 	public class FocusRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Focus; }
 	public class FortuneRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Fortune; }
 	public class ThornsRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Thorns; }
+	public class QuiverRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Quiver; }
+	public class LeashRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Leash; }
+	public class FlowRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Flow; }
+	public class EdgeRune : ArmorRuneItem { public override ArmorRuneType Kind => ArmorRuneType.Edge; }
 }

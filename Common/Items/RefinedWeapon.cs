@@ -102,17 +102,33 @@ namespace Terralayer.Common.Items
 			Peak = Math.Max(Peak, Level);
 		}
 
-		/// <summary>Evolving needs the weapon refined to +3 (Lv 4) first, every time: evolving resets refinement to +0.</summary>
-		public static int EvolveLevelRequired(int stage) => 4;
+		/// <summary>
+		/// 1.3.6, evolution rework: at the Smithy a weapon refined to +3 (Lv 4) evolves for certain, for floor materials,
+		/// shards and gold (see <see cref="ForgeDefs.EvolveCost"/>). Evolving resets refinement to +0, every time.
+		/// </summary>
+		public const int SmithyEvolveLevel = 4;
 
-		/// <summary>Chance per merge that an eligible weapon offers to evolve. Later stages are rarer.</summary>
-		public static float EvolveChance(int stage) => stage switch { 1 => 0.40f, 2 => 0.25f, 3 => 0.15f, _ => 0.08f };
+		/// <summary>1.3.6: in the Depths, a merge can still offer an evolution by luck, but only from +5 (Lv 6).</summary>
+		public const int DepthsEvolveLevel = 6;
 
+		/// <summary>The Depths' requirement (kept for older callers).</summary>
+		public static int EvolveLevelRequired(int stage) => DepthsEvolveLevel;
+
+		/// <summary>
+		/// Chance per merge in the Depths that an eligible weapon offers to evolve. 1.3.6: a quarter of the old odds
+		/// (10%, 6.25%, 3.75%, 2% for stages 1-4).
+		/// </summary>
+		public static float EvolveChance(int stage) => (stage switch { 1 => 0.40f, 2 => 0.25f, 3 => 0.15f, _ => 0.08f }) / 4f;
+
+		/// <summary>Can a merge in the Depths offer this weapon an evolution? (Refinement +5, and a next stage.)</summary>
 		public bool EvolutionReady(Item item)
 		{
 			int stage = Loot.StageOf(item.type);
-			return stage > 0 && Loot.EvolutionOf(item.type) > 0 && Level >= EvolveLevelRequired(stage);
+			return stage > 0 && Loot.EvolutionOf(item.type) > 0 && Level >= DepthsEvolveLevel;
 		}
+
+		/// <summary>Can the Smithy evolve it? (Refinement +3, and a next stage; the cost is checked apart.)</summary>
+		public bool SmithyReady(Item item) => Loot.StageOf(item.type) > 0 && Loot.EvolutionOf(item.type) > 0 && Level >= SmithyEvolveLevel;
 
 		/// <summary>Rough power score of a weapon.</summary>
 		public float Score(Item item) => item.damage * DamageMultiplier * (1f + 0.15f * Runes.Count);
@@ -272,9 +288,14 @@ namespace Terralayer.Common.Items
 			int next = Loot.EvolutionOf(item.type);
 			if (next > 0) {
 				int stage = Loot.StageOf(item.type);
-				int need = EvolveLevelRequired(stage);
-				string when = Level >= need ? Loc.T("{0}% chance per merge", (int)(EvolveChance(stage) * 100)) : Loc.T("needs refinement +{0}; refinement resets to +0 when it evolves", need - 1);
-				tooltips.Add(new TooltipLine(Mod, "Evolves", Loc.T("Can evolve into {0} ({1})", Lang.GetItemNameValue(next), when)) { OverrideColor = new Microsoft.Xna.Framework.Color(200, 170, 255) });
+				var cost = ForgeDefs.EvolveCost(stage + 1);
+				string smithy = Level >= SmithyEvolveLevel
+					? Loc.T("at the Smithy now, for {0} {1}, {2} shards and {3}", cost.materials, Lang.GetItemNameValue(ForgeDefs.MaterialType(cost.materialTier)), cost.shards, Coins.FormatPlain(cost.gold))
+					: Loc.T("at the Smithy from refinement +{0}", SmithyEvolveLevel - 1);
+				string depths = Level >= DepthsEvolveLevel
+					? Loc.T("{0:0.##}% chance per merge in the Depths", EvolveChance(stage) * 100)
+					: Loc.T("by luck in the Depths from +{0}", DepthsEvolveLevel - 1);
+				tooltips.Add(new TooltipLine(Mod, "Evolves", Loc.T("Can evolve into {0}: {1}; {2}. Refinement resets to +0", Lang.GetItemNameValue(next), smithy, depths)) { OverrideColor = new Microsoft.Xna.Framework.Color(200, 170, 255) });
 			}
 			if (Bought)
 				tooltips.Add(new TooltipLine(Mod, "Bought", Loc.T("Shop-bought: can't be fused into another weapon")) { OverrideColor = new Microsoft.Xna.Framework.Color(170, 150, 150) });

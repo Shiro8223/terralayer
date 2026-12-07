@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Atto di classe
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Ferro antico
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Fibra di radice viva
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Lingotto di brace
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Scheggia di prisma
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Reliquia del tempio
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Sigillo da mischia
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Sigillo a distanza
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Sigillo magico
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Sigillo d'evocazione
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Sigillo della marea
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Base per elmo
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Base per corazza
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Base per gambali
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Essenza runica
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Elmo leggero
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Elmo medio
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Elmo pesante
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Corazza leggera
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Corazza media
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Corazza pesante
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Gambali leggeri
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Gambali medi
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Gambali pesanti
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Runa della faretra
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Runa del guinzaglio
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Runa del flusso
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Runa del filo
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Benedizioni della stirpe
 		Description: Benefici della famiglia per una discesa
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Saldo
+	Keen.DisplayName: Acuto
+	Deadeye.DisplayName: Infallibile
+	Lucid.DisplayName: Lucido
+	Arcane.DisplayName: Arcano
+	Sage.DisplayName: Saggio
+	Loyal.DisplayName: Leale
+	Devoted.DisplayName: Devoto
+	Sovereign.DisplayName: Sovrano
 }

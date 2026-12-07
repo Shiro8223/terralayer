@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Documento de classe
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Ferro Antigo
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Fibra de Raiz Viva
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Lingote de Brasa
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Fragmento de Prisma
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Relíquia do Templo
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Selo Corpo a Corpo
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Selo à Distância
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Selo Mágico
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Selo de Invocação
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Selo da Maré
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Base de Elmo
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Base de Peitoral
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Base de Grevas
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Essência Rúnica
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Elmo Leve
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Elmo Médio
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Elmo Pesado
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Peitoral Leve
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Peitoral Médio
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Peitoral Pesado
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Grevas Leves
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Grevas Médias
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Grevas Pesadas
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Runa da Aljava
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Runa da Coleira
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Runa do Fluxo
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Runa do Fio
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Bênçãos da linhagem
 		Description: Bênçãos da família para uma descida
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Firme
+	Keen.DisplayName: Aguçado
+	Deadeye.DisplayName: Certeiro
+	Lucid.DisplayName: Lúcido
+	Arcane.DisplayName: Arcano
+	Sage.DisplayName: Sábio
+	Loyal.DisplayName: Leal
+	Devoted.DisplayName: Devotado
+	Sovereign.DisplayName: Soberano
 }

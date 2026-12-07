@@ -72,5 +72,41 @@
 72|Runa del terremoto
 73|Mappa del piano
 74|Atto di classe
-75|Benedizioni della stirpe
-76|Benefici della famiglia per una discesa
+75|Ferro antico
+76|Fibra di radice viva
+77|Lingotto di brace
+78|Scheggia di prisma
+79|Reliquia del tempio
+80|Sigillo da mischia
+81|Sigillo a distanza
+82|Sigillo magico
+83|Sigillo d'evocazione
+84|Sigillo della marea
+85|Base per elmo
+86|Base per corazza
+87|Base per gambali
+88|Essenza runica
+89|Elmo leggero
+90|Elmo medio
+91|Elmo pesante
+92|Corazza leggera
+93|Corazza media
+94|Corazza pesante
+95|Gambali leggeri
+96|Gambali medi
+97|Gambali pesanti
+98|Runa della faretra
+99|Runa del guinzaglio
+100|Runa del flusso
+101|Runa del filo
+102|Benedizioni della stirpe
+103|Benefici della famiglia per una discesa
+104|Saldo
+105|Acuto
+106|Infallibile
+107|Lucido
+108|Arcano
+109|Saggio
+110|Leale
+111|Devoto
+112|Sovrano

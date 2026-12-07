@@ -447,9 +447,6 @@ T1f6c66b46e48: Épico
 Tc34ca920616a: Legendario
 T7782d6a377fc: Refinamiento Nv {0}/{1}  (+{2} % de daño)  -  pico de maestría Nv {3}
 Taaebcabe8952: Siguiente refinamiento: {0}/{1} fusiones
-Tffeedb68bd2f: "{0} % de probabilidad por fusión"
-T8cce401eea51: requiere refinamiento +{0}; el refinamiento vuelve a +0 al evolucionar
-Tb7f04b91c9cc: Puede evolucionar a {0} ({1})
 T4e3377ed1d67: Comprada en tienda: no se puede fusionar con otra arma
 T565e6fd2ecb6: De repuesto: se guarda cuando aparece tu propia copia. No se puede fusionar ni vender.
 T03c8766d1169: Arma inicial: es de tu heredero. No se puede vender.
@@ -578,7 +575,6 @@ T77d95f25df17: "{0} recoge una {1} de repuesto."
 Td149118b424c: ¡Fusionada! {0} +{1} ({2})
 Tc338f47bddbe: Tu propia {0} ha vuelto: la de repuesto se guarda
 T97b985692e41: ¡Forjado! {0} (etapa {1})
-Tda4a786b32b4: ¡Runas fusionadas! ({0} % de probabilidad)
 T7586319f05f7: ¡{0} evoluciona a {1}!
 T64556db54296: Primero sostén un arma de Terralayer (una de las Profundidades) en tu barra rápida.
 T09748d333d16: "{0} es la última etapa de su linaje: no puede evolucionar más."
@@ -874,6 +870,7 @@ Tdf766025b84b: Cada nivel de refinamiento cuesta más fragmentos que el anterior
 T5dfd90f40534: Probabilidad de inscripción: {0}  (un fallo hace añicos la runa)
 Tf84cee6fe708: En existencia: {0}
 Tf02ba6ee31d9: Inscríbela en la forja rúnica de la hacienda (cuesta oro)
+T63d5320c6148: Se conserva si vuelves a casa con vida; se pierde si mueres
 Te6f94846717e: Runa de armadura:
 T18bb6fcc1ed4: Inscríbela en una armadura en una forja rúnica (cuesta oro)
 Tea9cebfd42b9: Clic derecho para abrir: una runa aleatoria, de arma o armadura, de cualquier rareza y probabilidad
@@ -1314,12 +1311,10 @@ T96593f476d67: Elige un arma del armero.
 T39da9012296c: REFINADA AL MÁXIMO
 Td7e1f0c1bfa5: El herrero no tiene nada más que enseñarle a esta hoja.
 T0c4ad925e939: Daño de refinamiento +{0:0} %  ->  +{1:0} %
-T6aabad13b826: A +{0} puede evolucionar a {1} (evolucionar la devuelve a +0).
 Tc0a629d9cca2: "{0} fragmentos"
 T52773b53e442: "{0}/{1} fragmentos"
 T78bdeb94a2bb: "{0} (no te alcanza)"
 T4f81517e7221: Aún no hay nada que ajustar: encuentra accesorios que se combinen.
-T113fc1ec6d9a: Cuesta {0} fragmentos de refinamiento y {1}   |   las piezas se gastan; el resultado recibe un modificador nuevo
 T575515939959: Te faltan las piezas marcadas en rojo.
 T8721d8eca6bf: COMPRAMOS ARMAS, ARMADURAS Y ACCESORIOS SOBRANTES
 Te608b9673238: El herrero las fusiona en {0}.
@@ -1395,8 +1390,6 @@ Td78456480da9: Dejado aquí por {0}.
 T14ce331f3a91: Bóveda rúnica
 T59d8a7edc0d4: +6 de capacidad de la bóveda rúnica por nivel (al principio guarda 10). Las runas de la bóveda, en la forja rúnica, sobreviven a todo heredero
 T934826e2c366: Se conserva si vuelves a casa con vida; se pierde si mueres. La bóveda rúnica de la forja rúnica la conserva tras cualquier muerte
-T65e7fe6a92a8: Haz clic derecho llevando 3 runas idénticas para fusionarlas en una rareza superior (conserva la mejor probabilidad, +6 %)
-T5233199d16b4: Tres runas de un tipo y una rareza se funden en algo más raro y más firme cuando tú lo quieras: haz clic derecho en una. La runa fusionada conserva la mejor probabilidad de las tres.
 T7ff963d628ca: Dos runas del mismo tipo en un arma ahora obran juntas. Dos fuegos arden más que uno.
 T0b88e9d94740: La bóveda rúnica junto a la forja guarda las runas tras cualquier muerte. ¿La caja fuerte? Hoy en día, solo dinero.
 Tc9b9342e9870: RUNAS QUE LLEVAS

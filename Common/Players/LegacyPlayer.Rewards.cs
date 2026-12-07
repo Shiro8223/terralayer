@@ -47,11 +47,15 @@ namespace Terralayer.Common.Players
 			CardType.Reforge => true,
 			// 1.3.5: a rare roll, only for a weapon refined to +5 or more that can still evolve (no refinement fallback).
 			CardType.Ascension => Loot.EvolutionOf(w.type) > 0 && r.Level >= AscensionLevel,
-			// Hone needs a step of rarity to climb; Exalt two whole steps (it never wastes one).
-			CardType.Hone => r.Rarity < Rarity.Legendary,
-			CardType.Exalt => r.Rarity <= Rarity.Rare,
+			// Hone needs a step of rarity to climb; Exalt two whole steps (it never wastes one). 1.3.6: both stop at
+			// Epic; the Legend Shrine is the crafted road to Legendary.
+			CardType.Hone => r.Rarity < CardRarityCap,
+			CardType.Exalt => r.Rarity <= CardRarityCap - 2,
 			_ => false
 		};
+
+		/// <summary>1.3.6: the highest rarity a Hone or Exalt card can raise a weapon to.</summary>
+		public const Rarity CardRarityCap = Rarity.Epic;
 
 		/// <summary>1.3.5: the Ascension card only rolls for a weapon at refinement +5 (level 6) or more.</summary>
 		public const int AscensionLevel = 6;
@@ -276,7 +280,7 @@ namespace Terralayer.Common.Players
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
 				return Loc.T("Raises your class weapon's rarity.");
-			var to = (Rarity)Math.Min((int)Rarity.Legendary, (int)r.Rarity + steps);
+			var to = (Rarity)Math.Min((int)CardRarityCap, (int)r.Rarity + steps);
 			int slots = RarityDefs.RuneSlots(to) - RarityDefs.RuneSlots(r.Rarity);
 			return Loc.T("Your {0} rises from {1} to {2}", w.Name, RarityDefs.Tag(r.Rarity, RarityDefs.Name(r.Rarity)), RarityDefs.Tag(to, RarityDefs.Name(to)))
 				+ (slots > 0 ? Loc.T(" (+{0} rune {^1:slot;slots}).", slots, slots) : ".");
@@ -288,7 +292,7 @@ namespace Terralayer.Common.Players
 			var r = RefinedWeapon.Of(w);
 			if (r == null)
 				return;
-			r.Rarity = (Rarity)Math.Min((int)Rarity.Legendary, (int)r.Rarity + steps);
+			r.Rarity = (Rarity)Math.Max((int)r.Rarity, Math.Min((int)CardRarityCap, (int)r.Rarity + steps));
 			w.rare = RarityDefs.Vanilla(r.Rarity);
 			CombatText.NewText(Player.Hitbox, RarityDefs.Color(r.Rarity), $"{RarityDefs.Name(r.Rarity)}!", true);
 		}
@@ -369,7 +373,7 @@ namespace Terralayer.Common.Players
 				}
 				case CardType.TwinBoon: AddBoons(c.Boon, 2); break;
 				case CardType.RuneStone: GiveAnnounced(Loot.RollRune(1, rng)); break;
-				case CardType.Armory: GiveAnnounced(Loot.RollArmor(Depth + 1, rng, 1)); break;
+				case CardType.Armory: GiveAnnounced(Loot.RollArmor(Depth + 1, rng, 1, Class)); break;
 				case CardType.DoubleRefine: GiveRefineCopies(c, 2); break;
 
 				case CardType.Mystery: OpenMysteryCache(rng); break;

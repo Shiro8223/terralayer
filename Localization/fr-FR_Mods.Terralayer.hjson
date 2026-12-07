@@ -283,6 +283,141 @@ Items: {
 		DisplayName: Acte de classe
 		Tooltip: ""
 	}
+
+	AncientIron: {
+		DisplayName: Fer ancien
+		Tooltip: ""
+	}
+
+	LivingrootFibre: {
+		DisplayName: Fibre de racine vive
+		Tooltip: ""
+	}
+
+	CinderIngot: {
+		DisplayName: Lingot de cendre
+		Tooltip: ""
+	}
+
+	PrismShard: {
+		DisplayName: Éclat de prisme
+		Tooltip: ""
+	}
+
+	TempleRelic: {
+		DisplayName: Relique du temple
+		Tooltip: ""
+	}
+
+	MeleeSigil: {
+		DisplayName: Sceau de mêlée
+		Tooltip: ""
+	}
+
+	RangedSigil: {
+		DisplayName: Sceau à distance
+		Tooltip: ""
+	}
+
+	MagicSigil: {
+		DisplayName: Sceau magique
+		Tooltip: ""
+	}
+
+	SummonSigil: {
+		DisplayName: Sceau d'invocation
+		Tooltip: ""
+	}
+
+	TideSigil: {
+		DisplayName: Sceau des marées
+		Tooltip: ""
+	}
+
+	HelmBase: {
+		DisplayName: Base de casque
+		Tooltip: ""
+	}
+
+	ChestBase: {
+		DisplayName: Base de plastron
+		Tooltip: ""
+	}
+
+	LegsBase: {
+		DisplayName: Base de jambières
+		Tooltip: ""
+	}
+
+	RuneEssence: {
+		DisplayName: Essence runique
+		Tooltip: ""
+	}
+
+	LightHelm: {
+		DisplayName: Casque léger
+		Tooltip: ""
+	}
+
+	MediumHelm: {
+		DisplayName: Casque intermédiaire
+		Tooltip: ""
+	}
+
+	HeavyHelm: {
+		DisplayName: Casque lourd
+		Tooltip: ""
+	}
+
+	LightChest: {
+		DisplayName: Plastron léger
+		Tooltip: ""
+	}
+
+	MediumChest: {
+		DisplayName: Plastron intermédiaire
+		Tooltip: ""
+	}
+
+	HeavyChest: {
+		DisplayName: Plastron lourd
+		Tooltip: ""
+	}
+
+	LightLegs: {
+		DisplayName: Jambières légères
+		Tooltip: ""
+	}
+
+	MediumLegs: {
+		DisplayName: Jambières intermédiaires
+		Tooltip: ""
+	}
+
+	HeavyLegs: {
+		DisplayName: Jambières lourdes
+		Tooltip: ""
+	}
+
+	QuiverRune: {
+		DisplayName: Rune du carquois
+		Tooltip: ""
+	}
+
+	LeashRune: {
+		DisplayName: Rune de la laisse
+		Tooltip: ""
+	}
+
+	FlowRune: {
+		DisplayName: Rune du flux
+		Tooltip: ""
+	}
+
+	EdgeRune: {
+		DisplayName: Rune du tranchant
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -290,4 +425,16 @@ Buffs: {
 		DisplayName: Bénédictions de la lignée
 		Description: Des bienfaits de la famille pour une descente
 	}
+}
+
+Prefixes: {
+	Steady.DisplayName: Stable
+	Keen.DisplayName: Perçant
+	Deadeye.DisplayName: Infaillible
+	Lucid.DisplayName: Lucide
+	Arcane.DisplayName: Arcanique
+	Sage.DisplayName: Sage
+	Loyal.DisplayName: Loyal
+	Devoted.DisplayName: Dévoué
+	Sovereign.DisplayName: Souverain
 }

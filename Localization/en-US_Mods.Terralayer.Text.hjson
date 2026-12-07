@@ -447,9 +447,6 @@ T1f6c66b46e48: Epic
 Tc34ca920616a: Legendary
 T7782d6a377fc: Refinement Lv {0}/{1}  (+{2}% damage)  -  mastery peak Lv {3}
 Taaebcabe8952: Next refinement: {0}/{1} fusions
-Tffeedb68bd2f: "{0}% chance per merge"
-T8cce401eea51: needs refinement +{0}; refinement resets to +0 when it evolves
-Tb7f04b91c9cc: Can evolve into {0} ({1})
 T4e3377ed1d67: Shop-bought: can't be fused into another weapon
 T565e6fd2ecb6: Spare: put away when your own copy turns up. Can't be fused or sold.
 T03c8766d1169: Starter weapon: your heir's own. Can't be sold.
@@ -578,7 +575,6 @@ T77d95f25df17: "{0} picks up a spare {1}."
 Td149118b424c: Fused! {0} +{1} ({2})
 Tc338f47bddbe: Your own {0} is back: the spare is put away
 T97b985692e41: Forged! {0} (stage {1})
-Tda4a786b32b4: Runes fused! ({0}% odds)
 T7586319f05f7: "{0} evolves into {1}!"
 T64556db54296: Hold a Terralayer weapon (one from the Depths) in your hotbar first.
 T09748d333d16: "{0} is the last stage of its line: nothing to evolve into."
@@ -874,6 +870,7 @@ Tdf766025b84b: Each refinement level costs more shards than the last
 T5dfd90f40534: Inscription odds: {0}  (a failure shatters the rune)
 Tf84cee6fe708: In stock: {0}
 Tf02ba6ee31d9: Inscribe it at the Runeforge on the homestead (costs gold)
+T63d5320c6148: Kept if you return home alive; lost if you die
 Te6f94846717e: "Armor rune: "
 T18bb6fcc1ed4: Inscribe it onto armor at a Runeforge (costs gold)
 Tea9cebfd42b9: Right-click to open: one random rune, weapon or armor, of any rarity and any odds
@@ -1314,12 +1311,10 @@ T96593f476d67: Choose a weapon from the rack.
 T39da9012296c: FULLY REFINED
 Td7e1f0c1bfa5: The Smith has nothing more to teach this blade.
 T0c4ad925e939: Refinement damage +{0:0}%  ->  +{1:0}%
-T6aabad13b826: At +{0} it can evolve into {1} (evolving resets it to +0).
 Tc0a629d9cca2: "{0} shards"
 T52773b53e442: "{0}/{1} shards"
 T78bdeb94a2bb: "{0} (can't afford)"
 T4f81517e7221: Nothing to tinker yet: find accessories that combine.
-T113fc1ec6d9a: Costs {0} refinement shards and {1}   |   the parts are used up; the result gets a fresh modifier
 T575515939959: You're missing the parts marked in red.
 T8721d8eca6bf: WE BUY SPARE WEAPONS, ARMOUR & ACCESSORIES
 Te608b9673238: The Smith merges them into {0}.
@@ -1395,8 +1390,6 @@ Td78456480da9: Left here by {0}.
 T14ce331f3a91: Rune Vault
 T59d8a7edc0d4: +6 Rune Vault capacity per level (it holds 10 to start). Runes in the vault, at the Runeforge, survive every heir
 T934826e2c366: Kept if you return home alive; lost if you die. The Rune Vault at the Runeforge keeps it through any death
-T65e7fe6a92a8: Right-click while carrying 3 identical runes to fuse them into a higher rarity (keeps the best odds, +6%)
-T5233199d16b4: Three runes of one kind and one rarity fuse into something rarer, and steadier, when you will it: right-click one. The fused rune keeps the best odds of the three.
 T7ff963d628ca: Two runes of one kind on one weapon work together now. Two fires burn hotter than one.
 T0b88e9d94740: The Rune Vault by the forge keeps runes through any death. The safe? Money only, these days.
 Tc9b9342e9870: CARRIED RUNES
@@ -1426,3 +1419,175 @@ T34573e482ce3: +1 more from the Reliquary's Ancestral Blessing
 Tdc72f75bddff: Blessings of the line: {0}
 Tc982567a2539: Inheritance: {0} {^1:blessing;blessings} for the first descent ({2} from {3}'s retirement)
 Ta469b176ee44: Inheritance: {0} {^1:blessing;blessings} for the first descent
+T3230b02f0b9b: Legend Shrine
+T58078dfa2bc2: raise your held Epic weapon at +{0} to Legendary, for {1} of each floor's material and {2}
+T9c126634bfa2: ranged
+Td7a53d725a2c: magic
+T189470b76ffa: summon
+T4ea737ccd4d9: +{0}% ranged critical strike chance
+T85db8e0182f8: 10% chance not to use ammo
+T3cfb0cef4441: +{0} max mana
+T0215e972de47: 8% lower mana cost
+Ted38816fe0f7: +{0}% summon damage
+T56811ff32a23: +10% whip speed
+Tc70c468d0147: Quiver
+Tf11a859164ea: Leash
+Td18506f1e535: Flow
+T256c2de2745c: Edge
+T3459aa9fd389: "{0}% chance not to use ammo, +{1}% ranged crit"
+T9d49097eac6a: +{0}% whip range, +{1}% whip speed
+Tb4d80e1a24c9: "{0}% lower mana cost"
+Td19feee06526: +{0}% melee weapon size, +{1}% melee knockback
+T42740792e777: +3 defense
+T6f66ece886d8: +20 max life
+T0af35dd33deb: debuffs wear off 25% faster
+Ta072c359ebec: no fall damage
+T729622918256: +5% gold found
+T2aa6eef8f691: reflect 20% more contact damage
+T443e7e396ed1: 5% more chance not to use ammo
+T4a091359fb34: +5% summon damage
+Tc3ea84d6666a: 5% lower mana cost
+T49f0487afd57: +5% melee speed
+T600d75b7db8c: T{0} {1}
+T5175009cb19b: Tier {0} {1} {2}: {3} defense
+T304855f80e89: +{0}% damage to the class your other pieces share
+Tb13b78936281: +{0}% {1} damage
+Td3767578c04e: Attuned: {0} ({1} Sigil): {2}
+Tde54cd013813: Not attuned
+Te1bdc7d57c84: " (asleep: needs a full Medium set)"
+Ta21c943cf051: Salvage it at the Smith's Armoury for its Armour Base, materials and its look
+T62ef8a267b7f: Light: +4% damage of its attuned class, +3% movement speed. Full set: +5% crit, faster dash recovery
+Te765e10542a9: Medium: +5% ability charge rate. Full set: +1 armour-rune socket on the chest
+Te552b8f23fc7: Heavy: -3% movement speed. Full set: knockback immunity
+T8155ec5df10d: Pure {0}
+T868afececb82: Prism
+Tc97e437e1cea: any set with a Tide piece
+T9ed0b11dabfe: Skirmisher
+T2f2209877bc5: Spellblade
+Td8653ba6bc1a: Arcane Archer
+T7c7df6a112d2: Huntmaster
+T06b942ee3057: Conjurer
+T8c472a9944c7: New looks in your Wardrobe: {0}
+T3e21307cd72c: New look: {0}
+T8afb3022ed11: Tide
+Tb4b52326316f: Light
+Tdc71f750ac96: Medium
+T7754a7d1abae: at the Smithy now, for {0} {1}, {2} shards and {3}
+Tf508ab4adf27: at the Smithy from refinement +{0}
+T689482d5f987: "{0:0.##}% chance per merge in the Depths"
+T9857fb2bdcca: by luck in the Depths from +{0}
+T576e02fb2935: Can evolve into {0}: {1}; {2}. Refinement resets to +0
+T044ad6596132: The Smith shakes their head: you can't cover the cost any more.
+T1f71f99cde0c: The Legend Shrine wants an Epic weapon at +{0} in your hand.
+Ta0b46475e0e3: The Legend Shrine wants {0} of each floor's material. Missing: {1}.
+T6ef910b8a895: The Legend Shrine wants {0}.
+Td04b6f5ec4c2: "{0} awakens: it is Legendary!"
+T37b72fcee2e6: Floor material of the {0} (floor {1})
+T4e5f2f3c4155: ", evolve weapons into stage {0} at the Smithy"
+Tcec3c2ec5cce: Crafts tier {0} armour at the Smith's Armoury{1}, and feeds the Legend Shrine
+T518582fc7dc0: Armour: attunes a piece to whichever class your other pieces share (+{0}% of its damage, {1} armour-rune {^2:socket;sockets}). A Tidecaller's sets with Tide in them are 25% stronger
+Tf8b6880ea550: Armour: attunes a piece to {0} (+{1}% {2} damage, {3} armour-rune {^4:socket;sockets})
+T00a10d5c321b: Accessory: sets its modifier family to {0} at the Tinker's Bench
+Td459c2d16562: Used at the Smith: craft armour in the Armoury. Merge Sigils into higher rarities at the Runeforge
+Td4096d689515: T{0} {1} {2} Base
+Tb176c0495a19: Crafts into a piece with {0} defense
+Tb324384720b7: At the Smith's Armoury: this base + a Sigil + {0} {1} + {2}
+T0b38c39d2832: Rune merges at the Runeforge use it, and it can stand in for missing runes
+T972b9f1c81fc: Break down unwanted runes and Sigils at the Runeforge's merger to make more
+T600fdac993f4: Merge {0} identical runes into a higher rarity at a Runeforge's Rune Merger, or break it down into Essence there
+T2fda072cd719: Runes of one kind and one rarity merge into something rarer at the Runeforge's merger. Feed it more than it asks and the new rune holds steadier.
+Td68fb4b159c4: A rune you'll never use isn't wasted: break it down into Essence at the merger, and the Essence stands in for missing runes.
+Tf449cc1918fa: Sigils give armour its class at the Smith, or an accessory its family at the Tinker's Bench. I keep a couple on the shelf.
+T1e4d578cf817: The Smith's price: {0} {1}, {2} Refinement Shards and {3}.
+Tacb7129cbda2: x{0}  |  the top rarity
+Tac9ce64cc35a: x{0}  |  {1} for {2} (half can be Essence)
+Tbb10f0c14895: You carry no runes or Sigils. (Favourited ones are left out.)
+T30c11bf3e940: "[c/FF8C6E:Click again to break it into {0} Essence]"
+T696f90d34ec9: "{0} Essence  |  click twice to break down"
+T3b2b7be99dd6: "{0} breaks down into {1} Rune Essence."
+T6b28be21d64a: Nothing to break down.
+T9bd31d5ccba5: Feed -1
+Ta7d31d62feb7: Feed +1
+T2c5e528697ef: You can't cover that merge.
+Tcab66a62d72e: Merged: {0} ({1}% odds).
+Tfc15775c5e9b: Merged: {0}.
+Ta0ca6ed0df31: "{0} Rune Essence"
+T67e603f3057d: RUNE MERGER
+T64dfb7311031: Carry identical runes or Sigils to merge them.
+T1d66838a3f01: Legendary is the top rarity.
+T61ae8b01148b: "{0} of {1} runes (you carry {2})"
+T424fc9452a04: ", Essence stands in for {0}"
+T32a2187efbad: "{0} Rune Essence (you hold {1})"
+Tcd8feaf25c39: "{0} {1} (you hold {2})"
+Tc2c80b07de44: Never fails. Result odds {0}% ({1} extra fed, +{2}% each)
+T836d94aead76: Never fails.
+T3570e9fca694: BREAK DOWN
+T9ed13e0afebd: Rune Merger
+T90d7db11c4bf: ARMOUR BASES
+T62b70eb3af91: FOUND ARMOUR
+Td9b32e83ef5c: CRAFTED ARMOUR
+T1622c25cf27b: You carry no Armour Bases. They come from chests, guardians and salvaging found armour.
+T5bc48e7e206b: You carry no found armour (armour from the Depths with a tier).
+T17ee23a980bf: You have no crafted armour, worn or carried.
+Tf7004e213361: Craft
+Tbffba632a66a: Salvage
+Ta1380c291c1c: Re-attune
+T08b5a29d5ce7: Sigil
+T66f8b510fec8: No Sigils in your pack.
+T30ec986af46c: Look ({0} unlocked)
+T2fd41c30dd7c: RE-ATTUNE
+T1a35c799d872: "[c/{0}:{1} Wayshard (you hold {2})]"
+T7c082e357135: RESTYLE
+T6b16b6aac2f9: "[c/B4F0B4:free]"
+Tb5f89754aca1: CRAFT
+T0ee7dbb199ea: SALVAGE
+Tcb434daaeca8: Tier {0} {1} {2}
+T8f6d75581772: " (worn)"
+T9590ba759357: unattuned
+Tcdc00872b094: Tier {0} {1}, {2}
+T5007bf353e0b: Forged: {0}!
+T15d5a3d13377: "[c/E6D2B4:gives a Tier {0} Base]   [i:{1}] [c/E6D2B4:{2}]"
+Tdf3075e701e0: Salvaged {0}
+Tc22aed8804d2: New look in your Wardrobe: {0}
+T686e412f8c59: Attuned to {0}
+Tb263cf0144a7: "[c/8C8C96:last of its line]"
+T18879a61c62e: "[c/8C8C96:spares can't evolve]"
+T87b7aef2d0b9: "[c/8C8C96:needs refinement +{0}]"
+T2b991a6ab098: Back to recipes
+T570c49e4f201: Attune with a Sigil
+T27fa53a13335: ACCESSORIES
+Tf8e2eb6b94ec: no family yet
+Tbfef1e995d56: Stage {0}, {1}
+T54b5c20eec3c: You have no accessories to attune (innate ones can't be).
+Ta20b03a3a86c: No class Sigils in your pack (the Tide Sigil serves armour only).
+Tc99e69c8e0e6: ATTUNE
+Tec79f5749e71: "[c/{0}:{1} shards (you hold {2})]   [c/{3}:{4}]"
+Tbe599eaac2da: "{0}: {1} family"
+Tb208a09bc21e: Choose a piece from the list.
+T1b816ed88670: Defence {0}.  {1}
+Td9056a36bfd8: 2 armour-rune sockets
+T87af2dfe49b4: 1 armour-rune socket
+T0cc332933e37: joins your set's class
+T3aac375c5b17: +{0:0}% {1} damage
+Tb2b0c630a44a: "{0} {1} Sigil: {2}, {3}. The Sigil is used up."
+Tbbd68de11f64: A Sigil gives the piece its class. Sigils come from chests, guardians and the Runeweaver.
+T4f9cd923c013: Gives back a Tier {0} {1} {2} Base and {3} {4}.
+T485d6073eb8f: Its runes come back to you.
+T1b28cc4d3500: Its look is already in your Wardrobe.
+T73ca3b54521a: Its look joins your Wardrobe.
+Tbba237fa41e2: "{0} {1} Sigil"
+Te0788dddbaa2: no Sigil
+T8723cd36b534: (choose a Sigil)
+T1a5e9576ee7b: Now: {0}   ->   {1}
+T68cd4c4f4dee: Runes past the new socket count stay on the piece but sleep.
+T44016a428944: The old Sigil is lost. Restyling (changing the look) is free.
+Td0e81cf93af9: A Sigil sets an accessory's modifier family, keeping its forge stage.
+T62adf75e2d26: Choose an accessory from the list.
+Te5ee442a96d9: none yet
+Te4b4a4843ea9: "{0}, forge stage {1}"
+T12ddbe0558d5: Family: {0}   ->   {1}
+T6615f96529cb: Stage 0: the family is set now and its modifier arrives with the first merge.
+T6c74b090b206: The modifier is replaced by the new family's at the same stage. The Sigil is used up.
+T71758a1b1970: Armoury
+Tc1ab3f682690: At +{0} it can evolve into {1} here (evolving resets it to +0).
+T535fe5156f83: Costs {0} refinement shards and {1}   |   the parts are used up; the result keeps the best forge stage among them
