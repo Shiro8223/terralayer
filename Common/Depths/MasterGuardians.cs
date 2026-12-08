@@ -114,6 +114,8 @@ namespace Terralayer.Common.Depths
 
 		// King Slime
 		private bool golden;
+		/// <summary>King Slime: the frame (this machine) its crown began to dissolve.</summary>
+		private uint dissolveAt;
 		// Eye of Cthulhu (synced)
 		public bool BlueFire;
 		// Skeletron
@@ -136,7 +138,10 @@ namespace Terralayer.Common.Depths
 		public sbyte OrbitDir = 1;
 		// Empress of Light
 		private float healed, healCarry;
-		private int healShown;
+		private int healShown, lastLife;
+		/// <summary>Empress of Light: her life rose lately (seen on every machine), so her boss bar shows green.</summary>
+		public uint HealingUntil;
+		public bool Healing => HealingUntil > Main.GameUpdateCount;
 
 		public enum ProbeKind : byte { None, Kamikaze, Defensive, HighDamage }
 
@@ -228,6 +233,8 @@ namespace Terralayer.Common.Depths
 				armShift = 0f;
 			}
 			if (!On(npc)) {
+				if (golden && npc.type == NPCID.KingSlime)
+					npc.color = ContentSamples.NpcsByNetId[NPCID.KingSlime].color;
 				golden = false;
 				return;
 			}
@@ -264,6 +271,7 @@ namespace Terralayer.Common.Depths
 		{
 			bool now = npc.life < npc.lifeMax / 2;
 			if (now && !golden) {
+				dissolveAt = Main.GameUpdateCount;
 				SoundEngine.PlaySound(SoundID.Item4 with { Pitch = -0.3f }, npc.Center);
 				if (!Main.dedServ)
 					for (int i = 0; i < 40; i++) {
@@ -274,6 +282,9 @@ namespace Terralayer.Common.Depths
 					Net.Chat.Announce(Loc.T("King Slime's crown dissolves into it. It hardens into gold!"), new Color(255, 215, 80));
 			}
 			golden = now;
+			// The body's tint is npc.color (vanilla slimes subtract it from the light), so gold goes there, not only in DrawEffects.
+			Color blue = ContentSamples.NpcsByNetId[NPCID.KingSlime].color;
+			npc.color = golden ? new Color(255, 196, 40, blue.A) : blue;
 			if (!golden)
 				return;
 			npc.defense = (int)(npc.defDefense * GoldDefenseMult) + GoldDefenseBonus;
@@ -629,14 +640,15 @@ namespace Terralayer.Common.Depths
 			if (p == null)
 				return;
 			timer++;
-			if (npc.ai[0] != 3f && timer % RetSpreadEvery == 0) {
+			// Second phase (ai[0] == 3): an arc of five red death lasers, the middle one big, slow and Ichor-laden.
+			if (npc.ai[0] == 3f && timer % RetSpreadEvery == 0) {
 				SoundEngine.PlaySound(SoundID.Item33, npc.Center);
 				float aim = (p.Center - npc.Center).ToRotation();
 				for (int i = -2; i <= 2; i++) {
 					bool heavy = i == 0;
-					int s = Shoot(npc, npc.Center, (aim + i * 0.18f).ToRotationVector2() * (heavy ? 6f : 10f), ProjectileID.EyeLaser, heavy ? 0.45f : 0.3f);
-					if (heavy && s < Main.maxProjectiles)
-						MasterShot.Mark(Main.projectile[s], MasterShot.Kind.Heavy);
+					int s = Shoot(npc, npc.Center, (aim + i * 0.18f).ToRotationVector2() * (heavy ? 6f : 10f), ProjectileID.DeathLaser, heavy ? 0.45f : 0.3f);
+					if (s >= 0 && s < Main.maxProjectiles)
+						MasterShot.Mark(Main.projectile[s], heavy ? MasterShot.Kind.Heavy : MasterShot.Kind.Big);
 				}
 			}
 			float dist = Vector2.Distance(p.Center, npc.Center);
@@ -672,7 +684,11 @@ namespace Terralayer.Common.Depths
 				return;
 			if (++timer2 % 14 == 0) {
 				SoundEngine.PlaySound(SoundID.Item12, npc.Center);
-				Shoot(npc, npc.Center, (p.Center - npc.Center).SafeNormalize(Vector2.UnitY) * 10f, ProjectileID.EyeLaser, 0.3f);
+				// The first phase's purple eye lasers; the second phase's big red death lasers.
+				bool second = npc.ai[0] == 3f;
+				int s = Shoot(npc, npc.Center, (p.Center - npc.Center).SafeNormalize(Vector2.UnitY) * 10f, second ? ProjectileID.DeathLaser : ProjectileID.EyeLaser, 0.3f);
+				if (second && s >= 0 && s < Main.maxProjectiles)
+					MasterShot.Mark(Main.projectile[s], MasterShot.Kind.Big);
 			}
 			if (timer2 % 20 == 0 || OrbitLeft <= 0f)
 				npc.netUpdate = true;
@@ -862,6 +878,10 @@ namespace Terralayer.Common.Depths
 
 		private void Empress(NPC npc)
 		{
+			// Life read from sync on clients, so a client sees her mend too.
+			if (lastLife > 0 && npc.life > lastLife)
+				HealingUntil = Main.GameUpdateCount + 45;
+			lastLife = npc.life;
 			if (npc.ai[0] != 6f) {
 				healed = 0f;
 				return;
@@ -964,8 +984,49 @@ namespace Terralayer.Common.Depths
 			}
 		}
 
+		/// <summary>Frames the King Slime's crown takes to dissolve once it turns to gold.</summary>
+		public const int CrownDissolve = 75;
+
+		private static ReLogic.Content.Asset<Texture2D> crownKept;
+
+		/// <summary>
+		/// A golden King Slime has no crown: vanilla draws it from Extra[39] after the body, so that texture is swapped for
+		/// an empty one around the slime's draw (put back in PostDraw), and the crown is drawn here, sinking and fading into
+		/// the gold over <see cref="CrownDissolve"/> frames.
+		/// </summary>
+		private void DissolveCrown(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
+		{
+			crownKept = TextureAssets.Extra[39];
+			TextureAssets.Extra[39] = ModContent.Request<Texture2D>("Terralayer/Assets/Master/Empty");
+			float t = (Main.GameUpdateCount - dissolveAt) / (float)CrownDissolve;
+			if (t >= 1f || dissolveAt == 0)
+				return;
+			Texture2D crown = crownKept.Value;
+			int frameH = TextureAssets.Npc[npc.type].Height() / Main.npcFrameCount[npc.type];
+			float lift = (npc.frame.Y / Math.Max(1, frameH)) switch { 1 => -6f, 3 => 10f, 5 => 0f, _ => 2f };
+			Vector2 at = npc.Center;
+			at.Y += npc.gfxOffY - (70f - lift) * npc.scale + t * 30f * npc.scale; // sinks into the body
+			Color c = Color.Lerp(drawColor, new Color(255, 205, 60), t) * (1f - t);
+			var fx = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+			sb.Draw(crown, at - screenPos, null, c, 0f, crown.Size() / 2f, new Vector2(1f + t * 0.3f, 1f - t * 0.6f), fx, 0f);
+			if (!Main.gamePaused && Main.rand.NextBool(2)) {
+				Dust d = Dust.NewDustDirect(at - crown.Size() / 2f, crown.Width, crown.Height, DustID.GoldCoin, 0f, 1.5f, 0, default, 1.2f);
+				d.noGravity = true;
+			}
+		}
+
+		public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+		{
+			if (crownKept != null) {
+				TextureAssets.Extra[39] = crownKept;
+				crownKept = null;
+			}
+		}
+
 		public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 		{
+			if (npc.type == NPCID.KingSlime && golden && !npc.IsABestiaryIconDummy)
+				DissolveCrown(npc, spriteBatch, screenPos, drawColor);
 			if (npc.type == NPCID.Retinazer && On(npc))
 				MasterHazards.DrawTwinsLine(spriteBatch, screenPos);
 			if (npc.type == NPCID.TheDestroyer && On(npc)) {
@@ -1235,6 +1296,50 @@ namespace Terralayer.Common.Depths
 				Main.spriteBatch.Draw(px, pos, src, c, 0f, Vector2.Zero, new Vector2(16f, 5f), SpriteEffects.None, 0f);
 			}
 			Main.spriteBatch.End();
+		}
+	}
+
+	/// <summary>
+	/// 1.4: the Empress of Light's boss bar turns green while her Sun Dance mends her. The bar's two fill rows of the
+	/// vanilla sheet are copied once with red and green swapped, and that copy is drawn in place of the sheet.
+	/// </summary>
+	public class MasterBossBar : GlobalBossBar
+	{
+		private static Texture2D green;
+
+		public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
+		{
+			if (npc.type == NPCID.HallowBoss && npc.TryGetGlobalNPC(out MasterGuardian g) && g.Healing && GreenOf(drawParams.BarTexture) is Texture2D t)
+				drawParams.BarTexture = t;
+			return true;
+		}
+
+		private static Texture2D GreenOf(Texture2D sheet)
+		{
+			if (green != null && !green.IsDisposed)
+				return green;
+			if (sheet == null)
+				return null;
+			var data = new Color[sheet.Width * sheet.Height];
+			sheet.GetData(data);
+			int rowH = sheet.Height / 6;
+			// Rows 1 (the fill's leading edge) and 2 (the fill) of six.
+			for (int y = rowH; y < rowH * 3; y++)
+				for (int x = 0; x < sheet.Width; x++) {
+					Color c = data[y * sheet.Width + x];
+					data[y * sheet.Width + x] = new Color(c.G, c.R, c.B / 2, c.A);
+				}
+			green = new Texture2D(Main.graphics.GraphicsDevice, sheet.Width, sheet.Height);
+			green.SetData(data);
+			return green;
+		}
+
+		public override void Unload()
+		{
+			var t = green;
+			green = null;
+			if (t != null)
+				Main.QueueMainThreadAction(t.Dispose);
 		}
 	}
 }

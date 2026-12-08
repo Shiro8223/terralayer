@@ -1419,3 +1419,328 @@ T34573e482ce3: +1 más por la Bendición ancestral del Relicario
 Tdc72f75bddff: Bendiciones del linaje: {0}
 Tc982567a2539: Herencia: {0} {^1:bendición;bendiciones} para el primer descenso ({2} por el retiro de {3})
 Ta469b176ee44: Herencia: {0} {^1:bendición;bendiciones} para el primer descenso
+// T3230b02f0b9b: Legend Shrine
+// T58078dfa2bc2: raise your held Epic weapon at +{0} to Legendary, for {1} of each floor's material and {2}
+// T9c126634bfa2: ranged
+// Td7a53d725a2c: magic
+// T189470b76ffa: summon
+// T4ea737ccd4d9: +{0}% ranged critical strike chance
+// T85db8e0182f8: 10% chance not to use ammo
+// T3cfb0cef4441: +{0} max mana
+// T0215e972de47: 8% lower mana cost
+// Ted38816fe0f7: +{0}% summon damage
+// T56811ff32a23: +10% whip speed
+// Tc70c468d0147: Quiver
+// Tf11a859164ea: Leash
+// Td18506f1e535: Flow
+// T256c2de2745c: Edge
+// T3459aa9fd389: "{0}% chance not to use ammo, +{1}% ranged crit"
+// T9d49097eac6a: +{0}% whip range, +{1}% whip speed
+// Tb4d80e1a24c9: "{0}% lower mana cost"
+// Td19feee06526: +{0}% melee weapon size, +{1}% melee knockback
+// T42740792e777: +3 defense
+// T6f66ece886d8: +20 max life
+// T0af35dd33deb: debuffs wear off 25% faster
+// Ta072c359ebec: no fall damage
+// T729622918256: +5% gold found
+// T2aa6eef8f691: reflect 20% more contact damage
+// T443e7e396ed1: 5% more chance not to use ammo
+// T4a091359fb34: +5% summon damage
+// Tc3ea84d6666a: 5% lower mana cost
+// T49f0487afd57: +5% melee speed
+// T600d75b7db8c: T{0} {1}
+// T5175009cb19b: Tier {0} {1} {2}: {3} defense
+// T304855f80e89: +{0}% damage to the class your other pieces share
+// Tb13b78936281: +{0}% {1} damage
+// Td3767578c04e: Attuned: {0} ({1} Sigil): {2}
+// Tde54cd013813: Not attuned
+// Te1bdc7d57c84: " (asleep: needs a full Medium set)"
+// Ta21c943cf051: Salvage it at the Smith's Armoury for its Armour Base, materials and its look
+// T62ef8a267b7f: Light: +4% damage of its attuned class, +3% movement speed. Full set: +5% crit, faster dash recovery
+// Te765e10542a9: Medium: +5% ability charge rate. Full set: +1 armour-rune socket on the chest
+// Te552b8f23fc7: Heavy: -3% movement speed. Full set: knockback immunity
+// T8155ec5df10d: Pure {0}
+// T868afececb82: Prism
+// Tc97e437e1cea: any set with a Tide piece
+// T9ed0b11dabfe: Skirmisher
+// T2f2209877bc5: Spellblade
+// Td8653ba6bc1a: Arcane Archer
+// T7c7df6a112d2: Huntmaster
+// T06b942ee3057: Conjurer
+// T8c472a9944c7: New looks in your Wardrobe: {0}
+// T3e21307cd72c: New look: {0}
+// T8afb3022ed11: Tide
+// Tb4b52326316f: Light
+// Tdc71f750ac96: Medium
+// T7754a7d1abae: at the Smithy now, for {0} {1}, {2} shards and {3}
+// Tf508ab4adf27: at the Smithy from refinement +{0}
+// T689482d5f987: "{0:0.##}% chance per merge in the Depths"
+// T9857fb2bdcca: by luck in the Depths from +{0}
+// T576e02fb2935: Can evolve into {0}: {1}; {2}. Refinement resets to +0
+// T044ad6596132: The Smith shakes their head: you can't cover the cost any more.
+// T1f71f99cde0c: The Legend Shrine wants an Epic weapon at +{0} in your hand.
+// Ta0b46475e0e3: The Legend Shrine wants {0} of each floor's material. Missing: {1}.
+// T6ef910b8a895: The Legend Shrine wants {0}.
+// Td04b6f5ec4c2: "{0} awakens: it is Legendary!"
+// T37b72fcee2e6: Floor material of the {0} (floor {1})
+// T4e5f2f3c4155: ", evolve weapons into stage {0} at the Smithy"
+// Tcec3c2ec5cce: Crafts tier {0} armour at the Smith's Armoury{1}, and feeds the Legend Shrine
+// T518582fc7dc0: Armour: attunes a piece to whichever class your other pieces share (+{0}% of its damage, {1} armour-rune {^2:socket;sockets}). A Tidecaller's sets with Tide in them are 25% stronger
+// Tf8b6880ea550: Armour: attunes a piece to {0} (+{1}% {2} damage, {3} armour-rune {^4:socket;sockets})
+// T00a10d5c321b: Accessory: sets its modifier family to {0} at the Tinker's Bench
+// Td459c2d16562: Used at the Smith: craft armour in the Armoury. Merge Sigils into higher rarities at the Runeforge
+// Td4096d689515: T{0} {1} {2} Base
+// Tb176c0495a19: Crafts into a piece with {0} defense
+// Tb324384720b7: At the Smith's Armoury: this base + a Sigil + {0} {1} + {2}
+// T0b38c39d2832: Rune merges at the Runeforge use it, and it can stand in for missing runes
+// T972b9f1c81fc: Break down unwanted runes and Sigils at the Runeforge's merger to make more
+// T600fdac993f4: Merge {0} identical runes into a higher rarity at a Runeforge's Rune Merger, or break it down into Essence there
+// T2fda072cd719: Runes of one kind and one rarity merge into something rarer at the Runeforge's merger. Feed it more than it asks and the new rune holds steadier.
+// Td68fb4b159c4: A rune you'll never use isn't wasted: break it down into Essence at the merger, and the Essence stands in for missing runes.
+// Tf449cc1918fa: Sigils give armour its class at the Smith, or an accessory its family at the Tinker's Bench. I keep a couple on the shelf.
+// T1e4d578cf817: The Smith's price: {0} {1}, {2} Refinement Shards and {3}.
+// Tacb7129cbda2: x{0}  |  the top rarity
+// Tac9ce64cc35a: x{0}  |  {1} for {2} (half can be Essence)
+// Tbb10f0c14895: You carry no runes or Sigils. (Favourited ones are left out.)
+// T30c11bf3e940: "[c/FF8C6E:Click again to break it into {0} Essence]"
+// T696f90d34ec9: "{0} Essence  |  click twice to break down"
+// T3b2b7be99dd6: "{0} breaks down into {1} Rune Essence."
+// T6b28be21d64a: Nothing to break down.
+// T9bd31d5ccba5: Feed -1
+// Ta7d31d62feb7: Feed +1
+// T2c5e528697ef: You can't cover that merge.
+// Tcab66a62d72e: Merged: {0} ({1}% odds).
+// Tfc15775c5e9b: Merged: {0}.
+// Ta0ca6ed0df31: "{0} Rune Essence"
+// T67e603f3057d: RUNE MERGER
+// T64dfb7311031: Carry identical runes or Sigils to merge them.
+// T1d66838a3f01: Legendary is the top rarity.
+// T61ae8b01148b: "{0} of {1} runes (you carry {2})"
+// T424fc9452a04: ", Essence stands in for {0}"
+// T32a2187efbad: "{0} Rune Essence (you hold {1})"
+// Tcd8feaf25c39: "{0} {1} (you hold {2})"
+// Tc2c80b07de44: Never fails. Result odds {0}% ({1} extra fed, +{2}% each)
+// T836d94aead76: Never fails.
+// T3570e9fca694: BREAK DOWN
+// T9ed13e0afebd: Rune Merger
+// T90d7db11c4bf: ARMOUR BASES
+// T62b70eb3af91: FOUND ARMOUR
+// Td9b32e83ef5c: CRAFTED ARMOUR
+// T1622c25cf27b: You carry no Armour Bases. They come from chests, guardians and salvaging found armour.
+// T5bc48e7e206b: You carry no found armour (armour from the Depths with a tier).
+// T17ee23a980bf: You have no crafted armour, worn or carried.
+// Tf7004e213361: Craft
+// Tbffba632a66a: Salvage
+// Ta1380c291c1c: Re-attune
+// T08b5a29d5ce7: Sigil
+// T66f8b510fec8: No Sigils in your pack.
+// T30ec986af46c: Look ({0} unlocked)
+// T2fd41c30dd7c: RE-ATTUNE
+// T1a35c799d872: "[c/{0}:{1} Wayshard (you hold {2})]"
+// T7c082e357135: RESTYLE
+// T6b16b6aac2f9: "[c/B4F0B4:free]"
+// Tb5f89754aca1: CRAFT
+// T0ee7dbb199ea: SALVAGE
+// Tcb434daaeca8: Tier {0} {1} {2}
+// T8f6d75581772: " (worn)"
+// T9590ba759357: unattuned
+// Tcdc00872b094: Tier {0} {1}, {2}
+// T5007bf353e0b: Forged: {0}!
+// T15d5a3d13377: "[c/E6D2B4:gives a Tier {0} Base]   [i:{1}] [c/E6D2B4:{2}]"
+// Tdf3075e701e0: Salvaged {0}
+// Tc22aed8804d2: New look in your Wardrobe: {0}
+// T686e412f8c59: Attuned to {0}
+// Tb263cf0144a7: "[c/8C8C96:last of its line]"
+// T18879a61c62e: "[c/8C8C96:spares can't evolve]"
+// T87b7aef2d0b9: "[c/8C8C96:needs refinement +{0}]"
+// T2b991a6ab098: Back to recipes
+// T570c49e4f201: Attune with a Sigil
+// T27fa53a13335: ACCESSORIES
+// Tf8e2eb6b94ec: no family yet
+// Tbfef1e995d56: Stage {0}, {1}
+// T54b5c20eec3c: You have no accessories to attune (innate ones can't be).
+// Ta20b03a3a86c: No class Sigils in your pack (the Tide Sigil serves armour only).
+// Tc99e69c8e0e6: ATTUNE
+// Tec79f5749e71: "[c/{0}:{1} shards (you hold {2})]   [c/{3}:{4}]"
+// Tbe599eaac2da: "{0}: {1} family"
+// Tb208a09bc21e: Choose a piece from the list.
+// T1b816ed88670: Defence {0}.  {1}
+// Td9056a36bfd8: 2 armour-rune sockets
+// T87af2dfe49b4: 1 armour-rune socket
+// T0cc332933e37: joins your set's class
+// T3aac375c5b17: +{0:0}% {1} damage
+// Tb2b0c630a44a: "{0} {1} Sigil: {2}, {3}. The Sigil is used up."
+// Tbbd68de11f64: A Sigil gives the piece its class. Sigils come from chests, guardians and the Runeweaver.
+// T4f9cd923c013: Gives back a Tier {0} {1} {2} Base and {3} {4}.
+// T485d6073eb8f: Its runes come back to you.
+// T1b28cc4d3500: Its look is already in your Wardrobe.
+// T73ca3b54521a: Its look joins your Wardrobe.
+// Tbba237fa41e2: "{0} {1} Sigil"
+// Te0788dddbaa2: no Sigil
+// T8723cd36b534: (choose a Sigil)
+// T1a5e9576ee7b: Now: {0}   ->   {1}
+// T68cd4c4f4dee: Runes past the new socket count stay on the piece but sleep.
+// T44016a428944: The old Sigil is lost. Restyling (changing the look) is free.
+// Td0e81cf93af9: A Sigil sets an accessory's modifier family, keeping its forge stage.
+// T62adf75e2d26: Choose an accessory from the list.
+// Te5ee442a96d9: none yet
+// Te4b4a4843ea9: "{0}, forge stage {1}"
+// T12ddbe0558d5: Family: {0}   ->   {1}
+// T6615f96529cb: Stage 0: the family is set now and its modifier arrives with the first merge.
+// T6c74b090b206: The modifier is replaced by the new family's at the same stage. The Sigil is used up.
+// T71758a1b1970: Armoury
+// Tc1ab3f682690: At +{0} it can evolve into {1} here (evolving resets it to +0).
+// T535fe5156f83: Costs {0} refinement shards and {1}   |   the parts are used up; the result keeps the best forge stage among them
+// Tcb21969a1da4: The Wall's heart still beats among its hoard. A Demon Heart!
+// Tc0aa49d72c2f: King Slime's crown dissolves into it. It hardens into gold!
+// Tf56648de135b: Frost creeps into the Eye. Its fire burns blue...
+// Te1e5071d1083: Skeletron grows four new arms, each burning with a rune!
+// T5faad5980d66: The Eye's blue flame gutters out, leaving a rune behind: Bluefire!
+// Tee36fae0af94: "{0}: Back to the white cave"
+// T1d3b4d490b71: The Colosseum (won)
+// T0edbae22df82: The Colosseum
+// T439f221e939a: Dogmere
+// Td61b391304d1: Bluefire
+// T789f7b640d22: Meowmere's cats become dogs. Same bite, better boys
+// Teb40731ebe5e: Hits sear foes with blue fire: they burn and frostburn at once, which sets off Thermal Shock
+// Te1b7040e8aa7: not a stage-5 weapon with a capstone
+// Tecfc9245420e: spares can't be forged
+// T25b7e320f0ac: needs refinement +{0}
+// Tcf6f096eb6f3: "    ({0}: no effect on this weapon)"
+// T78ad252d30f2: "  + {0} Rune from your Rune Charm (half potency)"
+// T14600263088e: "  Synergy: {0}"
+// Tdd3c746fe781: "  Empty Signature socket (unique runes only: right-click one to set it)"
+// Tce96be567280: "  Signature: {0}: {1}"
+// T604511c910a3: Legendary capstone: damage scaled to {0}% in Terralayer worlds
+// Tb2f0fd2a0400: Marked!
+// T246d47f2b13f: Crumble
+// Taa586e8aa35d: Fragment
+// T1124f59c1b89: Slab
+// Td32b70c8b1bd: Rune
+// T2f3c1580a845: Glyph
+// T67dd3b99d64e: Ichor
+// T3256edf51c52: Shots may splash foes with Ichor
+// T224eb08cc2c3: Cursed
+// Te6d1a953c61e: Shots may set foes alight with Cursed Inferno
+// T144c9c2fa924: Ricochet
+// T4258011404fd: Shots bounce to a nearby foe
+// T34049915a5ae: Piercing
+// Te7ae9131eb0a: Shots pierce more foes
+// T5cec84f804c1: Riposte
+// T04df12dca391: Hits right after you are hurt deal bonus damage
+// T1fb78576e109: Cleave
+// T5eb677f4c0c6: Swings hit in a wider arc
+// Te66c2774b544: Echo
+// Tea05835832a4: Casts may repeat at half damage
+// T1effbbb6498b: Overflow
+// Ta2057ac3338f: Kills refund mana
+// T53fe1ae62079: Pack Tactics
+// Te70a1122872a: Minions hit harder for each minion you have out
+// Tf5b66ed3c951: Tagmaster
+// T6e56c7e03569: Whip tags make your minions' next hits proc runes for sure
+// Teb47f022234d: Sentinel
+// T68498e847020: Sentries fire faster and proc runes more often
+// T932906fb6411: Melee rune
+// T2772083de36e: Ranged rune
+// T1024661e42cc: Magic rune
+// T0af45f237a06: Summon rune
+// T6896e2a7fd6f: "{0}% chance a hit applies Ichor (lower defense)"
+// T3e6942d8ea03: "{0}% chance a hit applies Cursed Inferno"
+// Tbbf009b859f3: Shots bounce to {0} more foe(s) ({1}% damage per bounce)
+// T7eb40fd874a1: Shots pierce {0} more foe(s)
+// Tb1219234fa83: +{0}% damage for {1}s after you are hurt
+// T78360d2d41d6: +{0}% swing size
+// T713ba7b6e140: "{0}% chance a cast repeats at 50% damage"
+// T6e84a096cbc0: Kills refund {0}% of the spell's mana cost (at least {1} mana)
+// T9920d1dd226b: Minions deal +{0:0.#}% damage per minion slot in use (up to +{1}%)
+// T7e389511301c: A whip hit makes your minions' next {0} hit(s) on that foe proc runes for sure
+// Tae3bebbb1e43: Sentries act {0}% faster; their hits proc runes as often as a split shot
+// T8030dd68fe70: Thermal Shock (Ember + Frost): a burning, frostburnt foe takes a burst of bonus damage
+// Tdabab18241fa: Hive + Venom: bees inflict Venom
+// Tc98b9dd8ea46: Storm + Frost: lightning leaps further between frostburnt foes
+// T276098f364f4: Splitting: split shots carry the other runes at half the proc chance
+// T2ce0d6b89e05: Heart of the Wall
+// T149f72019a93: They say the Wall of Flesh keeps its heart for those who come the whole way down at their worst. Choose {0} at the Gate, start on floor 1, and slay the Wall on floor 3 without going home. Reward: a Demon Heart from its hoard (one extra accessory slot for the heir who eats it, lost on death), with Legendary runes besides. Every later {0} descent from floor 1 that slays the Wall leaves another Demon Heart.
+// T014363958254: The Prism Torch (Colosseum torch 4 of 5)
+// Td84f05511aec: This torch belongs somewhere in the Depths.
+// T0842a1c1d2ae: It won't light here. It wants the Forgotten Halls, on a {0} descent.
+// Te76b09b2c714: It won't light here. It wants the white cave (the Marble Cave).
+// T04024879c42e: Clear the cave first.
+// T1bc67ed6ad37: The way is already open.
+// Tbfb672e61600: That torch already burns here.
+// Te1a7035a6d4d: The torches only take if you carry the whole set: all five Colosseum torches.
+// T1b569f63dd3f: Stand on firm ground to set it down.
+// Tc9c480451f6e: All five torches burn in the white cave. Its rifts hum, as if a blast might wake them...
+// T642c055f7e8f: A Colosseum torch burns in the white cave ({0} of 5).
+// Tc5c94b25bd0e: The blast shakes the white cave. The torches flare and burn out... and a portal opens onto sand and marble.
+// T4579adeac175: Sand underfoot, marble all around. The Colosseum's gates grind open...
+// T06a7c3071ba5: The Colosseum's gates close on an empty arena. The portal waits.
+// T0f66af723068: Wave {0} falls. The crowd that isn't there roars. The next wave is stronger...
+// Tf6eb1cbe2dd4: The last Paladin steps onto the sand, every champion's mark upon it!
+// T2239181b06a4: Wave {0}: {1} Paladin champions, {2} {^2:mark;marks} each!
+// Ta09258a0d5de: The Colosseum falls silent. A Paladin's Hammer lies on the sand, and beside it a rune that barks: Dogmere! The way back waits at the west end.
+// T879c0b8e9e80: a rare Hoplite drop on floor 1
+// T0e0609d8ebfa: sold by the Peddler on floor 2
+// T2ae0cb6bb0bb: a rare reward for clearing a room on floor 3
+// T34657ad262f5: a reward for some floor 4 quests
+// T438e0319c93f: dropped by the Golem on floor 5
+// T61700eacec93: Colosseum torch {0} of 5 ({1}).
+// Tf37c255b96ff: A Paladin's Hammer is said to wait behind the white cave of the Forgotten Halls, for a {0} descent that lights all five torches there and wakes its rifts with a blast.
+// T750568604014: Demon Heart slot: this heir's extra accessory
+// T7b27229c9d5b: The Demon Heart beats with yours. {0} has an extra accessory slot (for this heir only).
+// T44d33192d9b0: This heir already carries a Demon Heart's slot.
+// T67f74126c98e: Right-click to eat: one extra accessory slot for this heir. Lost on death, like everything else.
+// T086d621687b3: "{0} ({1})"
+// Taa67ce51f7c9: "{0} Sigil"
+// T5f1ce51cc3ff: A relic setting. At the Smith's Armoury (Relics), set a rune or a Sigil into it to make a Relic
+// T3c73ce35891c: Found in guardian hoards
+// T3846395ff17d: Lends its rune to whichever weapon you use, at half potency. Only one Rune Charm works at a time
+// T39633879d976: When you are hurt, your heart spits embers: nearby foes ignite and fireballs fly at them
+// Tda98a8839330: Every 10th magic shot also fires a rainbow beam
+// T5be363954274: Whip tags spread to foes near the tagged one
+// T8ed341daf996: Ranged hits on a foe you have hit 5 times in a row deal +15% damage
+// T4b610056a80f: Using your ability refunds 20% of its charge
+// T5aa90c4bc4b0: a weapon rune (its rune and rarity carry over)
+// T70f2ba776ca7: a Summon Sigil
+// T033facf83ab7: a Ranged Sigil
+// Tda688a17310d: an Epic or Legendary Sigil
+// Te6f92eb70c26: found in the Cinder Keep guardian's hoard
+// Td3195e2edd2a: found in the Prism Spire guardian's hoard
+// T4f54c555d3cc: Relic
+// T39f7ad25e10a: Only works in a Terralayer world
+// Ta96f22018317: "{0} ({1} {2})"
+// T446950769922: "  {0} Rune at half potency: {1}"
+// T15f3c1490aba: "{0} {1}"
+// Tc5c47a06a939: You carry no Legendary capstone to set it in.
+// T3446670c8047: That Signature socket already holds {0}.
+// Taa2b56cae25b: Signature: {0}
+// Tead192bf3b82: Unique rune
+// Tb6ace93b1df3: Only fits a Legendary capstone's Signature socket. Right-click with a capstone in your pack to set it
+// T8c0b50d6cd8d: Relics
+// Tf903b5ec2a78: Capstone
+// T3265264a736d: RELICS
+// Tcbc717fce63e: STAGE-5 WEAPONS
+// T06223ebdd027: Trinket + {0}
+// T5fe6db61e468: The Ashen Heart and the Prism Lens can't be made: they lie in the Cinder Keep and Prism Spire guardians' hoards.
+// T326cccefd103: Weapon rune
+// T9789c878e7cb: Nothing in your pack fits: it needs {0}.
+// Tfbf18590cba8: SET RELIC
+// T8f7714c7f20a: Relic made: {0}!
+// T7090d35008a8: -> {0}
+// T8fda71b9bb31: True Excalibur, Terra Blade and the Horseman's Blade at +10, and a Meowmere
+// T210c3205447f: You carry no stage-5 weapon of a class with a capstone. Evolve a weapon to its line's last stage and refine it to +10.
+// Ta20fd65f38f8: Legendary {0} Sigil
+// Tb7909531a607: No Legendary {0} Sigil in your pack. Merge Epic ones at the Runeforge, or find one in the Sunken Temple guardian's hoard.
+// T4c7a96321349: FORGE THE ZENITH
+// Te625a103ef6d: FORGE CAPSTONE
+// T47508f7b6c87: "[c/E6D2B4:the four weapons become one]"
+// T8d58458f6385: "{0} forges the Legendary {1}!"
+// T3f4d227bf8d2: Lends a {0} {1} Rune at half potency. The rune is set for good.
+// T7a3d2a86be43: The Trinket and what you set in it are used up.
+// T0535f9de683e: Every blade you carried this far, made one. The Meowmere's runes and Signature carry over.
+// T3bbfac01e38a: Choose a weapon from the list.
+// T5152b4e7fd80: Legendary {0}
+// T0fabd64c228e: Ready.
+// Tfe91049202b2: Not yet: {0}.
+// Tdb4db62d7e91: Runes and mastery carry over, refinement resets to +0, and it gains a Signature socket for a unique rune.
+// Tbde72452b14d: Needs a Legendary {0} Sigil, {1} of each floor's material and {2}.

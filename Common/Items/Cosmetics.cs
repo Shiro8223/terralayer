@@ -242,6 +242,86 @@ namespace Terralayer.Common.Items
 		public static bool Dogs(Projectile p) =>
 			p.owner >= 0 && p.owner < Main.maxPlayers && RefinedWeapon.Of(Main.player[p.owner].HeldItem) is { Signature: UniqueRune.Dogmere };
 
+		/// <summary>A bark in place of the cats' meow (two takes, pitched up a little with each bounce).</summary>
+		public static readonly Terraria.Audio.SoundStyle Woof = new("Terralayer/Assets/Sounds/Woof_", 0, 2) { PitchVariance = 0.25f, MaxInstances = 6 };
+
+		/// <summary>Black and red in place of the cats' rainbow.</summary>
+		public static Microsoft.Xna.Framework.Color DogColor(float f) =>
+			Microsoft.Xna.Framework.Color.Lerp(new Microsoft.Xna.Framework.Color(225, 30, 30), new Microsoft.Xna.Framework.Color(20, 6, 8), (float)Math.Abs(Math.Sin(f * Math.PI * 2f)));
+
+		public override void PostAI(Projectile projectile)
+		{
+			if (!Dogs(projectile) || Main.dedServ)
+				return;
+			// The trail: black and red embers instead of rainbow.
+			if (Main.rand.NextBool(2)) {
+				Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.RainbowMk2, 0f, 0f, 150, DogColor(Main.rand.NextFloat()), 0.8f);
+				d.noGravity = true;
+				d.velocity *= 0.3f;
+			}
+			Lighting.AddLight(projectile.Center, 0.6f, 0.08f, 0.08f);
+		}
+
+		/// <summary>
+		/// Vanilla's bounce (Projectile.HandleMovement, type 502) meows and bursts into rainbow: the same bounce here, with a
+		/// woof and black and red. Five bounces, then it's spent; each bounce deals its area hit as vanilla does.
+		/// </summary>
+		public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
+		{
+			if (!Dogs(projectile))
+				return true;
+			projectile.ai[0] += 1f;
+			Terraria.Audio.SoundEngine.PlaySound(Woof with { Pitch = -0.1f + projectile.ai[0] * 0.06f }, projectile.position);
+			if (projectile.ai[0] >= 5f) {
+				projectile.position += projectile.velocity;
+				projectile.Kill();
+				return false;
+			}
+			if (projectile.velocity.Y != oldVelocity.Y)
+				projectile.velocity.Y = -oldVelocity.Y;
+			if (projectile.velocity.X != oldVelocity.X)
+				projectile.velocity.X = -oldVelocity.X;
+			Burst(projectile);
+			if (Main.myPlayer == projectile.owner) {
+				int w = projectile.width, h = projectile.height, pen = projectile.penetrate;
+				Vector2 c = projectile.Center;
+				projectile.width = projectile.height = 40 + 8 * (int)projectile.ai[0];
+				projectile.Center = c;
+				projectile.penetrate = -1;
+				projectile.Damage();
+				projectile.penetrate = pen;
+				projectile.width = w;
+				projectile.height = h;
+				projectile.Center = c;
+			}
+			return false;
+		}
+
+		private static void Burst(Projectile projectile)
+		{
+			if (Main.dedServ)
+				return;
+			Vector2 spin = new Vector2(0f, -3f - projectile.ai[0]).RotatedByRandom(Math.PI);
+			float count = 10f + projectile.ai[0] * 4f;
+			for (float i = 0f; i < count; i++) {
+				Dust d = Dust.NewDustPerfect(projectile.Center, DustID.RainbowMk2, spin.RotatedBy(Math.PI * 2f * i / count) * new Vector2(1.05f, 1f) * (0.8f + Main.rand.NextFloat() * 0.4f), 0, DogColor(i / count), 1f + projectile.ai[0] / 3f);
+				d.noGravity = true;
+			}
+		}
+
+		public override bool PreKill(Projectile projectile, int timeLeft)
+		{
+			if (!Dogs(projectile))
+				return true;
+			// Vanilla's death puff is rainbow; this one is black and red.
+			if (!Main.dedServ)
+				for (int i = 0; i < 12; i++) {
+					Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.RainbowMk2, 0f, 0f, 150, DogColor(Main.rand.NextFloat()), 0.9f);
+					d.noGravity = true;
+				}
+			return false;
+		}
+
 		public override bool PreDraw(Projectile projectile, ref Microsoft.Xna.Framework.Color lightColor)
 		{
 			if (!Dogs(projectile))

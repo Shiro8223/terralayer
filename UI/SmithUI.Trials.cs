@@ -17,15 +17,13 @@ namespace Terralayer.UI
 {
 	/// <summary>
 	/// 1.4, Trials: the Armoury's Relics mode (set a weapon rune or a Sigil into a Trinket) and Capstone mode (forge a
-	/// stage-5 weapon at +10 into its class's Legendary capstone; the secret Zenith from three swords and a Meowmere).
+	/// stage-5 weapon at +10 into its class's Legendary capstone).
 	/// </summary>
 	public partial class SmithUI
 	{
 		public static RelicKind RelicPick = RelicKind.RuneCharm;
 		/// <summary>The rune or Sigil (an inventory slot) going into the relic.</summary>
 		public static int IngredientPick = -1;
-		/// <summary>Capstone mode: the Zenith, picked in place of a weapon.</summary>
-		public const int ZenithCode = -2;
 
 		private static readonly RelicKind[] Crafted = { RelicKind.RuneCharm, RelicKind.ConductorBaton, RelicKind.HuntersMark, RelicKind.CrackedHourglass };
 
@@ -130,9 +128,8 @@ namespace Terralayer.UI
 		private void BuildCapstone(UIList list, UIElement scene)
 		{
 			List<int> weapons = CapstoneWeapons();
-			bool zenith = Capstones.ZenithSlots(Me) != null;
-			if (!weapons.Contains(PiecePick) && !(zenith && PiecePick == ZenithCode))
-				PiecePick = weapons.Count > 0 ? weapons[0] : zenith ? ZenithCode : -1;
+			if (!weapons.Contains(PiecePick))
+				PiecePick = weapons.Count > 0 ? weapons[0] : -1;
 			foreach (int code in weapons) {
 				int c = code;
 				list.Add(new PickTile(At(c), () => PiecePick == c, () => {
@@ -142,14 +139,7 @@ namespace Terralayer.UI
 					needsRebuild = true;
 				}, () => Capstones.Ready(At(c), out string why) ? Loc.T("-> {0}", Lang.GetItemNameValue(Capstones.CapstoneFor(At(c).type))) : why));
 			}
-			// The secret: shown only once all four weapons are carried.
-			if (zenith)
-				list.Add(new PickTile(new Item(Capstones.Zenith), () => PiecePick == ZenithCode, () => {
-					PiecePick = ZenithCode;
-					SoundEngine.PlaySound(SoundID.Item29);
-					needsRebuild = true;
-				}, () => Loc.T("True Excalibur, Terra Blade and the Horseman's Blade at +10, and a Meowmere")));
-			if (weapons.Count == 0 && !zenith)
+			if (weapons.Count == 0)
 				list.Add(Note(Loc.T("You carry no stage-5 weapon of a class with a capstone. Evolve a weapon to its line's last stage and refine it to +10.")));
 
 			if (PiecePick >= 0 && At(PiecePick) is Item weapon) {
@@ -167,7 +157,7 @@ namespace Terralayer.UI
 				scene.Append(row);
 			}
 
-			var go = new ForgeButton(PiecePick == ZenithCode ? Loc.T("FORGE THE ZENITH") : Loc.T("FORGE CAPSTONE"), ForgeCapstone, CanForgeCapstone) { Sub = CapstoneSub };
+			var go = new ForgeButton(Loc.T("FORGE CAPSTONE"), ForgeCapstone, CanForgeCapstone) { Sub = CapstoneSub };
 			go.Width.Set(420, 0);
 			go.Height.Set(48, 0);
 			go.Left.Set(-210, 0.5f);
@@ -177,15 +167,11 @@ namespace Terralayer.UI
 
 		private static bool CanForgeCapstone()
 		{
-			if (PiecePick == ZenithCode)
-				return Capstones.ZenithSlots(Me) != null;
 			return At(PiecePick) is Item w && Capstones.Ready(w, out _) && Capstones.SigilFits(w, At(SigilPick)) && Capstones.HasMaterials(Me) && Me.CanAfford(Capstones.Gold);
 		}
 
 		private static string CapstoneSub()
 		{
-			if (PiecePick == ZenithCode)
-				return Loc.T("[c/E6D2B4:the four weapons become one]");
 			var parts = new List<string>();
 			for (int t = 1; t <= ForgeDefs.Tiers; t++) {
 				int mat = ForgeDefs.MaterialType(t), have = ForgeDefs.Count(Me, mat);
@@ -199,29 +185,15 @@ namespace Terralayer.UI
 		{
 			if (!CanForgeCapstone())
 				return;
-			Item made;
-			int slot;
-			if (PiecePick == ZenithCode) {
-				int[] slots = Capstones.ZenithSlots(Me);
-				// The Meowmere's runes, mastery and Signature carry over; the three swords are used up.
-				slot = slots[3];
-				made = Capstones.Forge(At(slot), Capstones.Zenith);
-				for (int i = 0; i < 3; i++) {
-					Me.inventory[slots[i]].TurnToAir(fullReset: true);
-					SyncCode(slots[i]);
-				}
-			}
-			else {
-				slot = PiecePick;
-				if (!Me.BuyItem(Capstones.Gold))
-					return;
-				Capstones.TakeMaterials(Me);
-				Item sigil = At(SigilPick);
-				if (--sigil.stack <= 0)
-					sigil.TurnToAir(fullReset: true);
-				SyncCode(SigilPick);
-				made = Capstones.Forge(At(slot), Capstones.CapstoneFor(At(slot).type));
-			}
+			int slot = PiecePick;
+			if (!Me.BuyItem(Capstones.Gold))
+				return;
+			Capstones.TakeMaterials(Me);
+			Item sigil = At(SigilPick);
+			if (--sigil.stack <= 0)
+				sigil.TurnToAir(fullReset: true);
+			SyncCode(SigilPick);
+			Item made = Capstones.Forge(At(slot), Capstones.CapstoneFor(At(slot).type));
 			Me.inventory[slot] = made;
 			SyncCode(slot);
 			PiecePick = slot;
@@ -256,13 +228,6 @@ namespace Terralayer.UI
 				return;
 			}
 
-			if (PiecePick == ZenithCode) {
-				Royal.Glow(sb, new Rectangle((int)c.X - 80, (int)c.Y - 80, 160, 160), new Color(120, 255, 200), 0.5f);
-				Royal.DrawItem(sb, Capstones.Zenith, c + new Vector2(0, bob), 70, Color.White);
-				Royal.Text(sb, Lang.GetItemNameValue(Capstones.Zenith), new Vector2(tx, r.Y + 44), new Color(160, 255, 220), 0.96f, 0.5f, r.Width - 30);
-				Royal.Text(sb, Loc.T("Every blade you carried this far, made one. The Meowmere's runes and Signature carry over."), new Vector2(tx, y), new Color(210, 240, 230), 0.7f, 0.5f, r.Width - 30);
-				return;
-			}
 			Item item = At(PiecePick);
 			if (item == null || item.IsAir) {
 				Royal.Text(sb, Loc.T("Choose a weapon from the list."), new Vector2(tx, c.Y - 10), new Color(220, 200, 180), 0.86f, 0.5f);

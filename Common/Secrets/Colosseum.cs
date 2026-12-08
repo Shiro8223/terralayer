@@ -382,6 +382,8 @@ namespace Terralayer.Common.Secrets
 				npc.life = npc.lifeMax;
 				DepthsSystem.ApplyChampionStats(npc, FloorDefs.Count);
 				npc.value = Item.buyPrice(gold: 5 * wave);
+				if (wave == WaveSizes.Length)
+					FinalPaladin.Make(npc);
 				npc.netUpdate = true;
 				gladiators.Add(index);
 			}
@@ -393,8 +395,58 @@ namespace Terralayer.Common.Secrets
 			Sync();
 		}
 
+		/// <summary>
+		/// The last Paladin's call (see <see cref="FinalPaladin"/>): Brutal Hoplite champions march in from both gates.
+		/// They're gladiators (no champion loot, never despawn) and leave with the Paladins.
+		/// </summary>
+		public void SpawnHoplites(Player target, int count)
+		{
+			int live = Main.npc.Count(n => n.active && n.type == NPCID.GreekSkeleton && n.GetGlobalNPC<DepthsNPC>().Gladiator);
+			count = Math.Min(count, FinalPaladin.HopliteCap - live);
+			if (count <= 0)
+				return;
+			float strength = DifficultyDefs.Strength(DungeonDifficulty.Master);
+			for (int i = 0; i < count; i++) {
+				bool left = i % 2 == 0;
+				int x = (left ? Area.X + 12 + Main.rand.Next(16) : Area.Right - 12 - Main.rand.Next(16)) * 16;
+				int y = (FloorY - 4) * 16;
+				int index = DepthsSystem.SpawnGate(() => NPC.NewNPC(new EntitySource_Misc("TerralayerColosseum"), x, y, NPCID.GreekSkeleton, Target: target.whoAmI));
+				if (index >= Main.maxNPCs)
+					continue;
+				NPC npc = Main.npc[index];
+				var g = npc.GetGlobalNPC<DepthsNPC>();
+				g.Champion = true;
+				g.Gladiator = true;
+				g.Floor = DepthsSystem.Instance.Floor;
+				g.Affix = ChampionAffix.Brutal;
+				g.Affixes = 0;
+				FloorBalance.Apply(npc, FloorDefs.Count, 1f, strength);
+				npc.lifeMax = Math.Max(1, (int)(npc.lifeMax * FinalPaladin.HopliteLife));
+				npc.life = npc.lifeMax;
+				DepthsSystem.ApplyChampionStats(npc, FloorDefs.Count);
+				npc.value = Item.buyPrice(silver: 50);
+				npc.netUpdate = true;
+			}
+			SoundEngine.PlaySound(SoundID.Item113 with { Pitch = -0.4f }, target.Center);
+			Chat.Announce(Loc.T("The Paladin raises its hammer: Brutal Hoplites march out of the gates!"), new Color(255, 90, 60));
+		}
+
+		/// <summary>Every gladiator that isn't a Paladin (the last Paladin's Hoplites).</summary>
+		private static void RemoveHoplites()
+		{
+			for (int i = 0; i < Main.maxNPCs; i++) {
+				NPC n = Main.npc[i];
+				if (!n.active || n.type == NPCID.Paladin || !n.GetGlobalNPC<DepthsNPC>().Gladiator)
+					continue;
+				n.active = false;
+				if (Main.netMode == NetmodeID.Server)
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, i);
+			}
+		}
+
 		private void Win()
 		{
+			RemoveHoplites();
 			State = Phase.Won;
 			var source = new EntitySource_Misc("TerralayerSecret");
 			var at = new Rectangle((Area.X + 40) * 16, (FloorY - 3) * 16, 32, 32);
@@ -415,6 +467,7 @@ namespace Terralayer.Common.Secrets
 				}
 			gladiators.Clear();
 			waveLive = false;
+			RemoveHoplites();
 		}
 
 		private void ResetAll()
@@ -502,6 +555,7 @@ namespace Terralayer.Common.Secrets
 			Wave = 0;
 			gladiators.Clear();
 			waveLive = false;
+			RemoveHoplites();
 		}
 
 		public override void SaveWorldData(TagCompound tag)

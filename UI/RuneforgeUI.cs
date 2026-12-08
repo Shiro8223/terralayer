@@ -992,7 +992,12 @@ namespace Terralayer.UI
 				D.Border(sb, tag, RuneforgeUI.Aether, 1);
 				Utils.DrawBorderString(sb, Loc.T("STAGED"), new Vector2(tag.Center.X, tag.Y + 2), Color.White, 0.56f, 0.5f);
 			}
-			Terraria.UI.Chat.ChatManager.DrawColorCodedStringWithShadow(sb, FontAssets.MouseText.Value, sub, new Vector2(r.X + 48, r.Y + 26), new Color(190, 180, 215), 0f, Vector2.Zero, new Vector2(0.64f));
+			// The line under the name shrinks to fit the tile (the merger's recipe and break-down lines run long, more so translated).
+			float subScale = 0.64f, room = r.Width - 54 - (Marked?.Invoke() == true ? 60 : 0);
+			float subWidth = Terraria.UI.Chat.ChatManager.GetStringSize(FontAssets.MouseText.Value, sub, Vector2.One).X;
+			if (subWidth * subScale > room && subWidth > 0)
+				subScale = Math.Max(0.42f, room / subWidth);
+			Terraria.UI.Chat.ChatManager.DrawColorCodedStringWithShadow(sb, FontAssets.MouseText.Value, sub, new Vector2(r.X + 48, r.Y + 26 + (0.64f - subScale) * 14f), new Color(190, 180, 215), 0f, Vector2.Zero, new Vector2(subScale));
 			if (hover && item != null && !item.IsAir) {
 				Main.HoverItem = item.Clone();
 				Main.hoverItemName = item.Name;

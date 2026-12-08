@@ -37,7 +37,7 @@ namespace Terralayer.Common.Items
 		};
 
 		public static Color Color(UniqueRune u) => u switch {
-			UniqueRune.Dogmere => new Color(230, 170, 110),
+			UniqueRune.Dogmere => new Color(225, 40, 40),
 			_ => new Color(90, 170, 255)
 		};
 	}
@@ -65,15 +65,11 @@ namespace Terralayer.Common.Items
 			[HeirClass.Spelunker] = ItemID.SolarFlareDrill,   // the last drill
 		};
 
-		/// <summary>The secret Knight capstone, from three swords at +10 and a Meowmere.</summary>
-		public const int Zenith = ItemID.Zenith;
-		public static readonly int[] ZenithSwords = { ItemID.TrueExcalibur, ItemID.TerraBlade, ItemID.TheHorsemansBlade };
-
 		public const int MaterialsEach = 10;
 		public static readonly long Gold = 100 * Coins.Gold;
-		public const float Target = 1.3f, ZenithTarget = 1.5f, MaxScale = 1.5f;
+		public const float Target = 1.3f, MaxScale = 1.5f;
 
-		public static bool IsCapstoneType(int type) => type == Zenith || ByClass.ContainsValue(type);
+		public static bool IsCapstoneType(int type) => ByClass.ContainsValue(type);
 
 		/// <summary>The capstone a weapon can become: a stage-5 weapon of a class that has one (0 if none).</summary>
 		public static int CapstoneFor(int type) =>
@@ -140,29 +136,6 @@ namespace Terralayer.Common.Items
 			return made;
 		}
 
-		// ------------------------------------------------------------------ the Zenith
-
-		/// <summary>Inventory slots holding the Zenith's four weapons (the three swords at +10, any Meowmere), or null.</summary>
-		public static int[] ZenithSlots(Player p)
-		{
-			var slots = new List<int>();
-			foreach (int type in ZenithSwords.Append(ItemID.Meowmere)) {
-				int found = -1;
-				for (int i = 0; i < Main.InventorySlotsTotal && found < 0; i++) {
-					Item it = p.inventory[i];
-					if (it.type != type || RefinedWeapon.Of(it) is not RefinedWeapon r || r.Spare || slots.Contains(i))
-						continue;
-					if (type != ItemID.Meowmere && r.Level < RefinedWeapon.MaxLevel)
-						continue;
-					found = i;
-				}
-				if (found < 0)
-					return null;
-				slots.Add(found);
-			}
-			return slots.ToArray();
-		}
-
 		// ------------------------------------------------------------------ damage scaling
 
 		private static readonly Dictionary<int, float> scales = new();
@@ -188,9 +161,11 @@ namespace Terralayer.Common.Items
 		{
 			if (scales.TryGetValue(type, out float s))
 				return s;
-			HeirClass cls = type == Zenith ? HeirClass.Knight : ByClass.FirstOrDefault(kv => kv.Value == type).Key;
+			if (!IsCapstoneType(type))
+				return 1f;
+			HeirClass cls = ByClass.First(kv => kv.Value == type).Key;
 			float best = Loot.WeaponPool(cls, Loot.Stages).Max(Rating);
-			s = Math.Clamp((type == Zenith ? ZenithTarget : Target) * best / Rating(type), 0.05f, MaxScale);
+			s = Math.Clamp(Target * best / Rating(type), 0.05f, MaxScale);
 			scales[type] = s;
 			return s;
 		}

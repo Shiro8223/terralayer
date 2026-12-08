@@ -158,7 +158,6 @@ Manual tests for a person in the game client. A headless server already checked 
 - [ ] Try with a weapon at +9, a spare, a stage-4 weapon, an Epic Sigil, a Sigil of another class, or without one material. Each gives its own reason and takes nothing.
 - [ ] A Tide Sigil works for any class.
 - [ ] `/tl capstone all`: all ten capstones. In a Terralayer world, check that their damage is about 1.3x the best stage-5 weapon of the class: strong, but not a one-shot on floor 5.
-- [ ] `/tl zenith`: forge the Zenith from the three swords at +10 and the Meowmere. All four are used up, and the Zenith is about 1.5x.
 - [ ] The Corsair, Discordant, Lunarch and Empress have no capstone: their stage-5 weapons are refused with "not a stage-5 weapon with a capstone". (The Tidecaller, also secret, has the Piranha Gun.)
 - [ ] **MP:** A forges a capstone. B sees it as Legendary (glow and name colour) in A's hand.
 

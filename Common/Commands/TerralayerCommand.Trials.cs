@@ -26,7 +26,6 @@ namespace Terralayer.Common.Commands
 			"/tl unique [dogmere|bluefire|both]: unique runes (for a capstone's Signature socket).",
 			"/tl relic [all|<name>|trinket [n]|charm <rune> [rarity]]: Relics (all six), Trinkets, or a Rune Charm holding a rune.",
 			"/tl capstone [<class>|all]: forged capstones. /tl capstone ready [class]: a stage-5 weapon at +10 with the Sigil, materials and gold to forge it.",
-			"/tl zenith: the three swords at +10 and a Meowmere (the Zenith's recipe).",
 			"/tl signature <dogmere|bluefire|none>: sets the held capstone's Signature rune.",
 			"/tl difficulty <normal|expert|master>: your next descent's difficulty.",
 			"/tl master [on|off]: Master guardian mechanics on any boss, anywhere (single player).",
@@ -115,17 +114,6 @@ namespace Terralayer.Common.Commands
 				case "capstones":
 					Capstone(caller, lp, args);
 					return true;
-
-				case "zenith": {
-					foreach (int type in Capstones.ZenithSwords)
-						player.QuickSpawnItem(source, RefinedWeapon.Create(type, Rarity.Epic, RefinedWeapon.MaxLevel));
-					player.QuickSpawnItem(source, RefinedWeapon.Create(ItemID.Meowmere, Rarity.Legendary));
-					for (int t = 1; t <= ForgeDefs.Tiers; t++)
-						player.QuickSpawnItem(source, ForgeDefs.MaterialType(t), Capstones.MaterialsEach);
-					Utilities.Coins.GiveCoins(player, Capstones.Gold);
-					caller.Reply($"True Excalibur, Terra Blade and The Horseman's Blade at +{RefinedWeapon.MaxLevel - 1}, a Meowmere, and the materials and gold: forge the Zenith at the Smith's Armoury (Capstones).", new Color(255, 215, 80));
-					return true;
-				}
 
 				case "signature": {
 					var r = RefinedWeapon.Of(player.HeldItem);
